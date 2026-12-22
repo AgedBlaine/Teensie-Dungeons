@@ -1,0 +1,130 @@
+TEENSIE DUNGEONS    /    Windows x64 development build
+
+Extract the whole ZIP, then open Teensie Dungeons.exe. Leave data,
+steam_api64.dll and steam_appid.txt next to it. Solo Play works offline.
+
+STEAM CO-OP    /    1–4 players
+
+Use the same release. Open Steam and sign in on each PC
+before starting the game. This test build uses Spacewar ID 480 and may
+appear as Spacewar in Steam. Co-op loads the shared release rules.
+Your own Studio settings return when you leave the lobby.
+
+Host Game opens a friends-only lobby. Use Invite, or click Copy ID and
+share the number privately with a Steam friend. On the other PC, open
+Join Game, copy that number and click Paste lobby ID & join. This works
+without the overlay. Keep the game open when accepting an overlay invite.
+
+Guests pick a hero and use Ready up. The host controls the front seat
+and all unclaimed seats. The host starts the run, chooses the final route
+and advances events. Guests can recommend paths by clicking dice.
+Shop stock is shared. Each hero starts broke and pays from their pack.
+Gold stacks up to 10 per cell. Click repeatedly to count coins or hold
+to lift the pile. Click a destination, or right-click to cancel.
+At shops, camps and rewards, drag gear into any pack with space. Only
+the owner can take items out. Select a buyer before buying or selling.
+At camp, use healing supplies and vote Rest. Every player must agree.
+Standard packs have 3x3 cells. Bigger Backpack gives the Pig Merchant
+and Turtle Cleric 4x4 cells. Drag unwanted gear into the spoils chest.
+Anything left there is abandoned when the party continues.
+
+Each class has a signature starting item. Gear remains tradeable.
+In Studio, use Gear FX to choose a passive ability. Mark consumables as
+potions for Flask Saver and skills or gear as spells for Prism Buckler.
+Empty flasks stack in one cell. If the pack is full they wait for space.
+Velvet Coin Purse discounts the party's first purchase per shop,
+including stew. Only successful purchases count.
+
+Elk Druids can choose Wildshaping for Bear or Wild Aspects for Turtle
+and Hawk. Target yourself and use Revert to leave a form. A depleted
+form also returns you to your previous HP. Spirit Pact and Earth Pact
+call companions to protect allies and act on their caster's turn.
+
+New players can join during preparation. If a guest leaves a run, the
+host takes over their seat. If the host leaves, the run ends.
+There is no saved campaign, host migration or mid-run rejoin.
+
+PLAY
+
+Select a portrait at the top to edit that seat. The rightmost hero is
+in front. Choose two innates and two items per hero. Select a checked
+choice to remove it or pick a new choice to replace the oldest one.
+
+Pick one of the D20 results. Four legs lead to a floor boss. Camp
+heals 30% of maximum HP and releases all locked dice. During combat,
+only Unlock techniques can release dice. Mystery spaces are
+placeholders for future events.
+
+Each combatant rolls initiative at the start of every round. Heroes
+win ties. Hover an enemy before targeting to inspect its techniques.
+Enemies assign available dice in card order. Drag a die onto
+a technique or click a die and then the technique. Fill both slots
+when needed. A ? slot accepts any die. Frontline reaches the first two
+living ranks. Backline reaches ranks three and four. Hover an enemy card
+to see its legal targets. Each valid target is equally likely. Choose a glowing target. Click a slotted die to undo.
+Rerolls come from gear and techniques. Armor reduces every hit until
+broken. The blue shield shows Armor. The violet rune shows Ward.
+Both reduce each hit. Ward expires when its owner's next turn begins.
+Break removes Ward first. Pierce bypasses both. Use End Turn when finished.
+
+Burn marks one die per point for the turn. Casting costs 2 HP per burning die.
+Armor, Ward and cover cannot prevent this loss. Rerolling does not clear Burn.
+Undo a slot for free or leave a burning die unused. Burn clears at turn end.
+
+Give lends dice for an ally's next turn. Reroll and Give changes the values first.
+Borrowed dice appear as hearts in the lender's color. Spend them normally.
+You cannot lend or lock them. They return after that turn, even if unused.
+Refund and Reroll returns the dice to you immediately with fresh values.
+Each character can regain up to 2 HP per turn from techniques.
+Consumables and camp healing have separate rules.
+
+A moving green border marks active equipment and usable items.
+Click the pack to open it. Drag an item to move it.
+Press R to rotate. Switch gear pages to see more equipment and shared
+skills. At the Bogrin shop, select a hero and an item to sell it.
+The Bigger Backpack is worn. Empty its fourth row and column before
+selling it. Break a Piggy Bank to claim its gold.
+
+Esc    Cancel, close a panel or open the guide
+F11    Toggle borderless fullscreen
+F1     Open Studio in solo play and offline menus
+
+STUDIO
+
+Click highlighted names, prices or numbers. Press Enter to apply or Esc
+to cancel. Click a requirement die to change a slot, its lock or its
+partner. Use FX beside a formula to change targets, amounts, effects,
+and order. Target an ally selects your party for a targeted technique.
+Simple formulas such as "?+2 dmg, +2 Splash" update effects. Other text
+is a custom caption. Use {die} for a live value. Clear the caption to
+show automatic effect text again.
+
+Use the add and remove controls on Build your hero to change a class's
+available choices. The Catalog includes monsters, summons and dungeon
+settings. Save & apply writes the current record. Search by name to find a record.
+Save or reset before switching. Close discards the current draft. Live HP and dice last for the
+current run. Design changes persist between sessions.
+
+Your personal catalog is %APPDATA%\Teensie Dungeons\studio.json.
+The prior save is studio.json.bak. To restore packaged rules, close the
+game and move your personal catalog to a safe location. To test custom
+rules together, use the same trusted catalog on every PC.
+
+SOUND STUDIO
+
+On the development PC, press F1 offline and choose Sounds to launch
+the standalone Sound Studio. Save all refreshes the in-game mix within
+a second. Player builds include the saved bank and run independently.
+Audio changes do not affect the multiplayer catalog.
+
+COMBAT SOUND ASSIGNMENTS
+
+In offline Studio, click FX beside a technique. Choose Sound pool to pick
+a specific event. Preview auditions a variation. Save & apply stores the
+choice locally. This also works in Catalog for skills, gear and monsters.
+
+Automatic uses the attack type and the actual outcome. Armor block plays
+when armor absorbs damage. Armor break plays when defense is stripped.
+Heal plays when HP is restored. Combined effects can trigger several
+different cues. Choosing a specific pool replaces these automatic cues
+with one draw per technique use. Silent suppresses the technique audio.

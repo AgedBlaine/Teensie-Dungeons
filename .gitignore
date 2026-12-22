@@ -1,0 +1,15 @@
+.tools/
+node_modules/
+*.log
+Archive/
+Cpp/build/
+Cpp/dist/
+Cpp/*.zip
+Windows/
+Teensie-Dungeons-Windows-x64.zip
+*.local
+.env
+.env.*
+*.pem
+*.key
+*.pfx

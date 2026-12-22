@@ -1,0 +1,2931 @@
+{
+  "edits": {
+    "Chime 1": {
+      "end": 1,
+      "high": 0,
+      "intensity": 0,
+      "jitter": 5,
+      "low": 12000,
+      "pitch": 0,
+      "points": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "speed": 1,
+      "start": 0,
+      "volume": 0,
+      "wet": 0.25
+    },
+    "Chime 2": {
+      "end": 1,
+      "high": 0,
+      "intensity": 0,
+      "jitter": 5,
+      "low": 12000,
+      "pitch": 0,
+      "points": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "speed": 1,
+      "start": 0,
+      "volume": 0,
+      "wet": 0.25
+    },
+    "Chime 3": {
+      "end": 1,
+      "high": 0,
+      "intensity": 0,
+      "jitter": 5,
+      "low": 12000,
+      "pitch": 0,
+      "points": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "speed": 1,
+      "start": 0,
+      "volume": 0,
+      "wet": 0.25
+    },
+    "Clack 1": {
+      "end": 1,
+      "high": 0,
+      "intensity": 0,
+      "jitter": 5,
+      "low": 12000,
+      "pitch": 0,
+      "points": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "speed": 1,
+      "start": 0,
+      "volume": 0,
+      "wet": 0.25
+    },
+    "Clack 2": {
+      "end": 1,
+      "high": 0,
+      "intensity": 0,
+      "jitter": 5,
+      "low": 12000,
+      "pitch": 0,
+      "points": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "speed": 1,
+      "start": 0,
+      "volume": 0,
+      "wet": 0.25
+    },
+    "Clack 3": {
+      "end": 1,
+      "high": 0,
+      "intensity": 0,
+      "jitter": 5,
+      "low": 12000,
+      "pitch": 0,
+      "points": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "speed": 1,
+      "start": 0,
+      "volume": 0,
+      "wet": 0.25
+    },
+    "Die lift 01": {
+      "end": 1,
+      "high": 0,
+      "intensity": 0,
+      "jitter": 5,
+      "low": 12000,
+      "pitch": 0,
+      "points": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "speed": 1,
+      "start": 0,
+      "volume": 0,
+      "wet": 0.25
+    },
+    "Die lift 02": {
+      "end": 1,
+      "high": 0,
+      "intensity": 0,
+      "jitter": 5,
+      "low": 12000,
+      "pitch": 0,
+      "points": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "speed": 1,
+      "start": 0,
+      "volume": 0,
+      "wet": 0.25
+    },
+    "Die lift 03": {
+      "end": 1,
+      "high": 0,
+      "intensity": 0,
+      "jitter": 5,
+      "low": 12000,
+      "pitch": 0,
+      "points": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "speed": 1,
+      "start": 0,
+      "volume": 0,
+      "wet": 0.25
+    },
+    "Die lift 04": {
+      "end": 1,
+      "high": 0,
+      "intensity": 0,
+      "jitter": 5,
+      "low": 12000,
+      "pitch": 0,
+      "points": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "speed": 1,
+      "start": 0,
+      "volume": 0,
+      "wet": 0.25
+    },
+    "Die lift 05": {
+      "end": 1,
+      "high": 0,
+      "intensity": 0,
+      "jitter": 5,
+      "low": 12000,
+      "pitch": 0,
+      "points": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "speed": 1,
+      "start": 0,
+      "volume": 0,
+      "wet": 0.25
+    },
+    "Die lift 06": {
+      "end": 1,
+      "high": 0,
+      "intensity": 0,
+      "jitter": 5,
+      "low": 12000,
+      "pitch": 0,
+      "points": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "speed": 1,
+      "start": 0,
+      "volume": 0,
+      "wet": 0.25
+    },
+    "Die lift 07": {
+      "end": 1,
+      "high": 0,
+      "intensity": 0,
+      "jitter": 5,
+      "low": 12000,
+      "pitch": 0,
+      "points": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "speed": 1,
+      "start": 0,
+      "volume": 0,
+      "wet": 0.25
+    },
+    "Die lift 08": {
+      "end": 1,
+      "high": 0,
+      "intensity": 0,
+      "jitter": 5,
+      "low": 12000,
+      "pitch": 0,
+      "points": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "speed": 1,
+      "start": 0,
+      "volume": 0,
+      "wet": 0.25
+    },
+    "Die seat 01": {
+      "end": 1,
+      "high": 0,
+      "intensity": 0,
+      "jitter": 5,
+      "low": 12000,
+      "pitch": 0,
+      "points": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "speed": 1,
+      "start": 0,
+      "volume": 0,
+      "wet": 0.25
+    },
+    "Die seat 02": {
+      "end": 1,
+      "high": 0,
+      "intensity": 0,
+      "jitter": 5,
+      "low": 12000,
+      "pitch": 0,
+      "points": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "speed": 1,
+      "start": 0,
+      "volume": 0,
+      "wet": 0.25
+    },
+    "Die seat 03": {
+      "end": 1,
+      "high": 0,
+      "intensity": 0,
+      "jitter": 5,
+      "low": 12000,
+      "pitch": 0,
+      "points": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "speed": 1,
+      "start": 0,
+      "volume": 0,
+      "wet": 0.25
+    },
+    "Die seat 04": {
+      "end": 1,
+      "high": 0,
+      "intensity": 0,
+      "jitter": 5,
+      "low": 12000,
+      "pitch": 0,
+      "points": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "speed": 1,
+      "start": 0,
+      "volume": 0,
+      "wet": 0.25
+    },
+    "Die seat 05": {
+      "end": 1,
+      "high": 0,
+      "intensity": 0,
+      "jitter": 5,
+      "low": 12000,
+      "pitch": 0,
+      "points": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "speed": 1,
+      "start": 0,
+      "volume": 0,
+      "wet": 0.25
+    },
+    "Die seat 06": {
+      "end": 1,
+      "high": 0,
+      "intensity": 0,
+      "jitter": 5,
+      "low": 12000,
+      "pitch": 0,
+      "points": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "speed": 1,
+      "start": 0,
+      "volume": 0,
+      "wet": 0.25
+    },
+    "Die seat 07": {
+      "end": 1,
+      "high": 0,
+      "intensity": 0,
+      "jitter": 5,
+      "low": 12000,
+      "pitch": 0,
+      "points": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "speed": 1,
+      "start": 0,
+      "volume": 0,
+      "wet": 0.25
+    },
+    "Die seat 08": {
+      "end": 1,
+      "high": 0,
+      "intensity": 0,
+      "jitter": 5,
+      "low": 12000,
+      "pitch": 0,
+      "points": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "speed": 1,
+      "start": 0,
+      "volume": 0,
+      "wet": 0.25
+    },
+    "Pack slide 01": {
+      "end": 1,
+      "high": 0,
+      "intensity": 0,
+      "jitter": 5,
+      "low": 12000,
+      "pitch": 0,
+      "points": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "speed": 1,
+      "start": 0,
+      "volume": 0,
+      "wet": 0.25
+    },
+    "Pack slide 02": {
+      "end": 1,
+      "high": 0,
+      "intensity": 0,
+      "jitter": 5,
+      "low": 12000,
+      "pitch": 0,
+      "points": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "speed": 1,
+      "start": 0,
+      "volume": 0,
+      "wet": 0.25
+    },
+    "Pack slide 03": {
+      "end": 1,
+      "high": 0,
+      "intensity": 0,
+      "jitter": 5,
+      "low": 12000,
+      "pitch": 0,
+      "points": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "speed": 1,
+      "start": 0,
+      "volume": 0,
+      "wet": 0.25
+    },
+    "Pack slide 04": {
+      "end": 1,
+      "high": 0,
+      "intensity": 0,
+      "jitter": 5,
+      "low": 12000,
+      "pitch": 0,
+      "points": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "speed": 1,
+      "start": 0,
+      "volume": 0,
+      "wet": 0.25
+    },
+    "Pack slide 05": {
+      "end": 1,
+      "high": 0,
+      "intensity": 0,
+      "jitter": 5,
+      "low": 12000,
+      "pitch": 0,
+      "points": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "speed": 1,
+      "start": 0,
+      "volume": 0,
+      "wet": 0.25
+    },
+    "Pack slide 06": {
+      "end": 1,
+      "high": 0,
+      "intensity": 0,
+      "jitter": 5,
+      "low": 12000,
+      "pitch": 0,
+      "points": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "speed": 1,
+      "start": 0,
+      "volume": 0,
+      "wet": 0.25
+    },
+    "Pack slide 07": {
+      "end": 1,
+      "high": 0,
+      "intensity": 0,
+      "jitter": 5,
+      "low": 12000,
+      "pitch": 0,
+      "points": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "speed": 1,
+      "start": 0,
+      "volume": 0,
+      "wet": 0.25
+    },
+    "Pack slide 08": {
+      "end": 1,
+      "high": 0,
+      "intensity": 0,
+      "jitter": 5,
+      "low": 12000,
+      "pitch": 0,
+      "points": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "speed": 1,
+      "start": 0,
+      "volume": 0,
+      "wet": 0.25
+    },
+    "Pack turn 01": {
+      "end": 1,
+      "high": 0,
+      "intensity": 0,
+      "jitter": 5,
+      "low": 12000,
+      "pitch": 0,
+      "points": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "speed": 1,
+      "start": 0,
+      "volume": 0,
+      "wet": 0.25
+    },
+    "Pack turn 02": {
+      "end": 1,
+      "high": 0,
+      "intensity": 0,
+      "jitter": 5,
+      "low": 12000,
+      "pitch": 0,
+      "points": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "speed": 1,
+      "start": 0,
+      "volume": 0,
+      "wet": 0.25
+    },
+    "Pack turn 03": {
+      "end": 1,
+      "high": 0,
+      "intensity": 0,
+      "jitter": 5,
+      "low": 12000,
+      "pitch": 0,
+      "points": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "speed": 1,
+      "start": 0,
+      "volume": 0,
+      "wet": 0.25
+    },
+    "Pack turn 04": {
+      "end": 1,
+      "high": 0,
+      "intensity": 0,
+      "jitter": 5,
+      "low": 12000,
+      "pitch": 0,
+      "points": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "speed": 1,
+      "start": 0,
+      "volume": 0,
+      "wet": 0.25
+    },
+    "Pack turn 05": {
+      "end": 1,
+      "high": 0,
+      "intensity": 0,
+      "jitter": 5,
+      "low": 12000,
+      "pitch": 0,
+      "points": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "speed": 1,
+      "start": 0,
+      "volume": 0,
+      "wet": 0.25
+    },
+    "Pack turn 06": {
+      "end": 1,
+      "high": 0,
+      "intensity": 0,
+      "jitter": 5,
+      "low": 12000,
+      "pitch": 0,
+      "points": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "speed": 1,
+      "start": 0,
+      "volume": 0,
+      "wet": 0.25
+    },
+    "Pack turn 07": {
+      "end": 1,
+      "high": 0,
+      "intensity": 0,
+      "jitter": 5,
+      "low": 12000,
+      "pitch": 0,
+      "points": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "speed": 1,
+      "start": 0,
+      "volume": 0,
+      "wet": 0.25
+    },
+    "Pack turn 08": {
+      "end": 1,
+      "high": 0,
+      "intensity": 0,
+      "jitter": 5,
+      "low": 12000,
+      "pitch": 0,
+      "points": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "speed": 1,
+      "start": 0,
+      "volume": 0,
+      "wet": 0.25
+    },
+    "Tap 1": {
+      "end": 1,
+      "high": 0,
+      "intensity": 0,
+      "jitter": 5,
+      "low": 12000,
+      "pitch": 0,
+      "points": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "speed": 1,
+      "start": 0,
+      "volume": 0,
+      "wet": 0.25
+    },
+    "Tap 2": {
+      "end": 1,
+      "high": 0,
+      "intensity": 0,
+      "jitter": 5,
+      "low": 12000,
+      "pitch": 0,
+      "points": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "speed": 1,
+      "start": 0,
+      "volume": 0,
+      "wet": 0.25
+    },
+    "Tap 3": {
+      "end": 1,
+      "high": 0,
+      "intensity": 0,
+      "jitter": 5,
+      "low": 12000,
+      "pitch": 0,
+      "points": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "speed": 1,
+      "start": 0,
+      "volume": 0,
+      "wet": 0.25
+    },
+    "Wood roll 01": {
+      "end": 1,
+      "high": 0,
+      "intensity": 0,
+      "jitter": 5,
+      "low": 12000,
+      "pitch": 0,
+      "points": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "speed": 1,
+      "start": 0,
+      "volume": 0,
+      "wet": 0.25
+    },
+    "Wood roll 02": {
+      "end": 1,
+      "high": 0,
+      "intensity": 0,
+      "jitter": 5,
+      "low": 12000,
+      "pitch": 0,
+      "points": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "speed": 1,
+      "start": 0,
+      "volume": 0,
+      "wet": 0.25
+    },
+    "Wood roll 03": {
+      "end": 1,
+      "high": 0,
+      "intensity": 0,
+      "jitter": 5,
+      "low": 12000,
+      "pitch": 0,
+      "points": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "speed": 1,
+      "start": 0,
+      "volume": 0,
+      "wet": 0.25
+    },
+    "Wood roll 04": {
+      "end": 1,
+      "high": 0,
+      "intensity": 0,
+      "jitter": 5,
+      "low": 12000,
+      "pitch": 0,
+      "points": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "speed": 1,
+      "start": 0,
+      "volume": 0,
+      "wet": 0.25
+    },
+    "Wood roll 05": {
+      "end": 1,
+      "high": 0,
+      "intensity": 0,
+      "jitter": 5,
+      "low": 12000,
+      "pitch": 0,
+      "points": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "speed": 1,
+      "start": 0,
+      "volume": 0,
+      "wet": 0.25
+    },
+    "Wood roll 06": {
+      "end": 1,
+      "high": 0,
+      "intensity": 0,
+      "jitter": 5,
+      "low": 12000,
+      "pitch": 0,
+      "points": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "speed": 1,
+      "start": 0,
+      "volume": 0,
+      "wet": 0.25
+    },
+    "Wood roll 07": {
+      "end": 1,
+      "high": 0,
+      "intensity": 0,
+      "jitter": 5,
+      "low": 12000,
+      "pitch": 0,
+      "points": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "speed": 1,
+      "start": 0,
+      "volume": 0,
+      "wet": 0.25
+    },
+    "Wood roll 08": {
+      "end": 1,
+      "high": 0,
+      "intensity": 0,
+      "jitter": 5,
+      "low": 12000,
+      "pitch": 0,
+      "points": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "speed": 1,
+      "start": 0,
+      "volume": 0,
+      "wet": 0.25
+    },
+    "Wood roll 09": {
+      "end": 1,
+      "high": 0,
+      "intensity": 0,
+      "jitter": 5,
+      "low": 12000,
+      "pitch": 0,
+      "points": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "speed": 1,
+      "start": 0,
+      "volume": 0,
+      "wet": 0.25
+    },
+    "Wood roll 10": {
+      "end": 1,
+      "high": 0,
+      "intensity": 0,
+      "jitter": 5,
+      "low": 12000,
+      "pitch": 0,
+      "points": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "speed": 1,
+      "start": 0,
+      "volume": 0,
+      "wet": 0.25
+    },
+    "TD Slash 01": {
+      "start": 0,
+      "end": 1,
+      "volume": 0,
+      "speed": 1,
+      "pitch": 0,
+      "jitter": 5,
+      "low": 12000,
+      "high": 0,
+      "intensity": 0,
+      "wet": 0.25,
+      "points": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    "TD Slash 02": {
+      "start": 0,
+      "end": 1,
+      "volume": 0,
+      "speed": 1,
+      "pitch": 0,
+      "jitter": 5,
+      "low": 12000,
+      "high": 0,
+      "intensity": 0,
+      "wet": 0.25,
+      "points": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    "TD Slash 03": {
+      "start": 0,
+      "end": 1,
+      "volume": 0,
+      "speed": 1,
+      "pitch": 0,
+      "jitter": 5,
+      "low": 12000,
+      "high": 0,
+      "intensity": 0,
+      "wet": 0.25,
+      "points": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    "TD Slash 04": {
+      "start": 0,
+      "end": 1,
+      "volume": 0,
+      "speed": 1,
+      "pitch": 0,
+      "jitter": 5,
+      "low": 12000,
+      "high": 0,
+      "intensity": 0,
+      "wet": 0.25,
+      "points": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    "TD Slash 05": {
+      "start": 0,
+      "end": 1,
+      "volume": 0,
+      "speed": 1,
+      "pitch": 0,
+      "jitter": 5,
+      "low": 12000,
+      "high": 0,
+      "intensity": 0,
+      "wet": 0.25,
+      "points": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    "TD Slash 06": {
+      "start": 0,
+      "end": 1,
+      "volume": 0,
+      "speed": 1,
+      "pitch": 0,
+      "jitter": 5,
+      "low": 12000,
+      "high": 0,
+      "intensity": 0,
+      "wet": 0.25,
+      "points": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    "TD Slash 07": {
+      "start": 0,
+      "end": 1,
+      "volume": 0,
+      "speed": 1,
+      "pitch": 0,
+      "jitter": 5,
+      "low": 12000,
+      "high": 0,
+      "intensity": 0,
+      "wet": 0.25,
+      "points": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    "TD Slash 08": {
+      "start": 0,
+      "end": 1,
+      "volume": 0,
+      "speed": 1,
+      "pitch": 0,
+      "jitter": 5,
+      "low": 12000,
+      "high": 0,
+      "intensity": 0,
+      "wet": 0.25,
+      "points": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    "TD Pierce 01": {
+      "start": 0,
+      "end": 1,
+      "volume": 0,
+      "speed": 1,
+      "pitch": 0,
+      "jitter": 5,
+      "low": 12000,
+      "high": 0,
+      "intensity": 0,
+      "wet": 0.25,
+      "points": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    "TD Pierce 02": {
+      "start": 0,
+      "end": 1,
+      "volume": 0,
+      "speed": 1,
+      "pitch": 0,
+      "jitter": 5,
+      "low": 12000,
+      "high": 0,
+      "intensity": 0,
+      "wet": 0.25,
+      "points": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    "TD Pierce 03": {
+      "start": 0,
+      "end": 1,
+      "volume": 0,
+      "speed": 1,
+      "pitch": 0,
+      "jitter": 5,
+      "low": 12000,
+      "high": 0,
+      "intensity": 0,
+      "wet": 0.25,
+      "points": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    "TD Pierce 04": {
+      "start": 0,
+      "end": 1,
+      "volume": 0,
+      "speed": 1,
+      "pitch": 0,
+      "jitter": 5,
+      "low": 12000,
+      "high": 0,
+      "intensity": 0,
+      "wet": 0.25,
+      "points": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    "TD Pierce 05": {
+      "start": 0,
+      "end": 1,
+      "volume": 0,
+      "speed": 1,
+      "pitch": 0,
+      "jitter": 5,
+      "low": 12000,
+      "high": 0,
+      "intensity": 0,
+      "wet": 0.25,
+      "points": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    "TD Pierce 06": {
+      "start": 0,
+      "end": 1,
+      "volume": 0,
+      "speed": 1,
+      "pitch": 0,
+      "jitter": 5,
+      "low": 12000,
+      "high": 0,
+      "intensity": 0,
+      "wet": 0.25,
+      "points": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    "TD Pierce 07": {
+      "start": 0,
+      "end": 1,
+      "volume": 0,
+      "speed": 1,
+      "pitch": 0,
+      "jitter": 5,
+      "low": 12000,
+      "high": 0,
+      "intensity": 0,
+      "wet": 0.25,
+      "points": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    "TD Pierce 08": {
+      "start": 0,
+      "end": 1,
+      "volume": 0,
+      "speed": 1,
+      "pitch": 0,
+      "jitter": 5,
+      "low": 12000,
+      "high": 0,
+      "intensity": 0,
+      "wet": 0.25,
+      "points": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    "TD Bludgeon 01": {
+      "start": 0,
+      "end": 1,
+      "volume": 0,
+      "speed": 1,
+      "pitch": 0,
+      "jitter": 5,
+      "low": 12000,
+      "high": 0,
+      "intensity": 0,
+      "wet": 0.25,
+      "points": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    "TD Bludgeon 02": {
+      "start": 0,
+      "end": 1,
+      "volume": 0,
+      "speed": 1,
+      "pitch": 0,
+      "jitter": 5,
+      "low": 12000,
+      "high": 0,
+      "intensity": 0,
+      "wet": 0.25,
+      "points": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    "TD Bludgeon 03": {
+      "start": 0,
+      "end": 1,
+      "volume": 0,
+      "speed": 1,
+      "pitch": 0,
+      "jitter": 5,
+      "low": 12000,
+      "high": 0,
+      "intensity": 0,
+      "wet": 0.25,
+      "points": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    "TD Bludgeon 04": {
+      "start": 0,
+      "end": 1,
+      "volume": 0,
+      "speed": 1,
+      "pitch": 0,
+      "jitter": 5,
+      "low": 12000,
+      "high": 0,
+      "intensity": 0,
+      "wet": 0.25,
+      "points": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    "TD Bludgeon 05": {
+      "start": 0,
+      "end": 1,
+      "volume": 0,
+      "speed": 1,
+      "pitch": 0,
+      "jitter": 5,
+      "low": 12000,
+      "high": 0,
+      "intensity": 0,
+      "wet": 0.25,
+      "points": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    "TD Bludgeon 06": {
+      "start": 0,
+      "end": 1,
+      "volume": 0,
+      "speed": 1,
+      "pitch": 0,
+      "jitter": 5,
+      "low": 12000,
+      "high": 0,
+      "intensity": 0,
+      "wet": 0.25,
+      "points": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    "TD Bludgeon 07": {
+      "start": 0,
+      "end": 1,
+      "volume": 0,
+      "speed": 1,
+      "pitch": 0,
+      "jitter": 5,
+      "low": 12000,
+      "high": 0,
+      "intensity": 0,
+      "wet": 0.25,
+      "points": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    "TD Bludgeon 08": {
+      "start": 0,
+      "end": 1,
+      "volume": 0,
+      "speed": 1,
+      "pitch": 0,
+      "jitter": 5,
+      "low": 12000,
+      "high": 0,
+      "intensity": 0,
+      "wet": 0.25,
+      "points": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    "TD Armor block 01": {
+      "start": 0,
+      "end": 1,
+      "volume": 0,
+      "speed": 1,
+      "pitch": 0,
+      "jitter": 5,
+      "low": 12000,
+      "high": 0,
+      "intensity": 0,
+      "wet": 0.25,
+      "points": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    "TD Armor block 02": {
+      "start": 0,
+      "end": 1,
+      "volume": 0,
+      "speed": 1,
+      "pitch": 0,
+      "jitter": 5,
+      "low": 12000,
+      "high": 0,
+      "intensity": 0,
+      "wet": 0.25,
+      "points": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    "TD Armor block 03": {
+      "start": 0,
+      "end": 1,
+      "volume": 0,
+      "speed": 1,
+      "pitch": 0,
+      "jitter": 5,
+      "low": 12000,
+      "high": 0,
+      "intensity": 0,
+      "wet": 0.25,
+      "points": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    "TD Armor block 04": {
+      "start": 0,
+      "end": 1,
+      "volume": 0,
+      "speed": 1,
+      "pitch": 0,
+      "jitter": 5,
+      "low": 12000,
+      "high": 0,
+      "intensity": 0,
+      "wet": 0.25,
+      "points": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    "TD Armor block 05": {
+      "start": 0,
+      "end": 1,
+      "volume": 0,
+      "speed": 1,
+      "pitch": 0,
+      "jitter": 5,
+      "low": 12000,
+      "high": 0,
+      "intensity": 0,
+      "wet": 0.25,
+      "points": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    "TD Armor block 06": {
+      "start": 0,
+      "end": 1,
+      "volume": 0,
+      "speed": 1,
+      "pitch": 0,
+      "jitter": 5,
+      "low": 12000,
+      "high": 0,
+      "intensity": 0,
+      "wet": 0.25,
+      "points": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    "TD Armor block 07": {
+      "start": 0,
+      "end": 1,
+      "volume": 0,
+      "speed": 1,
+      "pitch": 0,
+      "jitter": 5,
+      "low": 12000,
+      "high": 0,
+      "intensity": 0,
+      "wet": 0.25,
+      "points": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    "TD Armor block 08": {
+      "start": 0,
+      "end": 1,
+      "volume": 0,
+      "speed": 1,
+      "pitch": 0,
+      "jitter": 5,
+      "low": 12000,
+      "high": 0,
+      "intensity": 0,
+      "wet": 0.25,
+      "points": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    "TD Armor break 01": {
+      "start": 0,
+      "end": 1,
+      "volume": 0,
+      "speed": 1,
+      "pitch": 0,
+      "jitter": 5,
+      "low": 12000,
+      "high": 0,
+      "intensity": 0,
+      "wet": 0.25,
+      "points": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    "TD Armor break 02": {
+      "start": 0,
+      "end": 1,
+      "volume": 0,
+      "speed": 1,
+      "pitch": 0,
+      "jitter": 5,
+      "low": 12000,
+      "high": 0,
+      "intensity": 0,
+      "wet": 0.25,
+      "points": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    "TD Armor break 03": {
+      "start": 0,
+      "end": 1,
+      "volume": 0,
+      "speed": 1,
+      "pitch": 0,
+      "jitter": 5,
+      "low": 12000,
+      "high": 0,
+      "intensity": 0,
+      "wet": 0.25,
+      "points": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    "TD Armor break 04": {
+      "start": 0,
+      "end": 1,
+      "volume": 0,
+      "speed": 1,
+      "pitch": 0,
+      "jitter": 5,
+      "low": 12000,
+      "high": 0,
+      "intensity": 0,
+      "wet": 0.25,
+      "points": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    "TD Armor break 05": {
+      "start": 0,
+      "end": 1,
+      "volume": 0,
+      "speed": 1,
+      "pitch": 0,
+      "jitter": 5,
+      "low": 12000,
+      "high": 0,
+      "intensity": 0,
+      "wet": 0.25,
+      "points": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    "TD Armor break 06": {
+      "start": 0,
+      "end": 1,
+      "volume": 0,
+      "speed": 1,
+      "pitch": 0,
+      "jitter": 5,
+      "low": 12000,
+      "high": 0,
+      "intensity": 0,
+      "wet": 0.25,
+      "points": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    "TD Armor break 07": {
+      "start": 0,
+      "end": 1,
+      "volume": 0,
+      "speed": 1,
+      "pitch": 0,
+      "jitter": 5,
+      "low": 12000,
+      "high": 0,
+      "intensity": 0,
+      "wet": 0.25,
+      "points": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    "TD Armor break 08": {
+      "start": 0,
+      "end": 1,
+      "volume": 0,
+      "speed": 1,
+      "pitch": 0,
+      "jitter": 5,
+      "low": 12000,
+      "high": 0,
+      "intensity": 0,
+      "wet": 0.25,
+      "points": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    "TD Heal 01": {
+      "start": 0,
+      "end": 1,
+      "volume": 0,
+      "speed": 1,
+      "pitch": 0,
+      "jitter": 5,
+      "low": 12000,
+      "high": 0,
+      "intensity": 0,
+      "wet": 0.25,
+      "points": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    "TD Heal 02": {
+      "start": 0,
+      "end": 1,
+      "volume": 0,
+      "speed": 1,
+      "pitch": 0,
+      "jitter": 5,
+      "low": 12000,
+      "high": 0,
+      "intensity": 0,
+      "wet": 0.25,
+      "points": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    "TD Heal 03": {
+      "start": 0,
+      "end": 1,
+      "volume": 0,
+      "speed": 1,
+      "pitch": 0,
+      "jitter": 5,
+      "low": 12000,
+      "high": 0,
+      "intensity": 0,
+      "wet": 0.25,
+      "points": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    "TD Heal 04": {
+      "start": 0,
+      "end": 1,
+      "volume": 0,
+      "speed": 1,
+      "pitch": 0,
+      "jitter": 5,
+      "low": 12000,
+      "high": 0,
+      "intensity": 0,
+      "wet": 0.25,
+      "points": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    "TD Heal 05": {
+      "start": 0,
+      "end": 1,
+      "volume": 0,
+      "speed": 1,
+      "pitch": 0,
+      "jitter": 5,
+      "low": 12000,
+      "high": 0,
+      "intensity": 0,
+      "wet": 0.25,
+      "points": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    "TD Heal 06": {
+      "start": 0,
+      "end": 1,
+      "volume": 0,
+      "speed": 1,
+      "pitch": 0,
+      "jitter": 5,
+      "low": 12000,
+      "high": 0,
+      "intensity": 0,
+      "wet": 0.25,
+      "points": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    "TD Heal 07": {
+      "start": 0,
+      "end": 1,
+      "volume": 0,
+      "speed": 1,
+      "pitch": 0,
+      "jitter": 5,
+      "low": 12000,
+      "high": 0,
+      "intensity": 0,
+      "wet": 0.25,
+      "points": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    "TD Heal 08": {
+      "start": 0,
+      "end": 1,
+      "volume": 0,
+      "speed": 1,
+      "pitch": 0,
+      "jitter": 5,
+      "low": 12000,
+      "high": 0,
+      "intensity": 0,
+      "wet": 0.25,
+      "points": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    "TD Die on tray 01": {
+      "start": 0,
+      "end": 1,
+      "high": 0,
+      "low": 12000,
+      "intensity": 0,
+      "wet": 0.25,
+      "pitch": 0,
+      "jitter": 5,
+      "speed": 1,
+      "volume": 0,
+      "points": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    "TD Die on tray 02": {
+      "start": 0,
+      "end": 1,
+      "high": 0,
+      "low": 12000,
+      "intensity": 0,
+      "wet": 0.25,
+      "pitch": 0,
+      "jitter": 5,
+      "speed": 1,
+      "volume": 0,
+      "points": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    "TD Die on tray 03": {
+      "start": 0,
+      "end": 1,
+      "high": 0,
+      "low": 12000,
+      "intensity": 0,
+      "wet": 0.25,
+      "pitch": 0,
+      "jitter": 5,
+      "speed": 1,
+      "volume": 0,
+      "points": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    "TD Die on tray 04": {
+      "start": 0,
+      "end": 1,
+      "high": 0,
+      "low": 12000,
+      "intensity": 0,
+      "wet": 0.25,
+      "pitch": 0,
+      "jitter": 5,
+      "speed": 1,
+      "volume": 0,
+      "points": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    "TD Die on tray 05": {
+      "start": 0,
+      "end": 1,
+      "high": 0,
+      "low": 12000,
+      "intensity": 0,
+      "wet": 0.25,
+      "pitch": 0,
+      "jitter": 5,
+      "speed": 1,
+      "volume": 0,
+      "points": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    "TD Die on tray 06": {
+      "start": 0,
+      "end": 1,
+      "high": 0,
+      "low": 12000,
+      "intensity": 0,
+      "wet": 0.25,
+      "pitch": 0,
+      "jitter": 5,
+      "speed": 1,
+      "volume": 0,
+      "points": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    "TD Die on tray 07": {
+      "start": 0,
+      "end": 1,
+      "high": 0,
+      "low": 12000,
+      "intensity": 0,
+      "wet": 0.25,
+      "pitch": 0,
+      "jitter": 5,
+      "speed": 1,
+      "volume": 0,
+      "points": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    "TD Die on tray 08": {
+      "start": 0,
+      "end": 1,
+      "high": 0,
+      "low": 12000,
+      "intensity": 0,
+      "wet": 0.25,
+      "pitch": 0,
+      "jitter": 5,
+      "speed": 1,
+      "volume": 0,
+      "points": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    "TD Die on tray 09": {
+      "start": 0,
+      "end": 1,
+      "high": 0,
+      "low": 12000,
+      "intensity": 0,
+      "wet": 0.25,
+      "pitch": 0,
+      "jitter": 5,
+      "speed": 1,
+      "volume": 0,
+      "points": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    "TD Die on tray 10": {
+      "start": 0,
+      "end": 1,
+      "high": 0,
+      "low": 12000,
+      "intensity": 0,
+      "wet": 0.25,
+      "pitch": 0,
+      "jitter": 5,
+      "speed": 1,
+      "volume": 0,
+      "points": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    "TD Die on tray 11": {
+      "start": 0,
+      "end": 1,
+      "high": 0,
+      "low": 12000,
+      "intensity": 0,
+      "wet": 0.25,
+      "pitch": 0,
+      "jitter": 5,
+      "speed": 1,
+      "volume": 0,
+      "points": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    "TD Die on tray 12": {
+      "start": 0,
+      "end": 1,
+      "high": 0,
+      "low": 12000,
+      "intensity": 0,
+      "wet": 0.25,
+      "pitch": 0,
+      "jitter": 5,
+      "speed": 1,
+      "volume": 0,
+      "points": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    "TD Die on die 01": {
+      "start": 0,
+      "end": 1,
+      "high": 0,
+      "low": 12000,
+      "intensity": 0,
+      "wet": 0.25,
+      "pitch": 0,
+      "jitter": 5,
+      "speed": 1,
+      "volume": 0,
+      "points": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    "TD Die on die 02": {
+      "start": 0,
+      "end": 1,
+      "high": 0,
+      "low": 12000,
+      "intensity": 0,
+      "wet": 0.25,
+      "pitch": 0,
+      "jitter": 5,
+      "speed": 1,
+      "volume": 0,
+      "points": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    "TD Die on die 03": {
+      "start": 0,
+      "end": 1,
+      "high": 0,
+      "low": 12000,
+      "intensity": 0,
+      "wet": 0.25,
+      "pitch": 0,
+      "jitter": 5,
+      "speed": 1,
+      "volume": 0,
+      "points": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    "TD Die on die 04": {
+      "start": 0,
+      "end": 1,
+      "high": 0,
+      "low": 12000,
+      "intensity": 0,
+      "wet": 0.25,
+      "pitch": 0,
+      "jitter": 5,
+      "speed": 1,
+      "volume": 0,
+      "points": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    "TD Die on die 05": {
+      "start": 0,
+      "end": 1,
+      "high": 0,
+      "low": 12000,
+      "intensity": 0,
+      "wet": 0.25,
+      "pitch": 0,
+      "jitter": 5,
+      "speed": 1,
+      "volume": 0,
+      "points": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    "TD Die on die 06": {
+      "start": 0,
+      "end": 1,
+      "high": 0,
+      "low": 12000,
+      "intensity": 0,
+      "wet": 0.25,
+      "pitch": 0,
+      "jitter": 5,
+      "speed": 1,
+      "volume": 0,
+      "points": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    "TD Die on die 07": {
+      "start": 0,
+      "end": 1,
+      "high": 0,
+      "low": 12000,
+      "intensity": 0,
+      "wet": 0.25,
+      "pitch": 0,
+      "jitter": 5,
+      "speed": 1,
+      "volume": 0,
+      "points": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    "TD Die on die 08": {
+      "start": 0,
+      "end": 1,
+      "high": 0,
+      "low": 12000,
+      "intensity": 0,
+      "wet": 0.25,
+      "pitch": 0,
+      "jitter": 5,
+      "speed": 1,
+      "volume": 0,
+      "points": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    "TD Die on die 09": {
+      "start": 0,
+      "end": 1,
+      "high": 0,
+      "low": 12000,
+      "intensity": 0,
+      "wet": 0.25,
+      "pitch": 0,
+      "jitter": 5,
+      "speed": 1,
+      "volume": 0,
+      "points": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    "TD Die on die 10": {
+      "start": 0,
+      "end": 1,
+      "high": 0,
+      "low": 12000,
+      "intensity": 0,
+      "wet": 0.25,
+      "pitch": 0,
+      "jitter": 5,
+      "speed": 1,
+      "volume": 0,
+      "points": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    "TD Die on die 11": {
+      "start": 0,
+      "end": 1,
+      "high": 0,
+      "low": 12000,
+      "intensity": 0,
+      "wet": 0.25,
+      "pitch": 0,
+      "jitter": 5,
+      "speed": 1,
+      "volume": 0,
+      "points": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    "TD Die on die 12": {
+      "start": 0,
+      "end": 1,
+      "high": 0,
+      "low": 12000,
+      "intensity": 0,
+      "wet": 0.25,
+      "pitch": 0,
+      "jitter": 5,
+      "speed": 1,
+      "volume": 0,
+      "points": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    }
+  },
+  "pools": {
+    "Break bank": [
+      "Clack 1",
+      "Clack 2",
+      "Clack 3"
+    ],
+    "Buy": [
+      "Chime 1",
+      "Chime 2",
+      "Chime 3"
+    ],
+    "Camp": [
+      "Chime 1",
+      "Chime 2",
+      "Chime 3"
+    ],
+    "Click": [
+      "Tap 1",
+      "Tap 2",
+      "Tap 3"
+    ],
+    "Defeat": [
+      "Clack 1",
+      "Clack 2",
+      "Clack 3"
+    ],
+    "Enemy dice": [
+      "Wood roll 01",
+      "Wood roll 02",
+      "Wood roll 03",
+      "Wood roll 04",
+      "Wood roll 05",
+      "Wood roll 06",
+      "Wood roll 07",
+      "Wood roll 08",
+      "Wood roll 09",
+      "Wood roll 10"
+    ],
+    "Heal": [
+      "TD Heal 01",
+      "TD Heal 02",
+      "TD Heal 03",
+      "TD Heal 04",
+      "TD Heal 05",
+      "TD Heal 06",
+      "TD Heal 07",
+      "TD Heal 08"
+    ],
+    "Hero dice": [
+      "Wood roll 01",
+      "Wood roll 02",
+      "Wood roll 03",
+      "Wood roll 04",
+      "Wood roll 05",
+      "Wood roll 06",
+      "Wood roll 07",
+      "Wood roll 08",
+      "Wood roll 09",
+      "Wood roll 10"
+    ],
+    "Hit": [
+      "Clack 1",
+      "Clack 2",
+      "Clack 3"
+    ],
+    "Merchant": [
+      "Tap 1",
+      "Tap 2",
+      "Tap 3"
+    ],
+    "Move item": [
+      "Pack slide 01",
+      "Pack slide 02",
+      "Pack slide 03",
+      "Pack slide 04",
+      "Pack slide 05",
+      "Pack slide 06",
+      "Pack slide 07",
+      "Pack slide 08"
+    ],
+    "Path dice": [
+      "Wood roll 01",
+      "Wood roll 02",
+      "Wood roll 03",
+      "Wood roll 04",
+      "Wood roll 05",
+      "Wood roll 06",
+      "Wood roll 07",
+      "Wood roll 08",
+      "Wood roll 09",
+      "Wood roll 10"
+    ],
+    "Pick up die": [
+      "Die lift 01",
+      "Die lift 02",
+      "Die lift 03",
+      "Die lift 04",
+      "Die lift 05",
+      "Die lift 06",
+      "Die lift 07",
+      "Die lift 08"
+    ],
+    "Rotate item": [
+      "Pack turn 01",
+      "Pack turn 02",
+      "Pack turn 03",
+      "Pack turn 04",
+      "Pack turn 05",
+      "Pack turn 06",
+      "Pack turn 07",
+      "Pack turn 08"
+    ],
+    "Sell": [
+      "Chime 1",
+      "Chime 2",
+      "Chime 3"
+    ],
+    "Slot die": [
+      "Die seat 01",
+      "Die seat 02",
+      "Die seat 03",
+      "Die seat 04",
+      "Die seat 05",
+      "Die seat 06",
+      "Die seat 07",
+      "Die seat 08"
+    ],
+    "Unlock": [
+      "Chime 1",
+      "Chime 2",
+      "Chime 3"
+    ],
+    "Use item": [
+      "Chime 1",
+      "Chime 2",
+      "Chime 3"
+    ],
+    "Victory": [
+      "Chime 1",
+      "Chime 2",
+      "Chime 3"
+    ],
+    "Slash": [
+      "TD Slash 01",
+      "TD Slash 02",
+      "TD Slash 03",
+      "TD Slash 04",
+      "TD Slash 05",
+      "TD Slash 06",
+      "TD Slash 07",
+      "TD Slash 08"
+    ],
+    "Pierce": [
+      "TD Pierce 01",
+      "TD Pierce 02",
+      "TD Pierce 03",
+      "TD Pierce 04",
+      "TD Pierce 05",
+      "TD Pierce 06",
+      "TD Pierce 07",
+      "TD Pierce 08"
+    ],
+    "Bludgeon": [
+      "TD Bludgeon 01",
+      "TD Bludgeon 02",
+      "TD Bludgeon 03",
+      "TD Bludgeon 04",
+      "TD Bludgeon 05",
+      "TD Bludgeon 06",
+      "TD Bludgeon 07",
+      "TD Bludgeon 08"
+    ],
+    "Armor block": [
+      "TD Armor block 01",
+      "TD Armor block 02",
+      "TD Armor block 03",
+      "TD Armor block 04",
+      "TD Armor block 05",
+      "TD Armor block 06",
+      "TD Armor block 07",
+      "TD Armor block 08"
+    ],
+    "Armor break": [
+      "TD Armor break 01",
+      "TD Armor break 02",
+      "TD Armor break 03",
+      "TD Armor break 04",
+      "TD Armor break 05",
+      "TD Armor break 06",
+      "TD Armor break 07",
+      "TD Armor break 08"
+    ],
+    "Die on tray": [
+      "TD Die on tray 01",
+      "TD Die on tray 02",
+      "TD Die on tray 03",
+      "TD Die on tray 04",
+      "TD Die on tray 05",
+      "TD Die on tray 06",
+      "TD Die on tray 07",
+      "TD Die on tray 08",
+      "TD Die on tray 09",
+      "TD Die on tray 10",
+      "TD Die on tray 11",
+      "TD Die on tray 12"
+    ],
+    "Die on die": [
+      "TD Die on die 01",
+      "TD Die on die 02",
+      "TD Die on die 03",
+      "TD Die on die 04",
+      "TD Die on die 05",
+      "TD Die on die 06",
+      "TD Die on die 07",
+      "TD Die on die 08",
+      "TD Die on die 09",
+      "TD Die on die 10",
+      "TD Die on die 11",
+      "TD Die on die 12"
+    ]
+  }
+}

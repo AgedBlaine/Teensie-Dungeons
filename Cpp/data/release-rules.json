@@ -1,0 +1,181 @@
+[
+  {
+    "op": "replace",
+    "path": "/Classes/3/Dice",
+    "value": 3
+  },
+  {
+    "op": "replace",
+    "path": "/Gear/6/Skill/Effects/0/Amount",
+    "value": 2
+  },
+  {
+    "op": "add",
+    "path": "/Gear/6/Skill/LongRange",
+    "value": false
+  },
+  {
+    "op": "add",
+    "path": "/Gear/6/Skill/Melee",
+    "value": true
+  },
+  {
+    "op": "replace",
+    "path": "/Gear/8/BattleArmor",
+    "value": 3
+  },
+  {
+    "op": "replace",
+    "path": "/Gear/8/Health",
+    "value": 0
+  },
+  {
+    "op": "replace",
+    "path": "/Gear/8/desc",
+    "value": "+3 Armor, -1 Dice"
+  },
+  {
+    "op": "replace",
+    "path": "/Gear/9/Armor",
+    "value": 0
+  },
+  {
+    "op": "replace",
+    "path": "/Gear/9/BattleArmor",
+    "value": 1
+  },
+  {
+    "op": "replace",
+    "path": "/Gear/9/desc",
+    "value": "+1 Armor"
+  },
+  {
+    "op": "replace",
+    "path": "/Skills/0/First/Effects/0/Amount",
+    "value": 2
+  },
+  {
+    "op": "replace",
+    "path": "/Skills/0/First/Effects/0/Dice",
+    "value": false
+  },
+  {
+    "op": "replace",
+    "path": "/Skills/0/First/Effects/0/Target",
+    "value": "Allies"
+  },
+  {
+    "op": "replace",
+    "path": "/Skills/0/First/Effects/1/Target",
+    "value": "Allies"
+  },
+  {
+    "op": "replace",
+    "path": "/Skills/0/First/LockMask",
+    "value": 1
+  },
+  {
+    "op": "add",
+    "path": "/Skills/0/First/Uses",
+    "value": 1
+  },
+  {
+    "op": "replace",
+    "path": "/Skills/2/First/Effects/0/Amount",
+    "value": 4
+  },
+  {
+    "op": "replace",
+    "path": "/Skills/2/First/Effects/0/Dice",
+    "value": false
+  },
+  {
+    "op": "replace",
+    "path": "/Skills/2/First/Effects/0/Target",
+    "value": "Enemies"
+  },
+  {
+    "op": "remove",
+    "path": "/Skills/2/First/Effects/1"
+  },
+  {
+    "op": "replace",
+    "path": "/Skills/5/First/Effects/0/Amount",
+    "value": 0
+  },
+  {
+    "op": "replace",
+    "path": "/Skills/6/First/Effects/0/Amount",
+    "value": 1
+  },
+  {
+    "op": "replace",
+    "path": "/Skills/6/First/Effects/0/Dice",
+    "value": false
+  },
+  {
+    "op": "replace",
+    "path": "/Skills/19/Second/Effect",
+    "value": "guard"
+  },
+  {
+    "op": "remove",
+    "path": "/Skills/19/Second/LongRange"
+  },
+  {
+    "op": "remove",
+    "path": "/Skills/19/Second/Melee"
+  },
+  {
+    "op": "remove",
+    "path": "/Skills/19/Second/Uses"
+  },
+  {
+    "op": "add",
+    "path": "/Skills/21/First/Uses",
+    "value": 2
+  },
+  {
+    "op": "replace",
+    "path": "/Skills/21/Second/Effects/0/Amount",
+    "value": 1
+  },
+  {
+    "op": "replace",
+    "path": "/Skills/21/Second/Effects/0/Dice",
+    "value": true
+  },
+  {
+    "op": "replace",
+    "path": "/Skills/21/Second/Effects/0/Target",
+    "value": "Target"
+  },
+  {
+    "op": "replace",
+    "path": "/Skills/22/Second/Effects/0/Amount",
+    "value": 3
+  },
+  {
+    "op": "replace",
+    "path": "/Skills/22/Second/Effects/0/Dice",
+    "value": true
+  },
+  {
+    "op": "replace",
+    "path": "/Skills/22/Second/Effects/0/Kind",
+    "value": "Heal"
+  },
+  {
+    "op": "add",
+    "path": "/Skills/22/Second/Effects/-",
+    "value": {
+      "Amount": 1,
+      "BonusKind": "Damage",
+      "Creature": 0,
+      "Dice": false,
+      "Hits": 2,
+      "Kind": "Empower",
+      "Target": "Target"
+    }
+  }
+]

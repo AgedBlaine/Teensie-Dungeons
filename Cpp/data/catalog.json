@@ -1,0 +1,5906 @@
+{
+  "Bestiary": 1,
+  "Classes": [
+    {
+      "Name": "Rabbit Knight",
+      "Health": 22,
+      "Title": "Noble & Cotton-Tailed",
+      "Innates": [
+        0,
+        1,
+        2,
+        5
+      ],
+      "Gear": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        21,
+        27
+      ],
+      "Dice": 2,
+      "Sprite": -1
+    },
+    {
+      "Name": "Bear Barbarian",
+      "Health": 24,
+      "Title": "AKA Bearbarian",
+      "Innates": [
+        3,
+        4,
+        5,
+        32
+      ],
+      "Gear": [
+        12,
+        17,
+        8,
+        22,
+        9,
+        10,
+        28
+      ],
+      "Dice": 2,
+      "Sprite": -1
+    },
+    {
+      "Name": "Beetle Battlemage",
+      "Health": 20,
+      "Title": "Armored caster",
+      "Innates": [
+        6,
+        7,
+        1,
+        8,
+        35
+      ],
+      "Gear": [
+        11,
+        8,
+        16,
+        22,
+        10,
+        7,
+        29
+      ],
+      "Dice": 2,
+      "Sprite": -1
+    },
+    {
+      "Name": "Crow Rogue",
+      "Health": 16,
+      "Title": "Elusive cutpurse",
+      "Innates": [
+        10,
+        9,
+        11,
+        32
+      ],
+      "Gear": [
+        15,
+        9,
+        13,
+        23,
+        10,
+        3,
+        30
+      ],
+      "Dice": 2,
+      "Sprite": -1
+    },
+    {
+      "Name": "Weasel Ranger",
+      "Health": 18,
+      "Title": "Eagle-eyed hunter",
+      "Innates": [
+        12,
+        13,
+        9,
+        20
+      ],
+      "Gear": [
+        13,
+        9,
+        15,
+        10,
+        23,
+        20,
+        31
+      ],
+      "Dice": 2,
+      "Sprite": -1
+    },
+    {
+      "Name": "Lizard Dragoon",
+      "Health": 22,
+      "Title": "Scaled vanguard",
+      "Innates": [
+        14,
+        4,
+        1,
+        9
+      ],
+      "Gear": [
+        14,
+        8,
+        21,
+        18,
+        17,
+        10,
+        32
+      ],
+      "Dice": 2,
+      "Sprite": -1
+    },
+    {
+      "Name": "Monkey Monk",
+      "Health": 20,
+      "Title": "Agile brawler",
+      "Innates": [
+        15,
+        16,
+        9,
+        5
+      ],
+      "Gear": [
+        24,
+        10,
+        14,
+        6,
+        17,
+        20,
+        33
+      ],
+      "Dice": 3,
+      "Sprite": -1
+    },
+    {
+      "Name": "Puppy Wizard",
+      "Health": 16,
+      "Title": "Arcane prodigy",
+      "Innates": [
+        6,
+        8,
+        17,
+        7,
+        35
+      ],
+      "Gear": [
+        11,
+        10,
+        16,
+        24,
+        3,
+        20,
+        34
+      ],
+      "Dice": 2,
+      "Sprite": -1
+    },
+    {
+      "Name": "Elk Druid",
+      "Health": 18,
+      "Title": "Woodland guardian",
+      "Innates": [
+        18,
+        19,
+        20,
+        7,
+        33
+      ],
+      "Gear": [
+        16,
+        17,
+        13,
+        10,
+        19,
+        20,
+        35
+      ],
+      "Dice": 2,
+      "Sprite": -1
+    },
+    {
+      "Name": "Turtle Cleric",
+      "Health": 20,
+      "Title": "Shellbound medic",
+      "Innates": [
+        21,
+        22,
+        6,
+        13
+      ],
+      "Gear": [
+        22,
+        24,
+        8,
+        7,
+        10,
+        20,
+        25,
+        36
+      ],
+      "Dice": 2,
+      "Sprite": -1
+    },
+    {
+      "Name": "Birdy Bard",
+      "Health": 18,
+      "Title": "Song of courage",
+      "Innates": [
+        23,
+        0,
+        20,
+        9
+      ],
+      "Gear": [
+        19,
+        9,
+        10,
+        24,
+        15,
+        2,
+        37
+      ],
+      "Dice": 2,
+      "Sprite": -1
+    },
+    {
+      "Name": "Mouse Warlock",
+      "Health": 18,
+      "Title": "Pact weaver",
+      "Innates": [
+        24,
+        25,
+        11,
+        17,
+        34
+      ],
+      "Gear": [
+        16,
+        10,
+        15,
+        11,
+        17,
+        23,
+        38
+      ],
+      "Dice": 3,
+      "Sprite": -1
+    },
+    {
+      "Name": "Rat Fighter",
+      "Health": 20,
+      "Title": "Weapon master",
+      "Innates": [
+        5,
+        9,
+        1,
+        32
+      ],
+      "Gear": [
+        6,
+        15,
+        21,
+        12,
+        9,
+        10,
+        39
+      ],
+      "Dice": 2,
+      "Sprite": -1
+    },
+    {
+      "Name": "Frog Poxmancer",
+      "Health": 18,
+      "Title": "Toxic spellcaster",
+      "Innates": [
+        26,
+        11,
+        17,
+        19
+      ],
+      "Gear": [
+        23,
+        11,
+        10,
+        16,
+        9,
+        20,
+        40
+      ],
+      "Dice": 2,
+      "Sprite": -1
+    },
+    {
+      "Name": "Kitty Dancer",
+      "Health": 18,
+      "Title": "Moonlit duelist",
+      "Innates": [
+        9,
+        18,
+        15,
+        17
+      ],
+      "Gear": [
+        15,
+        19,
+        9,
+        10,
+        24,
+        2,
+        41
+      ],
+      "Dice": 3,
+      "Sprite": -1
+    },
+    {
+      "Name": "Vampire Bat",
+      "Health": 22,
+      "Title": "Midnight hunter",
+      "Innates": [
+        27,
+        24,
+        32,
+        17
+      ],
+      "Gear": [
+        18,
+        17,
+        15,
+        10,
+        9,
+        23,
+        42
+      ],
+      "Dice": 2,
+      "Sprite": -1
+    },
+    {
+      "Name": "Hawk Aerothurge",
+      "Health": 16,
+      "Title": "Master of storms",
+      "Innates": [
+        28,
+        9,
+        7,
+        12
+      ],
+      "Gear": [
+        16,
+        10,
+        13,
+        11,
+        24,
+        3,
+        43
+      ],
+      "Dice": 2,
+      "Sprite": -1
+    },
+    {
+      "Name": "Cow Alchemist",
+      "Health": 20,
+      "Title": "Moortar and Pestle",
+      "Innates": [
+        29,
+        21,
+        26,
+        13
+      ],
+      "Gear": [
+        23,
+        20,
+        10,
+        11,
+        3,
+        24,
+        44
+      ],
+      "Dice": 2,
+      "Sprite": -1
+    },
+    {
+      "Name": "Gecko Necromancer",
+      "Health": 16,
+      "Title": "Keeper of souls",
+      "Innates": [
+        30,
+        11,
+        25,
+        24,
+        34
+      ],
+      "Gear": [
+        16,
+        18,
+        11,
+        10,
+        17,
+        3,
+        45
+      ],
+      "Dice": 2,
+      "Sprite": -1
+    },
+    {
+      "Name": "Pig Merchant",
+      "Health": 20,
+      "Title": "Porcine Procurer",
+      "Innates": [
+        31,
+        0,
+        10,
+        32
+      ],
+      "Gear": [
+        15,
+        10,
+        9,
+        19,
+        2,
+        3,
+        25,
+        26,
+        46
+      ],
+      "Dice": 1,
+      "Sprite": -1
+    }
+  ],
+  "Skills": [
+    {
+      "Name": "Leadership",
+      "Art": 29,
+      "First": {
+        "Name": "Rally",
+        "Rule": "Any",
+        "Effect": "armor",
+        "Bonus": 1,
+        "LockMask": 0,
+        "Effects": [
+          {
+            "Kind": "Ward",
+            "Target": "Target",
+            "Amount": 1,
+            "Dice": true,
+            "Hits": 2,
+            "BonusKind": "Damage",
+            "Creature": 0
+          },
+          {
+            "Kind": "Give Reroll",
+            "Target": "Target",
+            "Amount": 1,
+            "Dice": false,
+            "Hits": 2,
+            "BonusKind": "Damage",
+            "Creature": 0
+          }
+        ],
+        "Friendly": true,
+        "Front": 0,
+        "Caption": ""
+      },
+      "Second": {
+        "Name": "Lead the Charge",
+        "Rule": "Odd",
+        "Effect": "guard",
+        "Bonus": 2,
+        "LockMask": 0,
+        "Effects": [
+          {
+            "Kind": "Damage",
+            "Target": "Target",
+            "Amount": 1,
+            "Dice": true,
+            "Hits": 2,
+            "BonusKind": "Damage",
+            "Creature": 0
+          },
+          {
+            "Kind": "Armor",
+            "Target": "Self",
+            "Amount": 1,
+            "Dice": false,
+            "Hits": 2,
+            "BonusKind": "Damage",
+            "Creature": 0
+          }
+        ],
+        "Friendly": false,
+        "Front": 0,
+        "Caption": ""
+      }
+    },
+    {
+      "Name": "Armor Mastery",
+      "Art": 30,
+      "First": {
+        "Name": "Iron Fist",
+        "Rule": "Any",
+        "Effect": "hit",
+        "Bonus": 1,
+        "LockMask": 0,
+        "Effects": [
+          {
+            "Kind": "Damage",
+            "Target": "Target",
+            "Amount": 1,
+            "Dice": true,
+            "Hits": 2,
+            "BonusKind": "Damage",
+            "Creature": 0
+          }
+        ],
+        "Friendly": false,
+        "Front": 0,
+        "Caption": ""
+      },
+      "Second": {
+        "Name": "Bulwark",
+        "Rule": "Even",
+        "Effect": "armor",
+        "Bonus": 3,
+        "LockMask": 0,
+        "Effects": [
+          {
+            "Kind": "Armor",
+            "Target": "Target",
+            "Amount": 2,
+            "Dice": false,
+            "Hits": 2,
+            "BonusKind": "Damage",
+            "Creature": 0
+          }
+        ],
+        "Friendly": true,
+        "Front": 0,
+        "Caption": ""
+      }
+    },
+    {
+      "Name": "Ancestral Arts",
+      "Art": 53,
+      "First": {
+        "Name": "Thunder Shout",
+        "Rule": "4+",
+        "Effect": "sweep",
+        "Bonus": 2,
+        "LockMask": 0,
+        "Effects": [
+          {
+            "Kind": "Damage",
+            "Target": "Target",
+            "Amount": 2,
+            "Dice": true,
+            "Hits": 2,
+            "BonusKind": "Damage",
+            "Creature": 0
+          },
+          {
+            "Kind": "Damage",
+            "Target": "Others",
+            "Amount": 2,
+            "Dice": false,
+            "Hits": 2,
+            "BonusKind": "Damage",
+            "Creature": 0
+          }
+        ],
+        "Friendly": false,
+        "Front": 0,
+        "Caption": ""
+      },
+      "Second": {
+        "Name": "Guardian Spirit",
+        "Rule": "Any",
+        "Effect": "armor",
+        "Bonus": 1,
+        "LockMask": 0,
+        "Effects": [
+          {
+            "Kind": "Ward",
+            "Target": "Target",
+            "Amount": 2,
+            "Dice": false,
+            "Hits": 2,
+            "BonusKind": "Damage",
+            "Creature": 0
+          },
+          {
+            "Kind": "Unlock",
+            "Target": "Target",
+            "Amount": 1,
+            "Dice": false,
+            "Hits": 2,
+            "BonusKind": "Damage",
+            "Creature": 0
+          }
+        ],
+        "Friendly": true,
+        "Front": 0,
+        "Caption": ""
+      }
+    },
+    {
+      "Name": "Barbarism",
+      "Art": 31,
+      "First": {
+        "Name": "Cull the Weak",
+        "Rule": "Any",
+        "Effect": "hit",
+        "Bonus": 2,
+        "LockMask": 0,
+        "Effects": [
+          {
+            "Kind": "Damage",
+            "Target": "Target",
+            "Amount": 2,
+            "Dice": true,
+            "Hits": 2,
+            "BonusKind": "Damage",
+            "Creature": 0
+          }
+        ],
+        "Friendly": false,
+        "Front": 0,
+        "Caption": ""
+      },
+      "Second": {
+        "Name": "Ignore Pain",
+        "Rule": "Odd",
+        "Effect": "mend",
+        "Bonus": 2,
+        "LockMask": 0,
+        "Effects": [
+          {
+            "Kind": "Ward",
+            "Target": "Self",
+            "Amount": 2,
+            "Dice": true,
+            "Hits": 2,
+            "BonusKind": "Damage",
+            "Creature": 0
+          }
+        ],
+        "Friendly": true,
+        "Front": 0,
+        "Caption": ""
+      }
+    },
+    {
+      "Name": "Savage Arts",
+      "Art": 27,
+      "First": {
+        "Name": "Kick",
+        "Rule": "Even",
+        "Effect": "weaken",
+        "Bonus": 1,
+        "LockMask": 0,
+        "Effects": [
+          {
+            "Kind": "Damage",
+            "Target": "Target",
+            "Amount": 1,
+            "Dice": true,
+            "Hits": 2,
+            "BonusKind": "Damage",
+            "Creature": 0
+          },
+          {
+            "Kind": "Enfeeble",
+            "Target": "Target",
+            "Amount": 2,
+            "Dice": false,
+            "Hits": 2,
+            "BonusKind": "Damage",
+            "Creature": 0
+          }
+        ],
+        "Friendly": false,
+        "Front": 0,
+        "Caption": ""
+      },
+      "Second": {
+        "Name": "Bite",
+        "Rule": "Odd",
+        "Effect": "drain",
+        "Bonus": 2,
+        "LockMask": 0,
+        "Effects": [
+          {
+            "Kind": "Damage",
+            "Target": "Target",
+            "Amount": 1,
+            "Dice": true,
+            "Hits": 2,
+            "BonusKind": "Damage",
+            "Creature": 0
+          },
+          {
+            "Kind": "Bleed",
+            "Target": "Target",
+            "Amount": 1,
+            "Dice": false,
+            "Hits": 2,
+            "BonusKind": "Damage",
+            "Creature": 0
+          }
+        ],
+        "Friendly": false,
+        "Front": 0,
+        "Caption": ""
+      }
+    },
+    {
+      "Name": "Grappling",
+      "Art": 32,
+      "First": {
+        "Name": "Submission",
+        "Rule": "Any&Any",
+        "Effect": "weaken",
+        "Bonus": 4,
+        "LockMask": 0,
+        "Effects": [
+          {
+            "Kind": "Damage",
+            "Target": "Target",
+            "Amount": 4,
+            "Dice": true,
+            "Hits": 2,
+            "BonusKind": "Damage",
+            "Creature": 0
+          },
+          {
+            "Kind": "Enfeeble",
+            "Target": "Target",
+            "Amount": 2,
+            "Dice": false,
+            "Hits": 2,
+            "BonusKind": "Damage",
+            "Creature": 0
+          }
+        ],
+        "Friendly": false,
+        "Front": 0,
+        "Caption": ""
+      },
+      "Second": {
+        "Name": "Shove",
+        "Rule": "Any",
+        "Effect": "pierce",
+        "Bonus": 0,
+        "LockMask": 0,
+        "Effects": [
+          {
+            "Kind": "Pierce",
+            "Target": "Target",
+            "Amount": 0,
+            "Dice": true,
+            "Hits": 2,
+            "BonusKind": "Damage",
+            "Creature": 0
+          },
+          {
+            "Kind": "Push",
+            "Target": "Target",
+            "Amount": 1,
+            "Dice": false,
+            "Hits": 2,
+            "BonusKind": "Damage",
+            "Creature": 0
+          }
+        ],
+        "Friendly": false,
+        "Front": 0,
+        "Caption": ""
+      }
+    },
+    {
+      "Name": "Abjuration Magic",
+      "Art": 33,
+      "First": {
+        "Name": "Barrier",
+        "Rule": "Any",
+        "Effect": "armor",
+        "Bonus": 2,
+        "LockMask": 0,
+        "Effects": [
+          {
+            "Kind": "Ward",
+            "Target": "Target",
+            "Amount": 2,
+            "Dice": true,
+            "Hits": 2,
+            "BonusKind": "Damage",
+            "Creature": 0
+          }
+        ],
+        "Friendly": true,
+        "Front": 0,
+        "Caption": ""
+      },
+      "Second": {
+        "Name": "Project Shell",
+        "Rule": "Even",
+        "Effect": "guard",
+        "Bonus": 1,
+        "LockMask": 0,
+        "Effects": [
+          {
+            "Kind": "Armor",
+            "Target": "Allies",
+            "Amount": 1,
+            "Dice": false,
+            "Hits": 2,
+            "BonusKind": "Damage",
+            "Creature": 0
+          }
+        ],
+        "Friendly": true,
+        "Front": 0,
+        "Caption": ""
+      },
+      "Spell": true
+    },
+    {
+      "Name": "Elementalism",
+      "Art": 34,
+      "First": {
+        "Name": "Firebrand",
+        "Rule": "Odd",
+        "Effect": "fire",
+        "Bonus": 3,
+        "LockMask": 0,
+        "Effects": [
+          {
+            "Kind": "Damage",
+            "Target": "Target",
+            "Amount": 3,
+            "Dice": true,
+            "Hits": 2,
+            "BonusKind": "Damage",
+            "Creature": 0
+          },
+          {
+            "Kind": "Burn",
+            "Target": "Target",
+            "Amount": 1,
+            "Dice": false,
+            "Hits": 2,
+            "BonusKind": "Damage",
+            "Creature": 0
+          }
+        ],
+        "Friendly": false,
+        "Front": 0,
+        "Caption": ""
+      },
+      "Second": {
+        "Name": "Chill Wind",
+        "Rule": "Even",
+        "Effect": "Chilly",
+        "Bonus": 1,
+        "LockMask": 0,
+        "Effects": [
+          {
+            "Kind": "Damage",
+            "Target": "Target",
+            "Amount": 1,
+            "Dice": true,
+            "Hits": 2,
+            "BonusKind": "Damage",
+            "Creature": 0
+          },
+          {
+            "Kind": "Chilly",
+            "Target": "Target",
+            "Amount": 2,
+            "Dice": false,
+            "Hits": 2,
+            "BonusKind": "Damage",
+            "Creature": 0
+          }
+        ],
+        "Friendly": false,
+        "Front": 0,
+        "Caption": ""
+      },
+      "Spell": true
+    },
+    {
+      "Name": "Arcane Magic",
+      "Art": 24,
+      "First": {
+        "Name": "Magic Missile",
+        "Rule": "Any",
+        "Effect": "hit",
+        "Bonus": 2,
+        "LockMask": 0,
+        "Effects": [
+          {
+            "Kind": "Damage",
+            "Target": "Target",
+            "Amount": 2,
+            "Dice": true,
+            "Hits": 2,
+            "BonusKind": "Damage",
+            "Creature": 0
+          }
+        ],
+        "Friendly": false,
+        "Front": 0,
+        "Caption": ""
+      },
+      "Second": {
+        "Name": "Crystal Storm",
+        "Rule": "4+&Any",
+        "Effect": "sweep",
+        "Bonus": 3,
+        "LockMask": 0,
+        "Effects": [
+          {
+            "Kind": "Damage",
+            "Target": "Target",
+            "Amount": 3,
+            "Dice": true,
+            "Hits": 2,
+            "BonusKind": "Damage",
+            "Creature": 0
+          },
+          {
+            "Kind": "Damage",
+            "Target": "Others",
+            "Amount": 2,
+            "Dice": false,
+            "Hits": 2,
+            "BonusKind": "Damage",
+            "Creature": 0
+          }
+        ],
+        "Friendly": false,
+        "Front": 0,
+        "Caption": ""
+      },
+      "Spell": true
+    },
+    {
+      "Name": "Acrobatics",
+      "Art": 35,
+      "First": {
+        "Name": "Uncanny Dodge",
+        "Rule": "Any",
+        "Effect": "armor",
+        "Bonus": 2,
+        "LockMask": 0,
+        "Effects": [
+          {
+            "Kind": "Ward",
+            "Target": "Target",
+            "Amount": 2,
+            "Dice": false,
+            "Hits": 2,
+            "BonusKind": "Damage",
+            "Creature": 0
+          },
+          {
+            "Kind": "Swap",
+            "Target": "Target",
+            "Amount": 1,
+            "Dice": false,
+            "Hits": 2,
+            "BonusKind": "Damage",
+            "Creature": 0
+          }
+        ],
+        "Friendly": true,
+        "Front": 0,
+        "Caption": ""
+      },
+      "Second": {
+        "Name": "Flying Kick",
+        "Rule": "Odd",
+        "Effect": "hit",
+        "Bonus": 3,
+        "LockMask": 0,
+        "Effects": [
+          {
+            "Kind": "Damage",
+            "Target": "Target",
+            "Amount": 3,
+            "Dice": true,
+            "Hits": 2,
+            "BonusKind": "Damage",
+            "Creature": 0
+          },
+          {
+            "Kind": "Combo",
+            "Target": "Target",
+            "Amount": 3,
+            "Dice": false,
+            "Hits": 2,
+            "BonusKind": "Damage",
+            "Creature": 0
+          }
+        ],
+        "Friendly": false,
+        "Front": 0,
+        "Caption": ""
+      }
+    },
+    {
+      "Name": "Dirty Fighting",
+      "Art": 36,
+      "First": {
+        "Name": "Sneak Attack",
+        "Rule": "Any",
+        "Effect": "pierce",
+        "Bonus": 1,
+        "LockMask": 0,
+        "Effects": [
+          {
+            "Kind": "Pierce",
+            "Target": "Target",
+            "Amount": 1,
+            "Dice": true,
+            "Hits": 2,
+            "BonusKind": "Damage",
+            "Creature": 0
+          },
+          {
+            "Kind": "Sneak Attack",
+            "Target": "Target",
+            "Amount": 3,
+            "Dice": false,
+            "Hits": 2,
+            "BonusKind": "Damage",
+            "Creature": 0
+          }
+        ],
+        "Friendly": false,
+        "Front": 0,
+        "Caption": ""
+      },
+      "Second": {
+        "Name": "Pickpocket",
+        "Rule": "Even",
+        "Effect": "coin",
+        "Bonus": 2,
+        "LockMask": 0,
+        "Effects": [
+          {
+            "Kind": "Gold",
+            "Target": "Self",
+            "Amount": 1,
+            "Dice": false,
+            "Hits": 2,
+            "BonusKind": "Damage",
+            "Creature": 0
+          },
+          {
+            "Kind": "Decrement Refund",
+            "Target": "Self",
+            "Amount": 1,
+            "Dice": false,
+            "Hits": 2,
+            "BonusKind": "Damage",
+            "Creature": 0
+          }
+        ],
+        "Friendly": false,
+        "Front": 0,
+        "Caption": ""
+      }
+    },
+    {
+      "Name": "Occultism",
+      "Art": 55,
+      "First": {
+        "Name": "Weird",
+        "Rule": "Any",
+        "Effect": "Wither",
+        "Bonus": 0,
+        "LockMask": 0,
+        "Effects": [
+          {
+            "Kind": "Damage",
+            "Target": "Target",
+            "Amount": 0,
+            "Dice": true,
+            "Hits": 2,
+            "BonusKind": "Damage",
+            "Creature": 0
+          },
+          {
+            "Kind": "Wither",
+            "Target": "Target",
+            "Amount": 2,
+            "Dice": false,
+            "Hits": 2,
+            "BonusKind": "Damage",
+            "Creature": 0
+          }
+        ],
+        "Friendly": false,
+        "Front": 0,
+        "Caption": ""
+      },
+      "Second": {
+        "Name": "Dark Bargain",
+        "Rule": "4+",
+        "Effect": "drain",
+        "Bonus": 3,
+        "LockMask": 0,
+        "Effects": [
+          {
+            "Kind": "Damage",
+            "Target": "Target",
+            "Amount": 3,
+            "Dice": true,
+            "Hits": 2,
+            "BonusKind": "Damage",
+            "Creature": 0
+          },
+          {
+            "Kind": "Lose Health",
+            "Target": "Self",
+            "Amount": 1,
+            "Dice": false,
+            "Hits": 2,
+            "BonusKind": "Damage",
+            "Creature": 0
+          }
+        ],
+        "Friendly": false,
+        "Front": 0,
+        "Caption": ""
+      },
+      "Spell": true
+    },
+    {
+      "Name": "Marksmanship",
+      "Art": 37,
+      "First": {
+        "Name": "Ricochet",
+        "Rule": "Even",
+        "Effect": "sweep",
+        "Bonus": 1,
+        "LockMask": 0,
+        "Effects": [
+          {
+            "Kind": "Damage",
+            "Target": "Target",
+            "Amount": 1,
+            "Dice": true,
+            "Hits": 2,
+            "BonusKind": "Damage",
+            "Creature": 0
+          },
+          {
+            "Kind": "Damage",
+            "Target": "Others",
+            "Amount": 2,
+            "Dice": false,
+            "Hits": 2,
+            "BonusKind": "Damage",
+            "Creature": 0
+          }
+        ],
+        "Friendly": false,
+        "Front": 0,
+        "Caption": ""
+      },
+      "Second": {
+        "Name": "Serrated Shot",
+        "Rule": "Any",
+        "Effect": "Bleed",
+        "Bonus": 1,
+        "LockMask": 0,
+        "Effects": [
+          {
+            "Kind": "Damage",
+            "Target": "Target",
+            "Amount": 1,
+            "Dice": true,
+            "Hits": 2,
+            "BonusKind": "Damage",
+            "Creature": 0
+          },
+          {
+            "Kind": "Bleed",
+            "Target": "Target",
+            "Amount": 2,
+            "Dice": false,
+            "Hits": 2,
+            "BonusKind": "Damage",
+            "Creature": 0
+          }
+        ],
+        "Friendly": false,
+        "Front": 0,
+        "Caption": ""
+      }
+    },
+    {
+      "Name": "Survival",
+      "Art": 38,
+      "First": {
+        "Name": "First Aid",
+        "Rule": "Odd",
+        "Effect": "heal",
+        "Bonus": 2,
+        "LockMask": 0,
+        "Effects": [
+          {
+            "Kind": "Heal",
+            "Target": "Target",
+            "Amount": 1,
+            "Dice": false,
+            "Hits": 2,
+            "BonusKind": "Damage",
+            "Creature": 0
+          },
+          {
+            "Kind": "Purge",
+            "Target": "Target",
+            "Amount": 2,
+            "Dice": false,
+            "Hits": 2,
+            "BonusKind": "Damage",
+            "Creature": 0
+          }
+        ],
+        "Friendly": true,
+        "Front": 0,
+        "Caption": ""
+      },
+      "Second": {
+        "Name": "Bear Trap",
+        "Rule": "Any",
+        "Effect": "weaken",
+        "Bonus": 1,
+        "LockMask": 0,
+        "Effects": [
+          {
+            "Kind": "Damage",
+            "Target": "Target",
+            "Amount": 1,
+            "Dice": true,
+            "Hits": 2,
+            "BonusKind": "Damage",
+            "Creature": 0
+          },
+          {
+            "Kind": "Enfeeble",
+            "Target": "Target",
+            "Amount": 2,
+            "Dice": false,
+            "Hits": 2,
+            "BonusKind": "Damage",
+            "Creature": 0
+          }
+        ],
+        "Friendly": false,
+        "Front": 0,
+        "Caption": ""
+      }
+    },
+    {
+      "Name": "Draconic Arts",
+      "Art": 39,
+      "First": {
+        "Name": "Fetid Breath",
+        "Rule": "Any",
+        "Effect": "poison",
+        "Bonus": 0,
+        "LockMask": 0,
+        "Effects": [
+          {
+            "Kind": "Damage",
+            "Target": "Target",
+            "Amount": 0,
+            "Dice": true,
+            "Hits": 2,
+            "BonusKind": "Damage",
+            "Creature": 0
+          },
+          {
+            "Kind": "Poison",
+            "Target": "Target",
+            "Amount": 2,
+            "Dice": false,
+            "Hits": 2,
+            "BonusKind": "Damage",
+            "Creature": 0
+          }
+        ],
+        "Friendly": false,
+        "Front": 0,
+        "Caption": ""
+      },
+      "Second": {
+        "Name": "Scales",
+        "Rule": "Even",
+        "Effect": "armor",
+        "Bonus": 3,
+        "LockMask": 0,
+        "Effects": [
+          {
+            "Kind": "Armor",
+            "Target": "Self",
+            "Amount": 2,
+            "Dice": false,
+            "Hits": 2,
+            "BonusKind": "Damage",
+            "Creature": 0
+          }
+        ],
+        "Friendly": true,
+        "Front": 0,
+        "Caption": ""
+      }
+    },
+    {
+      "Name": "Martial Arts",
+      "Art": 40,
+      "First": {
+        "Name": "Flurry of Blows",
+        "Rule": "Even",
+        "Effect": "sweep",
+        "Bonus": 2,
+        "LockMask": 0,
+        "Effects": [
+          {
+            "Kind": "Multi Hit",
+            "Target": "Target",
+            "Amount": 0,
+            "Dice": true,
+            "Hits": 2,
+            "BonusKind": "Damage",
+            "Creature": 0
+          }
+        ],
+        "Friendly": false,
+        "Front": 0,
+        "Caption": ""
+      },
+      "Second": {
+        "Name": "Stunning Strike",
+        "Rule": "Any",
+        "Effect": "Stun",
+        "Bonus": 0,
+        "LockMask": 0,
+        "Effects": [
+          {
+            "Kind": "Damage",
+            "Target": "Target",
+            "Amount": 0,
+            "Dice": true,
+            "Hits": 2,
+            "BonusKind": "Damage",
+            "Creature": 0
+          },
+          {
+            "Kind": "Stun",
+            "Target": "Target",
+            "Amount": 2,
+            "Dice": false,
+            "Hits": 2,
+            "BonusKind": "Damage",
+            "Creature": 0
+          }
+        ],
+        "Friendly": false,
+        "Front": 0,
+        "Caption": ""
+      }
+    },
+    {
+      "Name": "Chakra Magic",
+      "Art": 41,
+      "First": {
+        "Name": "Find Center",
+        "Rule": "Any",
+        "Effect": "mend",
+        "Bonus": 0,
+        "LockMask": 0,
+        "Effects": [
+          {
+            "Kind": "Refund and Reroll",
+            "Target": "Self",
+            "Amount": 1,
+            "Dice": false,
+            "Hits": 2,
+            "BonusKind": "Damage",
+            "Creature": 0
+          }
+        ],
+        "Friendly": true,
+        "Front": 0,
+        "Caption": ""
+      },
+      "Second": {
+        "Name": "Spirit Palm",
+        "Rule": "Odd",
+        "Effect": "pierce",
+        "Bonus": 3,
+        "LockMask": 0,
+        "Effects": [
+          {
+            "Kind": "Pierce",
+            "Target": "Target",
+            "Amount": 1,
+            "Dice": true,
+            "Hits": 2,
+            "BonusKind": "Damage",
+            "Creature": 0
+          },
+          {
+            "Kind": "Increment Refund",
+            "Target": "Self",
+            "Amount": 1,
+            "Dice": false,
+            "Hits": 2,
+            "BonusKind": "Damage",
+            "Creature": 0
+          }
+        ],
+        "Friendly": false,
+        "Front": 0,
+        "Caption": ""
+      },
+      "Spell": true
+    },
+    {
+      "Name": "Illusion Magic",
+      "Art": 42,
+      "First": {
+        "Name": "Mirror Image",
+        "Rule": "Odd",
+        "Effect": "guard",
+        "Bonus": 3,
+        "LockMask": 0,
+        "Effects": [
+          {
+            "Kind": "Swap Allies",
+            "Target": "Target",
+            "Amount": 1,
+            "Dice": false,
+            "Hits": 2,
+            "BonusKind": "Damage",
+            "Creature": 0
+          }
+        ],
+        "Friendly": true,
+        "Front": 0,
+        "Caption": ""
+      },
+      "Second": {
+        "Name": "False Light",
+        "Rule": "Any",
+        "Effect": "weaken",
+        "Bonus": 0,
+        "LockMask": 0,
+        "Effects": [
+          {
+            "Kind": "Enfeeble",
+            "Target": "Target",
+            "Amount": 3,
+            "Dice": false,
+            "Hits": 2,
+            "BonusKind": "Damage",
+            "Creature": 0
+          },
+          {
+            "Kind": "Push",
+            "Target": "Target",
+            "Amount": 1,
+            "Dice": false,
+            "Hits": 2,
+            "BonusKind": "Damage",
+            "Creature": 0
+          }
+        ],
+        "Friendly": false,
+        "Front": 0,
+        "Caption": ""
+      },
+      "Spell": true
+    },
+    {
+      "Name": "Moon Magic",
+      "Art": 43,
+      "First": {
+        "Name": "Moonbeam",
+        "Rule": "Any",
+        "Effect": "pierce",
+        "Bonus": 1,
+        "LockMask": 0,
+        "Effects": [
+          {
+            "Kind": "Pierce",
+            "Target": "Target",
+            "Amount": 1,
+            "Dice": true,
+            "Hits": 2,
+            "BonusKind": "Damage",
+            "Creature": 0
+          }
+        ],
+        "Friendly": false,
+        "Front": 0,
+        "Caption": ""
+      },
+      "Second": {
+        "Name": "Moonwell",
+        "Rule": "Even",
+        "Effect": "mend",
+        "Bonus": 2,
+        "LockMask": 0,
+        "Effects": [
+          {
+            "Kind": "Reroll and Give",
+            "Target": "Target",
+            "Amount": 1,
+            "Dice": false,
+            "Hits": 2,
+            "BonusKind": "Damage",
+            "Creature": 0
+          }
+        ],
+        "Friendly": true,
+        "Front": 0,
+        "Caption": ""
+      },
+      "Spell": true
+    },
+    {
+      "Name": "Wildshaping",
+      "Art": 70,
+      "First": {
+        "Name": "Wolf Fang",
+        "Rule": "Odd",
+        "Effect": "drain",
+        "Bonus": 3,
+        "LockMask": 0,
+        "Effects": [
+          {
+            "Kind": "Damage",
+            "Target": "Target",
+            "Amount": 2,
+            "Dice": true,
+            "Hits": 2,
+            "BonusKind": "Damage",
+            "Creature": 0
+          },
+          {
+            "Kind": "Bleed",
+            "Target": "Target",
+            "Amount": 2,
+            "Dice": false,
+            "Hits": 2,
+            "BonusKind": "Damage",
+            "Creature": 0
+          }
+        ],
+        "Friendly": false,
+        "Front": 0,
+        "Caption": ""
+      },
+      "Second": {
+        "Name": "Bear Form",
+        "Rule": "Any",
+        "Effect": "hit",
+        "Bonus": 0,
+        "LockMask": 0,
+        "Effects": [
+          {
+            "Kind": "Summon",
+            "Target": "Self",
+            "Amount": 5,
+            "Dice": false,
+            "Hits": 2,
+            "BonusKind": "Damage",
+            "Creature": 5
+          }
+        ],
+        "Friendly": true,
+        "Front": 0,
+        "Caption": "",
+        "Melee": false,
+        "LongRange": false,
+        "Uses": 1
+      }
+    },
+    {
+      "Name": "Kinship",
+      "Art": 54,
+      "First": {
+        "Name": "Warmth",
+        "Rule": "Any",
+        "Effect": "heal",
+        "Bonus": 2,
+        "LockMask": 0,
+        "Effects": [
+          {
+            "Kind": "Purge",
+            "Target": "Target",
+            "Amount": 3,
+            "Dice": false,
+            "Hits": 2,
+            "BonusKind": "Damage",
+            "Creature": 0
+          },
+          {
+            "Kind": "Ward",
+            "Target": "Target",
+            "Amount": 1,
+            "Dice": false,
+            "Hits": 2,
+            "BonusKind": "Damage",
+            "Creature": 0
+          }
+        ],
+        "Friendly": true,
+        "Front": 0,
+        "Caption": ""
+      },
+      "Second": {
+        "Name": "Share the Hunt",
+        "Rule": "Any&Any",
+        "Effect": "sweep",
+        "Bonus": 4,
+        "LockMask": 0,
+        "Effects": [
+          {
+            "Kind": "Give",
+            "Target": "Target",
+            "Amount": 1,
+            "Dice": false,
+            "Hits": 2,
+            "BonusKind": "Damage",
+            "Creature": 0
+          }
+        ],
+        "Friendly": true,
+        "Front": 0,
+        "Caption": ""
+      }
+    },
+    {
+      "Name": "Healing Magic",
+      "Art": 2,
+      "First": {
+        "Name": "Restore",
+        "Rule": "Any",
+        "Effect": "heal",
+        "Bonus": 3,
+        "LockMask": 0,
+        "Effects": [
+          {
+            "Kind": "Heal",
+            "Target": "Target",
+            "Amount": 2,
+            "Dice": false,
+            "Hits": 2,
+            "BonusKind": "Damage",
+            "Creature": 0
+          }
+        ],
+        "Friendly": true,
+        "Front": 0,
+        "Caption": ""
+      },
+      "Second": {
+        "Name": "Purify",
+        "Rule": "Odd",
+        "Effect": "drain",
+        "Bonus": 2,
+        "LockMask": 0,
+        "Effects": [
+          {
+            "Kind": "Purge",
+            "Target": "Allies",
+            "Amount": 3,
+            "Dice": false,
+            "Hits": 2,
+            "BonusKind": "Damage",
+            "Creature": 0
+          }
+        ],
+        "Friendly": true,
+        "Front": 0,
+        "Caption": ""
+      },
+      "Spell": true
+    },
+    {
+      "Name": "Divine Magic",
+      "Art": 44,
+      "First": {
+        "Name": "Smite",
+        "Rule": "Any",
+        "Effect": "hit",
+        "Bonus": 2,
+        "LockMask": 0,
+        "Effects": [
+          {
+            "Kind": "Damage",
+            "Target": "Target",
+            "Amount": 2,
+            "Dice": true,
+            "Hits": 2,
+            "BonusKind": "Damage",
+            "Creature": 0
+          }
+        ],
+        "Friendly": false,
+        "Front": 0,
+        "Caption": ""
+      },
+      "Second": {
+        "Name": "Bless",
+        "Rule": "6",
+        "Effect": "Empower",
+        "Bonus": 2,
+        "LockMask": 1,
+        "Effects": [
+          {
+            "Kind": "Empower",
+            "Target": "Target",
+            "Amount": 1,
+            "Dice": false,
+            "Hits": 2,
+            "BonusKind": "Damage",
+            "Creature": 0
+          }
+        ],
+        "Friendly": true,
+        "Front": 0,
+        "Caption": ""
+      },
+      "Spell": true
+    },
+    {
+      "Name": "Bardic Magic",
+      "Art": 45,
+      "First": {
+        "Name": "Serenade",
+        "Rule": "Any",
+        "Effect": "heal",
+        "Bonus": 1,
+        "LockMask": 0,
+        "Effects": [
+          {
+            "Kind": "Give",
+            "Target": "Target",
+            "Amount": 1,
+            "Dice": false,
+            "Hits": 2,
+            "BonusKind": "Damage",
+            "Creature": 0
+          },
+          {
+            "Kind": "Share Skill",
+            "Target": "Self",
+            "Amount": 1,
+            "Dice": false,
+            "Hits": 2,
+            "BonusKind": "Damage",
+            "Creature": 0
+          }
+        ],
+        "Friendly": true,
+        "Front": 0,
+        "Caption": ""
+      },
+      "Second": {
+        "Name": "Crescendo",
+        "Rule": "Even",
+        "Effect": "sweep",
+        "Bonus": 2,
+        "LockMask": 0,
+        "Effects": [
+          {
+            "Kind": "Ward",
+            "Target": "Allies",
+            "Amount": 1,
+            "Dice": false,
+            "Hits": 2,
+            "BonusKind": "Damage",
+            "Creature": 0
+          }
+        ],
+        "Friendly": true,
+        "Front": 0,
+        "Caption": ""
+      },
+      "Spell": true
+    },
+    {
+      "Name": "Blood Magic",
+      "Art": 46,
+      "First": {
+        "Name": "Blood Bolt",
+        "Rule": "Any",
+        "Effect": "drain",
+        "Bonus": 1,
+        "LockMask": 0,
+        "Effects": [
+          {
+            "Kind": "Damage",
+            "Target": "Target",
+            "Amount": 4,
+            "Dice": true,
+            "Hits": 2,
+            "BonusKind": "Damage",
+            "Creature": 0
+          },
+          {
+            "Kind": "Lose Health",
+            "Target": "Self",
+            "Amount": 2,
+            "Dice": false,
+            "Hits": 2,
+            "BonusKind": "Damage",
+            "Creature": 0
+          }
+        ],
+        "Friendly": false,
+        "Front": 0,
+        "Caption": ""
+      },
+      "Second": {
+        "Name": "Transfusion",
+        "Rule": "Odd",
+        "Effect": "heal",
+        "Bonus": 3,
+        "LockMask": 0,
+        "Effects": [
+          {
+            "Kind": "Heal",
+            "Target": "Target",
+            "Amount": 2,
+            "Dice": false,
+            "Hits": 2,
+            "BonusKind": "Damage",
+            "Creature": 0
+          },
+          {
+            "Kind": "Lose Health",
+            "Target": "Self",
+            "Amount": 1,
+            "Dice": false,
+            "Hits": 2,
+            "BonusKind": "Damage",
+            "Creature": 0
+          }
+        ],
+        "Friendly": true,
+        "Front": 0,
+        "Caption": ""
+      },
+      "Spell": true
+    },
+    {
+      "Name": "Pact Magic",
+      "Art": 56,
+      "First": {
+        "Name": "Hellfire",
+        "Rule": "Odd",
+        "Effect": "fire",
+        "Bonus": 2,
+        "LockMask": 0,
+        "Effects": [
+          {
+            "Kind": "Damage",
+            "Target": "Target",
+            "Amount": 2,
+            "Dice": true,
+            "Hits": 2,
+            "BonusKind": "Damage",
+            "Creature": 0
+          },
+          {
+            "Kind": "Burn",
+            "Target": "Target",
+            "Amount": 1,
+            "Dice": false,
+            "Hits": 2,
+            "BonusKind": "Damage",
+            "Creature": 0
+          }
+        ],
+        "Friendly": false,
+        "Front": 0,
+        "Caption": ""
+      },
+      "Second": {
+        "Name": "Dark Pact",
+        "Rule": "Any",
+        "Effect": "guard",
+        "Bonus": 1,
+        "LockMask": 0,
+        "Effects": [
+          {
+            "Kind": "Damage",
+            "Target": "Target",
+            "Amount": 1,
+            "Dice": true,
+            "Hits": 2,
+            "BonusKind": "Damage",
+            "Creature": 0
+          },
+          {
+            "Kind": "Armor",
+            "Target": "Self",
+            "Amount": 1,
+            "Dice": false,
+            "Hits": 2,
+            "BonusKind": "Damage",
+            "Creature": 0
+          }
+        ],
+        "Friendly": false,
+        "Front": 0,
+        "Caption": ""
+      },
+      "Spell": true
+    },
+    {
+      "Name": "Poison Magic",
+      "Art": 26,
+      "First": {
+        "Name": "Noxious Fumes",
+        "Rule": "Any",
+        "Effect": "poison",
+        "Bonus": 1,
+        "LockMask": 0,
+        "Effects": [
+          {
+            "Kind": "Damage",
+            "Target": "Target",
+            "Amount": 1,
+            "Dice": true,
+            "Hits": 2,
+            "BonusKind": "Damage",
+            "Creature": 0
+          },
+          {
+            "Kind": "Poison",
+            "Target": "Target",
+            "Amount": 2,
+            "Dice": false,
+            "Hits": 2,
+            "BonusKind": "Damage",
+            "Creature": 0
+          }
+        ],
+        "Friendly": false,
+        "Front": 0,
+        "Caption": ""
+      },
+      "Second": {
+        "Name": "Venom Shot",
+        "Rule": "4+",
+        "Effect": "pierce",
+        "Bonus": 3,
+        "LockMask": 0,
+        "Effects": [
+          {
+            "Kind": "Pierce",
+            "Target": "Target",
+            "Amount": 3,
+            "Dice": true,
+            "Hits": 2,
+            "BonusKind": "Damage",
+            "Creature": 0
+          }
+        ],
+        "Friendly": false,
+        "Front": 0,
+        "Caption": ""
+      },
+      "Spell": true
+    },
+    {
+      "Name": "Vampirism",
+      "Art": 47,
+      "First": {
+        "Name": "Feed",
+        "Rule": "Odd",
+        "Effect": "drain",
+        "Bonus": 3,
+        "LockMask": 0,
+        "Effects": [
+          {
+            "Kind": "Damage",
+            "Target": "Target",
+            "Amount": 1,
+            "Dice": true,
+            "Hits": 2,
+            "BonusKind": "Damage",
+            "Creature": 0
+          },
+          {
+            "Kind": "Heal",
+            "Target": "Self",
+            "Amount": 1,
+            "Dice": false,
+            "Hits": 2,
+            "BonusKind": "Damage",
+            "Creature": 0
+          }
+        ],
+        "Friendly": false,
+        "Front": 0,
+        "Caption": ""
+      },
+      "Second": {
+        "Name": "Nightfall",
+        "Rule": "Any",
+        "Effect": "weaken",
+        "Bonus": 1,
+        "LockMask": 0,
+        "Effects": [
+          {
+            "Kind": "Damage",
+            "Target": "Target",
+            "Amount": 1,
+            "Dice": true,
+            "Hits": 2,
+            "BonusKind": "Damage",
+            "Creature": 0
+          },
+          {
+            "Kind": "Enfeeble",
+            "Target": "Target",
+            "Amount": 2,
+            "Dice": false,
+            "Hits": 2,
+            "BonusKind": "Damage",
+            "Creature": 0
+          }
+        ],
+        "Friendly": false,
+        "Front": 0,
+        "Caption": ""
+      }
+    },
+    {
+      "Name": "Air Magic",
+      "Art": 25,
+      "First": {
+        "Name": "Gust of Wind",
+        "Rule": "Any",
+        "Effect": "hit",
+        "Bonus": 2,
+        "LockMask": 0,
+        "Effects": [
+          {
+            "Kind": "Damage",
+            "Target": "Target",
+            "Amount": 2,
+            "Dice": true,
+            "Hits": 2,
+            "BonusKind": "Damage",
+            "Creature": 0
+          },
+          {
+            "Kind": "Pull",
+            "Target": "Target",
+            "Amount": 2,
+            "Dice": false,
+            "Hits": 2,
+            "BonusKind": "Damage",
+            "Creature": 0
+          }
+        ],
+        "Friendly": false,
+        "Front": 0,
+        "Caption": ""
+      },
+      "Second": {
+        "Name": "Tornado",
+        "Rule": "Even",
+        "Effect": "sweep",
+        "Bonus": 2,
+        "LockMask": 0,
+        "Effects": [
+          {
+            "Kind": "Damage",
+            "Target": "Target",
+            "Amount": 2,
+            "Dice": true,
+            "Hits": 2,
+            "BonusKind": "Damage",
+            "Creature": 0
+          },
+          {
+            "Kind": "Damage",
+            "Target": "Others",
+            "Amount": 2,
+            "Dice": false,
+            "Hits": 2,
+            "BonusKind": "Damage",
+            "Creature": 0
+          }
+        ],
+        "Friendly": false,
+        "Front": 0,
+        "Caption": ""
+      },
+      "Spell": true
+    },
+    {
+      "Name": "Alchemy",
+      "Art": 48,
+      "First": {
+        "Name": "Acid Flask",
+        "Rule": "Odd",
+        "Effect": "poison",
+        "Bonus": 2,
+        "LockMask": 0,
+        "Effects": [
+          {
+            "Kind": "Break Defense",
+            "Target": "Target",
+            "Amount": 2,
+            "Dice": false,
+            "Hits": 2,
+            "BonusKind": "Damage",
+            "Creature": 0
+          },
+          {
+            "Kind": "Poison",
+            "Target": "Target",
+            "Amount": 2,
+            "Dice": false,
+            "Hits": 2,
+            "BonusKind": "Damage",
+            "Creature": 0
+          }
+        ],
+        "Friendly": false,
+        "Front": 0,
+        "Caption": ""
+      },
+      "Second": {
+        "Name": "Distill",
+        "Rule": "Any",
+        "Effect": "mend",
+        "Bonus": 1,
+        "LockMask": 0,
+        "Effects": [
+          {
+            "Kind": "Purge",
+            "Target": "Target",
+            "Amount": 2,
+            "Dice": false,
+            "Hits": 2,
+            "BonusKind": "Damage",
+            "Creature": 0
+          },
+          {
+            "Kind": "Give Reroll",
+            "Target": "Target",
+            "Amount": 1,
+            "Dice": false,
+            "Hits": 2,
+            "BonusKind": "Damage",
+            "Creature": 0
+          }
+        ],
+        "Friendly": true,
+        "Front": 0,
+        "Caption": ""
+      }
+    },
+    {
+      "Name": "Necromancy",
+      "Art": 10,
+      "First": {
+        "Name": "Soul Siphon",
+        "Rule": "Any",
+        "Effect": "drain",
+        "Bonus": 0,
+        "LockMask": 0,
+        "Effects": [
+          {
+            "Kind": "Damage",
+            "Target": "Target",
+            "Amount": 0,
+            "Dice": true,
+            "Hits": 2,
+            "BonusKind": "Damage",
+            "Creature": 0
+          },
+          {
+            "Kind": "Ward",
+            "Target": "Self",
+            "Amount": 2,
+            "Dice": false,
+            "Hits": 2,
+            "BonusKind": "Damage",
+            "Creature": 0
+          }
+        ],
+        "Friendly": false,
+        "Front": 0,
+        "Caption": ""
+      },
+      "Second": {
+        "Name": "Bone Wall",
+        "Rule": "Even",
+        "Effect": "armor",
+        "Bonus": 4,
+        "LockMask": 0,
+        "Effects": [
+          {
+            "Kind": "Summon",
+            "Target": "Target",
+            "Amount": 0,
+            "Dice": false,
+            "Hits": 2,
+            "BonusKind": "Damage",
+            "Creature": 0
+          }
+        ],
+        "Friendly": true,
+        "Front": 0,
+        "Caption": ""
+      },
+      "Spell": true
+    },
+    {
+      "Name": "Commerce",
+      "Art": 49,
+      "First": {
+        "Name": "Loose Change",
+        "Rule": "Any",
+        "Effect": "coin",
+        "Bonus": 1,
+        "LockMask": 0,
+        "Effects": [
+          {
+            "Kind": "Gold",
+            "Target": "Self",
+            "Amount": 1,
+            "Dice": false,
+            "Hits": 2,
+            "BonusKind": "Damage",
+            "Creature": 0
+          },
+          {
+            "Kind": "Refund and Reroll",
+            "Target": "Self",
+            "Amount": 1,
+            "Dice": false,
+            "Hits": 2,
+            "BonusKind": "Damage",
+            "Creature": 0
+          }
+        ],
+        "Friendly": false,
+        "Front": 0,
+        "Caption": ""
+      },
+      "Second": {
+        "Name": "Cash Out",
+        "Rule": "4+",
+        "Effect": "hit",
+        "Bonus": 4,
+        "LockMask": 0,
+        "Effects": [
+          {
+            "Kind": "Damage",
+            "Target": "Target",
+            "Amount": 4,
+            "Dice": true,
+            "Hits": 2,
+            "BonusKind": "Damage",
+            "Creature": 0
+          }
+        ],
+        "Friendly": false,
+        "Front": 0,
+        "Caption": ""
+      }
+    },
+    {
+      "Name": "Intimidation",
+      "Art": 50,
+      "First": {
+        "Name": "Glare",
+        "Rule": "Any",
+        "Effect": "weaken",
+        "Bonus": 0,
+        "LockMask": 0,
+        "Effects": [
+          {
+            "Kind": "Enfeeble",
+            "Target": "Target",
+            "Amount": 3,
+            "Dice": false,
+            "Hits": 2,
+            "BonusKind": "Damage",
+            "Creature": 0
+          }
+        ],
+        "Friendly": false,
+        "Front": 0,
+        "Caption": ""
+      },
+      "Second": {
+        "Name": "Show of Force",
+        "Rule": "Even",
+        "Effect": "guard",
+        "Bonus": 2,
+        "LockMask": 0,
+        "Effects": [
+          {
+            "Kind": "Damage",
+            "Target": "Target",
+            "Amount": 1,
+            "Dice": true,
+            "Hits": 2,
+            "BonusKind": "Damage",
+            "Creature": 0
+          },
+          {
+            "Kind": "Armor",
+            "Target": "Self",
+            "Amount": 1,
+            "Dice": false,
+            "Hits": 2,
+            "BonusKind": "Damage",
+            "Creature": 0
+          }
+        ],
+        "Friendly": false,
+        "Front": 0,
+        "Caption": ""
+      }
+    },
+    {
+      "Name": "Wild Aspects",
+      "Art": 71,
+      "First": {
+        "Name": "Turtle Form",
+        "Rule": "Any",
+        "Effect": "hit",
+        "Bonus": 0,
+        "LockMask": 0,
+        "Effects": [
+          {
+            "Kind": "Summon",
+            "Target": "Self",
+            "Amount": 6,
+            "Dice": false,
+            "Hits": 2,
+            "BonusKind": "Damage",
+            "Creature": 6
+          }
+        ],
+        "Friendly": true,
+        "Front": 0,
+        "Caption": "",
+        "Melee": false,
+        "LongRange": false,
+        "Uses": 1
+      },
+      "Second": {
+        "Name": "Hawk Form",
+        "Rule": "Any",
+        "Effect": "hit",
+        "Bonus": 0,
+        "LockMask": 0,
+        "Effects": [
+          {
+            "Kind": "Summon",
+            "Target": "Self",
+            "Amount": 7,
+            "Dice": false,
+            "Hits": 2,
+            "BonusKind": "Damage",
+            "Creature": 7
+          }
+        ],
+        "Friendly": true,
+        "Front": 0,
+        "Caption": "",
+        "Melee": false,
+        "LongRange": false,
+        "Uses": 1
+      }
+    },
+    {
+      "Name": "Spirit Pact",
+      "Art": 57,
+      "First": {
+        "Name": "Call Imp",
+        "Rule": "Any",
+        "Effect": "hit",
+        "Bonus": 0,
+        "LockMask": 0,
+        "Effects": [
+          {
+            "Kind": "Summon",
+            "Target": "Target",
+            "Amount": 3,
+            "Dice": false,
+            "Hits": 2,
+            "BonusKind": "Damage",
+            "Creature": 3
+          }
+        ],
+        "Friendly": true,
+        "Front": 0,
+        "Caption": "",
+        "Melee": false,
+        "LongRange": false,
+        "Uses": 1
+      },
+      "Second": {
+        "Name": "Call Ghost",
+        "Rule": "Any",
+        "Effect": "hit",
+        "Bonus": 0,
+        "LockMask": 0,
+        "Effects": [
+          {
+            "Kind": "Summon",
+            "Target": "Target",
+            "Amount": 4,
+            "Dice": false,
+            "Hits": 2,
+            "BonusKind": "Damage",
+            "Creature": 4
+          }
+        ],
+        "Friendly": true,
+        "Front": 0,
+        "Caption": "",
+        "Melee": false,
+        "LongRange": false,
+        "Uses": 1
+      },
+      "Spell": true
+    },
+    {
+      "Name": "Earth Pact",
+      "Art": 58,
+      "First": {
+        "Name": "Call Earth Familiar",
+        "Rule": "Any",
+        "Effect": "hit",
+        "Bonus": 0,
+        "LockMask": 0,
+        "Effects": [
+          {
+            "Kind": "Summon",
+            "Target": "Target",
+            "Amount": 8,
+            "Dice": false,
+            "Hits": 2,
+            "BonusKind": "Damage",
+            "Creature": 8
+          }
+        ],
+        "Friendly": true,
+        "Front": 0,
+        "Caption": "",
+        "Melee": false,
+        "LongRange": false,
+        "Uses": 1
+      },
+      "Second": {
+        "Name": "Call Imp",
+        "Rule": "Any",
+        "Effect": "hit",
+        "Bonus": 0,
+        "LockMask": 0,
+        "Effects": [
+          {
+            "Kind": "Summon",
+            "Target": "Target",
+            "Amount": 3,
+            "Dice": false,
+            "Hits": 2,
+            "BonusKind": "Damage",
+            "Creature": 3
+          }
+        ],
+        "Friendly": true,
+        "Front": 0,
+        "Caption": "",
+        "Melee": false,
+        "LongRange": false,
+        "Uses": 1
+      },
+      "Spell": true
+    }
+  ],
+  "Gear": [
+    {
+      "name": "Iron shield",
+      "w": 2,
+      "h": 2,
+      "art": 51,
+      "desc": "Gain 2 armor at the start\nof every fight.",
+      "Skill": null,
+      "Health": 0,
+      "Dice": 0,
+      "Armor": 0,
+      "Use": [],
+      "BattleArmor": 2,
+      "Rerolls": 0,
+      "PathDice": 0,
+      "Price": 8,
+      "LargerPack": false,
+      "Bank": false
+    },
+    {
+      "name": "Carrot",
+      "w": 1,
+      "h": 2,
+      "art": 5,
+      "desc": "Eat to restore 4 HP.",
+      "Skill": null,
+      "Health": 0,
+      "Dice": 0,
+      "Armor": 0,
+      "Use": [
+        {
+          "Kind": "Heal",
+          "Target": "Self",
+          "Amount": 4,
+          "Dice": false,
+          "Hits": 2,
+          "BonusKind": "Damage",
+          "Creature": 0
+        }
+      ],
+      "BattleArmor": 0,
+      "Rerolls": 0,
+      "PathDice": 0,
+      "Price": 2,
+      "LargerPack": false,
+      "Bank": false
+    },
+    {
+      "name": "Ruby tonic",
+      "w": 1,
+      "h": 1,
+      "art": 4,
+      "desc": "Drink to restore 8 HP.",
+      "Skill": null,
+      "Health": 0,
+      "Dice": 0,
+      "Armor": 0,
+      "Use": [
+        {
+          "Kind": "Heal",
+          "Target": "Self",
+          "Amount": 8,
+          "Dice": false,
+          "Hits": 2,
+          "BonusKind": "Damage",
+          "Creature": 0
+        }
+      ],
+      "BattleArmor": 0,
+      "Rerolls": 0,
+      "PathDice": 0,
+      "Price": 4,
+      "LargerPack": false,
+      "Bank": false,
+      "Potion": true
+    },
+    {
+      "name": "Storm scroll",
+      "w": 2,
+      "h": 1,
+      "art": 52,
+      "desc": "Deal 3 damage to\nevery enemy.",
+      "Skill": null,
+      "Health": 0,
+      "Dice": 0,
+      "Armor": 0,
+      "Use": [
+        {
+          "Kind": "Damage",
+          "Target": "Enemies",
+          "Amount": 3,
+          "Dice": false,
+          "Hits": 2,
+          "BonusKind": "Damage",
+          "Creature": 0
+        }
+      ],
+      "BattleArmor": 0,
+      "Rerolls": 0,
+      "PathDice": 0,
+      "Price": 5,
+      "LargerPack": false,
+      "Bank": false
+    },
+    {
+      "name": "Sapphire ring",
+      "w": 1,
+      "h": 1,
+      "art": 7,
+      "desc": "First Aid restores\n1 extra HP.",
+      "Skill": null,
+      "Health": 0,
+      "Dice": 0,
+      "Armor": 0,
+      "Use": [],
+      "BattleArmor": 0,
+      "Rerolls": 0,
+      "PathDice": 0,
+      "Price": 8,
+      "LargerPack": false,
+      "Bank": false
+    },
+    {
+      "name": "Longsword",
+      "w": 1,
+      "h": 3,
+      "art": 61,
+      "desc": "Sword Slash deals\n1 extra damage.",
+      "Skill": null,
+      "Health": 0,
+      "Dice": 0,
+      "Armor": 0,
+      "Use": [],
+      "BattleArmor": 0,
+      "Rerolls": 0,
+      "PathDice": 0,
+      "Price": 8,
+      "LargerPack": false,
+      "Bank": false
+    },
+    {
+      "name": "Knight’s Sword",
+      "w": 1,
+      "h": 2,
+      "art": 67,
+      "desc": "Front ranks get +2 damage.",
+      "Skill": {
+        "Name": "Slash",
+        "Rule": "Any",
+        "Effect": "hit",
+        "Bonus": 1,
+        "LockMask": 0,
+        "Effects": [
+          {
+            "Kind": "Damage",
+            "Target": "Target",
+            "Amount": 1,
+            "Dice": true,
+            "Hits": 2,
+            "BonusKind": "Damage",
+            "Creature": 0
+          }
+        ],
+        "Friendly": false,
+        "Front": 2,
+        "Caption": ""
+      },
+      "Health": 0,
+      "Dice": 0,
+      "Armor": 0,
+      "Use": [],
+      "BattleArmor": 0,
+      "Rerolls": 0,
+      "PathDice": 0,
+      "Price": 8,
+      "LargerPack": false,
+      "Bank": false
+    },
+    {
+      "name": "Kite Shield",
+      "w": 1,
+      "h": 2,
+      "art": 1,
+      "desc": "+2 armor at battle start.",
+      "Skill": {
+        "Name": "Shield Bash",
+        "Rule": "Odd",
+        "Effect": "guard",
+        "Bonus": 2,
+        "LockMask": 0,
+        "Effects": [
+          {
+            "Kind": "Damage",
+            "Target": "Target",
+            "Amount": 1,
+            "Dice": true,
+            "Hits": 2,
+            "BonusKind": "Damage",
+            "Creature": 0
+          },
+          {
+            "Kind": "Armor",
+            "Target": "Self",
+            "Amount": 1,
+            "Dice": false,
+            "Hits": 2,
+            "BonusKind": "Damage",
+            "Creature": 0
+          }
+        ],
+        "Friendly": false,
+        "Front": 0,
+        "Caption": ""
+      },
+      "Health": 0,
+      "Dice": 0,
+      "Armor": 0,
+      "Use": [],
+      "BattleArmor": 2,
+      "Rerolls": 0,
+      "PathDice": 0,
+      "Price": 8,
+      "LargerPack": false,
+      "Bank": false
+    },
+    {
+      "name": "Heavy Armor",
+      "w": 2,
+      "h": 2,
+      "art": 16,
+      "desc": "+20 HP, -1 die.",
+      "Skill": null,
+      "Health": 20,
+      "Dice": -1,
+      "Armor": 0,
+      "Use": [],
+      "BattleArmor": 0,
+      "Rerolls": 0,
+      "PathDice": 0,
+      "Price": 14,
+      "LargerPack": false,
+      "Bank": false
+    },
+    {
+      "name": "Leather Armor",
+      "w": 2,
+      "h": 2,
+      "art": 17,
+      "desc": "+1 armor each turn.",
+      "Skill": null,
+      "Health": 0,
+      "Dice": 0,
+      "Armor": 1,
+      "Use": [],
+      "BattleArmor": 0,
+      "Rerolls": 0,
+      "PathDice": 0,
+      "Price": 8,
+      "LargerPack": false,
+      "Bank": false
+    },
+    {
+      "name": "Band of Potential",
+      "w": 1,
+      "h": 1,
+      "art": 63,
+      "desc": "+1 die each turn.",
+      "Skill": null,
+      "Health": 0,
+      "Dice": 1,
+      "Armor": 0,
+      "Use": [],
+      "BattleArmor": 0,
+      "Rerolls": 0,
+      "PathDice": 0,
+      "Price": 14,
+      "LargerPack": false,
+      "Bank": false
+    },
+    {
+      "name": "Burnt Wand",
+      "w": 1,
+      "h": 1,
+      "art": 14,
+      "desc": "Ignites a foe.",
+      "Skill": {
+        "Name": "Fire Bolt",
+        "Rule": "Odd",
+        "Effect": "fire",
+        "Bonus": 2,
+        "LockMask": 0,
+        "Effects": [
+          {
+            "Kind": "Damage",
+            "Target": "Target",
+            "Amount": 2,
+            "Dice": true,
+            "Hits": 2,
+            "BonusKind": "Damage",
+            "Creature": 0
+          },
+          {
+            "Kind": "Burn",
+            "Target": "Target",
+            "Amount": 1,
+            "Dice": false,
+            "Hits": 2,
+            "BonusKind": "Damage",
+            "Creature": 0
+          }
+        ],
+        "Friendly": false,
+        "Front": 0,
+        "Caption": ""
+      },
+      "Health": 0,
+      "Dice": 0,
+      "Armor": 0,
+      "Use": [],
+      "BattleArmor": 0,
+      "Rerolls": 0,
+      "PathDice": 0,
+      "Price": 8,
+      "LargerPack": false,
+      "Bank": false,
+      "Spell": true
+    },
+    {
+      "name": "Battleaxe",
+      "w": 1,
+      "h": 2,
+      "art": 12,
+      "desc": "Cleave a group.",
+      "Skill": {
+        "Name": "Helm Splitter",
+        "Rule": "4+",
+        "Effect": "sweep",
+        "Bonus": 3,
+        "LockMask": 0,
+        "Effects": [
+          {
+            "Kind": "Damage",
+            "Target": "Target",
+            "Amount": 3,
+            "Dice": true,
+            "Hits": 2,
+            "BonusKind": "Damage",
+            "Creature": 0
+          },
+          {
+            "Kind": "Damage",
+            "Target": "Others",
+            "Amount": 2,
+            "Dice": false,
+            "Hits": 2,
+            "BonusKind": "Damage",
+            "Creature": 0
+          }
+        ],
+        "Friendly": false,
+        "Front": 0,
+        "Caption": ""
+      },
+      "Health": 0,
+      "Dice": 0,
+      "Armor": 0,
+      "Use": [],
+      "BattleArmor": 0,
+      "Rerolls": 0,
+      "PathDice": 0,
+      "Price": 8,
+      "LargerPack": false,
+      "Bank": false
+    },
+    {
+      "name": "Longbow",
+      "w": 1,
+      "h": 2,
+      "art": 13,
+      "desc": "Pierces armor.",
+      "Skill": {
+        "Name": "Steady Shot",
+        "Rule": "Any",
+        "Effect": "pierce",
+        "Bonus": 2,
+        "LockMask": 0,
+        "Effects": [
+          {
+            "Kind": "Pierce",
+            "Target": "Target",
+            "Amount": 2,
+            "Dice": true,
+            "Hits": 2,
+            "BonusKind": "Damage",
+            "Creature": 0
+          }
+        ],
+        "Friendly": false,
+        "Front": 0,
+        "Caption": ""
+      },
+      "Health": 0,
+      "Dice": 0,
+      "Armor": 0,
+      "Use": [],
+      "BattleArmor": 0,
+      "Rerolls": 0,
+      "PathDice": 0,
+      "Price": 8,
+      "LargerPack": false,
+      "Bank": false
+    },
+    {
+      "name": "Spear",
+      "w": 1,
+      "h": 2,
+      "art": 15,
+      "desc": "Front ranks get +2 damage.",
+      "Skill": {
+        "Name": "Thrust",
+        "Rule": "Any",
+        "Effect": "hit",
+        "Bonus": 2,
+        "LockMask": 0,
+        "Effects": [
+          {
+            "Kind": "Damage",
+            "Target": "Target",
+            "Amount": 2,
+            "Dice": true,
+            "Hits": 2,
+            "BonusKind": "Damage",
+            "Creature": 0
+          }
+        ],
+        "Friendly": false,
+        "Front": 2,
+        "Caption": ""
+      },
+      "Health": 0,
+      "Dice": 0,
+      "Armor": 0,
+      "Use": [],
+      "BattleArmor": 0,
+      "Rerolls": 0,
+      "PathDice": 0,
+      "Price": 8,
+      "LargerPack": false,
+      "Bank": false
+    },
+    {
+      "name": "Dagger",
+      "w": 1,
+      "h": 1,
+      "art": 18,
+      "desc": "Pierces armor.",
+      "Skill": {
+        "Name": "Stab",
+        "Rule": "Any",
+        "Effect": "pierce",
+        "Bonus": 1,
+        "LockMask": 0,
+        "Effects": [
+          {
+            "Kind": "Pierce",
+            "Target": "Target",
+            "Amount": 1,
+            "Dice": true,
+            "Hits": 2,
+            "BonusKind": "Damage",
+            "Creature": 0
+          }
+        ],
+        "Friendly": false,
+        "Front": 0,
+        "Caption": ""
+      },
+      "Health": 0,
+      "Dice": 0,
+      "Armor": 0,
+      "Use": [],
+      "BattleArmor": 0,
+      "Rerolls": 0,
+      "PathDice": 0,
+      "Price": 5,
+      "LargerPack": false,
+      "Bank": false
+    },
+    {
+      "name": "Arcane Staff",
+      "w": 1,
+      "h": 2,
+      "art": 19,
+      "desc": "Blast a group.",
+      "Skill": {
+        "Name": "Starfall",
+        "Rule": "Even",
+        "Effect": "sweep",
+        "Bonus": 2,
+        "LockMask": 0,
+        "Effects": [
+          {
+            "Kind": "Damage",
+            "Target": "Target",
+            "Amount": 2,
+            "Dice": true,
+            "Hits": 2,
+            "BonusKind": "Damage",
+            "Creature": 0
+          },
+          {
+            "Kind": "Damage",
+            "Target": "Others",
+            "Amount": 2,
+            "Dice": false,
+            "Hits": 2,
+            "BonusKind": "Damage",
+            "Creature": 0
+          }
+        ],
+        "Friendly": false,
+        "Front": 0,
+        "Caption": ""
+      },
+      "Health": 0,
+      "Dice": 0,
+      "Armor": 0,
+      "Use": [],
+      "BattleArmor": 0,
+      "Rerolls": 0,
+      "PathDice": 0,
+      "Price": 8,
+      "LargerPack": false,
+      "Bank": false,
+      "Spell": true
+    },
+    {
+      "name": "Lionheart",
+      "w": 1,
+      "h": 1,
+      "art": 20,
+      "desc": "+8 maximum HP.",
+      "Skill": null,
+      "Health": 8,
+      "Dice": 0,
+      "Armor": 0,
+      "Use": [],
+      "BattleArmor": 0,
+      "Rerolls": 0,
+      "PathDice": 0,
+      "Price": 8,
+      "LargerPack": false,
+      "Bank": false
+    },
+    {
+      "name": "Dragon Tooth",
+      "w": 1,
+      "h": 1,
+      "art": 21,
+      "desc": "Drain an enemy.",
+      "Skill": {
+        "Name": "Rend",
+        "Rule": "Odd",
+        "Effect": "drain",
+        "Bonus": 2,
+        "LockMask": 0,
+        "Effects": [
+          {
+            "Kind": "Damage",
+            "Target": "Target",
+            "Amount": 1,
+            "Dice": true,
+            "Hits": 2,
+            "BonusKind": "Damage",
+            "Creature": 0
+          },
+          {
+            "Kind": "Bleed",
+            "Target": "Target",
+            "Amount": 2,
+            "Dice": false,
+            "Hits": 2,
+            "BonusKind": "Damage",
+            "Creature": 0
+          }
+        ],
+        "Friendly": false,
+        "Front": 0,
+        "Caption": ""
+      },
+      "Health": 0,
+      "Dice": 0,
+      "Armor": 0,
+      "Use": [],
+      "BattleArmor": 0,
+      "Rerolls": 0,
+      "PathDice": 0,
+      "Price": 8,
+      "LargerPack": false,
+      "Bank": false
+    },
+    {
+      "name": "Lute",
+      "w": 1,
+      "h": 2,
+      "art": 22,
+      "desc": "Heal an ally.",
+      "Skill": {
+        "Name": "Lullaby",
+        "Rule": "Any",
+        "Effect": "heal",
+        "Bonus": 2,
+        "LockMask": 0,
+        "Effects": [
+          {
+            "Kind": "Reroll and Give",
+            "Target": "Target",
+            "Amount": 1,
+            "Dice": false,
+            "Hits": 2,
+            "BonusKind": "Damage",
+            "Creature": 0
+          }
+        ],
+        "Friendly": true,
+        "Front": 0,
+        "Caption": ""
+      },
+      "Health": 0,
+      "Dice": 0,
+      "Armor": 0,
+      "Use": [],
+      "BattleArmor": 0,
+      "Rerolls": 0,
+      "PathDice": 0,
+      "Price": 8,
+      "LargerPack": false,
+      "Bank": false
+    },
+    {
+      "name": "Healing Salve",
+      "w": 1,
+      "h": 1,
+      "art": 65,
+      "desc": "Consume to heal 6 HP.",
+      "Skill": null,
+      "Health": 0,
+      "Dice": 0,
+      "Armor": 0,
+      "Use": [
+        {
+          "Kind": "Heal",
+          "Target": "Self",
+          "Amount": 6,
+          "Dice": false,
+          "Hits": 2,
+          "BonusKind": "Damage",
+          "Creature": 0
+        }
+      ],
+      "BattleArmor": 0,
+      "Rerolls": 0,
+      "PathDice": 0,
+      "Price": 4,
+      "LargerPack": false,
+      "Bank": false
+    },
+    {
+      "name": "Greatsword",
+      "w": 1,
+      "h": 3,
+      "art": 62,
+      "desc": "Front ranks get +2 damage.",
+      "Skill": {
+        "Name": "Cleave",
+        "Rule": "Any&Any",
+        "Effect": "hit",
+        "Bonus": 4,
+        "LockMask": 0,
+        "Effects": [
+          {
+            "Kind": "Damage",
+            "Target": "Target",
+            "Amount": 4,
+            "Dice": true,
+            "Hits": 2,
+            "BonusKind": "Damage",
+            "Creature": 0
+          }
+        ],
+        "Friendly": false,
+        "Front": 2,
+        "Caption": ""
+      },
+      "Health": 0,
+      "Dice": 0,
+      "Armor": 0,
+      "Use": [],
+      "BattleArmor": 0,
+      "Rerolls": 0,
+      "PathDice": 0,
+      "Price": 14,
+      "LargerPack": false,
+      "Bank": false
+    },
+    {
+      "name": "Mace",
+      "w": 1,
+      "h": 2,
+      "art": 3,
+      "desc": "Crush enemy strength.",
+      "Skill": {
+        "Name": "Crush",
+        "Rule": "Even",
+        "Effect": "weaken",
+        "Bonus": 2,
+        "LockMask": 0,
+        "Effects": [
+          {
+            "Kind": "Damage",
+            "Target": "Target",
+            "Amount": 1,
+            "Dice": true,
+            "Hits": 2,
+            "BonusKind": "Damage",
+            "Creature": 0
+          },
+          {
+            "Kind": "Enfeeble",
+            "Target": "Target",
+            "Amount": 2,
+            "Dice": false,
+            "Hits": 2,
+            "BonusKind": "Damage",
+            "Creature": 0
+          }
+        ],
+        "Friendly": false,
+        "Front": 0,
+        "Caption": ""
+      },
+      "Health": 0,
+      "Dice": 0,
+      "Armor": 0,
+      "Use": [],
+      "BattleArmor": 0,
+      "Rerolls": 0,
+      "PathDice": 0,
+      "Price": 8,
+      "LargerPack": false,
+      "Bank": false
+    },
+    {
+      "name": "Venom Vial",
+      "w": 1,
+      "h": 1,
+      "art": 23,
+      "desc": "Coat a dart with poison.",
+      "Skill": {
+        "Name": "Toxic Dart",
+        "Rule": "Any",
+        "Effect": "poison",
+        "Bonus": 0,
+        "LockMask": 0,
+        "Effects": [
+          {
+            "Kind": "Damage",
+            "Target": "Target",
+            "Amount": 0,
+            "Dice": true,
+            "Hits": 2,
+            "BonusKind": "Damage",
+            "Creature": 0
+          },
+          {
+            "Kind": "Poison",
+            "Target": "Target",
+            "Amount": 2,
+            "Dice": false,
+            "Hits": 2,
+            "BonusKind": "Damage",
+            "Creature": 0
+          }
+        ],
+        "Friendly": false,
+        "Front": 0,
+        "Caption": ""
+      },
+      "Health": 0,
+      "Dice": 0,
+      "Armor": 0,
+      "Use": [],
+      "BattleArmor": 0,
+      "Rerolls": 0,
+      "PathDice": 0,
+      "Price": 8,
+      "LargerPack": false,
+      "Bank": false
+    },
+    {
+      "name": "Pearl of Power",
+      "w": 1,
+      "h": 1,
+      "art": 64,
+      "desc": "+1 armor each turn.",
+      "Skill": null,
+      "Health": 0,
+      "Dice": 0,
+      "Armor": 1,
+      "Use": [],
+      "BattleArmor": 0,
+      "Rerolls": 0,
+      "PathDice": 0,
+      "Price": 8,
+      "LargerPack": false,
+      "Bank": false
+    },
+    {
+      "name": "Bigger Backpack",
+      "w": 1,
+      "h": 1,
+      "art": 66,
+      "desc": "Expands this pack to 4×4.",
+      "Skill": null,
+      "Health": 0,
+      "Dice": 0,
+      "Armor": 0,
+      "Use": [],
+      "BattleArmor": 0,
+      "Rerolls": 0,
+      "PathDice": 0,
+      "Price": 10,
+      "LargerPack": true,
+      "Bank": false
+    },
+    {
+      "name": "Piggy Bank",
+      "w": 2,
+      "h": 2,
+      "art": 68,
+      "desc": "Saves 2 gold per fight.",
+      "Skill": null,
+      "Health": 0,
+      "Dice": 0,
+      "Armor": 0,
+      "Use": [],
+      "BattleArmor": 0,
+      "Rerolls": 0,
+      "PathDice": 0,
+      "Price": 6,
+      "LargerPack": false,
+      "Bank": true
+    },
+    {
+      "name": "Pennant of the Burrow",
+      "w": 1,
+      "h": 2,
+      "art": 72,
+      "desc": "Give every ally 1 Ward.",
+      "Skill": {
+        "Name": "Raise the Pennant",
+        "Rule": "Any",
+        "Effect": "guard",
+        "Bonus": 1,
+        "LockMask": 0,
+        "Effects": [
+          {
+            "Kind": "Ward",
+            "Target": "Allies",
+            "Amount": 1,
+            "Dice": false,
+            "Hits": 2,
+            "BonusKind": "Damage",
+            "Creature": 0
+          }
+        ],
+        "Friendly": true,
+        "Front": 0,
+        "Caption": "",
+        "Uses": 1
+      },
+      "Health": 0,
+      "Dice": 0,
+      "Armor": 0,
+      "Use": [],
+      "BattleArmor": 0,
+      "Rerolls": 0,
+      "PathDice": 0,
+      "Price": 8,
+      "LargerPack": false,
+      "Bank": false
+    },
+    {
+      "name": "Rage Belt",
+      "w": 2,
+      "h": 1,
+      "art": 73,
+      "desc": "When a hit drops you below half HP, gain 1 Rage die for this battle.",
+      "Skill": null,
+      "Health": 0,
+      "Dice": 0,
+      "Armor": 0,
+      "Use": [],
+      "BattleArmor": 0,
+      "Rerolls": 0,
+      "PathDice": 0,
+      "Price": 9,
+      "LargerPack": false,
+      "Bank": false,
+      "Trait": "Rage"
+    },
+    {
+      "name": "Prism Buckler",
+      "w": 1,
+      "h": 2,
+      "art": 74,
+      "desc": "Fully block a hit with Armor to charge your next spell for +2 damage. Holds 1 charge.",
+      "Skill": null,
+      "Health": 0,
+      "Dice": 0,
+      "Armor": 0,
+      "Use": [],
+      "BattleArmor": 0,
+      "Rerolls": 0,
+      "PathDice": 0,
+      "Price": 10,
+      "LargerPack": false,
+      "Bank": false,
+      "Trait": "Prism"
+    },
+    {
+      "name": "Boots of Quickness",
+      "w": 1,
+      "h": 1,
+      "art": 75,
+      "desc": "+3 to Initiative rolls.",
+      "Skill": null,
+      "Health": 0,
+      "Dice": 0,
+      "Armor": 0,
+      "Use": [],
+      "BattleArmor": 0,
+      "Rerolls": 0,
+      "PathDice": 0,
+      "Price": 7,
+      "LargerPack": false,
+      "Bank": false,
+      "Trait": "Quickness"
+    },
+    {
+      "name": "Piercing Arrows",
+      "w": 1,
+      "h": 2,
+      "art": 76,
+      "desc": "Your first attack each battle has Piercing.",
+      "Skill": null,
+      "Health": 0,
+      "Dice": 0,
+      "Armor": 0,
+      "Use": [],
+      "BattleArmor": 0,
+      "Rerolls": 0,
+      "PathDice": 0,
+      "Price": 9,
+      "LargerPack": false,
+      "Bank": false,
+      "Trait": "Opening Pierce"
+    },
+    {
+      "name": "Vaulting Spurs",
+      "w": 1,
+      "h": 2,
+      "art": 77,
+      "desc": "After you advance, your next hit this turn breaks 2 Armor before damage.",
+      "Skill": null,
+      "Health": 0,
+      "Dice": 0,
+      "Armor": 0,
+      "Use": [],
+      "BattleArmor": 0,
+      "Rerolls": 0,
+      "PathDice": 0,
+      "Price": 8,
+      "LargerPack": false,
+      "Bank": false,
+      "Trait": "Vault"
+    },
+    {
+      "name": "Stillwater Beads",
+      "w": 1,
+      "h": 1,
+      "art": 78,
+      "desc": "If all starting dice are odd, automatically reroll once.",
+      "Skill": null,
+      "Health": 0,
+      "Dice": 0,
+      "Armor": 0,
+      "Use": [],
+      "BattleArmor": 0,
+      "Rerolls": 0,
+      "PathDice": 0,
+      "Price": 8,
+      "LargerPack": false,
+      "Bank": false,
+      "Trait": "Stillwater"
+    },
+    {
+      "name": "Paired Star Charts",
+      "w": 2,
+      "h": 1,
+      "art": 79,
+      "desc": "Spend doubles to return one die as a 1. Once per turn.",
+      "Skill": null,
+      "Health": 0,
+      "Dice": 0,
+      "Armor": 0,
+      "Use": [],
+      "BattleArmor": 0,
+      "Rerolls": 0,
+      "PathDice": 0,
+      "Price": 9,
+      "LargerPack": false,
+      "Bank": false,
+      "Trait": "Star Charts"
+    },
+    {
+      "name": "Wildflower Garland",
+      "w": 1,
+      "h": 1,
+      "art": 80,
+      "desc": "First form each battle grants Bear 2 Ward, Hawk 1 reroll or Turtle 1 Armor.",
+      "Skill": null,
+      "Health": 0,
+      "Dice": 0,
+      "Armor": 0,
+      "Use": [],
+      "BattleArmor": 0,
+      "Rerolls": 0,
+      "PathDice": 0,
+      "Price": 10,
+      "LargerPack": false,
+      "Bank": false,
+      "Trait": "Wildflower"
+    },
+    {
+      "name": "Bell of Release",
+      "w": 1,
+      "h": 1,
+      "art": 81,
+      "desc": "Unlock an ally's die to also Purge 6 on that ally.",
+      "Skill": null,
+      "Health": 0,
+      "Dice": 0,
+      "Armor": 0,
+      "Use": [],
+      "BattleArmor": 0,
+      "Rerolls": 0,
+      "PathDice": 0,
+      "Price": 9,
+      "LargerPack": false,
+      "Bank": false,
+      "Trait": "Release"
+    },
+    {
+      "name": "Encore Pin",
+      "w": 1,
+      "h": 1,
+      "art": 82,
+      "desc": "Each round, the first ally to use one of your shared dice gains 2 Ward.",
+      "Skill": null,
+      "Health": 0,
+      "Dice": 0,
+      "Armor": 0,
+      "Use": [],
+      "BattleArmor": 0,
+      "Rerolls": 0,
+      "PathDice": 0,
+      "Price": 8,
+      "LargerPack": false,
+      "Bank": false,
+      "Trait": "Encore"
+    },
+    {
+      "name": "Cinder Seal",
+      "w": 1,
+      "h": 1,
+      "art": 83,
+      "desc": "Your first die lock each battle inflicts Burn 2 on ALL enemies.",
+      "Skill": null,
+      "Health": 0,
+      "Dice": 0,
+      "Armor": 0,
+      "Use": [],
+      "BattleArmor": 0,
+      "Rerolls": 0,
+      "PathDice": 0,
+      "Price": 7,
+      "LargerPack": false,
+      "Bank": false,
+      "Trait": "Cinder"
+    },
+    {
+      "name": "Rivet Hammer",
+      "w": 1,
+      "h": 3,
+      "art": 84,
+      "desc": "Break the last Armor to refund your lowest spent die as a 2. Once per turn.",
+      "Skill": null,
+      "Health": 0,
+      "Dice": 0,
+      "Armor": 0,
+      "Use": [],
+      "BattleArmor": 0,
+      "Rerolls": 0,
+      "PathDice": 0,
+      "Price": 9,
+      "LargerPack": false,
+      "Bank": false,
+      "Trait": "Rivet"
+    },
+    {
+      "name": "Spore Jar",
+      "w": 1,
+      "h": 2,
+      "art": 85,
+      "desc": "When a poisoned enemy dies, move up to 2 Poison to a random surviving enemy.",
+      "Skill": null,
+      "Health": 0,
+      "Dice": 0,
+      "Armor": 0,
+      "Use": [],
+      "BattleArmor": 0,
+      "Rerolls": 0,
+      "PathDice": 0,
+      "Price": 8,
+      "LargerPack": false,
+      "Bank": false,
+      "Trait": "Spores"
+    },
+    {
+      "name": "Ribbon of Reprise",
+      "w": 2,
+      "h": 1,
+      "art": 86,
+      "desc": "Your first ally swap each turn gives both allies 1 Ward.",
+      "Skill": null,
+      "Health": 0,
+      "Dice": 0,
+      "Armor": 0,
+      "Use": [],
+      "BattleArmor": 0,
+      "Rerolls": 0,
+      "PathDice": 0,
+      "Price": 8,
+      "LargerPack": false,
+      "Bank": false,
+      "Trait": "Reprise"
+    },
+    {
+      "name": "Crimson Chalice",
+      "w": 1,
+      "h": 2,
+      "art": 87,
+      "desc": "Store 1 drop per HP-cost technique. Spend 2 drops on your next hit for +3 piercing damage.",
+      "Skill": null,
+      "Health": 0,
+      "Dice": 0,
+      "Armor": 0,
+      "Use": [],
+      "BattleArmor": 0,
+      "Rerolls": 0,
+      "PathDice": 0,
+      "Price": 9,
+      "LargerPack": false,
+      "Bank": false,
+      "Trait": "Chalice"
+    },
+    {
+      "name": "Crosswind Fan",
+      "w": 2,
+      "h": 1,
+      "art": 88,
+      "desc": "Break 1 Armor when you Push or Pull an enemy.",
+      "Skill": null,
+      "Health": 0,
+      "Dice": 0,
+      "Armor": 0,
+      "Use": [],
+      "BattleArmor": 0,
+      "Rerolls": 0,
+      "PathDice": 0,
+      "Price": 8,
+      "LargerPack": false,
+      "Bank": false,
+      "Trait": "Crosswind"
+    },
+    {
+      "name": "Flask Saver",
+      "w": 1,
+      "h": 2,
+      "art": 89,
+      "desc": "Gain an empty flask whenever an ally drinks a potion. Sell each for 1 gold.",
+      "Skill": null,
+      "Health": 0,
+      "Dice": 0,
+      "Armor": 0,
+      "Use": [],
+      "BattleArmor": 0,
+      "Rerolls": 0,
+      "PathDice": 0,
+      "Price": 9,
+      "LargerPack": false,
+      "Bank": false,
+      "Trait": "Flask Saver"
+    },
+    {
+      "name": "Grave Lantern",
+      "w": 1,
+      "h": 2,
+      "art": 90,
+      "desc": "When your summon falls, its protected ally gains Ward equal to its dice count.",
+      "Skill": null,
+      "Health": 0,
+      "Dice": 0,
+      "Armor": 0,
+      "Use": [],
+      "BattleArmor": 0,
+      "Rerolls": 0,
+      "PathDice": 0,
+      "Price": 10,
+      "LargerPack": false,
+      "Bank": false,
+      "Trait": "Grave Lantern"
+    },
+    {
+      "name": "Velvet Coin Purse",
+      "w": 1,
+      "h": 1,
+      "art": 91,
+      "desc": "The party's first purchase at each shop costs 3 less, but never less than 1.",
+      "Skill": null,
+      "Health": 0,
+      "Dice": 0,
+      "Armor": 0,
+      "Use": [],
+      "BattleArmor": 0,
+      "Rerolls": 0,
+      "PathDice": 0,
+      "Price": 7,
+      "LargerPack": false,
+      "Bank": false,
+      "Trait": "Velvet"
+    },
+    {
+      "name": "Empty Flask",
+      "w": 1,
+      "h": 1,
+      "art": 92,
+      "desc": "Sell for 1 gold each.",
+      "Skill": null,
+      "Health": 0,
+      "Dice": 0,
+      "Armor": 0,
+      "Use": [],
+      "BattleArmor": 0,
+      "Rerolls": 0,
+      "PathDice": 0,
+      "Price": 2,
+      "LargerPack": false,
+      "Bank": false,
+      "EmptyFlask": true
+    }
+  ],
+  "Monsters": [
+    {
+      "Name": "Guard",
+      "Health": 26,
+      "Armor": 3,
+      "Effects": [],
+      "Dice": 2,
+      "Techniques": [
+        {
+          "Name": "Axe Chop",
+          "Rule": "Even",
+          "Effect": "hit",
+          "Bonus": 0,
+          "LockMask": 0,
+          "Effects": [
+            {
+              "Kind": "Damage",
+              "Target": "Target",
+              "Amount": 0,
+              "Dice": true,
+              "Hits": 2,
+              "BonusKind": "Damage",
+              "Creature": 0
+            }
+          ],
+          "Friendly": false,
+          "Front": 0,
+          "Caption": ""
+        },
+        {
+          "Name": "Shield Jab",
+          "Rule": "Any",
+          "Effect": "hit",
+          "Bonus": 0,
+          "LockMask": 0,
+          "Effects": [
+            {
+              "Kind": "Damage",
+              "Target": "Target",
+              "Amount": 0,
+              "Dice": true,
+              "Hits": 2,
+              "BonusKind": "Damage",
+              "Creature": 0
+            }
+          ],
+          "Friendly": false,
+          "Front": 0,
+          "Caption": ""
+        }
+      ]
+    },
+    {
+      "Name": "Sneak",
+      "Health": 20,
+      "Armor": 1,
+      "Effects": [],
+      "Dice": 2,
+      "Techniques": [
+        {
+          "Name": "Backstab",
+          "Rule": "Odd",
+          "Effect": "pierce",
+          "Bonus": 0,
+          "LockMask": 0,
+          "Effects": [
+            {
+              "Kind": "Pierce",
+              "Target": "Target",
+              "Amount": 0,
+              "Dice": true,
+              "Hits": 2,
+              "BonusKind": "Damage",
+              "Creature": 0
+            }
+          ],
+          "Friendly": false,
+          "Front": 0,
+          "Caption": ""
+        },
+        {
+          "Name": "Quick Cut",
+          "Rule": "Any",
+          "Effect": "hit",
+          "Bonus": 0,
+          "LockMask": 0,
+          "Effects": [
+            {
+              "Kind": "Damage",
+              "Target": "Target",
+              "Amount": 0,
+              "Dice": true,
+              "Hits": 2,
+              "BonusKind": "Damage",
+              "Creature": 0
+            }
+          ],
+          "Friendly": false,
+          "Front": 0,
+          "Caption": ""
+        }
+      ]
+    },
+    {
+      "Name": "Shaman",
+      "Health": 16,
+      "Armor": 0,
+      "Effects": [],
+      "Dice": 2,
+      "Techniques": [
+        {
+          "Name": "Cinder Hex",
+          "Rule": "4+",
+          "Effect": "fire",
+          "Bonus": 0,
+          "LockMask": 0,
+          "Effects": [
+            {
+              "Kind": "Damage",
+              "Target": "Target",
+              "Amount": 0,
+              "Dice": true,
+              "Hits": 2,
+              "BonusKind": "Damage",
+              "Creature": 0
+            },
+            {
+              "Kind": "Burn",
+              "Target": "Target",
+              "Amount": 1,
+              "Dice": false,
+              "Hits": 2,
+              "BonusKind": "Damage",
+              "Creature": 0
+            }
+          ],
+          "Friendly": false,
+          "Front": 0,
+          "Caption": ""
+        },
+        {
+          "Name": "Spark",
+          "Rule": "Any",
+          "Effect": "hit",
+          "Bonus": 0,
+          "LockMask": 0,
+          "Effects": [
+            {
+              "Kind": "Damage",
+              "Target": "Target",
+              "Amount": 0,
+              "Dice": true,
+              "Hits": 2,
+              "BonusKind": "Damage",
+              "Creature": 0
+            }
+          ],
+          "Friendly": false,
+          "Front": 0,
+          "Caption": ""
+        }
+      ]
+    },
+    {
+      "Name": "Goblin King",
+      "Health": 50,
+      "Armor": 5,
+      "Effects": [],
+      "Dice": 3,
+      "Techniques": [
+        {
+          "Name": "Royal Smash",
+          "Rule": "4+",
+          "Effect": "hit",
+          "Bonus": 0,
+          "LockMask": 0,
+          "Effects": [
+            {
+              "Kind": "Damage",
+              "Target": "Target",
+              "Amount": 0,
+              "Dice": true,
+              "Hits": 2,
+              "BonusKind": "Damage",
+              "Creature": 0
+            }
+          ],
+          "Friendly": false,
+          "Front": 0,
+          "Caption": ""
+        },
+        {
+          "Name": "Crown Strike",
+          "Rule": "Even",
+          "Effect": "hit",
+          "Bonus": 0,
+          "LockMask": 0,
+          "Effects": [
+            {
+              "Kind": "Damage",
+              "Target": "Target",
+              "Amount": 0,
+              "Dice": true,
+              "Hits": 2,
+              "BonusKind": "Damage",
+              "Creature": 0
+            }
+          ],
+          "Friendly": false,
+          "Front": 0,
+          "Caption": ""
+        },
+        {
+          "Name": "Bash",
+          "Rule": "Any",
+          "Effect": "hit",
+          "Bonus": 0,
+          "LockMask": 0,
+          "Effects": [
+            {
+              "Kind": "Damage",
+              "Target": "Target",
+              "Amount": 0,
+              "Dice": true,
+              "Hits": 2,
+              "BonusKind": "Damage",
+              "Creature": 0
+            }
+          ],
+          "Friendly": false,
+          "Front": 0,
+          "Caption": ""
+        }
+      ]
+    },
+    {
+      "Name": "Slime",
+      "Health": 10,
+      "Armor": 0,
+      "Dice": 1,
+      "Atlas": 0,
+      "Techniques": [
+        {
+          "Name": "Dissolve",
+          "Rule": "Even",
+          "Effect": "hit",
+          "Bonus": 0,
+          "LockMask": 0,
+          "Effects": [
+            {
+              "Kind": "Damage",
+              "Target": "Target",
+              "Amount": 2,
+              "Dice": false,
+              "Hits": 2,
+              "BonusKind": "Damage",
+              "Creature": 0
+            }
+          ],
+          "Friendly": false,
+          "Front": 0,
+          "Caption": "",
+          "Melee": true,
+          "LongRange": false,
+          "Uses": 1
+        }
+      ],
+      "Effects": [],
+      "Floor": 1
+    },
+    {
+      "Name": "Earthwyrm",
+      "Health": 10,
+      "Armor": 1,
+      "Dice": 1,
+      "Atlas": 1,
+      "Techniques": [
+        {
+          "Name": "Undermine",
+          "Rule": "Any",
+          "Effect": "hit",
+          "Bonus": 0,
+          "LockMask": 0,
+          "Effects": [
+            {
+              "Kind": "Damage",
+              "Target": "Target",
+              "Amount": 0,
+              "Dice": true,
+              "Hits": 2,
+              "BonusKind": "Damage",
+              "Creature": 0
+            },
+            {
+              "Kind": "Enfeeble",
+              "Target": "Target",
+              "Amount": 1,
+              "Dice": false,
+              "Hits": 2,
+              "BonusKind": "Damage",
+              "Creature": 0
+            }
+          ],
+          "Friendly": false,
+          "Front": 0,
+          "Caption": "",
+          "Melee": true,
+          "LongRange": false,
+          "Uses": 1
+        }
+      ],
+      "Effects": [],
+      "Floor": 1
+    },
+    {
+      "Name": "Bogren",
+      "Health": 12,
+      "Armor": 0,
+      "Dice": 1,
+      "Atlas": 2,
+      "Techniques": [
+        {
+          "Name": "Peck",
+          "Rule": "Any",
+          "Effect": "hit",
+          "Bonus": 0,
+          "LockMask": 0,
+          "Effects": [
+            {
+              "Kind": "Damage",
+              "Target": "Target",
+              "Amount": -2,
+              "Dice": true,
+              "Hits": 2,
+              "BonusKind": "Damage",
+              "Creature": 0
+            }
+          ],
+          "Friendly": false,
+          "Front": 0,
+          "Caption": "",
+          "Melee": true,
+          "LongRange": false,
+          "Uses": 1
+        }
+      ],
+      "Effects": [],
+      "Floor": 1
+    },
+    {
+      "Name": "Bogren Witch",
+      "Health": 15,
+      "Armor": 0,
+      "Dice": 2,
+      "Atlas": 3,
+      "Techniques": [
+        {
+          "Name": "Envenom",
+          "Rule": "Odd",
+          "Effect": "hit",
+          "Bonus": 0,
+          "LockMask": 0,
+          "Effects": [
+            {
+              "Kind": "Poison",
+              "Target": "Target",
+              "Amount": 2,
+              "Dice": false,
+              "Hits": 2,
+              "BonusKind": "Damage",
+              "Creature": 0
+            }
+          ],
+          "Friendly": false,
+          "Front": 0,
+          "Caption": "",
+          "Melee": false,
+          "LongRange": true,
+          "Uses": 1
+        },
+        {
+          "Name": "Peck",
+          "Rule": "Any",
+          "Effect": "hit",
+          "Bonus": 0,
+          "LockMask": 0,
+          "Effects": [
+            {
+              "Kind": "Damage",
+              "Target": "Target",
+              "Amount": -2,
+              "Dice": true,
+              "Hits": 2,
+              "BonusKind": "Damage",
+              "Creature": 0
+            }
+          ],
+          "Friendly": false,
+          "Front": 0,
+          "Caption": "",
+          "Melee": true,
+          "LongRange": false,
+          "Uses": 1
+        }
+      ],
+      "Effects": [],
+      "Floor": 1
+    },
+    {
+      "Name": "Bogren Stonewall",
+      "Health": 15,
+      "Armor": 20,
+      "Dice": 1,
+      "Atlas": 4,
+      "Techniques": [
+        {
+          "Name": "Shield Heavy!",
+          "Rule": "1",
+          "Effect": "hit",
+          "Bonus": 0,
+          "LockMask": 0,
+          "Effects": [
+            {
+              "Kind": "Break Defense",
+              "Target": "Self",
+              "Amount": 20,
+              "Dice": false,
+              "Hits": 2,
+              "BonusKind": "Damage",
+              "Creature": 0
+            }
+          ],
+          "Friendly": true,
+          "Front": 0,
+          "Caption": "",
+          "Melee": false,
+          "LongRange": false,
+          "Uses": 1
+        },
+        {
+          "Name": "Slam",
+          "Rule": "Any",
+          "Effect": "hit",
+          "Bonus": 0,
+          "LockMask": 0,
+          "Effects": [
+            {
+              "Kind": "Damage",
+              "Target": "Target",
+              "Amount": 0,
+              "Dice": true,
+              "Hits": 2,
+              "BonusKind": "Damage",
+              "Creature": 0
+            }
+          ],
+          "Friendly": false,
+          "Front": 0,
+          "Caption": "",
+          "Melee": true,
+          "LongRange": false,
+          "Uses": 1
+        }
+      ],
+      "Effects": [],
+      "Floor": 1
+    },
+    {
+      "Name": "Swarm of Duskbats",
+      "Health": 15,
+      "Armor": 0,
+      "Dice": 3,
+      "Atlas": 5,
+      "Techniques": [
+        {
+          "Name": "Nibble",
+          "Rule": "Any",
+          "Effect": "hit",
+          "Bonus": 0,
+          "LockMask": 0,
+          "Effects": [
+            {
+              "Kind": "Damage",
+              "Target": "Target",
+              "Amount": 1,
+              "Dice": false,
+              "Hits": 2,
+              "BonusKind": "Damage",
+              "Creature": 0
+            }
+          ],
+          "Friendly": false,
+          "Front": 0,
+          "Caption": "",
+          "Melee": false,
+          "LongRange": false,
+          "Uses": 0
+        }
+      ],
+      "Effects": [],
+      "Floor": 1
+    },
+    {
+      "Name": "Hobgoblin",
+      "Health": 25,
+      "Armor": 1,
+      "Dice": 2,
+      "Atlas": 6,
+      "Techniques": [
+        {
+          "Name": "Bola",
+          "Rule": "Any",
+          "Effect": "hit",
+          "Bonus": 0,
+          "LockMask": 0,
+          "Effects": [
+            {
+              "Kind": "Damage",
+              "Target": "Target",
+              "Amount": 3,
+              "Dice": false,
+              "Hits": 2,
+              "BonusKind": "Damage",
+              "Creature": 0
+            },
+            {
+              "Kind": "Pull",
+              "Target": "Target",
+              "Amount": 2,
+              "Dice": false,
+              "Hits": 2,
+              "BonusKind": "Damage",
+              "Creature": 0
+            }
+          ],
+          "Friendly": false,
+          "Front": 0,
+          "Caption": "",
+          "Melee": false,
+          "LongRange": true,
+          "Uses": 1
+        },
+        {
+          "Name": "Shortsword",
+          "Rule": "Any",
+          "Effect": "hit",
+          "Bonus": 0,
+          "LockMask": 0,
+          "Effects": [
+            {
+              "Kind": "Damage",
+              "Target": "Target",
+              "Amount": 0,
+              "Dice": true,
+              "Hits": 2,
+              "BonusKind": "Damage",
+              "Creature": 0
+            }
+          ],
+          "Friendly": false,
+          "Front": 0,
+          "Caption": "",
+          "Melee": true,
+          "LongRange": false,
+          "Uses": 1
+        }
+      ],
+      "Effects": [],
+      "Floor": 1
+    },
+    {
+      "Name": "Baby Basilisk",
+      "Health": 12,
+      "Armor": 0,
+      "Dice": 2,
+      "Atlas": 7,
+      "Techniques": [
+        {
+          "Name": "Glare",
+          "Rule": "Any",
+          "Effect": "hit",
+          "Bonus": 0,
+          "LockMask": 0,
+          "Effects": [
+            {
+              "Kind": "Stun",
+              "Target": "Target",
+              "Amount": 1,
+              "Dice": false,
+              "Hits": 2,
+              "BonusKind": "Damage",
+              "Creature": 0
+            }
+          ],
+          "Friendly": false,
+          "Front": 0,
+          "Caption": "",
+          "Melee": true,
+          "LongRange": false,
+          "Uses": 1
+        },
+        {
+          "Name": "Bite",
+          "Rule": "Any",
+          "Effect": "hit",
+          "Bonus": 0,
+          "LockMask": 0,
+          "Effects": [
+            {
+              "Kind": "Damage",
+              "Target": "Target",
+              "Amount": 0,
+              "Dice": true,
+              "Hits": 2,
+              "BonusKind": "Damage",
+              "Creature": 0
+            }
+          ],
+          "Friendly": false,
+          "Front": 0,
+          "Caption": "",
+          "Melee": true,
+          "LongRange": false,
+          "Uses": 1
+        }
+      ],
+      "Effects": [],
+      "Floor": 1
+    },
+    {
+      "Name": "Basilisk Matriarch",
+      "Health": 24,
+      "Armor": 0,
+      "Dice": 3,
+      "Atlas": 8,
+      "Techniques": [
+        {
+          "Name": "Glare",
+          "Rule": "Odd",
+          "Effect": "hit",
+          "Bonus": 0,
+          "LockMask": 0,
+          "Effects": [
+            {
+              "Kind": "Stun",
+              "Target": "Target",
+              "Amount": 2,
+              "Dice": false,
+              "Hits": 2,
+              "BonusKind": "Damage",
+              "Creature": 0
+            }
+          ],
+          "Friendly": false,
+          "Front": 0,
+          "Caption": "",
+          "Melee": true,
+          "LongRange": false,
+          "Uses": 1
+        },
+        {
+          "Name": "Tail Swipe",
+          "Rule": "Even",
+          "Effect": "hit",
+          "Bonus": 0,
+          "LockMask": 0,
+          "Effects": [
+            {
+              "Kind": "Damage",
+              "Target": "Target",
+              "Amount": 2,
+              "Dice": true,
+              "Hits": 2,
+              "BonusKind": "Damage",
+              "Creature": 0
+            }
+          ],
+          "Friendly": false,
+          "Front": 0,
+          "Caption": "",
+          "Melee": true,
+          "LongRange": false,
+          "Uses": 1
+        },
+        {
+          "Name": "Bite",
+          "Rule": "Any",
+          "Effect": "hit",
+          "Bonus": 0,
+          "LockMask": 0,
+          "Effects": [
+            {
+              "Kind": "Damage",
+              "Target": "Target",
+              "Amount": 0,
+              "Dice": true,
+              "Hits": 2,
+              "BonusKind": "Damage",
+              "Creature": 0
+            }
+          ],
+          "Friendly": false,
+          "Front": 0,
+          "Caption": "",
+          "Melee": true,
+          "LongRange": false,
+          "Uses": 1
+        }
+      ],
+      "Effects": [],
+      "Floor": 1
+    },
+    {
+      "Name": "Hillgigas",
+      "Health": 35,
+      "Armor": 0,
+      "Dice": 3,
+      "Atlas": 9,
+      "Techniques": [
+        {
+          "Name": "Crush!",
+          "Rule": "4",
+          "Effect": "hit",
+          "Bonus": 0,
+          "LockMask": 0,
+          "Effects": [
+            {
+              "Kind": "Damage",
+              "Target": "Target",
+              "Amount": 4,
+              "Dice": false,
+              "Hits": 2,
+              "BonusKind": "Damage",
+              "Creature": 0
+            }
+          ],
+          "Friendly": false,
+          "Front": 0,
+          "Caption": "",
+          "Melee": true,
+          "LongRange": false,
+          "Uses": 1
+        },
+        {
+          "Name": "Smash!",
+          "Rule": "5",
+          "Effect": "hit",
+          "Bonus": 0,
+          "LockMask": 0,
+          "Effects": [
+            {
+              "Kind": "Damage",
+              "Target": "Target",
+              "Amount": 5,
+              "Dice": false,
+              "Hits": 2,
+              "BonusKind": "Damage",
+              "Creature": 0
+            }
+          ],
+          "Friendly": false,
+          "Front": 0,
+          "Caption": "",
+          "Melee": true,
+          "LongRange": false,
+          "Uses": 1
+        },
+        {
+          "Name": "Shatter!!",
+          "Rule": "6",
+          "Effect": "hit",
+          "Bonus": 0,
+          "LockMask": 0,
+          "Effects": [
+            {
+              "Kind": "Damage",
+              "Target": "Target",
+              "Amount": 6,
+              "Dice": false,
+              "Hits": 2,
+              "BonusKind": "Damage",
+              "Creature": 0
+            }
+          ],
+          "Friendly": false,
+          "Front": 0,
+          "Caption": "",
+          "Melee": true,
+          "LongRange": false,
+          "Uses": 1
+        }
+      ],
+      "Effects": [],
+      "Floor": 1
+    },
+    {
+      "Name": "Flaming Prankster",
+      "Health": 16,
+      "Armor": 0,
+      "Dice": 3,
+      "Atlas": 10,
+      "Techniques": [
+        {
+          "Name": "Inferno",
+          "Rule": "Double&Double",
+          "Effect": "hit",
+          "Bonus": 0,
+          "LockMask": 0,
+          "Effects": [
+            {
+              "Kind": "Burn",
+              "Target": "Target",
+              "Amount": 2,
+              "Dice": false,
+              "Hits": 2,
+              "BonusKind": "Damage",
+              "Creature": 0
+            }
+          ],
+          "Friendly": false,
+          "Front": 0,
+          "Caption": "",
+          "Melee": false,
+          "LongRange": false,
+          "Uses": 1
+        },
+        {
+          "Name": "Trick",
+          "Rule": "Odd",
+          "Effect": "hit",
+          "Bonus": 0,
+          "LockMask": 0,
+          "Effects": [
+            {
+              "Kind": "Switch Ranks",
+              "Target": "Target",
+              "Amount": 1,
+              "Dice": false,
+              "Hits": 2,
+              "BonusKind": "Damage",
+              "Creature": 0
+            }
+          ],
+          "Friendly": false,
+          "Front": 0,
+          "Caption": "",
+          "Melee": false,
+          "LongRange": true,
+          "Uses": 1
+        },
+        {
+          "Name": "Sling Fire",
+          "Rule": "Any",
+          "Effect": "hit",
+          "Bonus": 0,
+          "LockMask": 0,
+          "Effects": [
+            {
+              "Kind": "Burn",
+              "Target": "Target",
+              "Amount": 3,
+              "Dice": false,
+              "Hits": 2,
+              "BonusKind": "Damage",
+              "Creature": 0
+            }
+          ],
+          "Friendly": false,
+          "Front": 0,
+          "Caption": "",
+          "Melee": true,
+          "LongRange": false,
+          "Uses": 1
+        }
+      ],
+      "Effects": [],
+      "Floor": 2
+    },
+    {
+      "Name": "Water Weird",
+      "Health": 15,
+      "Armor": 0,
+      "Dice": 2,
+      "Atlas": 11,
+      "Techniques": [
+        {
+          "Name": "Whelm",
+          "Rule": "Any",
+          "Effect": "hit",
+          "Bonus": 0,
+          "LockMask": 0,
+          "Effects": [
+            {
+              "Kind": "Damage",
+              "Target": "Target",
+              "Amount": 3,
+              "Dice": false,
+              "Hits": 2,
+              "BonusKind": "Damage",
+              "Creature": 0
+            },
+            {
+              "Kind": "Push",
+              "Target": "Target",
+              "Amount": 3,
+              "Dice": false,
+              "Hits": 2,
+              "BonusKind": "Damage",
+              "Creature": 0
+            }
+          ],
+          "Friendly": false,
+          "Front": 0,
+          "Caption": "",
+          "Melee": true,
+          "LongRange": false,
+          "Uses": 1
+        },
+        {
+          "Name": "Drown",
+          "Rule": "Any",
+          "Effect": "hit",
+          "Bonus": 0,
+          "LockMask": 0,
+          "Effects": [
+            {
+              "Kind": "Damage",
+              "Target": "Target",
+              "Amount": 0,
+              "Dice": true,
+              "Hits": 2,
+              "BonusKind": "Damage",
+              "Creature": 0
+            }
+          ],
+          "Friendly": false,
+          "Front": 0,
+          "Caption": "",
+          "Melee": true,
+          "LongRange": false,
+          "Uses": 1
+        }
+      ],
+      "Effects": [],
+      "Floor": 2
+    },
+    {
+      "Name": "Iron Doll",
+      "Health": 10,
+      "Armor": 4,
+      "Dice": 2,
+      "Atlas": 12,
+      "Techniques": [
+        {
+          "Name": "Burdening Curse",
+          "Rule": "Odd",
+          "Effect": "hit",
+          "Bonus": 0,
+          "LockMask": 0,
+          "Effects": [
+            {
+              "Kind": "Enfeeble",
+              "Target": "Target",
+              "Amount": 1,
+              "Dice": false,
+              "Hits": 2,
+              "BonusKind": "Damage",
+              "Creature": 0
+            }
+          ],
+          "Friendly": false,
+          "Front": 0,
+          "Caption": "",
+          "Melee": false,
+          "LongRange": false,
+          "Uses": 1
+        },
+        {
+          "Name": "Slam",
+          "Rule": "Any",
+          "Effect": "hit",
+          "Bonus": 0,
+          "LockMask": 0,
+          "Effects": [
+            {
+              "Kind": "Damage",
+              "Target": "Target",
+              "Amount": 0,
+              "Dice": true,
+              "Hits": 2,
+              "BonusKind": "Damage",
+              "Creature": 0
+            }
+          ],
+          "Friendly": false,
+          "Front": 0,
+          "Caption": "",
+          "Melee": true,
+          "LongRange": false,
+          "Uses": 1
+        }
+      ],
+      "Effects": [],
+      "Floor": 2
+    },
+    {
+      "Name": "Spitting Flower",
+      "Health": 15,
+      "Armor": 0,
+      "Dice": 2,
+      "Atlas": 13,
+      "Techniques": [
+        {
+          "Name": "Photosynthesize",
+          "Rule": "Any",
+          "Effect": "hit",
+          "Bonus": 0,
+          "LockMask": 0,
+          "Effects": [
+            {
+              "Kind": "Heal",
+              "Target": "Self",
+              "Amount": 2,
+              "Dice": false,
+              "Hits": 2,
+              "BonusKind": "Damage",
+              "Creature": 0
+            }
+          ],
+          "Friendly": true,
+          "Front": 0,
+          "Caption": "",
+          "Melee": false,
+          "LongRange": false,
+          "Uses": 1
+        },
+        {
+          "Name": "Poisonous Barb",
+          "Rule": "Any",
+          "Effect": "hit",
+          "Bonus": 0,
+          "LockMask": 0,
+          "Effects": [
+            {
+              "Kind": "Damage",
+              "Target": "Target",
+              "Amount": 1,
+              "Dice": false,
+              "Hits": 2,
+              "BonusKind": "Damage",
+              "Creature": 0
+            },
+            {
+              "Kind": "Poison",
+              "Target": "Target",
+              "Amount": 2,
+              "Dice": false,
+              "Hits": 2,
+              "BonusKind": "Damage",
+              "Creature": 0
+            }
+          ],
+          "Friendly": false,
+          "Front": 0,
+          "Caption": "",
+          "Melee": false,
+          "LongRange": false,
+          "Uses": 1
+        }
+      ],
+      "Effects": [],
+      "Floor": 2
+    },
+    {
+      "Name": "Wind Spirit",
+      "Health": 15,
+      "Armor": 0,
+      "Dice": 2,
+      "Atlas": 14,
+      "Techniques": [
+        {
+          "Name": "Whorl",
+          "Rule": "Any",
+          "Effect": "hit",
+          "Bonus": 0,
+          "LockMask": 0,
+          "Effects": [
+            {
+              "Kind": "Push",
+              "Target": "Target",
+              "Amount": 1,
+              "Dice": false,
+              "Hits": 2,
+              "BonusKind": "Damage",
+              "Creature": 0
+            }
+          ],
+          "Friendly": false,
+          "Front": 0,
+          "Caption": "",
+          "Melee": true,
+          "LongRange": false,
+          "Uses": 1
+        },
+        {
+          "Name": "Breeze",
+          "Rule": "Any",
+          "Effect": "hit",
+          "Bonus": 0,
+          "LockMask": 0,
+          "Effects": [
+            {
+              "Kind": "Heal",
+              "Target": "Target",
+              "Amount": 2,
+              "Dice": false,
+              "Hits": 2,
+              "BonusKind": "Damage",
+              "Creature": 0
+            }
+          ],
+          "Friendly": true,
+          "Front": 0,
+          "Caption": "",
+          "Melee": false,
+          "LongRange": false,
+          "Uses": 1
+        }
+      ],
+      "Effects": [],
+      "Floor": 2
+    },
+    {
+      "Name": "Puddle Sprite",
+      "Health": 13,
+      "Armor": 0,
+      "Dice": 1,
+      "Atlas": 15,
+      "Techniques": [
+        {
+          "Name": "Spray",
+          "Rule": "Any",
+          "Effect": "hit",
+          "Bonus": 0,
+          "LockMask": 0,
+          "Effects": [
+            {
+              "Kind": "Damage",
+              "Target": "Target",
+              "Amount": 0,
+              "Dice": true,
+              "Hits": 2,
+              "BonusKind": "Damage",
+              "Creature": 0
+            }
+          ],
+          "Friendly": false,
+          "Front": 0,
+          "Caption": "",
+          "Melee": false,
+          "LongRange": true,
+          "Uses": 1
+        }
+      ],
+      "Effects": [],
+      "Floor": 2
+    },
+    {
+      "Name": "Shrub Man",
+      "Health": 20,
+      "Armor": 0,
+      "Dice": 2,
+      "Atlas": 16,
+      "Techniques": [
+        {
+          "Name": "Rampant Growth",
+          "Rule": "6",
+          "Effect": "hit",
+          "Bonus": 0,
+          "LockMask": 0,
+          "Effects": [
+            {
+              "Kind": "Empower",
+              "Target": "Self",
+              "Amount": 1,
+              "Dice": false,
+              "Hits": 2,
+              "BonusKind": "Damage",
+              "Creature": 0
+            }
+          ],
+          "Friendly": true,
+          "Front": 0,
+          "Caption": "",
+          "Melee": false,
+          "LongRange": false,
+          "Uses": 1
+        },
+        {
+          "Name": "Lash",
+          "Rule": "Any",
+          "Effect": "hit",
+          "Bonus": 0,
+          "LockMask": 0,
+          "Effects": [
+            {
+              "Kind": "Damage",
+              "Target": "Target",
+              "Amount": 3,
+              "Dice": false,
+              "Hits": 2,
+              "BonusKind": "Damage",
+              "Creature": 0
+            }
+          ],
+          "Friendly": false,
+          "Front": 0,
+          "Caption": "",
+          "Melee": true,
+          "LongRange": false,
+          "Uses": 0
+        }
+      ],
+      "Effects": [],
+      "Floor": 2
+    },
+    {
+      "Name": "Mana Mites",
+      "Health": 14,
+      "Armor": 0,
+      "Dice": 3,
+      "Atlas": 17,
+      "Techniques": [
+        {
+          "Name": "Siphon Near",
+          "Rule": "Any",
+          "Effect": "hit",
+          "Bonus": 0,
+          "LockMask": 0,
+          "Effects": [
+            {
+              "Kind": "Pierce",
+              "Target": "Target",
+              "Amount": 2,
+              "Dice": false,
+              "Hits": 2,
+              "BonusKind": "Damage",
+              "Creature": 0
+            },
+            {
+              "Kind": "Enfeeble",
+              "Target": "Target",
+              "Amount": 1,
+              "Dice": false,
+              "Hits": 2,
+              "BonusKind": "Damage",
+              "Creature": 0
+            }
+          ],
+          "Friendly": false,
+          "Front": 0,
+          "Caption": "",
+          "Melee": true,
+          "LongRange": false,
+          "Uses": 1
+        },
+        {
+          "Name": "Siphon Far",
+          "Rule": "Any",
+          "Effect": "hit",
+          "Bonus": 0,
+          "LockMask": 0,
+          "Effects": [
+            {
+              "Kind": "Pierce",
+              "Target": "Target",
+              "Amount": 2,
+              "Dice": false,
+              "Hits": 2,
+              "BonusKind": "Damage",
+              "Creature": 0
+            },
+            {
+              "Kind": "Enfeeble",
+              "Target": "Target",
+              "Amount": 1,
+              "Dice": false,
+              "Hits": 2,
+              "BonusKind": "Damage",
+              "Creature": 0
+            }
+          ],
+          "Friendly": false,
+          "Front": 0,
+          "Caption": "",
+          "Melee": false,
+          "LongRange": true,
+          "Uses": 1
+        }
+      ],
+      "Effects": [],
+      "Floor": 2
+    },
+    {
+      "Name": "Molten Maw",
+      "Health": 24,
+      "Armor": 2,
+      "Dice": 3,
+      "Atlas": 18,
+      "Techniques": [
+        {
+          "Name": "Chomp!",
+          "Rule": "Double&Double",
+          "Effect": "hit",
+          "Bonus": 0,
+          "LockMask": 0,
+          "Effects": [
+            {
+              "Kind": "Damage",
+              "Target": "Target",
+              "Amount": 6,
+              "Dice": false,
+              "Hits": 2,
+              "BonusKind": "Damage",
+              "Creature": 0
+            },
+            {
+              "Kind": "Burn",
+              "Target": "Target",
+              "Amount": 3,
+              "Dice": false,
+              "Hits": 2,
+              "BonusKind": "Damage",
+              "Creature": 0
+            },
+            {
+              "Kind": "Enfeeble",
+              "Target": "Target",
+              "Amount": 1,
+              "Dice": false,
+              "Hits": 2,
+              "BonusKind": "Damage",
+              "Creature": 0
+            }
+          ],
+          "Friendly": false,
+          "Front": 0,
+          "Caption": "",
+          "Melee": true,
+          "LongRange": false,
+          "Uses": 1
+        },
+        {
+          "Name": "Rollout",
+          "Rule": "Any",
+          "Effect": "hit",
+          "Bonus": 0,
+          "LockMask": 0,
+          "Effects": [
+            {
+              "Kind": "Damage",
+              "Target": "Target",
+              "Amount": 2,
+              "Dice": false,
+              "Hits": 2,
+              "BonusKind": "Damage",
+              "Creature": 0
+            },
+            {
+              "Kind": "Burn",
+              "Target": "Target",
+              "Amount": 1,
+              "Dice": false,
+              "Hits": 2,
+              "BonusKind": "Damage",
+              "Creature": 0
+            }
+          ],
+          "Friendly": false,
+          "Front": 0,
+          "Caption": "",
+          "Melee": false,
+          "LongRange": false,
+          "Uses": 1
+        }
+      ],
+      "Effects": [],
+      "Floor": 2
+    },
+    {
+      "Name": "Tetra Djinn",
+      "Health": 38,
+      "Armor": 1,
+      "Dice": 4,
+      "Atlas": 19,
+      "Techniques": [
+        {
+          "Name": "Waterfall",
+          "Rule": "Even",
+          "Effect": "hit",
+          "Bonus": 0,
+          "LockMask": 0,
+          "Effects": [
+            {
+              "Kind": "Damage",
+              "Target": "Target",
+              "Amount": 0,
+              "Dice": true,
+              "Hits": 2,
+              "BonusKind": "Damage",
+              "Creature": 0
+            },
+            {
+              "Kind": "Push",
+              "Target": "Target",
+              "Amount": 2,
+              "Dice": false,
+              "Hits": 2,
+              "BonusKind": "Damage",
+              "Creature": 0
+            }
+          ],
+          "Friendly": false,
+          "Front": 0,
+          "Caption": "",
+          "Melee": true,
+          "LongRange": false,
+          "Uses": 1
+        },
+        {
+          "Name": "Lightning",
+          "Rule": "Even",
+          "Effect": "hit",
+          "Bonus": 0,
+          "LockMask": 0,
+          "Effects": [
+            {
+              "Kind": "Damage",
+              "Target": "Target",
+              "Amount": 3,
+              "Dice": false,
+              "Hits": 2,
+              "BonusKind": "Damage",
+              "Creature": 0
+            }
+          ],
+          "Friendly": false,
+          "Front": 0,
+          "Caption": "",
+          "Melee": false,
+          "LongRange": false,
+          "Uses": 1
+        },
+        {
+          "Name": "Flaming Fist",
+          "Rule": "Even",
+          "Effect": "hit",
+          "Bonus": 0,
+          "LockMask": 0,
+          "Effects": [
+            {
+              "Kind": "Damage",
+              "Target": "Target",
+              "Amount": 2,
+              "Dice": true,
+              "Hits": 2,
+              "BonusKind": "Damage",
+              "Creature": 0
+            }
+          ],
+          "Friendly": false,
+          "Front": 0,
+          "Caption": "",
+          "Melee": true,
+          "LongRange": false,
+          "Uses": 1
+        },
+        {
+          "Name": "Earthen Summons",
+          "Rule": "Even",
+          "Effect": "hit",
+          "Bonus": 0,
+          "LockMask": 0,
+          "Effects": [
+            {
+              "Kind": "Summon",
+              "Target": "Self",
+              "Amount": 8,
+              "Dice": false,
+              "Hits": 2,
+              "BonusKind": "Damage",
+              "Creature": 8
+            }
+          ],
+          "Friendly": true,
+          "Front": 0,
+          "Caption": "",
+          "Melee": false,
+          "LongRange": false,
+          "Uses": 1
+        }
+      ],
+      "Effects": [],
+      "Floor": 2
+    },
+    {
+      "Name": "Effigy",
+      "Health": 12,
+      "Armor": 0,
+      "Dice": 1,
+      "Atlas": 20,
+      "Techniques": [
+        {
+          "Name": "Ward",
+          "Rule": "Any",
+          "Effect": "hit",
+          "Bonus": 0,
+          "LockMask": 0,
+          "Effects": [
+            {
+              "Kind": "Ward",
+              "Target": "Target",
+              "Amount": 4,
+              "Dice": false,
+              "Hits": 2,
+              "BonusKind": "Damage",
+              "Creature": 0
+            }
+          ],
+          "Friendly": true,
+          "Front": 0,
+          "Caption": "",
+          "Melee": false,
+          "LongRange": false,
+          "Uses": 1
+        }
+      ],
+      "Effects": [],
+      "Floor": 3
+    },
+    {
+      "Name": "Gaping Ghost",
+      "Health": 19,
+      "Armor": 0,
+      "Dice": 2,
+      "Atlas": 21,
+      "Techniques": [
+        {
+          "Name": "Haunt",
+          "Rule": "Any",
+          "Effect": "hit",
+          "Bonus": 0,
+          "LockMask": 0,
+          "Effects": [
+            {
+              "Kind": "Enfeeble",
+              "Target": "Target",
+              "Amount": 2,
+              "Dice": false,
+              "Hits": 2,
+              "BonusKind": "Damage",
+              "Creature": 0
+            }
+          ],
+          "Friendly": false,
+          "Front": 0,
+          "Caption": "",
+          "Melee": false,
+          "LongRange": false,
+          "Uses": 1
+        },
+        {
+          "Name": "Lick",
+          "Rule": "Any",
+          "Effect": "hit",
+          "Bonus": 0,
+          "LockMask": 0,
+          "Effects": [
+            {
+              "Kind": "Damage",
+              "Target": "Target",
+              "Amount": 0,
+              "Dice": true,
+              "Hits": 2,
+              "BonusKind": "Damage",
+              "Creature": 0
+            },
+            {
+              "Kind": "Stun",
+              "Target": "Target",
+              "Amount": 1,
+              "Dice": false,
+              "Hits": 2,
+              "BonusKind": "Damage",
+              "Creature": 0
+            }
+          ],
+          "Friendly": false,
+          "Front": 0,
+          "Caption": "",
+          "Melee": true,
+          "LongRange": false,
+          "Uses": 1
+        }
+      ],
+      "Effects": [],
+      "Floor": 3
+    },
+    {
+      "Name": "Lonesome",
+      "Health": 12,
+      "Armor": 0,
+      "Dice": 1,
+      "Atlas": 22,
+      "Techniques": [
+        {
+          "Name": "Shame",
+          "Rule": "Even",
+          "Effect": "hit",
+          "Bonus": 0,
+          "LockMask": 0,
+          "Effects": [
+            {
+              "Kind": "Shame",
+              "Target": "Target",
+              "Amount": 1,
+              "Dice": false,
+              "Hits": 2,
+              "BonusKind": "Damage",
+              "Creature": 0
+            }
+          ],
+          "Friendly": false,
+          "Front": 0,
+          "Caption": "",
+          "Melee": false,
+          "LongRange": false,
+          "Uses": 1
+        },
+        {
+          "Name": "Hide",
+          "Rule": "Odd",
+          "Effect": "hit",
+          "Bonus": 0,
+          "LockMask": 0,
+          "Effects": [
+            {
+              "Kind": "Hide",
+              "Target": "Self",
+              "Amount": 1,
+              "Dice": false,
+              "Hits": 2,
+              "BonusKind": "Damage",
+              "Creature": 0
+            }
+          ],
+          "Friendly": true,
+          "Front": 0,
+          "Caption": "",
+          "Melee": false,
+          "LongRange": false,
+          "Uses": 1
+        }
+      ],
+      "Effects": [],
+      "Floor": 3
+    },
+    {
+      "Name": "Shadow",
+      "Health": 10,
+      "Armor": 3,
+      "Dice": 3,
+      "Atlas": 23,
+      "Techniques": [
+        {
+          "Name": "Fear",
+          "Rule": "Any",
+          "Effect": "hit",
+          "Bonus": 0,
+          "LockMask": 0,
+          "Effects": [
+            {
+              "Kind": "Push",
+              "Target": "Target",
+              "Amount": 3,
+              "Dice": false,
+              "Hits": 2,
+              "BonusKind": "Damage",
+              "Creature": 0
+            }
+          ],
+          "Friendly": false,
+          "Front": 0,
+          "Caption": "",
+          "Melee": true,
+          "LongRange": false,
+          "Uses": 1
+        },
+        {
+          "Name": "Claw",
+          "Rule": "Any",
+          "Effect": "hit",
+          "Bonus": 0,
+          "LockMask": 0,
+          "Effects": [
+            {
+              "Kind": "Damage",
+              "Target": "Target",
+              "Amount": 0,
+              "Dice": true,
+              "Hits": 2,
+              "BonusKind": "Damage",
+              "Creature": 0
+            }
+          ],
+          "Friendly": false,
+          "Front": 0,
+          "Caption": "",
+          "Melee": true,
+          "LongRange": false,
+          "Uses": 1
+        }
+      ],
+      "Effects": [],
+      "Floor": 3
+    }
+  ],
+  "Labels": {},
+  "Summons": [
+    {
+      "Name": "Bone Guard",
+      "Health": 8,
+      "Power": 2,
+      "Sprite": 18
+    },
+    {
+      "Name": "Thornling",
+      "Health": 5,
+      "Power": 4,
+      "Sprite": 8
+    },
+    {
+      "Name": "Shell Warden",
+      "Health": 12,
+      "Power": 1,
+      "Sprite": 9
+    },
+    {
+      "Name": "Imp",
+      "Health": 12,
+      "Armor": 0,
+      "Dice": 2,
+      "Atlas": 24,
+      "Techniques": [
+        {
+          "Name": "Charm",
+          "Rule": "Any",
+          "Effect": "hit",
+          "Bonus": 0,
+          "LockMask": 0,
+          "Effects": [
+            {
+              "Kind": "Pull",
+              "Target": "Target",
+              "Amount": 3,
+              "Dice": false,
+              "Hits": 2,
+              "BonusKind": "Damage",
+              "Creature": 0
+            }
+          ],
+          "Friendly": false,
+          "Front": 0,
+          "Caption": "",
+          "Melee": true,
+          "LongRange": false,
+          "Uses": 1
+        },
+        {
+          "Name": "Knife Throw",
+          "Rule": "Any",
+          "Effect": "hit",
+          "Bonus": 0,
+          "LockMask": 0,
+          "Effects": [
+            {
+              "Kind": "Damage",
+              "Target": "Target",
+              "Amount": 0,
+              "Dice": true,
+              "Hits": 2,
+              "BonusKind": "Damage",
+              "Creature": 0
+            }
+          ],
+          "Friendly": false,
+          "Front": 0,
+          "Caption": "",
+          "Melee": false,
+          "LongRange": false,
+          "Uses": 1
+        }
+      ],
+      "Effects": [],
+      "Sprite": 0
+    },
+    {
+      "Name": "Ghost",
+      "Health": 20,
+      "Armor": 0,
+      "Dice": 2,
+      "Atlas": 25,
+      "Techniques": [
+        {
+          "Name": "Chill Touch",
+          "Rule": "Any",
+          "Effect": "hit",
+          "Bonus": 0,
+          "LockMask": 0,
+          "Effects": [
+            {
+              "Kind": "Damage",
+              "Target": "Target",
+              "Amount": 0,
+              "Dice": true,
+              "Hits": 2,
+              "BonusKind": "Damage",
+              "Creature": 0
+            },
+            {
+              "Kind": "Pull",
+              "Target": "Target",
+              "Amount": 3,
+              "Dice": false,
+              "Hits": 2,
+              "BonusKind": "Damage",
+              "Creature": 0
+            }
+          ],
+          "Friendly": false,
+          "Front": 0,
+          "Caption": "",
+          "Melee": false,
+          "LongRange": false,
+          "Uses": 1
+        },
+        {
+          "Name": "Haunt",
+          "Rule": "Any",
+          "Effect": "hit",
+          "Bonus": 0,
+          "LockMask": 0,
+          "Effects": [
+            {
+              "Kind": "Enfeeble",
+              "Target": "Target",
+              "Amount": 2,
+              "Dice": false,
+              "Hits": 2,
+              "BonusKind": "Damage",
+              "Creature": 0
+            }
+          ],
+          "Friendly": false,
+          "Front": 0,
+          "Caption": "",
+          "Melee": false,
+          "LongRange": true,
+          "Uses": 1
+        }
+      ],
+      "Effects": [],
+      "Sprite": 0
+    },
+    {
+      "Name": "Bear",
+      "Health": 12,
+      "Armor": 0,
+      "Dice": 1,
+      "Atlas": 26,
+      "Techniques": [
+        {
+          "Name": "Revert",
+          "Rule": "Any",
+          "Effect": "hit",
+          "Bonus": 0,
+          "LockMask": 0,
+          "Effects": [
+            {
+              "Kind": "Revert",
+              "Target": "Self",
+              "Amount": 1,
+              "Dice": false,
+              "Hits": 2,
+              "BonusKind": "Damage",
+              "Creature": 0
+            }
+          ],
+          "Friendly": true,
+          "Front": 0,
+          "Caption": "",
+          "Melee": false,
+          "LongRange": false,
+          "Uses": 1
+        },
+        {
+          "Name": "Swipe",
+          "Rule": "Any",
+          "Effect": "hit",
+          "Bonus": 0,
+          "LockMask": 0,
+          "Effects": [
+            {
+              "Kind": "Damage",
+              "Target": "Target",
+              "Amount": 6,
+              "Dice": false,
+              "Hits": 2,
+              "BonusKind": "Damage",
+              "Creature": 0
+            }
+          ],
+          "Friendly": false,
+          "Front": 0,
+          "Caption": "",
+          "Melee": false,
+          "LongRange": true,
+          "Uses": 1
+        }
+      ],
+      "Effects": [],
+      "Sprite": 0,
+      "Form": true
+    },
+    {
+      "Name": "Turtle",
+      "Health": 6,
+      "Armor": 2,
+      "Dice": 1,
+      "Atlas": 27,
+      "Techniques": [
+        {
+          "Name": "Revert",
+          "Rule": "Any",
+          "Effect": "hit",
+          "Bonus": 0,
+          "LockMask": 0,
+          "Effects": [
+            {
+              "Kind": "Revert",
+              "Target": "Self",
+              "Amount": 1,
+              "Dice": false,
+              "Hits": 2,
+              "BonusKind": "Damage",
+              "Creature": 0
+            }
+          ],
+          "Friendly": true,
+          "Front": 0,
+          "Caption": "",
+          "Melee": false,
+          "LongRange": false,
+          "Uses": 1
+        },
+        {
+          "Name": "Withdraw",
+          "Rule": "Any",
+          "Effect": "hit",
+          "Bonus": 0,
+          "LockMask": 0,
+          "Effects": [
+            {
+              "Kind": "Ward",
+              "Target": "Self",
+              "Amount": 0,
+              "Dice": true,
+              "Hits": 2,
+              "BonusKind": "Damage",
+              "Creature": 0
+            }
+          ],
+          "Friendly": true,
+          "Front": 0,
+          "Caption": "",
+          "Melee": false,
+          "LongRange": false,
+          "Uses": 1
+        }
+      ],
+      "Effects": [],
+      "Sprite": 0,
+      "Form": true
+    },
+    {
+      "Name": "Hawk",
+      "Health": 6,
+      "Armor": 0,
+      "Dice": 1,
+      "Atlas": 28,
+      "Techniques": [
+        {
+          "Name": "Revert",
+          "Rule": "Any",
+          "Effect": "hit",
+          "Bonus": 0,
+          "LockMask": 0,
+          "Effects": [
+            {
+              "Kind": "Revert",
+              "Target": "Self",
+              "Amount": 1,
+              "Dice": false,
+              "Hits": 2,
+              "BonusKind": "Damage",
+              "Creature": 0
+            }
+          ],
+          "Friendly": true,
+          "Front": 0,
+          "Caption": "",
+          "Melee": false,
+          "LongRange": false,
+          "Uses": 1
+        },
+        {
+          "Name": "Talon",
+          "Rule": "Any",
+          "Effect": "hit",
+          "Bonus": 0,
+          "LockMask": 0,
+          "Effects": [
+            {
+              "Kind": "Damage",
+              "Target": "Target",
+              "Amount": 0,
+              "Dice": true,
+              "Hits": 2,
+              "BonusKind": "Damage",
+              "Creature": 0
+            }
+          ],
+          "Friendly": false,
+          "Front": 0,
+          "Caption": "",
+          "Melee": false,
+          "LongRange": false,
+          "Uses": 1
+        }
+      ],
+      "Effects": [],
+      "Sprite": 0,
+      "Form": true
+    },
+    {
+      "Name": "Earth Familiar",
+      "Health": 5,
+      "Armor": 0,
+      "Dice": 1,
+      "Atlas": 29,
+      "Techniques": [
+        {
+          "Name": "Slam",
+          "Rule": "Any",
+          "Effect": "hit",
+          "Bonus": 0,
+          "LockMask": 0,
+          "Effects": [
+            {
+              "Kind": "Damage",
+              "Target": "Target",
+              "Amount": 0,
+              "Dice": true,
+              "Hits": 2,
+              "BonusKind": "Damage",
+              "Creature": 0
+            }
+          ],
+          "Friendly": false,
+          "Front": 0,
+          "Caption": "",
+          "Melee": true,
+          "LongRange": false,
+          "Uses": 1
+        }
+      ],
+      "Effects": [],
+      "Sprite": 0
+    }
+  ],
+  "Dungeon": [
+    {
+      "Name": "Mossroot Keep",
+      "VictoryGold": 12,
+      "BossGold": 25,
+      "CacheGold": 15,
+      "StewCost": 15,
+      "StewHeal": 8,
+      "CampHeal": 30,
+      "FloorHeal": 12,
+      "FloorHealth": 4
+    }
+  ],
+  "UniqueIcons": 1,
+  "Balance": 2,
+  "ClassEquipment": 1
+}

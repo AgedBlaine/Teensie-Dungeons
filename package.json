@@ -1,0 +1,1 @@
+{"name":"teensie-dungeons","type":"module","private":true,"scripts":{"start":"Play.cmd","test":"node --test test.mjs"}}

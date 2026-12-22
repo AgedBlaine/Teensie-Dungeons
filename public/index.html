@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>Teensie Dungeons</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="panels.css"></head>
+<body>
+<main>
+  <section id="stage">
+    <header>
+      <div class="location"><span id="door"></span><div><small id="floor">Floor 1</small>Mossroot Keep</div></div>
+      <div id="path"></div>
+      <div class="options"><div id="gold"></div><button id="party" title="Multiplayer party"></button><button id="settings" title="Settings & rules"></button></div>
+    </header>
+    <div id="field"></div>
+    <div id="sparks"></div>
+    <div id="tip"></div>
+  </section>
+  <section id="desk">
+    <div id="bar">
+      <div id="identity"></div>
+      <div id="hint" aria-live="polite">Entering the dungeon…</div>
+      <div class="actions"><button id="bag" class="btn"></button><button id="end" class="btn gold"></button></div>
+    </div>
+    <div id="play">
+      <div id="tray"><div id="pool"></div><button id="roll" class="btn"></button></div>
+      <div id="cards"></div>
+    </div>
+  </section>
+</main>
+<div id="dice"></div>
+<div id="toast" role="status"></div>
+<dialog id="modal"></dialog>
+<script type="module" src="app.js"></script>
+</body></html>
+
