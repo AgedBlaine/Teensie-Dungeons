@@ -149,14 +149,15 @@ float collide(const Solid &s, Body &a, Body &b) {
     V contact=(a.p+a.support(s,normal*(-1.f))+b.p+b.support(s,normal))*.5f;
     return resolve(a,&b,normal,contact-a.p,contact-b.p,.57f);
 }
-vector<Toss> simulate(const vector<unsigned> &seeds, bool path, const vector<int> &ids) {
+vector<Toss> simulate(const vector<unsigned> &seeds, bool path, const vector<int> &ids,bool wide=false) {
     const Solid &s=path ? ico : cube;
+    bool row=wide || path;
     vector<Toss> out(seeds.size());
     vector<Body> bodies(ids.size());
     float scale=trayScale(seeds.size());
-    float width=path ? max(1.7f,.96f*ids.size()) : 296/scale;
-    float height=path ? 1.04f : 250/scale;
-    int cols=path ? ids.size() : int(ceil(sqrtf(float(ids.size()))));
+    float width=row ? max(1.7f,.96f*ids.size()) : 296/scale;
+    float height=row ? 1.04f : 250/scale;
+    int cols=row ? ids.size() : int(ceil(sqrtf(float(ids.size()))));
     for(int j=0;j<ids.size();++j) {
         Body &a=bodies[j];
         mt19937 rng(seeds[ids[j]]);
@@ -165,9 +166,9 @@ vector<Toss> simulate(const vector<unsigned> &seeds, bool path, const vector<int
         a.q={sqrtf(u)*sinf(alpha),sqrtf(u)*cosf(alpha),sqrtf(1-u)*sinf(beta),sqrtf(1-u)*cosf(beta)};
         a.invI=path ? 7.24f : 6.f;
         a.w={38*f()-19,38*f()-19,24*f()-12};
-        float x=(j%cols-(cols-1)*.5f)*(path ? 1.85f : 1.77f);
-        a.p={x, path ? 0.f : (j/cols-(int(ids.size()-1)/cols)*.5f)*1.77f, 2.35f+1.3f*f()};
-        a.v={-x*1.8f+16*f()-8, (path ? 4.f : 16.f)*(f()-.5f),4*f()-2};
+        float x=(j%cols-(cols-1)*.5f)*(row ? 1.85f : 1.77f);
+        a.p={x, row ? 0.f : (j/cols-(int(ids.size()-1)/cols)*.5f)*1.77f, 2.35f+1.3f*f()};
+        a.v={-x*1.8f+16*f()-8, (row ? 4.f : 16.f)*(f()-.5f),4*f()-2};
     }
     constexpr float dt=1.f/216;
     for(int frame=0;frame<=144;++frame) {

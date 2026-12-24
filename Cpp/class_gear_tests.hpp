@@ -19,11 +19,23 @@ void testClassGear(function<void(bool,string)> check,Game base){
         g.apply(J::array({J{{"Kind",kind},{"Target","Target"},{"Amount",n}}}),id);
     };
     for(int id=0;id<20;++id){
+        if(id==9 || id==11 || id==12)continue;
         Kit kit;kit.choose(id);kit.items[1]=27+id;
         require(kit.ok(),"Missing class item "+str(id));
     }
-    check(true,"all twenty starting equipment options");
-    auto g=item(27);
+    check(true,"retained original signature gear options");
+    auto g=item(24);
+    g.hero().status={};
+    g.hero().locks.clear();
+    g.roll();
+    check(g.dice.size()==cls(g.hero().kit.animal).value("Dice",4)+1 && g.dice.front()==1 && !g.hero().sum("Armor"),"Pearl adds one die showing 1 without armor");
+    g=item(58);
+    g.hero().kit.choose(6);
+    cast(g,30,4,{1});
+    check(g.hero().ward==1 && g.u[4].hp==36,"Mirage Gauntlet grants one Ward across both hits");
+    cast(g,31,4,{0});
+    check(g.hero().ward==1,"Mirage Gauntlet only triggers on Flurry of Blows");
+    g=item(27);
     cast(g,itemBase+27,2,{0});
     check(all_of(g.party.begin(),g.party.end(),[&](int i){return g.u[i].ward==1;}),"Pennant gives party Ward");
     g=item(28);g.hero().damage(20);require(!g.hero().relics.rage,"half HP boundary");

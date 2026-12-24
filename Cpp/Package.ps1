@@ -1,9 +1,10 @@
 # Publish only the game, player data, required redistributable and licenses.
 $ErrorActionPreference = 'Stop'
+& "$PSScriptRoot/ArtTools/Check-Assets.ps1"
 Add-Type -AssemblyName System.IO.Compression.FileSystem
 $dist = Join-Path $PSScriptRoot 'dist'
 $files = @('Teensie Dungeons.exe','steam_appid.txt','steam_api64.dll','Guide.txt',
-    'imgui-license.txt','json-license.txt','raylib-license.txt','lilita-license.txt','nunito-license.txt')
+    'licenses/imgui-license.txt','licenses/json-license.txt','licenses/raylib-license.txt','licenses/lilita-license.txt','licenses/nunito-license.txt')
 $data = Join-Path $PSScriptRoot 'data'
 $files += Get-ChildItem -LiteralPath $data -File -Recurse | ForEach-Object {
     if ($_.Name -match "\.(bak|tmp)$" -or $_.FullName -match "[\\/](Bank|Exports|\.tone-[0-9]+)[\\/]") { return }

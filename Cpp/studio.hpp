@@ -15,8 +15,12 @@ void checkTech(const J &t) {
     for (auto s : r)
         require(has(rules, s) || txt(t, "Rule") == "Double&Double", "Invalid die requirement");
     require(t.value("Uses", 1) >= 0 && t.value("Uses", 1) <= 2, "Invalid round limit");
-    if(givesDie(t)) require(!t.value("LockMask",0) && !hasEffect(t,"Refund and Reroll") && !hasEffect(t,"Increment Refund") && !hasEffect(t,"Decrement Refund") && !(hasEffect(t,"Give")&&hasEffect(t,"Reroll and Give")),"Choose one way to give a die. Remove locks and refunds first.");
+    if(givesDie(t)) require(!t.value("LockMask",0) && !hasEffect(t,"Refund and Reroll") && !hasEffect(t,"Flip Refund") && !hasEffect(t,"Mirror Refund") && !hasEffect(t,"Increment Refund") && !hasEffect(t,"Decrement Refund") && !(hasEffect(t,"Give")&&hasEffect(t,"Reroll and Give")),"Choose one way to give a die. Remove locks and refunds first.");
     require(!t.at("Effects").empty(), "Add at least one effect");
+    if(t.contains("Runeforge")){
+        require(!t.at("Runeforge").contains("Runeforge"),"Only one upgrade per technique");
+        checkTech(t.at("Runeforge"));
+    }
 }
 void checkCatalog() {
     for (auto s : sections)
@@ -27,7 +31,7 @@ void checkCatalog() {
     for (int i = 0; i < dataSet["Classes"].size(); i++) {
         auto &c = cls(i);
         require(!txt(c).empty() && c.at("Health") > 0 && c.at("Dice") > 0 && c.at("Dice") <= 10 &&
-                    c.at("Sprite") < 20 && (i < 20 || c.at("Sprite") >= 0),
+                    c.at("Sprite") < heroSpriteCount && (i < 20 || c.at("Sprite") >= 0),
                 "Check class, HP, dice and sprite");
         for (string key : {"Gear", "Innates"}) {
             VI ids = c.at(key);
@@ -42,6 +46,7 @@ void checkCatalog() {
     for (auto &s : dataSet["Skills"]) {
         checkTech(s.at("First"));
         checkTech(s.at("Second"));
+        if(s.value("ThreeTechniques",false))checkTech(s.at("Third"));
     }
     for (auto &m : dataSet["Monsters"]) {
         require(m.at("Dice") >= 1 && m["Dice"] <= 10 && m.at("Health") >= 1 &&
@@ -68,7 +73,7 @@ void checkCatalog() {
         if(p.value("Form",false)) require(p.at("Techniques").size()==2,"Forms need two techniques");
         if(p.contains("Techniques")) require(p.at("Dice")>=1 && p.at("Dice")<=10,"Check summon dice");
         if(p.contains("Techniques")) for(auto &t:p.at("Techniques")) checkTech(t);
-        require(p.at("Sprite") >= 0 && p["Sprite"] < 20 && p.at("Health") > 0,
+        require(p.at("Sprite") >= 0 && p["Sprite"] < heroSpriteCount && p.at("Health") > 0,
                 "Check creature sprite and HP");
     }
     function<void(const J &)> walk = [&](const J &o) {
@@ -81,19 +86,88 @@ void checkCatalog() {
                 walk(v);
     };
     walk(dataSet);
+    if(dungeon().contains("Encounters")) for(auto &row:dungeon()["Encounters"]){
+        VI ids=row.at("Units");
+        require(row.at("Major").is_boolean() && row.at("Floor")>0 && ids.size()>=1 && ids.size()<=4,"Invalid formation");
+        for(int id:ids)require(valid(dataSet["Monsters"],id),"Invalid enemy");
+    }
     require(dungeon().at("CampHeal") <= 100, "Camp healing cannot exceed 100%");
+}
+// Retire only the audited starting pairs. Preserve local trigger edits and
+// let designers explicitly add these items back after the migration.
+const vector<pair<int,int>> retiredStarts={{9,36},{11,38},{12,39},{21,34},
+                                           {24,5},{25,5},{25,4},{28,4},{29,4}};
+bool needsRetirement(const J &catalog,int animal,int item){
+    const auto &g=catalog.at("Gear").at(item);
+    if(!g.at("Skill").is_null() || !g.at("Use").empty() || g.value("Health",0) ||
+       g.value("Dice",0) || g.value("Armor",0) || g.value("BattleArmor",0) ||
+       g.value("Rerolls",0) || g.value("PathDice",0) ||
+       g.value("Trait","")!=defaults.at("Gear").at(item).value("Trait","")) return false;
+    // Legacy Longsword and Sapphire ring have descriptions but no mechanics.
+    if(item==4 || item==5)return true;
+    for(int id:catalog.at("Classes").at(animal).at("Innates")){
+        const auto &s=catalog.at("Skills").at(id);
+        for(string key:{"First","Second","Third"}){
+            if(key=="Third" && !triple(s))continue;
+            const auto &t=s.at(key);
+            if(item==36 && hasEffect(t,"Unlock"))return false;
+            if(item==38 && t.value("LockMask",0))return false;
+            if(item==39 && hasEffect(t,"Break Defense"))return false;
+            if(item==34 && !t.value("LockMask",0)){
+                auto slots=split(t.at("Rule").get<string>(),'&');
+                if(slots.size()==2)for(int v=1;v<=6;v++)
+                    if(matches(v,slots[0]) && matches(v,slots[1]))return false;
+            }
+        }
+    }
+    return true;
+}
+// Migrate existing cards once. Leave innate ID 1 (Armor Mastery), base
+// attributes, consumables and passive equipment bonuses alone.
+void wardRevision(J &catalog){
+    if(catalog.contains("WardRevision2"))return;
+    auto update=[](J &t){
+        if(!t.is_object())return;
+        for(auto *v:{&t,t.contains("Runeforge")?&t["Runeforge"]:nullptr}){
+            if(!v || !v->contains("Effects"))continue;
+            for(auto &e:v->at("Effects")){
+                if(e.at("Kind")=="Armor")e["Kind"]="Ward";
+                if(e.at("Kind")=="Combo" && e.value("BonusKind","")=="Armor")e["BonusKind"]="Ward";
+            }
+        }
+    };
+    for(int i=0;i<catalog["Skills"].size();++i)if(i!=1){
+        auto &s=catalog["Skills"][i];
+        for(auto key:{"First","Second","Third"})if(s.contains(key))update(s[key]);
+    }
+    for(auto &g:catalog["Gear"])update(g["Skill"]);
+    for(auto key:{"Monsters","Summons"})for(auto &m:catalog[key])
+        if(m.contains("Techniques"))for(auto &t:m["Techniques"])update(t);
+    catalog["WardRevision2"]=1;
+}
+void removeLongsword(J &catalog){
+    for(auto &c:catalog["Classes"]){
+        VI ids=c["Gear"];
+        if(!erase(ids,retiredSword))continue;
+        for(int replacement:{6,7})if(ids.size()<2 && !has(ids,replacement))ids.push_back(replacement);
+        c["Gear"]=ids;
+    }
 }
 J readFile(fs::path p) {
     ifstream in(p);
     auto catalog = J::parse(in);
     for (auto &enemy : catalog.at("Monsters")) enemy.erase("Power");
     for (auto &floor : catalog.at("Dungeon")) { floor.erase("FloorPower"); floor.erase("StartingGold"); }
+    // Earlier migrations must stop at their own release boundaries.
+    auto bestiaryEnd=[&](const string &section)->int{
+        return section=="Skills"?36:section=="Summons"?9:section=="Monsters"?28:int(defaults[section].size());
+    };
     if(!defaults.empty() && !catalog.contains("Bestiary") && defaults.contains("Bestiary")){
         for(string section:{"Skills","Summons","Monsters"}){
             auto &dest=catalog.at(section);
             int first=section=="Skills"?33:section=="Summons"?3:4;
             require(dest.size()>=first,"Incomplete legacy catalog");
-            for(int j=first;j<defaults[section].size();++j)
+            for(int j=first;j<bestiaryEnd(section);++j)
                 dest.insert(dest.begin()+j,defaults[section][j]);
         }
         for(int i=0;i<catalog["Classes"].size();++i){
@@ -107,7 +181,7 @@ J readFile(fs::path p) {
         };
         for(string section:{"Skills","Summons","Monsters","Gear"})
             for(int j=0;j<catalog[section].size();++j)
-                if(j>=(int)defaults[section].size() || j<(section=="Skills"?33:section=="Summons"?3:section=="Monsters"?4:999)) migrate(catalog[section][j]);
+                if(j>=bestiaryEnd(section) || j<(section=="Skills"?33:section=="Summons"?3:section=="Monsters"?4:999)) migrate(catalog[section][j]);
         auto &bear=catalog["Skills"][19]["Second"];
         if(bear["Name"]=="Bear Form" && bear["Effect"]=="guard" && bear["Effects"].size()==2 &&
            bear["Effects"][0]["Kind"]=="Damage" && bear["Effects"][0]["Amount"]==0 &&
@@ -149,7 +223,7 @@ J readFile(fs::path p) {
     if(!defaults.empty() && !catalog.contains("ClassEquipment")){
         // Reserve the new default IDs. Remap only user-added gear and its references.
         constexpr int first=27;
-        int added=int(defaults["Gear"].size())-first;
+        int added=48-first;
         require(catalog["Gear"].size()>=first,"Incomplete equipment catalog");
         for(int j=first;j<first+added;++j)
             catalog["Gear"].insert(catalog["Gear"].begin()+j,defaults["Gear"][j]);
@@ -170,7 +244,106 @@ J readFile(fs::path p) {
             if(node.contains(key) && node[key]=="Reroll Refund") node[key]="Refund and Reroll";
         if(node.is_structured()) for(auto &child:node) convert(child);
     };
+    if(!defaults.empty() && !catalog["Skills"][7].contains("ThreeTechniques")){
+        auto &s=catalog["Skills"][7];
+        s["ThreeTechniques"]=true;
+        s["Third"]=defaults["Skills"][7]["Third"];
+    }
+    if(!defaults.empty() && !catalog.contains("Recruits")){
+        // Append after local creations. Only the new records need translated IDs.
+        int firstSummon=catalog["Summons"].size();
+        for(int j:{9,10}) catalog["Summons"].push_back(defaults["Summons"].at(j));
+        for(int i=0;i<5;++i){
+            auto c=defaults["Classes"].at(20+i);
+            auto s=defaults["Skills"].at(36+i);
+            for(string field:{"First","Second","Third"}) if(s.contains(field))
+                for(auto &e:s[field]["Effects"]) if(e["Kind"]=="Summon" && e["Creature"]>=9)
+                    e["Creature"]=firstSummon+e["Creature"].get<int>()-9;
+            c["Gear"].erase(c["Gear"].end()-1); // appended below with local IDs
+            c["Innates"][0]=int(catalog["Skills"].size());
+            catalog["Skills"].push_back(s);
+            catalog["Classes"].push_back(c);
+        }
+        catalog["Recruits"]=1;
+    }
+    if(!defaults.empty() && !catalog.contains("RecruitGear")){
+        for(int i=0;i<5;++i){
+            auto id=int(catalog["Gear"].size());
+            catalog["Gear"].push_back(defaults["Gear"].at(48+i));
+            catalog["Classes"].at(20+i)["Gear"].push_back(id);
+        }
+        catalog["RecruitGear"]=1;
+    }
+    if(!defaults.empty() && !catalog.contains("CryptRoster")){
+        for(int i=28;i<34;++i)catalog["Monsters"].push_back(defaults["Monsters"].at(i));
+        for(string k:{"GardenName","CryptName"})catalog["Dungeon"][0][k]=defaults["Dungeon"][0][k];
+        catalog["CryptRoster"]=1;
+    }
+    if(!defaults.empty() && !catalog.contains("TideHeroes")){
+        for(int i=0;i<5;++i){
+            auto c=defaults["Classes"].at(25+i);
+            c["Innates"][0]=int(catalog["Skills"].size());
+            c["Gear"][0]=int(catalog["Gear"].size());
+            catalog["Skills"].push_back(defaults["Skills"].at(41+i));
+            catalog["Gear"].push_back(defaults["Gear"].at(53+i));
+            catalog["Classes"].push_back(c);
+        }
+        catalog["TideHeroes"]=1;
+    }
+    if(!defaults.empty() && !catalog.contains("StartingGearRevision")){
+        int i=0;
+        for(auto &c:catalog["Classes"]){
+            VI ids=c["Gear"];
+            erase(ids,10);
+            // Preserve custom additions and the relative order of Studio picks.
+            auto trim=[&](int id){ if(ids.size()>6) erase(ids,id); };
+            if(i==9) trim(8);
+            if(i==19){trim(19);trim(3);}
+            if(i==22) trim(9);
+            if(i==24) trim(31);
+            if(ids.size()<2)
+                for(int id:defaults["Classes"][i<30?i:0]["Gear"])
+                    if(!has(ids,id)){ids.push_back(id);break;}
+            c["Gear"]=ids;
+            ++i;
+        }
+        catalog["StartingGearRevision"]=1;
+    }
+    if(!defaults.empty() && !catalog.contains("MirageGauntlet")){
+        int id=catalog["Gear"].size();
+        catalog["Gear"].push_back(defaults["Gear"].at(58));
+        auto &monk=catalog["Classes"].at(6)["Gear"];
+        if(monk==J::array({24,14,6,17,20,33})) monk[4]=id;
+        else monk.push_back(id); // Preserve hand-edited lists.
+        catalog["MirageGauntlet"]=1;
+    }
+    if(!defaults.empty() && !catalog.contains("PearlRevision")){
+        auto &pearl=catalog["Gear"].at(24);
+        for(string key:{"Armor","Trait","desc"}) pearl[key]=defaults["Gear"][24][key];
+        for(auto &c:catalog["Classes"]){
+            VI ids=c["Gear"];
+            if(!has(ids,24))continue;
+            erase(ids,24);
+            for(int id:defaults["Classes"][0]["Gear"])
+                if(ids.size()<2 && !has(ids,id))ids.push_back(id);
+            c["Gear"]=ids;
+        }
+        catalog["PearlRevision"]=1;
+    }
     convert(catalog);
+    if(!defaults.empty() && !catalog.contains("InnateGearAudit")){
+        for(auto [animal,item]:retiredStarts){
+            auto &list=catalog["Classes"].at(animal)["Gear"];
+            VI ids=list;
+            if(ids.size()>2 && has(ids,item) && needsRetirement(catalog,animal,item)){
+                erase(ids,item);
+                list=ids;
+            }
+        }
+        catalog["InnateGearAudit"]=1;
+    }
+    removeLongsword(catalog);
+    if(!defaults.empty())wardRevision(catalog);
     return catalog;
 }
 void loadData() {
@@ -181,8 +354,10 @@ void loadData() {
     if(fs::exists("data/release-rules.json")){
         auto changes=J::parse(ifstream("data/release-rules.json"));
         dataSet=defaults.patch(changes);
+        removeLongsword(dataSet);
         checkCatalog();
     }
+    wardRevision(defaults);wardRevision(dataSet);
     releaseCatalog=dataSet;
     if(testing) dataSet=defaults;
     auto base = fs::path(getenv("APPDATA"));
@@ -228,17 +403,13 @@ void persist() {
     if (view == Choose || view == Build)
         for (int i = 0; i < 4; i++) {
             auto &kit = game.u[i].kit;
-            auto repair = [&](VI &ids, const J &options) {
-                for (int &id : ids)
-                    if (id >= 0 && !has(options, id))
-                        for (int v : options)
-                            if (!has(ids, v)) {
-                                id = v;
-                                break;
-                            }
+            auto defaults = [&](VI &picks, const string &key) {
+                const auto &options=cls(kit.animal).at(key);
+                if(options!=saved["Classes"][kit.animal][key])
+                    picks={options.at(0).get<int>(),options.at(1).get<int>()};
             };
-            repair(kit.items, cls(kit.animal)["Gear"]);
-            repair(kit.skills, cls(kit.animal)["Innates"]);
+            defaults(kit.items,"Gear");
+            defaults(kit.skills,"Innates");
         }
     if (view == Play) {
         for (int i : game.party) {
@@ -270,7 +441,7 @@ void persist() {
     saved = dataSet;
     toast("Studio saved");
 }
-enum EditMode { None, Field, Options, Editor, Catalog, DieMenu };
+enum EditMode { None, Field, Options, Editor, Catalog, DieMenu, AddStartingChoice };
 EditMode mode = None;
 R focus;
 char buffer[2048];
@@ -283,7 +454,9 @@ bool blockMark = false;
 function<void(string)> writeValue;
 function<void(int)> chooseOption;
 VS choices;
+#include "studio_design.hpp"
 void cancel() {
+    deskUI::session={};
 
     draftObject = nullptr;
     mode = None;
@@ -303,7 +476,9 @@ void change(function<void()> action) {
 bool mark(R r) {
     if (!studio || mode != None || blockMark)
         return false;
-    box(r, rgb(0xffdc72, over(r) ? 65 : 9), rgb(0xffdc72, 160), 5, 1);
+    // Keep editable text legible. Only the current field needs a strong outline.
+    if(over(r))box(r,rgb(0xffdc72,48),gold,5,1.6f);
+    else box(r,rgb(0xffdc72,12),0,5);
     if (over(r) && press) {
         press = false;
         focus = r;
@@ -344,12 +519,25 @@ VS names(string key) {
         list.push_back(txt(item, key == "Gear" ? "name" : "Name"));
     return list;
 }
-bool comboBox(string key, const VS &list, int &index) {
+bool gearRow(const string &label,const J &item,bool selected=false){
+    auto pos=ui::GetCursorScreenPos();
+    bool clicked=ui::Selectable(("##gear"+label).c_str(),selected,0,{0,32});
+    if(ui::IsItemVisible()){
+        auto previous=dl;
+        dl=ui::GetWindowDrawList();
+        icon(item.at("art").get<int>(),pos.x+16,pos.y+16,29);
+        dl->AddText({pos.x+36,pos.y+16-ui::GetFontSize()/2},cream,label.c_str());
+        dl=previous;
+    }
+    return clicked;
+}
+bool comboBox(string key, const VS &list, int &index,bool items=false) {
     bool changed = false;
     if (ui::BeginCombo(key.c_str(), valid(list, index) ? list[index].c_str() : "Select")) {
         for (int i = 0; i < list.size(); i++) {
             ui::PushID(i);
-            if (ui::Selectable(list[i].c_str(), i == index)) {
+            if(items && i==retiredSword){ui::PopID();continue;}
+            if (items ? gearRow(list[i],gear(i),i==index) : ui::Selectable(list[i].c_str(), i == index)) {
                 index = i;
                 changed = true;
             }
@@ -359,23 +547,35 @@ bool comboBox(string key, const VS &list, int &index) {
     }
     return changed;
 }
-void number(J &o, string k, int lo, int hi) {
-    int v = o[k];
-    static const map<string,string> captions={{"Front","Front rank bonus"},{"w","Width"},{"h","Height"},{"BattleArmor","Starting armor"},{"CampHeal","Camp healing (%)"},{"Price","Buy price"}};
-    auto label=captions.find(k);
-    if (ui::InputInt(label==captions.end()?k.c_str():label->second.c_str(), &v))
-        o[k] = clamp(v, lo, hi);
+string fieldName(const string &key){
+    static const map<string,string> labels={
+        {"Front","Front rank bonus"},{"w","Width"},{"h","Height"},{"Price","Buy price"},
+        {"BattleArmor","Starting armor"},{"CampHeal","Camp healing (%)"},{"Sprite","Portrait ID"},
+        {"GardenName","Floor 2"},{"CryptName","Floor 3"},{"LargerPack","Bigger backpack"},
+        {"CacheGold","Cache gold"},{"StewCost","Stew price"},{"StewHeal","Stew healing"},
+        {"FloorHeal","Floor healing"},{"FloorHealth","HP per floor"},{"name","Name"},
+        {"desc","Description"},{"Bank","Piggy bank"},{"LongRange","Backline"}};
+    auto label=labels.find(key);
+    return label==labels.end()?key:label->second;
 }
-void stringField(J &o, string k) {
-    char s[1024];
-    snprintf(s, sizeof s, "%s", txt(o, k).c_str());
-    if (ui::InputText(k.c_str(), s, sizeof s))
-        o[k] = s;
+void number(J &o,string k,int lo,int hi) {
+    int v=o.value(k,0);
+    deskUI::label(fieldName(k));ui::SetNextItemWidth(176);
+    if(ui::InputInt(("##"+k).c_str(),&v))o[k]=clamp(v,lo,hi);
 }
-void boolField(J &o, string k) {
-    bool v = o[k];
-    if (ui::Checkbox(k.c_str(), &v))
-        o[k] = v;
+void stringField(J &o,string k) {
+    char buf[2048];
+    snprintf(buf,sizeof buf,"%s",o.value(k,"").c_str());
+    deskUI::label(fieldName(k));
+    auto id="##"+k;
+    ui::SetNextItemWidth(-1);
+    bool multiline=k=="desc" || (mode==Catalog && section=="Labels");
+    if(multiline?ui::InputTextMultiline(id.c_str(),buf,sizeof buf,{-1,78},ImGuiInputTextFlags_CtrlEnterForNewLine)
+                :ui::InputText(id.c_str(),buf,sizeof buf))o[k]=buf;
+}
+void boolField(J &o,string k) {
+    bool v=o.value(k,false);
+    if(ui::Checkbox(fieldName(k).c_str(),&v))o[k]=v;
 }
 void ruleEditor(J &t) {
     auto slots = split(txt(t, "Rule"), '&');
@@ -384,7 +584,9 @@ void ruleEditor(J &t) {
     for (int j = 0; j < slots.size(); j++) {
         int i = slots[j] == "Double" ? rules.size() : indexOf(rules, slots[j]);
         ui::PushID(j);
-        if (comboBox("Die " + str(j + 1), opts, i)) {
+        deskUI::label("Die "+str(j+1));
+        ui::SetNextItemWidth(145);
+        if (comboBox("##rule", opts, i)) {
             if (i == rules.size())
                 slots = {"Double", "Double"};
             else {
@@ -393,12 +595,13 @@ void ruleEditor(J &t) {
                 slots[j] = opts[i];
             }
         }
+        ui::SameLine();
         bool locked = t.value("LockMask", 0) & (1 << j);
         if (ui::Checkbox("Lock until Unlock or camp", &locked))
             t["LockMask"] = t.value("LockMask", 0) ^ (1 << j);
         ui::PopID();
     }
-    if (ui::Button(slots.size() == 1 ? "Add second die" : "Remove second die")) {
+    if (deskUI::action(slots.size()==1?deskUI::Add:deskUI::Remove,slots.size() == 1 ? "Add second die" : "Remove second die")) {
         if (slots.size() == 1)
             slots.push_back(slots[0]);
         else {
@@ -410,50 +613,95 @@ void ruleEditor(J &t) {
     }
     t["Rule"] = slots[0] + (slots.size() == 2 ? "&" + slots[1] : "");
 }
+// Forms use the existing creature records so edits to stats and Revert stay live.
+int fxForm(const J &e){
+    int id=e.value("Creature",0);
+    return e.at("Kind")=="Summon" && petDef(id).value("Form",false) ? id : -1;
+}
+void selectForm(J &e,int id){
+    e["Kind"]="Summon";
+    e["Creature"]=id;
+    e["Target"]="Self";
+    e["Dice"]=false;
+    e["Amount"]=0;
+}
 void effectEditor(J &list, bool dice) {
     for (int j = 0; j < list.size(); j++) {
         ui::PushID(j);
         auto &e = list[j];
-        ui::PushStyleColor(ImGuiCol_Text,gold);
-        ui::SeparatorText(("Effect " + str(j + 1)).c_str());
-        ui::PopStyleColor();
-        int kind = indexOf(effects, txt(e, "Kind")), to = indexOf(targets, txt(e, "Target"));
+        deskUI::heading("Effect "+str(j+1));
+        int form=fxForm(e);
+        string action=form>=0 ? txt(petDef(form))+" Form" : txt(e,"Kind");
+        int kind = indexOf(effects, action);
         ui::SetNextItemWidth(235);
-        if(ui::BeginCombo("##action",txt(e,"Kind").c_str(),ImGuiComboFlags_HeightLarge)){
+        if(ui::BeginCombo("##action",action.c_str(),ImGuiComboFlags_HeightLarge)){
+            static char query[72]{};
+            if(ui::IsWindowAppearing()){query[0]=0;ui::SetKeyboardFocusHere();ui::SetScrollY(0);}
+            ui::SetNextItemWidth(-1);
+            ui::InputTextWithHint("##query","Find an effect",query,sizeof query);
+            bool npc=mode==Catalog && (section=="Monsters" || (section=="Summons" && !draftObject.value("Form",false)));
+            if(!npc){
+                if(!query[0])ui::SeparatorText("Forms");
+                for(int id=0;id<dataSet["Summons"].size();++id){
+                    auto &spec=petDef(id);
+                    if(!spec.value("Form",false) || !deskUI::match(txt(spec)+" Form",query))continue;
+                    ui::PushID(id);
+                    if(ui::Selectable((txt(spec)+" Form").c_str(),id==form))selectForm(e,id);
+                    if(ui::IsItemHovered())ui::SetTooltip("%s",keywordHelp("Become").c_str());
+                    ui::PopID();
+                }
+            }
             for(int i=0;i<effects.size();i++){
                 auto &name=effects[i];
-                if((!dice || (mode==Catalog && (section=="Monsters" || (section=="Summons" && !draftObject.value("Form",false))))) && (name=="Give" || name=="Reroll and Give" || name=="Refund and Reroll")) continue;
-                if(i==0||name=="Lose Health"||name=="Push"||name=="Refund and Reroll"||name=="Stun"||name=="Ward")
+                if((!dice || npc) && (name=="Give" || name=="Reroll and Give" || name=="Refund and Reroll" || name=="Flip Refund" || name=="Mirror Refund")) continue;
+                if(!deskUI::match(name,query))continue;
+                if(!query[0] && (i==0||name=="Lose Health"||name=="Push"||name=="Refund and Reroll"||name=="Stun"||name=="Ward"))
                     ui::SeparatorText(i==0?"Offense":name=="Lose Health"?"Support":name=="Push"?"Movement":name=="Refund and Reroll"?"Dice":name=="Stun"?"Conditions":"Special");
                 if(ui::Selectable(name.c_str(),i==kind)){
+                    if(form>=0){
+                        e["Creature"]=0;
+                        e["Target"]="Target";
+                        e["Amount"]=1;
+                    }
                     e["Kind"]=name;
                     if(name=="Give"||name=="Reroll and Give") e["Target"]="Target";
-                    if(name=="Refund and Reroll") e["Target"]="Self";
+                    if(name=="Give" || name=="Reroll and Give" || name=="Refund and Reroll" || name=="Flip Refund" || name=="Mirror Refund"){
+                        e["Amount"]=1;e["Dice"]=false;
+                    }
+                    if(name=="Refund and Reroll" || name=="Flip Refund" || name=="Mirror Refund") e["Target"]="Self";
                 }
                 if(ui::IsItemHovered()) ui::SetTooltip("%s",keywordHelp(name).c_str());
             }
             ui::EndCombo();
         }
         ui::SameLine();
+        form=fxForm(e);
+        int to=indexOf(targets,txt(e,"Target"));
         bool loan=e["Kind"]=="Give" || e["Kind"]=="Reroll and Give";
-        bool refund=e["Kind"]=="Refund and Reroll";
-        if(loan || refund){
-            e["Amount"]=1;e["Dice"]=false;
+        bool refund=e["Kind"]=="Refund and Reroll" || e["Kind"]=="Flip Refund" || e["Kind"]=="Mirror Refund";
+        if(form>=0){
+            auto &spec=petDef(form);
+            ui::TextColored(ui::ColorConvertU32ToFloat4(mint),"%s   /   %d HP   /   %d Armor   /   %d D6",
+                to==1?"Self":txt(e,"Target").c_str(),spec.value("Health",0),spec.value("Armor",0),spec.value("Dice",1));
+        }else if(loan || refund){
             ui::TextColored(ui::ColorConvertU32ToFloat4(mint),"%s",loan?"Any Ally":"Self");
         }else{
             ui::SetNextItemWidth(174);
-            if(comboBox("##applies", {"Selected target","Self","All allies","All enemies","Others"}, to))
+            static const VS normal={"Selected target","Self","All allies","All enemies","Others"};
+            static const VS opposed={"Selected target","Self","All enemies","All allies","Others"};
+            if(comboBox("##applies",mode==Catalog && section=="Monsters"?opposed:normal,to))
                 e["Target"]=targets[to];
             ui::SameLine();
-            ui::SetNextItemWidth(132);
-            number(e,"Amount",e["Kind"]=="Damage" && dice?-6:0,99);
+            ui::AlignTextToFramePadding();ui::TextUnformatted("Amount");ui::SameLine();
+            ui::SetNextItemWidth(141);
+            int value=e.value("Amount",0);
+            if(ui::InputInt("##amount",&value))e["Amount"]=clamp(value,e["Kind"]=="Damage" && dice?-6:0,99);
             if(dice) {
                 bool add=e.value("Dice",false);
                 if(ui::Checkbox("Add slotted dice",&add)) e["Dice"]=add;
-                ui::SameLine();
             }
         }
-        if(ui::IsItemHovered()) ui::SetTooltip("%s",keywordHelp(txt(e,"Kind")).c_str());
+        if(ui::IsItemHovered()) ui::SetTooltip("%s",keywordHelp(form>=0?"Become":txt(e,"Kind")).c_str());
         if (e["Kind"] == "Combo") {
             int i = indexOf(effects, txt(e, "BonusKind"));
             static const VS bonuses=[]{
@@ -467,24 +715,31 @@ void effectEditor(J &list, bool dice) {
         }
         if (e["Kind"] == "Multi Hit")
             number(e, "Hits", 1, 20);
-        if (e["Kind"] == "Summon") {
-            int i = e["Creature"];
-            if (comboBox("Creature", names("Summons"), i))
-                e["Creature"] = i;
+        if (e["Kind"] == "Summon" && form<0) {
+            VS creatures;
+            VI ids;
+            for(int id=0;id<dataSet["Summons"].size();++id){
+                if(petDef(id).value("Form",false))continue;
+                ids.push_back(id);
+                creatures.push_back(txt(petDef(id)));
+            }
+            int i=indexOf(ids,e.value("Creature",0));
+            if(comboBox("Creature",creatures,i))e["Creature"]=ids[i];
         }
+        if(dice && form<0 && !loan && !refund && e["Kind"]!="Combo" && e["Kind"]!="Summon" && e["Kind"]!="Multi Hit")ui::SameLine(365);
         if (j > 0) {
-            if (ui::Button("Move up"))
-                swap(list[j], list[j - 1]);
+            if (deskUI::action(deskUI::Up,"Move up"))swap(list[j],list[j-1]);
             ui::SameLine();
         }
-        bool remove = ui::Button("Remove");
+        bool remove = deskUI::action(deskUI::Remove,"Remove");
         ui::PopID();
         if (remove) {
             list.erase(j);
             break;
         }
     }
-    if (ui::Button("+ Add effect",{186,36}))
+    ui::Spacing();
+    if (deskUI::action(deskUI::Add,"Add effect"))
         list.push_back(J{{"Kind", "Damage"},
                          {"Target", "Target"},
                          {"Amount", 1},
@@ -493,50 +748,90 @@ void effectEditor(J &list, bool dice) {
                          {"Creature", 0},
                          {"BonusKind", "Damage"}});
 }
-void techEditor(J &t) {
-    stringField(t, "Name");
-    if(ui::CollapsingHeader("Sound & custom text")){
-    VS choices = {"Automatic", "Silent"};
-    choices.insert(choices.end(), combatPools.begin(), combatPools.end());
-    for (const auto &[id, layers] : fx::live.pools)
-        if (!has(choices, id))
-            choices.push_back(id);
-    int index = indexOf(choices, t.value("Sound", "Automatic"));
-    if (comboBox("Sound pool", choices, index)) {
-        if (index == 0)
-            t.erase("Sound");
-        else
-            t["Sound"] = choices[index];
+void techEditor(J &t,bool innate=false) {
+    stringField(t,"Name");
+    bool enemy=mode==Catalog && section=="Monsters";
+    ui::PushFont(studioFont);
+    bool open=ui::BeginTabBar("techPages",ImGuiTabBarFlags_FittingPolicyScroll);
+    ui::PopFont();
+    if(!open)return;
+    if(ui::BeginTabItem("Effects",nullptr,deskUI::session.jump?ImGuiTabItemFlags_SetSelected:0)){
+        bool target=any_of(t["Effects"].begin(),t["Effects"].end(),[](auto &e){return e.at("Target")=="Target";});
+        if(!givesDie(t) && target){
+            deskUI::label("Selected target");
+            int side=t.value("Friendly",false)?1:0;
+            ui::SetNextItemWidth(176);
+            if(comboBox("##side",enemy?VS{"Ally","Enemy"}:VS{"Enemy","Ally"},side))t["Friendly"]=side==1;
+        }
+        if (!friendly(t)) {
+            deskUI::label("Range");
+            int range=t.value("Melee",false)?1:t.value("LongRange",false)?2:0;
+            ui::SetNextItemWidth(222);
+            if(comboBox("##range",{"Any rank","Frontline (1-2)","Backline (3-4)"},range)){
+                t["Melee"]=range==1;t["LongRange"]=range==2;
+            }
+        }
+        effectEditor(t["Effects"],true);
+        if(givesDie(t) && t.value("LockMask",0))deskUI::hint("Clear the lock on the Dice tab to lend a die.");
+        ui::EndTabItem();
     }
-    ui::SameLine();
-    ui::BeginDisabled(index < 2 || mute);
-    if (ui::Button("Preview") && index >= 2)
-        sound(choices[index]);
-    ui::EndDisabled();
-    ui::TextDisabled("Automatic follows the effects. A custom sound plays once.");
-    stringField(t, "Caption");
-    ui::TextDisabled("Use {die} for live values. Blank uses effect text.");
+    if(ui::BeginTabItem("Dice")){
+        deskUI::heading("Activation");
+        deskUI::label("Uses per round");
+        int uses=t.value("Uses",1);
+        ui::SetNextItemWidth(176);
+        if(comboBox("##uses",{"Unlimited","Once","Twice"},uses))t["Uses"]=uses;
+        ruleEditor(t);
+        deskUI::heading("Position");
+        number(t,"Front",0,99);
+        ui::EndTabItem();
     }
-    if(!givesDie(t) && any_of(t["Effects"].begin(),t["Effects"].end(),[](auto &e){return e.at("Target")=="Target";})){
-        bool ally=t.value("Friendly",false);
-        if(ui::Checkbox("Target an ally",&ally)) t["Friendly"]=ally;
+    if(ui::BeginTabItem("Sound & text")){
+        VS choices = {"Automatic", "Silent"};
+        choices.insert(choices.end(), combatPools.begin(), combatPools.end());
+        for (const auto &[id, layers] : fx::live.pools)
+            if (!has(choices, id))
+                choices.push_back(id);
+        int index = indexOf(choices, t.value("Sound", "Automatic"));
+        deskUI::label("Sound pool");
+        ui::SetNextItemWidth(295);
+        if (comboBox("##pool", choices, index)) {
+            if (index == 0)
+                t.erase("Sound");
+            else
+                t["Sound"] = choices[index];
+        }
+        ui::SameLine();
+        ui::BeginDisabled(index < 2 || mute);
+        if (deskUI::action(deskUI::PlaySound,"Preview") && index >= 2)
+            sound(choices[index]);
+        ui::EndDisabled();
+        ui::TextDisabled("Automatic follows the effects. A custom sound plays once.");
+        stringField(t, "Caption");
+        ui::TextDisabled("Use {die} for live values. Blank uses effect text.");
+
+        ui::EndTabItem();
     }
-    if (!friendly(t)) {
-        bool melee=t.value("Melee",false);
-        if(ui::Checkbox("Frontline (front two ranks)",&melee)){t["Melee"]=melee;t["LongRange"]=false;}
-        bool far=t.value("LongRange",false);
-        if(ui::Checkbox("Backline (back two ranks)",&far)){t["LongRange"]=far;t["Melee"]=false;}
+    if(innate && ui::BeginTabItem("Runeforge")){
+        auto &base=t;
+        ui::PushID("upgrade");
+        bool custom=base.contains("Runeforge");
+        if(ui::Checkbox("Custom upgraded technique",&custom)){
+            if(custom)base["Runeforge"]=runeVersion(base);
+            else base.erase("Runeforge");
+        }
+        if(custom){
+            ui::TextWrapped("This version replaces the basic technique for the rest of the run.");
+            techEditor(base["Runeforge"],false);
+        }else{
+            auto t=runeVersion(base);
+            ui::TextWrapped("Automatic    %s / %s / %s",txt(t).c_str(),txt(t,"Rule").c_str(),
+               t.value("Uses",1)==0?"Unlimited":t.value("Uses",1)==2?"Twice per round":"Once per round");
+        }
+        ui::PopID();
+        ui::EndTabItem();
     }
-    number(t, "Front", 0, 99);
-    int uses = t.value("Uses", 1);
-    if (comboBox("Uses per round", {"Unlimited", "Once", "Twice"}, uses))
-        t["Uses"] = uses;
-    ruleEditor(t);
-    effectEditor(t["Effects"], true);
-    if(givesDie(t)){
-        t["Friendly"]=true;
-        if(t.value("LockMask",0)) ui::TextUnformatted("Lent dice cannot be locked. Clear the lock to save.");
-    }
+    ui::EndTabBar();
 }
 const VS bonusKeys = {"Health", "Dice", "BattleArmor", "Armor", "Rerolls", "PathDice"};
 const VS bonusNames = {"Max HP", "Dice per turn", "Starting armor", "Armor per turn", "Rerolls per turn", "Path dice"};
@@ -551,22 +846,21 @@ string bonuses(const J &g) {
 }
 void gearEffects(J &g) {
     if (!g["Use"].empty()){
-        bool potion=g.value("Potion",false);
-        if(ui::Checkbox("Potion (triggers Flask Saver)",&potion)) g["Potion"]=potion;
+        deskUI::hint("This item is consumed on use. Edit its effects on the Consumable tab.");
         return;
     }
-    ui::SeparatorText("Equipment effects");
+    deskUI::heading("Passive ability");
     string trait=g.value("Trait","");
     auto label=[&](const J &entry){return txt(entry,"name");};
     string chosen="None";
     for(auto &entry:defaults["Gear"]) if(!trait.empty() && entry.value("Trait","")==trait) chosen=label(entry);
-    if(ui::BeginCombo("Passive ability",chosen.c_str())){
+    if(ui::BeginCombo("##ability",chosen.c_str())){
         if(ui::Selectable("None",trait.empty())){
             g.erase("Trait");
             if(!trait.empty()) g["desc"]=bonuses(g);
         }
         for(auto &entry:defaults["Gear"]) if(entry.contains("Trait")){
-            if(ui::Selectable(label(entry).c_str(),entry["Trait"]==trait)){
+            if(gearRow(label(entry),entry,entry["Trait"]==trait)){
                 g["Trait"]=entry["Trait"];g["desc"]=entry["desc"];
             }
             if(ui::IsItemHovered()) ui::SetTooltip("%s",txt(entry,"desc").c_str());
@@ -574,6 +868,7 @@ void gearEffects(J &g) {
         ui::EndCombo();
     }
     if(g.contains("Trait")) ui::TextWrapped("%s",txt(g,"desc").c_str());
+    deskUI::heading("Attribute bonuses");
     auto before = bonuses(g);
     for (int i = 0; i < bonusKeys.size(); ++i) {
         auto key = bonusKeys[i];
@@ -594,7 +889,7 @@ void gearEffects(J &g) {
         if (ui::InputInt("##amount", &v))
             g[key] = clamp(v, i == 1 || i == 5 ? -5 : 0, i == 1 || i == 5 ? 10 : 999);
         ui::SameLine();
-        if (ui::Button("Remove")) g[key] = 0;
+        if (deskUI::action(deskUI::Remove,"Remove")) g[key] = 0;
         ui::PopID();
     }
     if (ui::BeginCombo("##addBonus", "+ Add equipment effect")) {
@@ -606,7 +901,7 @@ void gearEffects(J &g) {
     auto after = bonuses(g);
     if (before != after && !g.contains("Trait") && g["Skill"].is_null() && !g.value("Bank", false) && !g.value("LargerPack", false))
         g["desc"] = after.empty() ? "No passive effects" : after;
-    ui::TextWrapped("%s", after.c_str());
+
 }
 void gearButton(J &g, float x, float y) {
     if (!studio || mode != None) return;
@@ -616,6 +911,7 @@ void gearButton(J &g, float x, float y) {
     if (mark(b)) {
         editingObject = &g;
         draftObject = g;
+        deskUI::session={};
         mode = Editor;
     }
 }
@@ -635,109 +931,218 @@ void iconPicker(J &value){
     ui::SameLine();
     ui::TextUnformatted("Choose icon");
     if(ui::BeginPopup("Choose icon")){
-        for(int id=0;id<=92;++id){
-            if(id%9) ui::SameLine();
+        for(int id=0;id<=130;++id){
+            if(id%11) ui::SameLine();
             if(tile(id)){value=id;ui::CloseCurrentPopup();}
         }
         ui::EndPopup();
     }
 }
-void objectEditor(J &obj) {
-    if (obj.contains("Skill")) gearEffects(obj);
-    if(obj.contains("First") || (obj.contains("Skill") && !obj["Skill"].is_null())){
-        bool spell=obj.value("Spell",false);
-        if(ui::Checkbox("Spell (triggers Prism Buckler)",&spell)) obj["Spell"]=spell;
+void setTriple(J &s,bool on){
+    if(on && !s.contains("Third")){
+        s["Third"]=defaults["Skills"][7]["Third"];
+        auto &t=s["Third"];t["Name"]="New technique";t["Rule"]="Any";
+        t["Effects"][0]["Target"]="Target";
     }
-    for (auto &[k, v] : obj.items()) {
-        if(k=="Trait" || k=="Spell" || k=="Potion" || k=="EmptyFlask") continue;
-        if(k=="Atlas" || k=="Form" || (k=="Sprite" && obj.contains("Atlas"))) continue;
-        if (obj.contains("Skill") && has(bonusKeys, k)) continue;
-        ui::PushID(k.c_str());
-        if(k=="art" || k=="Art") iconPicker(v);
-        else if (v.is_string())
-            stringField(obj, k);
-        else if (v.is_number_integer()) {
-            int maxN = k == "Sprite"     ? 19
-                       : k == "Dice"     ? 10
-                       : k == "w"        ? 2
-                       : k == "h"        ? 3
-                       : k == "CampHeal" ? 100
-                                         : 999;
-            number(obj, k,
-                   k == "Sprite"                                         ? -1
-                   : k == "PathDice" || k == "Dice" && section == "Gear" ? -5
-                                                                         : 0,
-                   maxN);
-        } else if (v.is_boolean())
-            boolField(obj, k);
-        else if (k == "Gear" || k == "Innates") {
-            ui::SeparatorText((k + " • first two are defaults").c_str());
-            auto opts = names(k == "Gear" ? "Gear" : "Skills");
-            for (int i = 0; i < v.size(); i++) {
-                ui::PushID(i);
-                int id = v[i];
-                if (comboBox("##pick", opts, id)) {
-                    int j = indexOf(v, id);
-                    if (j >= 0)
-                        swap(v[i], v[j]);
-                    else
-                        v[i] = id;
-                }
-                ui::SameLine();
-                if (i > 0) {
-                    if (ui::Button("Up"))
-                        swap(v[i], v[i - 1]);
-                    ui::SameLine();
-                }
-                bool eraseIt = v.size() > 2 && ui::Button("Remove");
-                ui::PopID();
-                if (eraseIt) {
-                    v.erase(i);
-                    break;
-                }
-            }
-            if (ui::BeginCombo("Add choice", "Choose from catalog")) {
-                for (int i = 0; i < opts.size(); i++)
-                    if (!has(v, i) && ui::Selectable(opts[i].c_str()))
-                        v.push_back(i);
-                ui::EndCombo();
-            }
-        } else if (k == "Use" || k == "Effects") {
-            ui::SeparatorText(k.c_str());
-            effectEditor(v, false);
-        } else if (k == "Techniques") {
-            for (int j = 0; j < v.size(); j++) {
-                ui::PushID(j);
-                if (ui::TreeNode(("Priority " + str(j + 1) + "  " + txt(v[j])+"###tech").c_str())) {
-                    techEditor(v[j]);
-                    ui::TreePop();
-                }
-                if (j > 0 && ui::Button("Move earlier"))
-                    swap(v[j], v[j - 1]);
-                bool del = v.size() > 1 && ui::Button("Remove technique");
-                ui::PopID();
-                if (del) {
-                    v.erase(j);
-                    break;
-                }
-            }
-            if (v.size() < 4 && ui::Button("Add technique"))
-                v.push_back(defaults["Monsters"][0]["Techniques"][1]);
-        } else if (k == "First" || k == "Second" || k == "Skill") {
-            if (v.is_null()) {
-                if (ui::Button("Grant technique"))
-                    v = defaults["Monsters"][0]["Techniques"][1];
-            } else if (ui::TreeNode((k + "  " + txt(v)+"###tech").c_str())) {
-                techEditor(v);
-                if (k == "Skill" && ui::Button("Remove technique"))
-                    v = nullptr;
-                ui::TreePop();
-            }
+    s["ThreeTechniques"]=on;
+}
+namespace deskUI {
+VS pages(const J &obj){
+    if(mode==Catalog && section=="Labels")return {"Text overrides"};
+    if(obj.contains("Innates"))return {"Profile","Innate skills","Starting gear"};
+    if(obj.contains("First")){
+        VS tabs={"Details","Technique 1","Technique 2"};
+        if(triple(obj))tabs.push_back("Technique 3");
+        return tabs;
+    }
+    if(obj.contains("Skill"))return {"Details","Passives","Technique","Consumable"};
+    if(obj.contains("CampHeal"))return {"Floor settings","Encounters"};
+    if(obj.contains("Techniques"))return obj.contains("Effects")?VS{"Stats","Techniques","Other effects"}:VS{"Stats","Techniques"};
+    return {"Details"};
+}
+void choicesEditor(J &obj,bool items){
+    auto &v=obj[items?"Gear":"Innates"];
+    auto opts=names(items?"Gear":"Skills");
+    heading(items?"Starting equipment":"Innate skills");
+    hint("The first two are equipped by default. Move a choice to change the order.");
+    for(int i=0;i<v.size();++i){
+        ui::PushID(i);
+        int id=v[i];
+        auto pos=ui::GetCursorScreenPos();
+        auto previous=dl;dl=ui::GetWindowDrawList();
+        icon(items?int(gear(id)["art"]):int(skill(id)["Art"]),pos.x+19,pos.y+19,36);
+        dl=previous;
+        ui::Dummy({40,38});ui::SameLine();ui::SetNextItemWidth(268);
+        if(comboBox("##pick",opts,id,items)){
+            int j=indexOf(v,id);
+            if(j>=0)swap(v[i],v[j]);else v[i]=id;
         }
-        ui::PopID();
+        ui::SameLine();ui::BeginDisabled(i==0);
+        if(action(Up,"Up",72))swap(v[i],v[i-1]);
+        ui::EndDisabled();ui::SameLine();
+        ui::BeginDisabled(i+1==v.size());
+        if(action(Down,"Down",94))swap(v[i],v[i+1]);
+        ui::EndDisabled();ui::SameLine();
+        ui::BeginDisabled(v.size()<=2);
+        bool remove=action(Remove,"Remove");
+        ui::EndDisabled();ui::PopID();
+        if(remove){v.erase(i);break;}
+        if(i==1)ui::Separator();
+    }
+    ui::SetNextItemWidth(315);
+    if(ui::BeginCombo("##add",items?"Add equipment":"Add innate")){
+        for(int i=0;i<opts.size();++i)if((!items || i!=retiredSword) && !has(v,i)){
+            ui::PushID(i);
+            if(items?gearRow(opts[i],gear(i)):ui::Selectable(opts[i].c_str()))v.push_back(i);
+            ui::PopID();
+        }
+        ui::EndCombo();
     }
 }
-
+void priorityEditor(J &obj){
+    auto &v=obj["Techniques"];
+    bool form=obj.value("Form",false);
+    heading(form?"Form techniques":"Technique priority");
+    if(!form)hint("The first usable technique goes first.");
+    auto &i=session.tech;
+    i=clamp(i,0,int(v.size())-1);
+    VS opts;
+    for(int j=0;j<v.size();++j)opts.push_back(str(j+1)+"   "+txt(v[j]));
+    ui::SetNextItemWidth(237);
+    comboBox("##order",opts,i);
+    if(!form){
+        ui::SameLine();ui::BeginDisabled(i==0);
+        if(action(Up,"Earlier")){swap(v[i],v[i-1]);--i;}
+        ui::EndDisabled();ui::SameLine();ui::BeginDisabled(v.size()<2);
+        if(action(Remove,"Remove")){v.erase(i);i=max(0,i-1);}
+        ui::EndDisabled();ui::SameLine();ui::BeginDisabled(v.size()>=4);
+        if(action(Add,"Add")){i=v.size();v.push_back(defaults["Monsters"][0]["Techniques"][1]);v[i]["Name"]="New technique";}
+        ui::EndDisabled();
+    }
+    ui::Separator();ui::PushID(i);techEditor(v[i]);ui::PopID();
+}
+void objectEditor(J &obj,const string &page) {
+    if(page=="Text overrides"){
+        static char filter[80]{};
+        ui::SetNextItemWidth(-1);ui::InputTextWithHint("##labels","Filter original or replacement text",filter,sizeof filter);
+        if(obj.empty())hint("Click a label on a game screen to create your first override.");
+        for(auto &[key,value]:obj.items()){
+            if(!match(key,filter) && !match(value.get<string>(),filter))continue;
+            ui::PushID(key.c_str());
+            ui::TextWrapped("%s",key.c_str());
+            char buf[2048];snprintf(buf,sizeof buf,"%s",value.get_ref<const string&>().c_str());
+            ui::SetNextItemWidth(505);
+            if(ui::InputText("##replacement",buf,sizeof buf))value=buf;
+            ui::SameLine();bool remove=action(Restore,"Restore");ui::PopID();
+            if(remove){obj.erase(key);break;}
+        }
+        return;
+    }
+    if(page=="Encounters"){
+        ui::SeparatorText("Floor encounters");
+        ui::TextWrapped("Add formations by floor and difficulty. Empty pools use random enemies.");
+        if(deskUI::action(deskUI::Add,"Add encounter"))obj["Encounters"].push_back(J{{"Floor",1},{"Major",false},{"Units",VI{4}}});
+        if(!obj.contains("Encounters"))return;
+        auto &rows=obj["Encounters"];
+        for(int i=0;i<rows.size();++i){
+            ui::PushID(i+9000);
+            auto &row=rows[i];int floor=row["Floor"];bool major=row["Major"];
+            ui::SetNextItemWidth(135);
+            if(ui::InputInt("Floor",&floor))row["Floor"]=clamp(floor,1,999);
+            ui::SameLine();if(ui::Checkbox("Major",&major))row["Major"]=major;
+            ui::SameLine();if(deskUI::action(deskUI::Remove,"Remove encounter")){rows.erase(i--);ui::PopID();continue;}
+            auto &units=row["Units"];
+            for(int j=0;j<units.size();++j){
+                ui::PushID(j);
+                if(ui::BeginCombo("Enemy",txt(monster(units[j])).c_str())){
+                    for(int m=0;m<dataSet["Monsters"].size();++m)
+                        if(ui::Selectable(txt(monster(m)).c_str(),units[j]==m)) units[j]=m;
+                    ui::EndCombo();
+                }
+                ui::SameLine();if(units.size()>1 && ui::Button("-"))units.erase(j--);
+                ui::PopID();
+            }
+            if(units.size()<4 && deskUI::action(deskUI::Add,"Add enemy"))units.push_back(4);
+            ui::Separator();ui::PopID();
+        }
+    }
+    else if(page=="Floor settings"){
+        heading("Floor names");
+        for(string k:{"Name","GardenName","CryptName"})if(obj.contains(k))stringField(obj,k);
+        heading("Recovery and rewards");
+        for(string k:{"CampHeal","FloorHeal","FloorHealth","CacheGold","StewCost","StewHeal"})
+            if(obj.contains(k))number(obj,k,0,k=="CampHeal"?100:999);
+    }else if(page=="Innate skills" || page=="Starting gear")choicesEditor(obj,page=="Starting gear");
+    else if(page=="Passives")gearEffects(obj);
+    else if(page=="Consumable" || page=="Other effects"){
+        bool item=page=="Consumable";
+        heading(item?"On use":"Additional effects");
+        if(item && (obj["Bank"] || obj["LargerPack"] || !obj["Skill"].is_null() || !bonuses(obj).empty())){
+            hint("Remove the technique, bonuses or special inventory behavior before making a consumable.");
+            return;
+        }
+        if(item){
+            hint("Adding an effect makes this item single use.");
+            if(!obj["Use"].empty())boolField(obj,"Potion");
+        }
+        effectEditor(obj[item?"Use":"Effects"],false);
+    }else if(page=="Technique"){
+        if(obj["Bank"] || obj["LargerPack"] || !obj["Use"].empty()){
+            hint("A bank, backpack upgrade or consumable cannot grant a technique.");return;
+        }
+        auto &v=obj["Skill"];
+        if(v.is_null()){
+            hint("Add a technique to give the wearer a playable card.");
+            if(action(Add,"Grant technique")){v=defaults["Monsters"][0]["Techniques"][1];v["Name"]="New technique";}
+        }else{
+            techEditor(v);
+            if(action(Remove,"Remove technique"))v=nullptr;
+        }
+    }else if(page=="Techniques")priorityEditor(obj);
+    else if(obj.contains("First") && session.tab>0){
+        auto &v=obj[session.tab==1?"First":session.tab==2?"Second":"Third"];
+        techEditor(v,true);
+    }else{
+        bool item=obj.contains("Skill");
+        heading(item?"Item details":obj.contains("First")?"Skill details":"Identity");
+        stringField(obj,item?"name":"Name");
+        if(obj.contains("Title"))stringField(obj,"Title");
+        if(obj.contains("Art") || obj.contains("art")){label("Artwork");iconPicker(obj[item?"art":"Art"]);}
+        if(obj.contains("First")){
+            bool on=triple(obj);
+            heading("Card layout");
+            if(ui::Checkbox("Include a third technique",&on))setTriple(obj,on);
+            hint("Open a technique tab to edit its dice, effects and Runeforge upgrade.");
+        }
+        if(item){
+            stringField(obj,"desc");
+            heading("Shop and backpack");
+            number(obj,"Price",1,999);number(obj,"w",1,2);number(obj,"h",1,3);
+            if(obj["w"].get<int>()*obj["h"].get<int>()>4)hint("Reduce the footprint to four squares or fewer.");
+            if(ui::CollapsingHeader("Special inventory rules")){boolField(obj,"Bank");boolField(obj,"LargerPack");}
+        }
+        if(obj.contains("First") || (item && !obj["Skill"].is_null())){
+            bool spell=obj.value("Spell",false);
+            if(ui::Checkbox("Spell (triggers Prism Buckler)",&spell))obj["Spell"]=spell;
+        }
+        if(obj.contains("Health") && !item){
+            heading("Base attributes");
+            for(string k:{"Health","Dice","Armor","Power","Floor"})if(obj.contains(k))
+                number(obj,k,k=="Health" || k=="Dice"?1:0,k=="Dice"?10:999);
+            if(obj.contains("Sprite") && !obj.contains("Atlas")){
+                if(obj.contains("Innates")){
+                    auto opts=names("Classes");
+                    opts.resize(heroSpriteCount);
+                    if(record<20)opts.insert(opts.begin(),"Original portrait");
+                    int sprite=obj.value("Sprite",-1)+(record<20);
+                    label("Portrait");
+                    if(comboBox("##portrait",opts,sprite))obj["Sprite"]=sprite-(record<20);
+                }else number(obj,"Sprite",0,heroSpriteCount-1);
+            }
+        }
+    }
+}
+}
 // Commit after drawing all cards so a failed save cannot invalidate live card references.
 J *pendingUseCycle = nullptr, *pendingMelee = nullptr;
 int selectedSlot = 0;
@@ -772,9 +1177,9 @@ void dieMenu() {
     bool apply = false;
     for (auto &rule : rules) {
         int i = indexOf(rules, rule);
-        bool face = i >= 4;
-        R r = {x + 10 + (face ? (i - 4) * 39.f : i * 58.f), y + (face ? 77 : 39),
-               face ? 34.f : 54.f, 32};
+        bool face = i >= 5;
+        R r = {x + 10 + (face ? (i - 5) * 39.f : i * 46.f), y + (face ? 77 : 39),
+               face ? 34.f : 43.f, 32};
         if (pick(r, rule, parts[j] == rule)) {
             if (pair) parts = {"Any", "Any"};
             parts[j] = rule;
@@ -812,30 +1217,116 @@ string info(J &,int);
 string targetLine(const J &,bool);
 void creature(int,float,float,float,float,Ink,float);
 void techniqueText(J &,float,float,float,bool,VI,float,int,bool);
+namespace deskUI {
+void previewRule(J &t,int slot){
+    auto parts=split(txt(t,"Rule"),'&');
+    slot=clamp(slot,0,int(parts.size())-1);
+    heading("Die "+str(slot+1)+" requirement");
+    auto pick=[&](string option){
+        if(option=="Doubles")parts={"Double","Double"};
+        else{
+            if(parts[0]=="Double")parts={"Any","Any"};
+            parts[slot]=option;
+        }
+        t["Rule"]=parts[0]+(parts.size()>1?"&"+parts[1]:"");
+        ui::CloseCurrentPopup();
+    };
+    for(int i=0;i<=rules.size();++i){
+        string option=i==rules.size()?"Doubles":rules[i];
+        if(i%3)ui::SameLine();
+        bool selected=parts[slot]==(option=="Doubles"?"Double":option);
+        if(selected)ui::PushStyleColor(ImGuiCol_Button,rgb(0x287e76));
+        if(ui::Button(option.c_str(),{89,37}))pick(option);
+        if(selected)ui::PopStyleColor();
+    }
+    int mask=t.value("LockMask",0);
+    bool locked=mask&(1<<slot);
+    if(ui::Checkbox("Lock until Unlock or camp",&locked))t["LockMask"]=mask^(1<<slot);
+    bool pair=parts.size()==2;
+    if(action(pair?Remove:Add,pair?"Remove this die":"Add second die")){
+        if(pair){
+            t["Rule"]=parts[0]=="Double"?"Any":parts[1-slot];
+            t["LockMask"]=(mask>>(1-slot))&1;
+        }else t["Rule"]=parts[0]+"&"+parts[0];
+        ui::CloseCurrentPopup();
+    }
+}
+}
 void studioPreview(float x,float y,J &obj,bool catalog){
     auto *previous=dl;
     dl=ui::GetWindowDrawList();
+    if(catalog && (section=="Labels" || section=="Dungeon")){
+        box(center(x,y+322,316,644),deskUI::surface,deskUI::edge,16);
+        if(section=="Labels"){
+            text("Text overrides",x,y+44,24,gold);
+            text(str(obj.size())+" custom labels",x,y+95,21,cream);
+        }else{
+            text("Adventure",x,y+44,25,gold);
+            for(int i=0;i<3;++i){
+                auto key=i==0?"Name":i==1?"GardenName":"CryptName";
+                int n=0;
+                if(obj.contains("Encounters"))for(auto &r:obj["Encounters"])if(r["Floor"]==i+1)++n;
+                text("Floor "+str(i+1),x,y+108+i*150,18,mint);
+                text(obj.value(key,""),x,y+143+i*150,24,cream,278);
+                text(n?str(n)+" custom encounters":"Random encounters",x,y+178+i*150,19,deskUI::soft);
+            }
+        }
+        dl=previous;return;
+    }
     bool isGear=obj.contains("Skill");
     string heading=catalog && section=="Labels"?"Labels":obj.value("Name",obj.value("name",section));
     box(center(x,y+322,316,644),rgb(0x1c182a),rgb(0x615574),16);
     text("LIVE PREVIEW",x,y+31,18,gold);
     int art=obj.value("Art",obj.value("art",11));
     if(catalog && section=="Classes") portrait(obj.value("Sprite",-1)<0?record:obj.value("Sprite",0),x,y+117,117);
+    else if(catalog && section=="Summons" && obj.value("Decoy",false))
+        portrait(obj.value("Sprite",23),x,y+116,116,0,1,rgb(0xc2a7ff,190));
     else if(obj.contains("Atlas") && catalog && (section=="Monsters"||section=="Summons")) creature(obj["Atlas"],x,y+116,118,0,0xffffffff,1);
+    else if(catalog && section=="Monsters")icon(4+record,x,y+116,115,0,true);
+    else if(catalog && section=="Summons")icon(obj.value("Art",obj.value("Sprite",11)),x,y+116,108);
     else icon(art,x,y+116,104);
     text(heading,x,y+206,26,cream,286);
     float top=y+235;
+    int panelIndex=0;
     auto panel=[&](J &t){
         if(t.is_null() || !t.contains("Effects") || top>y+545) return;
-        box({x-144,top,288,88},rgb(0xffefca),rgb(0xc78f55),12);
+        int index=panelIndex++;
+        auto &state=deskUI::session;
+        int tab=isGear?2:obj.contains("First")?index+1:obj.contains("Techniques")?1:0;
+        bool selected=state.tab==tab && (!obj.contains("Techniques") || state.tech==index);
+        ui::PushID(6000+index);
+        ui::SetCursorScreenPos({x-144,top});
+        ui::InvisibleButton("##preview",{288,88});
+        bool hot=ui::IsItemHovered();
+        bool pair=txt(t,"Rule").find('&')!=string::npos;
+        float size=pair?26.f:32.f;
+        int slot=-1;
+        for(int i=0;i<(pair?2:1);++i){
+            auto r=center(x-120,top+44+(pair?(i?14.f:-14.f):0.f),size+2,size+2);
+            if(hot && over(r))slot=i;
+        }
+        if(ui::IsItemClicked()){
+            state.tab=tab;state.tech=index;state.jump=true;
+            if(slot>=0){
+                state.previewSlot=slot;
+                ui::OpenPopup("Requirements");
+            }
+        }
+        if(ui::BeginPopup("Requirements")){
+            deskUI::previewRule(t,state.previewSlot);
+            ui::EndPopup();
+        }
+        ui::PopID();
+        box({x-144,top,288,88},rgb(hot?0xfff6de:0xffefca),hot?gold:selected?mint:rgb(0xc78f55),12,hot||selected?4:2);
         text(txt(t),x+17,top+17,20,brown,180);
         need(t,x-120,top+44,txt(t,"Rule").find('&')==string::npos?32:26,true);
+        if(slot>=0)box(center(x-120,top+44+(pair?(slot?14.f:-14.f):0.f),size+3,size+3),0,rgb(0x14866d),7,3);
         if(!t["Effects"].empty()) techniqueText(t,x+17,top+42,238,true,{},17,0,catalog && section=="Monsters");
         else text("Add an effect",x+17,top+52,17,brown);
         if(t.value("Uses",1)==2) text("x2",x+124,top+16,15,brown);
         if(!t.value("Uses",1)) for(int side:{-1,1}) dl->AddCircle({x+124+side*4,top+16},4.4f,brown,20,2);
 
-        top+=98;
+        top+=triple(obj)?93:98;
     };
     if(isGear){
         panel(obj["Skill"]);
@@ -845,12 +1336,13 @@ void studioPreview(float x,float y,J &obj,bool catalog){
             box(center(x+(i-(cols-1)*.5f)*41,top+114+j*41,37,37),rgb(0x396048),mint,6);
         text(str(obj.value("w",1))+" x "+str(obj.value("h",1))+"    "+str(obj.value("Price",0))+" gold",x,top+58,19,gold,265);
     }else if(obj.contains("First")){
-        panel(obj["First"]);panel(obj["Second"]);
+        panel(obj["First"]);panel(obj["Second"]);if(triple(obj))panel(obj["Third"]);
         text("Available to",x,top+26,18,gold);
         int j=0;
         for(int i=0;i<dataSet["Classes"].size() && j<8;++i)
             if(has(cls(i).at("Innates"),record)){
-                portrait(i,x-101+(j%4)*68,top+79+69*(j/4),60);
+                if(triple(obj))portrait(i,x-101+(j%4)*68,top+65+45*(j/4),43);
+                else portrait(i,x-101+(j%4)*68,top+79+69*(j/4),60);
                 ++j;
             }
         if(!j) text("No starting classes",x,top+68,18,cream);
@@ -873,17 +1365,43 @@ void studioPreview(float x,float y,J &obj,bool catalog){
         float w=min(44.f,265.f/max(1,n));
         for(int i=0;i<n;++i)die(x+(i-(n-1)*.5f)*w,top+80,w*.78f,6,{},false,classHue(record));
         if(obj.contains("Innates")){
+            auto link=[&](int id,bool item,float cx,float cy,float size){
+                auto &entry=item?gear(id):skill(id);
+                ui::PushID(item?"gearLink":"skillLink");ui::PushID(id);
+                ui::SetCursorScreenPos({cx-size/2-3,cy-size/2-3});
+                if(ui::InvisibleButton("##open",{size+6,size+6})){
+                    deskUI::linkedChoice=id;deskUI::linkedGear=item;
+                }
+                bool hot=ui::IsItemHovered();
+                if(hot){
+                    box(center(cx,cy,size+6,size+6),rgb(0xffda72,38),gold,9);
+                    ui::SetTooltip("Edit %s",txt(entry,item?"name":"Name").c_str());
+                }
+                icon(entry[item?"art":"Art"],cx,cy,size);
+                ui::PopID();ui::PopID();
+            };
             int j=0;
             for(int id:obj["Innates"]){
                 if(j==8)break;
-                icon(skill(id)["Art"],x-100+(j%4)*67,top+170+75*(j/4),52);
+                link(id,false,x-100+(j%4)*67,top+170+58*(j/4),52);
                 ++j;
+            }
+            text("Innate skills",x,top+127,19,gold);
+            float row=top+(j>4?275:238);
+            text("Starting gear",x,row,19,gold);
+            int g=0;
+            for(int id:obj["Gear"]){
+                if(g==8)break;
+                link(id,true,x-100+(g%4)*67,row+42+54*(g/4),45);++g;
             }
         }
     }
     dl=previous;
 }
+#include "studio_window.hpp"
+void startingPicker();
 void studioUI() {
+    if(mode==AddStartingChoice){startingPicker();return;}
     if (mode == DieMenu) {
         dieMenu();
         return;
@@ -915,12 +1433,13 @@ void studioUI() {
                 break;
             }
     }
+    if(mode==None){
     box({340, 1, 760, 38}, rgb(0x241f35), gold);
-    text("STUDIO    •    Click a field to edit    •    F1 to exit", 566, 20, 19, gold);
-    if (mode == None) {
+    text(padUI::active?(padUI::dev[padUI::active].ps()?"STUDIO    •    Select a field    •    Create / Share to exit":"STUDIO    •    Select a field    •    View to exit"):"STUDIO    •    Click a field to edit    •    F1 to exit", 566, 20, 19, gold);
         R audioButton = {801, 5, 139, 30};
         box(audioButton, rgb(0x265557), mint, 6);
-        text("Sounds", audioButton.cx(), audioButton.cy(), 17);
+        if(deskUI::symbols)deskUI::symbol(dl,deskUI::PlaySound,{822,20},mint);
+        text("Sounds",audioButton.cx()+(deskUI::symbols?8:0),audioButton.cy(),18);
         if (press && over(audioButton)) {
             fx::openEditor();
             press = false;
@@ -928,7 +1447,8 @@ void studioUI() {
         }
         R b = {948, 5, 141, 30};
         box(b, rgb(0x594163), gold, 6);
-        text("Catalog", b.cx(), b.cy(), 17);
+        if(deskUI::symbols)deskUI::symbol(dl,deskUI::Library,{970,20},gold);
+        text("Catalog",b.cx()+(deskUI::symbols?8:0),b.cy(),18);
         if (press && over(b)) {
             mode = Catalog;
             press = false;
@@ -959,9 +1479,11 @@ void studioUI() {
                 (!justOpened && press && !ui::IsWindowHovered()))
                 change([&]() { writeValue(buffer); });
         } else {
+            bool items=choices.size()==dataSet["Gear"].size() && choices==names("Gear");
             for (int i = 0; i < choices.size(); i++) {
                 ui::PushID(i);
-                bool pick = ui::Selectable(choices[i].c_str());
+                if(items && i==retiredSword){ui::PopID();continue;}
+                bool pick = items ? gearRow(choices[i],gear(i)) : ui::Selectable(choices[i].c_str());
                 ui::PopID();
                 if (pick) {
                     change([&]() { chooseOption(i); });
@@ -976,119 +1498,7 @@ void studioUI() {
         return;
     }
     box({0,0,1440,900},rgb(0x080516,188),0,0);
-    bool catalog=mode==Catalog;
-    ui::PushFont(studioFont);
-    ui::SetNextWindowPos({catalog?40.f:175.f,48});
-    ui::SetNextWindowSize({catalog?1360.f:1090.f,804});
-    ui::Begin("Studio",nullptr,flags|ImGuiWindowFlags_NoScrollbar);
-    auto base=ui::GetWindowPos();
-    auto *panel=ui::GetWindowDrawList();
-    auto brand=[&](float x,float y,string name,float size,Ink tint){
-        panel->AddText(title,size,{base.x+x,base.y+y},tint,name.c_str());
-    };
-    brand(24,18,catalog?"Catalog":"Workshop",34,gold);
-    static char filter[96]={};
-    if(!editingObject) filter[0]=0;
-    bool dirty=catalog && editingObject && *editingObject!=draftObject;
-    if(catalog){
-        ui::SetCursorPos({285,16});
-        for(auto &s:sections){
-            bool active=section==s;
-            if(active) ui::PushStyleColor(ImGuiCol_Button,rgb(0x287e76));
-            if(ui::Button(s.c_str(),{140,40}) && !active){
-                if(dirty) toast("Save or reset changes before switching.");
-                else {editingObject=nullptr;section=s;record=0;filter[0]=0;}
-            }
-            if(active) ui::PopStyleColor();
-            ui::SameLine();
-        }
-        ui::NewLine();
-        ui::SetCursorPos({16,74});
-        ui::BeginChild("library",{258,648},ImGuiChildFlags_Borders);
-        if(section!="Labels"){
-            auto &records=dataSet[section];
-            record=clamp(record,0,int(records.size())-1);
-            ui::SetNextItemWidth(-1);
-            ui::InputTextWithHint("##find","Search by name",filter,sizeof filter);
-            ui::Separator();
-            ui::BeginChild("choices");
-            int found=0;
-            for(int j=0;j<records.size();j++){
-                auto &entry=records[j];
-                const auto &label=entry.at(section=="Gear"?"name":"Name").get_ref<const string&>();
-                if(filter[0] && search(label.begin(),label.end(),filter,filter+strlen(filter),[](unsigned char a,unsigned char b){return tolower(a)==tolower(b);})==label.end()) continue;
-                ++found;
-                ui::PushID(j);
-                if(ui::Selectable(label.c_str(),record==j,0,{0,30}) && record!=j){
-                    if(dirty) toast("Save or reset changes before switching.");
-                    else {record=j;editingObject=nullptr;}
-                }
-                ui::PopID();
-            }
-            if(!found) ui::TextDisabled("No matches");
-            ui::EndChild();
-        }else ui::TextWrapped("Click text in the game to edit a label. Saved labels appear here.");
-        ui::EndChild();
-        if(!editingObject){
-            editingObject=section=="Labels"?&dataSet["Labels"]:&dataSet[section][record];
-            draftObject=*editingObject;
-        }
-    }
-    float left=catalog?286:16;
-    string heading=draftObject.value("Name",draftObject.value("name",section));
-    if(!catalog) brand(238,23,heading,26,cream);
-    ui::SetCursorPos({left,74});
-    ui::PushStyleColor(ImGuiCol_ChildBg,rgb(0x211d31));
-    ui::PushID(catalog?section.c_str():"inline");
-    ui::PushID(record);
-    ui::BeginChild("fields",{717,648},ImGuiChildFlags_Borders);
-    ui::PushItemWidth(355);
-    if (catalog || draftObject.contains("Skill"))
-        objectEditor(draftObject);
-    else
-        techEditor(draftObject);
-    ui::PopItemWidth();
-    ui::EndChild();
-    ui::PopID();ui::PopID();
-    ui::PopStyleColor();
-    studioPreview(base.x+left+893,base.y+75,draftObject,catalog);
-    ui::SetCursorPos({left,738});
-    ui::PushStyleColor(ImGuiCol_Button,rgb(0xffc34c));
-    ui::PushStyleColor(ImGuiCol_ButtonHovered,gold);
-    ui::PushStyleColor(ImGuiCol_Text,brown);
-    if(ui::Button("Save & apply",{205,44})){
-        if(catalog){
-            try{*editingObject=draftObject;persist();toast("Saved");}
-            catch(exception &e){dataSet=saved;editingObject=section=="Labels"?&dataSet["Labels"]:&dataSet[section][record];toast(e.what());}
-        }else change([]{*editingObject=draftObject;});
-    }
-    ui::PopStyleColor(3);
-    ui::SameLine();
-    if (ui::Button(catalog?"Close":"Cancel",{114,44})) cancel();
-    if(mode==Catalog && dirty){
-        ui::SameLine();
-        if(ui::Button("Reset",{99,44})) draftObject=*editingObject;
-    }
-    if (mode == Catalog && section != "Dungeon" && section != "Labels" && section != "Monsters") {
-        ui::SameLine();
-        if (ui::Button("Duplicate",{122,44})) {
-            auto copy = draftObject;
-            string key = section == "Gear" ? "name" : "Name";
-            copy[key] = txt(copy, key) + " II";
-            if (section == "Classes" && copy["Sprite"] == -1)
-                copy["Sprite"] = record;
-            record = dataSet[section].size();
-            change([&] { dataSet[section].push_back(copy); });
-            editingObject = nullptr;
-        }
-    }
-    if (mode == Catalog && section != "Labels" && valid(defaults[section], record)) {
-        ui::SameLine();
-        if (ui::Button("Defaults",{115,44}))
-            draftObject = defaults[section][record];
-    }
-    ui::End();
-    ui::PopFont();
+    deskUI::window();
 }
 string info(J &, int);
 void editFormula(J &, string);
@@ -1118,6 +1528,7 @@ void editTech(J &t, R name, R caption) {
     if (mark(fx)) {
         editingObject = &t;
         draftObject = t;
+        deskUI::session={};
         mode = Editor;
         return;
     }

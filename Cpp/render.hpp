@@ -21,12 +21,17 @@ float scale = 1, dx, dy, now, dt;
 P mouse;
 bool press, release, rightPress, studio = false, testing = false, mute = false, exitGame = false;
 ImDrawList *dl;
-ImFont *title,*studioFont;
+ImFont *title,*studioFont,*editorBody;
 array<ImFont*,4> numerals;
 map<string, Texture2D> textures;
 #include "audio.hpp"
 bool over(R b) { return mouse.x >= b.x && mouse.x < b.x + b.w && mouse.y >= b.y && mouse.y < b.y + b.h; }
+namespace padUI {
+    vector<P> stops;
+    void focus(R r){if(!testing)stops.push_back({r.cx(),r.cy()});}
+}
 bool click(R b, bool audible=true) {
+    padUI::focus(b);
     if (press && !studio && over(b)) {
         press = false;
         if(audible) sound("Click");
@@ -108,20 +113,22 @@ void image(string name, R r, P uv = {0, 0}, P end = {1, 1}, float angle = 0, Ink
     dl->AddImageQuad(t.id, point(-.5, -.5), point(.5, -.5), point(.5, .5), point(-.5, .5), uv, {end.x, uv.y},
                      end, {uv.x, end.y}, color);
 }
+void sprite(const string &sheet,int index,R bounds,float angle=0,Ink color=0xffffffff,bool reverse=false){
+    image(sheet+"/"+str(index),bounds,reverse?P{1,0}:P{0,0},reverse?P{0,1}:P{1,1},angle,color);
+}
 void icon(int id, float x, float y, float w, float angle = 0, bool actor = false, Ink color = 0xffffffff,
           float stretch = 1) {
-    if(!actor && id>=72 && id<=92){
-        int n=id-72;
-        float a=n%7/7.f,b=n/7/3.f;
-        image("classgear",center(x,y,w,w*stretch),{a+.001f,b+.001f},{a+1.f/7-.001f,b+1.f/3-.001f},angle,color);
-        return;
-    }
-    if(!actor && id>=29 && id<=71){
-        int n=id-29;
-        float a=(n%8)/8.f,b=(n/8)/6.f;
-        image("abilities",center(x,y,w,w*stretch),{a+.001f,b+.001f},{a+.124f,b+1.f/6-.001f},angle,color);
-        return;
-    }
+    R bounds=center(x,y,w,w*stretch);
+    if(actor)return sprite("actors",id,bounds,angle,color);
+    int n=id==32?0:id==43?1:id==48?2:id==85?3:id==23?4:
+          id>=93 && id<=108?id-93+5:-1;
+    if(n>=0)return sprite("accessories",n,center(x,y,w,w),angle,color);
+    if(id==130)return sprite("abilities",43,bounds,angle,color);
+    if(id>=120)return sprite("tideicons",id-120,bounds,angle,color);
+    if(id>=115)return sprite("recruitgear",id-115,bounds,angle,color);
+    if(id>=109)return sprite("recruiticons",id-109,bounds,angle,color);
+    if(id>=72)return sprite("classgear",id-72,bounds,angle,color);
+    if(id>=29)return sprite("abilities",id-29,bounds,angle,color);
     if (id == 28 && !actor) {
         float s = w / 100;
         auto dot = [&](float a, float b, float r, Ink c) {
@@ -147,63 +154,22 @@ void icon(int id, float x, float y, float w, float angle = 0, bool actor = false
         dot(0, 6, 5, rgb(0xfc6686));
         return;
     }
-    bool extra = !actor && id >= 12;
-    if (extra)
-        id -= 12;
-    int rows = actor ? 2 : extra ? 4 : 3;
-    float a = (id % 4) / 4.f, b = (id / 4) / float(rows);
-    image(actor   ? "actors"
-          : extra ? "gear"
-                  : "icons",
-          center(x, y, w, w * stretch), {a + .001f, b + .001f}, {a + (actor && id==6 ? .236f : .249f), b + 1.f / rows - .001f}, angle,
-          color);
+    sprite(id>=12?"gear":"icons",id>=12?id-12:id,bounds,angle,color);
 }
 void portrait(int id, float x, float y, float size, float angle = 0, float stretch = 1,
               Ink color = 0xffffffff, bool reverse = false) {
-    int sprite = cls(id).value("Sprite", -1);
-    if (sprite >= 0)
-        id = sprite;
-    const map<int, string> special = {{2, "beetle"}, {4, "weasel"}, {13, "frog"}, {15, "bat"}};
-    string key = id < 10 ? "party0" : "party1";
-    P a{0, 0}, b{1, 1};
-    if (special.count(id))
-        key = special.at(id);
-    else {
-        int cuts[][6] = {{0, 411, 796, 1197, 1577, 1975},
-                         {0, 394, 785, 1181, 1594, 1974},
-                         {0, 397, 803, 1166, 1599, 1974}};
-        auto c = cuts[id < 10 ? 0 : id < 15 ? 1 : 2];
-        float w = textures[key].width;
-        a = {(c[id % 5] + 1) / w, (id % 10 >= 5 ? .501f : .001f)};
-        b = {(c[id % 5 + 1] - 1) / w, a.y + .498f};
-    }
-    if (reverse)
-        swap(a.x, b.x);
-    image(key, center(x, y, size, size * stretch), a, b, angle, color);
-    if (id == 2) {
-        float dx=size*.293f*(reverse ? -1 : 1), dy=-size*.17f*stretch;
-        image("fire",center(x+dx*cosf(angle)-dy*sinf(angle),y+dx*sinf(angle)+dy*cosf(angle),
-              size*.34f,size*.414f*stretch),a,b,angle,color);
-    }
+    int overrideId = cls(id).value("Sprite", -1);
+    if (overrideId >= 0)
+        id = overrideId;
+    int sheet=id<20?id/10:id<25?2:3;
+    sprite("party"+str(sheet),id%(id<20?10:5),center(x,y,size,size*stretch),angle,color,reverse);
 }
-void bogrin(float x, float y, float size) {
-    float r = size / 2;
-    for (int sign : {-1, 1}) {
-        dl->AddTriangleFilled({x + sign * r, y - .86f * r}, {x, y}, {x + sign * r * .5f, y + .2f * r}, ink);
-    }
-    circle(x, y + r * .41f, r * .55f, ink);
-    circle(x, y + r * .52f, r * .39f, rgb(0x823741));
-    circle(x, y + r * .58f, r * .17f, gold);
-    circle(x, y - r * .14f, r * .7f, ink);
-    circle(x, y - r * .14f, r * .61f, rgb(0x282438));
-    for (int sign : {-1, 1}) {
-        float a = x + sign * r * .29f;
-        circle(a, y - r * .15f, r * .21f, ink);
-        circle(a, y - r * .15f, r * .15f, rgb(0xff4934));
-        circle(a - r * .04f, y - r * .2f, r * .047f, cream);
-        circle(x + sign * r * .53f, y + r * .46f, r * .21f, ink);
-    }
-    dl->AddTriangleFilled({x - .2f * r, y + .05f * r}, {x + .2f * r, y + .05f * r}, {x, y + .3f * r}, gold);
+void cryptSprite(int n,float x,float y,float size,float angle=0,Ink tint=0xffffffff,float stretch=1){
+    sprite("cryptfolk",n,center(x,y,size,size*stretch),angle,tint);
+}
+void bogrin(float x,float y,float size){cryptSprite(6,x,y,size);}
+const char* floorScene(){
+    return view!=Play||game.floor==1?"hall":game.floor==2?"garden":"crypt";
 }
 void footprint(J &g, float right, float top, float cell = 15) {
     if (g.value("LargerPack", false))
@@ -236,9 +202,12 @@ DieHue classHue(int animal,int form=-1){
     if(form==7) return Green;
     static constexpr DieHue colors[]={
         Red,Red,Blue,Green,Green,Red,Green,Blue,Blue,Gold,
-        Pink,Gray,Red,Gray,Pink,Gray,Blue,Gold,Gray,Pink
+        Pink,Gray,Red,Gray,Pink,Gray,Blue,Gold,Gray,Pink,
+        Gold,Blue,Red,Blue,Green,
+        Pink,Gold,Red,Blue,Pink
     };
-    return animal>=0 && animal<20 ? colors[animal] : Ivory;
+    static_assert(size(colors)==heroSpriteCount);
+    return animal>=0 && animal<heroSpriteCount ? colors[animal] : Ivory;
 }
 DieHue actorHue(){
     if(game.actor<0 || game.actor>=4) return DieHue::Ivory;
@@ -334,21 +303,24 @@ void inventoryArt(Piece p,R r,float angle,float bounce=0){
     float w=p.r%2?r.h:r.w,h=p.r%2?r.w:r.h;
     float x=r.cx(),y=r.cy()-10*bounce;
     float factor=.91f+.12f*bounce;
-    if(art>=72 && art<=92){
+    // Only long weapons need the diagonal-to-upright treatment. A larger
+    // footprint on a square icon changes the space around it, never its shape.
+    bool weapon=art==3||art==5||art==12||art==13||art==14||art==15||
+                art==18||art==19||art==22||art==61||art==62||art==67;
+    if(art>=72 && art<=92 && art!=85){
         // New sheets are upright. Preserve their long axis when a piece rotates.
         static constexpr float aspect[]={.57f,1.76f,.82f,1.42f,.58f,.88f,.78f,1.31f,1.08f,.83f,1.36f,1.03f,
                                         .63f,.61f,1.34f,1.04f,1.48f,.85f,.68f,1.03f,.76f};
         float ratio=aspect[art-72];
         float sx=w*max(1.f,1/ratio),sy=h*max(1.f,ratio);
-        float limit=min(sx,sy)*1.45f;
-        icon(art,x,y,min(sx,limit)*factor,angle,false,0xffffffff,min(sy,limit)/min(sx,limit));
-    }else if(w>h*1.4f || h>w*1.4f){
+        icon(art,x,y,min(sx,sy)*factor,angle);
+    }else if(weapon && (w>h*1.4f || h>w*1.4f)){
         bool side=w>h;
-        float tilt=art==1 || art==52?0:art==13?-.37f:art==5?-.72f:-.75f;
+        float tilt=art==13?-.37f:art==5?-.72f:-.75f;
         if(art==62 || art==67) tilt+=PI;
         float wide=min(w,h)*factor,high=max(w,h)*factor;
-        float scaleY=art==1 || art==52?1.06f:art==13?.96f:.81f;
-        float scaleX=art==67?1.53f:art==15 || art==61?2.28f:art==62?1.82f:art==3 || art==12?1.34f:art==1?1.1f:1.14f;
+        float scaleY=art==13?.96f:.81f;
+        float scaleX=art==67?1.53f:art==15 || art==61?2.28f:art==62?1.82f:art==3 || art==12?1.34f:1.14f;
         int start=dl->VtxBuffer.Size;
         icon(art,x,y,1,tilt);
         float a=angle+(side?PI/2:0);
@@ -359,16 +331,27 @@ void inventoryArt(Piece p,R r,float angle,float bounce=0){
         }
     }else icon(art,x,y,min(w,h)*factor,angle);
     if(coin(p.id) || (g["Use"].empty() && g["Skill"].is_null() && !g.value("Bank",false))) return;
-    float dot=clamp(min(w,h)*.055f,1.2f,3.f),rw=r.w-2*dot,rh=r.h-2*dot;
+    float stroke=clamp(min(w,h)*.07f,1.45f,3.4f);
+    float rw=r.w-2*stroke,rh=r.h-2*stroke;
+    if(rw<=0 || rh<=0)return;
+    R rim=center(r.cx(),r.cy(),rw,rh);
+    box(rim,0,rgb(0x103b31),stroke,stroke+1.4f);
+    box(rim,0,rgb(0x36d974),stroke,stroke);
     float perimeter=2*(rw+rh);
-    int n=max(6,int(perimeter/(dot*3.7f)));
-    for(int j=0;j<n;j++){
-        float t=fmodf(j*perimeter/n+now*dot*9,perimeter);
-        float px=r.x+dot+clamp(min(t,2*rw+rh-t),0.f,rw);
-        float py=r.y+dot+clamp(min(t-rw,perimeter-t),0.f,rh);
-        circle(px,py,dot*1.32f,rgb(0x10432d));
-        circle(px,py,dot,rgb(0x75ff99));
+    auto point=[&](float offset){
+        float t=fmodf(now*.62f+1-offset,1.f)*perimeter;
+        return P{rim.x+clamp(min(t,2*rw+rh-t),0.f,rw),
+                 rim.y+clamp(min(t-rw,perimeter-t),0.f,rh)};
+    };
+    for(int i=0;i<32;++i){
+        float t=i/32.f;
+        P a=point((32-i)*.009f),b=point((31-i)*.009f);
+        dl->AddLine(a,b,rgb(0x9aff84,int(55*t)),stroke*3);
+        dl->AddLine(a,b,rgb(0xeaffad,int(255*t*t)),stroke*1.24f);
     }
+    P light=point(0);
+    for(int i=4;i>0;--i)circle(light.x,light.y,stroke*i,rgb(0xaaff71,48));
+    circle(light.x,light.y,stroke*1.4f,rgb(0xffffde));
 }
 // Keep preview and combat on the same periodic animation clock.
 namespace affliction {
@@ -566,11 +549,7 @@ void combatDie(int i,float x,float y,float s,int v,Q q){
     bool cold=valid(game.frozen,i) && game.frozen[i];
     float time=now+i*1.37f;
     if(game.burning(i)) flameRing(x,y,s,time,game.assigned(i));
-    if(game.borrowed(i)){
-        auto &loan=game.loans[i-game.nativeDice];
-        loanHeart(x,y,s,v,classHue(loan.animal,loan.form),cold);
-        return;
-    }
+    bool loan=game.borrowed(i);
     if(empowered){
         for(int j=0;j<14;++j)
             circle(x,y,s*(.94f-.027f*j+.045f*sinf(time*4)),rgb(0xffc627,6+j*2));
@@ -582,7 +561,7 @@ void combatDie(int i,float x,float y,float s,int v,Q q){
             circle(x,y,s*(.68f+.13f*pulse-.018f*j),rgb(0xff1724,9+int(14*pulse)));
         s*=1+.052f*pulse;
     }
-    die(x,y,s,v,q,false,rage?DieHue::Rage:cold?DieHue::Ice:empowered?DieHue::Radiant:actorHue());
+    die(x,y,s,v,q,false,loan?classHue(game.loans[i-game.nativeDice].animal,game.loans[i-game.nativeDice].form):rage?DieHue::Rage:cold?DieHue::Ice:empowered?DieHue::Radiant:actorHue());
     if(rage){
         float cx=x+.43f*s,cy=y-.46f*s,r=s*(.15f+.036f*pulse);
         for(int pass=0;pass<3;++pass) for(int a:{-1,1}) for(int b:{-1,1}){
@@ -604,11 +583,11 @@ void combatDie(int i,float x,float y,float s,int v,Q q){
             }
         }
     }
-    if(empowered) for(int j=0;j<4;++j){
+    if(empowered || loan) for(int j=0;j<4;++j){
         float p=fmodf(time*.78f+j*.25f,1.f), pulse=sinf(PI*p);
         float a=x+s*((j%2?.64f:-.64f)+.12f*sinf(time*3+j)), b=y+s*(.38f-1.37f*p);
         float r=s*(.033f+.032f*pulse);
-        if(game.giftedRoll){
+        if(loan || i>=game.nativeDice-game.giftedRoll){
             for(int pass=0;pass<2;++pass){
                 Ink col=rgb(pass?0xff7395:0x922b55,int(255*pulse));
                 float w=r*(pass?1.f:1.27f);
@@ -681,7 +660,8 @@ void need(J &t, float x, float y, float s, bool stack = false) {
         float cx = x + (stack ? 0 : offset);
         float ySlot = y + (stack ? offset : 0);
         box(center(cx, ySlot, s, s), rgb(0xedd5a4), rgb(0xab794f), 7);
-        text(a[j] == "Any" ? "?" : a[j] == "Double" ? "Pair" : a[j], cx, ySlot, s * .39f, brown, s - 4);
+        string label=a[j]=="Any"?"?":a[j]=="Double"?"Pair":a[j];
+        text(label,cx,ySlot,s*(label.size()==1?.77f:.63f),brown,s*.88f);
         if (t.value("LockMask", 0) & (1 << j))
             pad(cx + s * .42f, ySlot - s * .4f);
         if (studio)

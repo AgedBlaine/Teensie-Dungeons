@@ -1,0 +1,550 @@
+﻿Group,Name,WAV,Seconds,Author,CC0 source,Original
+Melee,Impact 01 s01,WAV/Melee/Melee - Impact 01 s01.wav,0.24,untamedpixels,https://opengameart.org/content/150-combat-sound-effects,01_combat_melee/Impact_01_s01.wav
+Melee,Impact 02 s01,WAV/Melee/Melee - Impact 02 s01.wav,0.24,untamedpixels,https://opengameart.org/content/150-combat-sound-effects,01_combat_melee/Impact_02_s01.wav
+Melee,Retro Impact 20 s05,WAV/Melee/Melee - Retro Impact 20 s05.wav,2.21,untamedpixels,https://opengameart.org/content/150-combat-sound-effects,01_combat_melee/Retro Impact 20_s05.wav
+Melee,SmallImpact 01 s01,WAV/Melee/Melee - SmallImpact 01 s01.wav,0.27,untamedpixels,https://opengameart.org/content/150-combat-sound-effects,01_combat_melee/SmallImpact_01_s01.wav
+Melee,SmallImpact 02 s01,WAV/Melee/Melee - SmallImpact 02 s01.wav,0.17,untamedpixels,https://opengameart.org/content/150-combat-sound-effects,01_combat_melee/SmallImpact_02_s01.wav
+Melee,SmallImpact 03 s01,WAV/Melee/Melee - SmallImpact 03 s01.wav,0.24,untamedpixels,https://opengameart.org/content/150-combat-sound-effects,01_combat_melee/SmallImpact_03_s01.wav
+Melee,draw knife1,WAV/Melee/Melee - draw knife1.wav,0.4,untamedpixels,https://opengameart.org/content/150-combat-sound-effects,01_combat_melee/draw_knife1_48kHz_16bit_0.4s_12000eb6_s03.wav
+Melee,draw knife2,WAV/Melee/Melee - draw knife2.wav,0.45,untamedpixels,https://opengameart.org/content/150-combat-sound-effects,01_combat_melee/draw_knife2_48kHz_16bit_0.45s_51d1db1d_s03.wav
+Melee,draw knife3,WAV/Melee/Melee - draw knife3.wav,0.48,untamedpixels,https://opengameart.org/content/150-combat-sound-effects,01_combat_melee/draw_knife3_48kHz_16bit_0.48s_4353b697_s03.wav
+Melee,impact punch heavy 000,WAV/Melee/Melee - impact punch heavy 000.wav,0.65,untamedpixels,https://opengameart.org/content/150-combat-sound-effects,01_combat_melee/impact_punch_heavy_000_48kHz_16bit_0.65s_8fb58ba7_s02.wav
+Melee,impact punch heavy 001,WAV/Melee/Melee - impact punch heavy 001.wav,0.54,untamedpixels,https://opengameart.org/content/150-combat-sound-effects,01_combat_melee/impact_punch_heavy_001_48kHz_16bit_0.54s_fb104b0a_s02.wav
+Melee,impact punch heavy 002,WAV/Melee/Melee - impact punch heavy 002.wav,0.46,untamedpixels,https://opengameart.org/content/150-combat-sound-effects,01_combat_melee/impact_punch_heavy_002_48kHz_16bit_0.46s_565485a1_s02.wav
+Melee,impact punch heavy 003,WAV/Melee/Melee - impact punch heavy 003.wav,0.47,untamedpixels,https://opengameart.org/content/150-combat-sound-effects,01_combat_melee/impact_punch_heavy_003_48kHz_16bit_0.47s_2546df80_s02.wav
+Melee,impact punch heavy 004,WAV/Melee/Melee - impact punch heavy 004.wav,0.54,untamedpixels,https://opengameart.org/content/150-combat-sound-effects,01_combat_melee/impact_punch_heavy_004_48kHz_16bit_0.54s_b437d453_s02.wav
+Melee,impact punch medium 000,WAV/Melee/Melee - impact punch medium 000.wav,0.36,untamedpixels,https://opengameart.org/content/150-combat-sound-effects,01_combat_melee/impact_punch_medium_000_48kHz_16bit_0.36s_bd322da3_s02.wav
+Melee,impact punch medium 001,WAV/Melee/Melee - impact punch medium 001.wav,0.35,untamedpixels,https://opengameart.org/content/150-combat-sound-effects,01_combat_melee/impact_punch_medium_001_48kHz_16bit_0.35s_bfeb7339_s02.wav
+Melee,impact punch medium 002,WAV/Melee/Melee - impact punch medium 002.wav,0.42,untamedpixels,https://opengameart.org/content/150-combat-sound-effects,01_combat_melee/impact_punch_medium_002_48kHz_16bit_0.42s_212c5895_s02.wav
+Melee,impact punch medium 003,WAV/Melee/Melee - impact punch medium 003.wav,0.36,untamedpixels,https://opengameart.org/content/150-combat-sound-effects,01_combat_melee/impact_punch_medium_003_48kHz_16bit_0.36s_a434f34d_s02.wav
+Melee,impact punch medium 004,WAV/Melee/Melee - impact punch medium 004.wav,0.44,untamedpixels,https://opengameart.org/content/150-combat-sound-effects,01_combat_melee/impact_punch_medium_004_48kHz_16bit_0.44s_0fa50bbe_s02.wav
+Melee,knife slice2,WAV/Melee/Melee - knife slice2.wav,0.56,untamedpixels,https://opengameart.org/content/150-combat-sound-effects,01_combat_melee/knife_slice2_48kHz_16bit_0.56s_d1b73212_s03.wav
+Melee,knife slice,WAV/Melee/Melee - knife slice.wav,0.51,untamedpixels,https://opengameart.org/content/150-combat-sound-effects,01_combat_melee/knife_slice_48kHz_16bit_0.51s_9438a1db_s03.wav
+Melee,slime 000,WAV/Melee/Melee - slime 000.wav,0.5,untamedpixels,https://opengameart.org/content/150-combat-sound-effects,01_combat_melee/slime_000_48kHz_16bit_0.5s_691d3d6e_s04.wav
+Melee,slime 001,WAV/Melee/Melee - slime 001.wav,4.71,untamedpixels,https://opengameart.org/content/150-combat-sound-effects,01_combat_melee/slime_001_48kHz_16bit_4.71s_56e4987f_s04.wav
+Ranged,HeavyShot 01 s01,WAV/Ranged/Ranged - HeavyShot 01 s01.wav,0.65,untamedpixels,https://opengameart.org/content/150-combat-sound-effects,02_combat_ranged/HeavyShot_01_s01.wav
+Ranged,HeavyShot 02 s01,WAV/Ranged/Ranged - HeavyShot 02 s01.wav,0.56,untamedpixels,https://opengameart.org/content/150-combat-sound-effects,02_combat_ranged/HeavyShot_02_s01.wav
+Ranged,HeavyShot 03 s01,WAV/Ranged/Ranged - HeavyShot 03 s01.wav,0.65,untamedpixels,https://opengameart.org/content/150-combat-sound-effects,02_combat_ranged/HeavyShot_03_s01.wav
+Ranged,Laser Beam 1 s09,WAV/Ranged/Ranged - Laser Beam 1 s09.wav,4.06,untamedpixels,https://opengameart.org/content/150-combat-sound-effects,02_combat_ranged/Laser Beam 1_s09.wav
+Ranged,Laser Beam 2 s09,WAV/Ranged/Ranged - Laser Beam 2 s09.wav,7.06,untamedpixels,https://opengameart.org/content/150-combat-sound-effects,02_combat_ranged/Laser Beam 2_s09.wav
+Ranged,Laser Beam 3 s09,WAV/Ranged/Ranged - Laser Beam 3 s09.wav,11.82,untamedpixels,https://opengameart.org/content/150-combat-sound-effects,02_combat_ranged/Laser Beam 3_s09.wav
+Ranged,Laser Beam 4 s09,WAV/Ranged/Ranged - Laser Beam 4 s09.wav,13.12,untamedpixels,https://opengameart.org/content/150-combat-sound-effects,02_combat_ranged/Laser Beam 4_s09.wav
+Ranged,Laser Beam 5 s09,WAV/Ranged/Ranged - Laser Beam 5 s09.wav,10.71,untamedpixels,https://opengameart.org/content/150-combat-sound-effects,02_combat_ranged/Laser Beam 5_s09.wav
+Ranged,Laser Pistol 1 s09,WAV/Ranged/Ranged - Laser Pistol 1 s09.wav,1.59,untamedpixels,https://opengameart.org/content/150-combat-sound-effects,02_combat_ranged/Laser Pistol 1_s09.wav
+Ranged,Laser Pistol 2 s09,WAV/Ranged/Ranged - Laser Pistol 2 s09.wav,1.41,untamedpixels,https://opengameart.org/content/150-combat-sound-effects,02_combat_ranged/Laser Pistol 2_s09.wav
+Ranged,Laser Pistol 3 s09,WAV/Ranged/Ranged - Laser Pistol 3 s09.wav,1.3,untamedpixels,https://opengameart.org/content/150-combat-sound-effects,02_combat_ranged/Laser Pistol 3_s09.wav
+Ranged,Laser Pistol 4 s09,WAV/Ranged/Ranged - Laser Pistol 4 s09.wav,1.23,untamedpixels,https://opengameart.org/content/150-combat-sound-effects,02_combat_ranged/Laser Pistol 4_s09.wav
+Ranged,Laser Pistol 5 s09,WAV/Ranged/Ranged - Laser Pistol 5 s09.wav,1.47,untamedpixels,https://opengameart.org/content/150-combat-sound-effects,02_combat_ranged/Laser Pistol 5_s09.wav
+Ranged,Laser Rifle 1 s09,WAV/Ranged/Ranged - Laser Rifle 1 s09.wav,2.55,untamedpixels,https://opengameart.org/content/150-combat-sound-effects,02_combat_ranged/Laser Rifle 1_s09.wav
+Ranged,Laser Rifle 2 s09,WAV/Ranged/Ranged - Laser Rifle 2 s09.wav,2.34,untamedpixels,https://opengameart.org/content/150-combat-sound-effects,02_combat_ranged/Laser Rifle 2_s09.wav
+Ranged,Laser Rifle 3 s09,WAV/Ranged/Ranged - Laser Rifle 3 s09.wav,1.9,untamedpixels,https://opengameart.org/content/150-combat-sound-effects,02_combat_ranged/Laser Rifle 3_s09.wav
+Ranged,Laser Rifle 4 s09,WAV/Ranged/Ranged - Laser Rifle 4 s09.wav,1.95,untamedpixels,https://opengameart.org/content/150-combat-sound-effects,02_combat_ranged/Laser Rifle 4_s09.wav
+Ranged,Laser Rifle 5 s09,WAV/Ranged/Ranged - Laser Rifle 5 s09.wav,1.88,untamedpixels,https://opengameart.org/content/150-combat-sound-effects,02_combat_ranged/Laser Rifle 5_s09.wav
+Ranged,ShootShort s01,WAV/Ranged/Ranged - ShootShort s01.wav,0.31,untamedpixels,https://opengameart.org/content/150-combat-sound-effects,02_combat_ranged/ShootShort_s01.wav
+Ranged,Shoot 01 s01,WAV/Ranged/Ranged - Shoot 01 s01.wav,0.86,untamedpixels,https://opengameart.org/content/150-combat-sound-effects,02_combat_ranged/Shoot_01_s01.wav
+Ranged,Shoot 02 s01,WAV/Ranged/Ranged - Shoot 02 s01.wav,0.86,untamedpixels,https://opengameart.org/content/150-combat-sound-effects,02_combat_ranged/Shoot_02_s01.wav
+Ranged,Shoot 03 s01,WAV/Ranged/Ranged - Shoot 03 s01.wav,0.86,untamedpixels,https://opengameart.org/content/150-combat-sound-effects,02_combat_ranged/Shoot_03_s01.wav
+Ranged,Shoot 04 s01,WAV/Ranged/Ranged - Shoot 04 s01.wav,0.97,untamedpixels,https://opengameart.org/content/150-combat-sound-effects,02_combat_ranged/Shoot_04_s01.wav
+Ranged,ZapLauncher 01 s01,WAV/Ranged/Ranged - ZapLauncher 01 s01.wav,0.91,untamedpixels,https://opengameart.org/content/150-combat-sound-effects,02_combat_ranged/ZapLauncher_01_s01.wav
+Ranged,ZapLauncher 02 s01,WAV/Ranged/Ranged - ZapLauncher 02 s01.wav,1.14,untamedpixels,https://opengameart.org/content/150-combat-sound-effects,02_combat_ranged/ZapLauncher_02_s01.wav
+Ranged,ZapLauncher 03 s01,WAV/Ranged/Ranged - ZapLauncher 03 s01.wav,1.27,untamedpixels,https://opengameart.org/content/150-combat-sound-effects,02_combat_ranged/ZapLauncher_03_s01.wav
+Destruction,BlastImpact 01 s01,WAV/Destruction/Destruction - BlastImpact 01 s01.wav,0.61,untamedpixels,https://opengameart.org/content/150-combat-sound-effects,03_explosions_destruction/BlastImpact_01_s01.wav
+Destruction,BlastImpact 02 s01,WAV/Destruction/Destruction - BlastImpact 02 s01.wav,0.72,untamedpixels,https://opengameart.org/content/150-combat-sound-effects,03_explosions_destruction/BlastImpact_02_s01.wav
+Destruction,BlastImpact 03 s01,WAV/Destruction/Destruction - BlastImpact 03 s01.wav,0.61,untamedpixels,https://opengameart.org/content/150-combat-sound-effects,03_explosions_destruction/BlastImpact_03_s01.wav
+Destruction,BreakGlass 01 s01,WAV/Destruction/Destruction - BreakGlass 01 s01.wav,0.36,untamedpixels,https://opengameart.org/content/150-combat-sound-effects,03_explosions_destruction/BreakGlass_01_s01.wav
+Destruction,BreakGlass 02 s01,WAV/Destruction/Destruction - BreakGlass 02 s01.wav,0.36,untamedpixels,https://opengameart.org/content/150-combat-sound-effects,03_explosions_destruction/BreakGlass_02_s01.wav
+Destruction,BreakGlass 03 s01,WAV/Destruction/Destruction - BreakGlass 03 s01.wav,0.33,untamedpixels,https://opengameart.org/content/150-combat-sound-effects,03_explosions_destruction/BreakGlass_03_s01.wav
+Destruction,Break 01 s01,WAV/Destruction/Destruction - Break 01 s01.wav,0.15,untamedpixels,https://opengameart.org/content/150-combat-sound-effects,03_explosions_destruction/Break_01_s01.wav
+Destruction,Break 02 s01,WAV/Destruction/Destruction - Break 02 s01.wav,0.22,untamedpixels,https://opengameart.org/content/150-combat-sound-effects,03_explosions_destruction/Break_02_s01.wav
+Destruction,ElectricExplosion s01,WAV/Destruction/Destruction - ElectricExplosion s01.wav,1.77,untamedpixels,https://opengameart.org/content/150-combat-sound-effects,03_explosions_destruction/ElectricExplosion_s01.wav
+Destruction,GravityBomb 01 s01,WAV/Destruction/Destruction - GravityBomb 01 s01.wav,0.77,untamedpixels,https://opengameart.org/content/150-combat-sound-effects,03_explosions_destruction/GravityBomb_01_s01.wav
+Destruction,GravityBomb 02 s01,WAV/Destruction/Destruction - GravityBomb 02 s01.wav,0.77,untamedpixels,https://opengameart.org/content/150-combat-sound-effects,03_explosions_destruction/GravityBomb_02_s01.wav
+Destruction,GravityBomb 03 s01,WAV/Destruction/Destruction - GravityBomb 03 s01.wav,0.97,untamedpixels,https://opengameart.org/content/150-combat-sound-effects,03_explosions_destruction/GravityBomb_03_s01.wav
+Destruction,Retro Explosion Long 02 s05,WAV/Destruction/Destruction - Retro Explosion Long 02 s05.wav,4.76,untamedpixels,https://opengameart.org/content/150-combat-sound-effects,03_explosions_destruction/Retro Explosion Long 02_s05.wav
+Destruction,Retro Explosion Short 01 s05,WAV/Destruction/Destruction - Retro Explosion Short 01 s05.wav,0.93,untamedpixels,https://opengameart.org/content/150-combat-sound-effects,03_explosions_destruction/Retro Explosion Short 01_s05.wav
+Destruction,Retro Explosion Short 15 s05,WAV/Destruction/Destruction - Retro Explosion Short 15 s05.wav,0.91,untamedpixels,https://opengameart.org/content/150-combat-sound-effects,03_explosions_destruction/Retro Explosion Short 15_s05.wav
+Destruction,Retro Explosion Swoshes 04 s05,WAV/Destruction/Destruction - Retro Explosion Swoshes 04 s05.wav,2.96,untamedpixels,https://opengameart.org/content/150-combat-sound-effects,03_explosions_destruction/Retro Explosion Swoshes 04_s05.wav
+Destruction,explosion crunch 000,WAV/Destruction/Destruction - explosion crunch 000.wav,0.78,untamedpixels,https://opengameart.org/content/150-combat-sound-effects,03_explosions_destruction/explosion_crunch_000_48kHz_16bit_0.78s_e875be4e_s04.wav
+Destruction,explosion crunch 001,WAV/Destruction/Destruction - explosion crunch 001.wav,1.36,untamedpixels,https://opengameart.org/content/150-combat-sound-effects,03_explosions_destruction/explosion_crunch_001_48kHz_16bit_1.36s_5803a7f0_s04.wav
+Destruction,explosion crunch 002,WAV/Destruction/Destruction - explosion crunch 002.wav,1.26,untamedpixels,https://opengameart.org/content/150-combat-sound-effects,03_explosions_destruction/explosion_crunch_002_48kHz_16bit_1.26s_e0852ce0_s04.wav
+Destruction,explosion crunch 003,WAV/Destruction/Destruction - explosion crunch 003.wav,1.55,untamedpixels,https://opengameart.org/content/150-combat-sound-effects,03_explosions_destruction/explosion_crunch_003_48kHz_16bit_1.55s_4b973e9c_s04.wav
+Destruction,explosion crunch 004,WAV/Destruction/Destruction - explosion crunch 004.wav,1.98,untamedpixels,https://opengameart.org/content/150-combat-sound-effects,03_explosions_destruction/explosion_crunch_004_48kHz_16bit_1.98s_b6838d5c_s04.wav
+Destruction,low frequency explosion 000,WAV/Destruction/Destruction - low frequency explosion 000.wav,2.0,untamedpixels,https://opengameart.org/content/150-combat-sound-effects,03_explosions_destruction/low_frequency_explosion_000_48kHz_16bit_2s_84586419_s04.wav
+Destruction,low frequency explosion 001,WAV/Destruction/Destruction - low frequency explosion 001.wav,1.0,untamedpixels,https://opengameart.org/content/150-combat-sound-effects,03_explosions_destruction/low_frequency_explosion_001_48kHz_16bit_1s_a63b8c61_s04.wav
+Magic,EMP 01 s01,WAV/Magic/Magic - EMP 01 s01.wav,1.56,untamedpixels,https://opengameart.org/content/150-combat-sound-effects,04_magic_spells/EMP_01_s01.wav
+Magic,EMP 02 s01,WAV/Magic/Magic - EMP 02 s01.wav,1.56,untamedpixels,https://opengameart.org/content/150-combat-sound-effects,04_magic_spells/EMP_02_s01.wav
+Magic,EMP 03 s01,WAV/Magic/Magic - EMP 03 s01.wav,1.48,untamedpixels,https://opengameart.org/content/150-combat-sound-effects,04_magic_spells/EMP_03_s01.wav
+Magic,Earth Spell Impact 1 s07,WAV/Magic/Magic - Earth Spell Impact 1 s07.wav,2.98,untamedpixels,https://opengameart.org/content/150-combat-sound-effects,04_magic_spells/Earth Spell Impact 1_s07.wav
+Magic,Earth Spell Impact 2 s07,WAV/Magic/Magic - Earth Spell Impact 2 s07.wav,1.88,untamedpixels,https://opengameart.org/content/150-combat-sound-effects,04_magic_spells/Earth Spell Impact 2_s07.wav
+Magic,Earth Spell Impact 3 s07,WAV/Magic/Magic - Earth Spell Impact 3 s07.wav,2.39,untamedpixels,https://opengameart.org/content/150-combat-sound-effects,04_magic_spells/Earth Spell Impact 3_s07.wav
+Magic,Earth Spell Impact 4 s07,WAV/Magic/Magic - Earth Spell Impact 4 s07.wav,1.88,untamedpixels,https://opengameart.org/content/150-combat-sound-effects,04_magic_spells/Earth Spell Impact 4_s07.wav
+Magic,Earth Spell Impact 5 s07,WAV/Magic/Magic - Earth Spell Impact 5 s07.wav,3.24,untamedpixels,https://opengameart.org/content/150-combat-sound-effects,04_magic_spells/Earth Spell Impact 5_s07.wav
+Magic,ElectroZap s01,WAV/Magic/Magic - ElectroZap s01.wav,0.34,untamedpixels,https://opengameart.org/content/150-combat-sound-effects,04_magic_spells/ElectroZap_s01.wav
+Magic,EnergyZap s01,WAV/Magic/Magic - EnergyZap s01.wav,0.37,untamedpixels,https://opengameart.org/content/150-combat-sound-effects,04_magic_spells/EnergyZap_s01.wav
+Magic,Fire Spell Impact 1 s06,WAV/Magic/Magic - Fire Spell Impact 1 s06.wav,3.0,untamedpixels,https://opengameart.org/content/150-combat-sound-effects,04_magic_spells/Fire Spell Impact 1_s06.wav
+Magic,Fire Spell Impact 2 s06,WAV/Magic/Magic - Fire Spell Impact 2 s06.wav,3.01,untamedpixels,https://opengameart.org/content/150-combat-sound-effects,04_magic_spells/Fire Spell Impact 2_s06.wav
+Magic,Fire Spell Impact 3 s06,WAV/Magic/Magic - Fire Spell Impact 3 s06.wav,1.88,untamedpixels,https://opengameart.org/content/150-combat-sound-effects,04_magic_spells/Fire Spell Impact 3_s06.wav
+Magic,Fire Spell Impact 4 s06,WAV/Magic/Magic - Fire Spell Impact 4 s06.wav,1.88,untamedpixels,https://opengameart.org/content/150-combat-sound-effects,04_magic_spells/Fire Spell Impact 4_s06.wav
+Magic,Fire Spell Impact 5 s06,WAV/Magic/Magic - Fire Spell Impact 5 s06.wav,1.88,untamedpixels,https://opengameart.org/content/150-combat-sound-effects,04_magic_spells/Fire Spell Impact 5_s06.wav
+Magic,Healing Spell Impact 10 s08,WAV/Magic/Magic - Healing Spell Impact 10 s08.wav,2.0,untamedpixels,https://opengameart.org/content/150-combat-sound-effects,04_magic_spells/Healing Spell Impact 10_s08.wav
+Magic,Healing Spell Impact 11 s08,WAV/Magic/Magic - Healing Spell Impact 11 s08.wav,3.34,untamedpixels,https://opengameart.org/content/150-combat-sound-effects,04_magic_spells/Healing Spell Impact 11_s08.wav
+Magic,Healing Spell Impact 12 s08,WAV/Magic/Magic - Healing Spell Impact 12 s08.wav,1.98,untamedpixels,https://opengameart.org/content/150-combat-sound-effects,04_magic_spells/Healing Spell Impact 12_s08.wav
+Magic,Healing Spell Impact 13 s08,WAV/Magic/Magic - Healing Spell Impact 13 s08.wav,2.39,untamedpixels,https://opengameart.org/content/150-combat-sound-effects,04_magic_spells/Healing Spell Impact 13_s08.wav
+Magic,Healing Spell Impact 14 s08,WAV/Magic/Magic - Healing Spell Impact 14 s08.wav,2.0,untamedpixels,https://opengameart.org/content/150-combat-sound-effects,04_magic_spells/Healing Spell Impact 14_s08.wav
+Magic,Healing Spell Impact 15 s08,WAV/Magic/Magic - Healing Spell Impact 15 s08.wav,2.0,untamedpixels,https://opengameart.org/content/150-combat-sound-effects,04_magic_spells/Healing Spell Impact 15_s08.wav
+Magic,Healing Spell Impact 1 s08,WAV/Magic/Magic - Healing Spell Impact 1 s08.wav,3.27,untamedpixels,https://opengameart.org/content/150-combat-sound-effects,04_magic_spells/Healing Spell Impact 1_s08.wav
+Magic,Healing Spell Impact 2 s08,WAV/Magic/Magic - Healing Spell Impact 2 s08.wav,2.47,untamedpixels,https://opengameart.org/content/150-combat-sound-effects,04_magic_spells/Healing Spell Impact 2_s08.wav
+Magic,Healing Spell Impact 3 s08,WAV/Magic/Magic - Healing Spell Impact 3 s08.wav,2.5,untamedpixels,https://opengameart.org/content/150-combat-sound-effects,04_magic_spells/Healing Spell Impact 3_s08.wav
+Magic,Healing Spell Impact 4 s08,WAV/Magic/Magic - Healing Spell Impact 4 s08.wav,2.0,untamedpixels,https://opengameart.org/content/150-combat-sound-effects,04_magic_spells/Healing Spell Impact 4_s08.wav
+Magic,Healing Spell Impact 5 s08,WAV/Magic/Magic - Healing Spell Impact 5 s08.wav,2.62,untamedpixels,https://opengameart.org/content/150-combat-sound-effects,04_magic_spells/Healing Spell Impact 5_s08.wav
+Magic,Healing Spell Impact 6 s08,WAV/Magic/Magic - Healing Spell Impact 6 s08.wav,3.06,untamedpixels,https://opengameart.org/content/150-combat-sound-effects,04_magic_spells/Healing Spell Impact 6_s08.wav
+Magic,Healing Spell Impact 7 s08,WAV/Magic/Magic - Healing Spell Impact 7 s08.wav,2.46,untamedpixels,https://opengameart.org/content/150-combat-sound-effects,04_magic_spells/Healing Spell Impact 7_s08.wav
+Magic,Healing Spell Impact 9 s08,WAV/Magic/Magic - Healing Spell Impact 9 s08.wav,1.83,untamedpixels,https://opengameart.org/content/150-combat-sound-effects,04_magic_spells/Healing Spell Impact 9_s08.wav
+Magic,Healing Spell impact 8 s08,WAV/Magic/Magic - Healing Spell impact 8 s08.wav,2.27,untamedpixels,https://opengameart.org/content/150-combat-sound-effects,04_magic_spells/Healing Spell impact 8_s08.wav
+Magic,HeavyZap s01,WAV/Magic/Magic - HeavyZap s01.wav,0.74,untamedpixels,https://opengameart.org/content/150-combat-sound-effects,04_magic_spells/HeavyZap_s01.wav
+Magic,Ice Spell Impact 1 s06,WAV/Magic/Magic - Ice Spell Impact 1 s06.wav,2.43,untamedpixels,https://opengameart.org/content/150-combat-sound-effects,04_magic_spells/Ice Spell Impact 1_s06.wav
+Magic,Ice Spell Impact 2 s06,WAV/Magic/Magic - Ice Spell Impact 2 s06.wav,2.58,untamedpixels,https://opengameart.org/content/150-combat-sound-effects,04_magic_spells/Ice Spell Impact 2_s06.wav
+Magic,Ice Spell Impact 3 s06,WAV/Magic/Magic - Ice Spell Impact 3 s06.wav,1.95,untamedpixels,https://opengameart.org/content/150-combat-sound-effects,04_magic_spells/Ice Spell Impact 3_s06.wav
+Magic,Ice Spell Impact 4 s06,WAV/Magic/Magic - Ice Spell Impact 4 s06.wav,1.88,untamedpixels,https://opengameart.org/content/150-combat-sound-effects,04_magic_spells/Ice Spell Impact 4_s06.wav
+Magic,Ice Spell Impact 5 s06,WAV/Magic/Magic - Ice Spell Impact 5 s06.wav,1.8,untamedpixels,https://opengameart.org/content/150-combat-sound-effects,04_magic_spells/Ice Spell Impact 5_s06.wav
+Magic,Lightning Spell Impact 1 s06,WAV/Magic/Magic - Lightning Spell Impact 1 s06.wav,3.68,untamedpixels,https://opengameart.org/content/150-combat-sound-effects,04_magic_spells/Lightning Spell Impact 1_s06.wav
+Magic,Lightning Spell Impact 2 s06,WAV/Magic/Magic - Lightning Spell Impact 2 s06.wav,4.69,untamedpixels,https://opengameart.org/content/150-combat-sound-effects,04_magic_spells/Lightning Spell Impact 2_s06.wav
+Magic,Lightning Spell Impact 3 s06,WAV/Magic/Magic - Lightning Spell Impact 3 s06.wav,3.75,untamedpixels,https://opengameart.org/content/150-combat-sound-effects,04_magic_spells/Lightning Spell Impact 3_s06.wav
+Magic,Lightning Spell Impact 4 s06,WAV/Magic/Magic - Lightning Spell Impact 4 s06.wav,3.73,untamedpixels,https://opengameart.org/content/150-combat-sound-effects,04_magic_spells/Lightning Spell Impact 4_s06.wav
+Magic,Lightning Spell Impact 5 s06,WAV/Magic/Magic - Lightning Spell Impact 5 s06.wav,3.75,untamedpixels,https://opengameart.org/content/150-combat-sound-effects,04_magic_spells/Lightning Spell Impact 5_s06.wav
+Magic,Plant Spell Impact 1 s07,WAV/Magic/Magic - Plant Spell Impact 1 s07.wav,1.88,untamedpixels,https://opengameart.org/content/150-combat-sound-effects,04_magic_spells/Plant Spell Impact 1_s07.wav
+Magic,Plant Spell Impact 2 s07,WAV/Magic/Magic - Plant Spell Impact 2 s07.wav,3.4,untamedpixels,https://opengameart.org/content/150-combat-sound-effects,04_magic_spells/Plant Spell Impact 2_s07.wav
+Magic,Plant Spell Impact 3 s07,WAV/Magic/Magic - Plant Spell Impact 3 s07.wav,2.34,untamedpixels,https://opengameart.org/content/150-combat-sound-effects,04_magic_spells/Plant Spell Impact 3_s07.wav
+Magic,Plant Spell Impact 4 s07,WAV/Magic/Magic - Plant Spell Impact 4 s07.wav,3.75,untamedpixels,https://opengameart.org/content/150-combat-sound-effects,04_magic_spells/Plant Spell Impact 4_s07.wav
+Magic,Plant Spell Impact 5 s07,WAV/Magic/Magic - Plant Spell Impact 5 s07.wav,2.36,untamedpixels,https://opengameart.org/content/150-combat-sound-effects,04_magic_spells/Plant Spell Impact 5_s07.wav
+Magic,PowerZap 01 s01,WAV/Magic/Magic - PowerZap 01 s01.wav,2.57,untamedpixels,https://opengameart.org/content/150-combat-sound-effects,04_magic_spells/PowerZap_01_s01.wav
+Magic,Retro Charge 07 s05,WAV/Magic/Magic - Retro Charge 07 s05.wav,3.88,untamedpixels,https://opengameart.org/content/150-combat-sound-effects,04_magic_spells/Retro Charge 07_s05.wav
+Magic,Retro Charge 13 s05,WAV/Magic/Magic - Retro Charge 13 s05.wav,4.1,untamedpixels,https://opengameart.org/content/150-combat-sound-effects,04_magic_spells/Retro Charge 13_s05.wav
+Magic,Retro Charge Electric Off 07 s05,WAV/Magic/Magic - Retro Charge Electric Off 07 s05.wav,2.84,untamedpixels,https://opengameart.org/content/150-combat-sound-effects,04_magic_spells/Retro Charge Electric Off 07_s05.wav
+Magic,Retro Charge Electric Off StereoUP 03 s05,WAV/Magic/Magic - Retro Charge Electric Off StereoUP 03 s05.wav,3.62,untamedpixels,https://opengameart.org/content/150-combat-sound-effects,04_magic_spells/Retro Charge Electric Off StereoUP 03_s05.wav
+Magic,Retro Charge Magic 11 s05,WAV/Magic/Magic - Retro Charge Magic 11 s05.wav,1.28,untamedpixels,https://opengameart.org/content/150-combat-sound-effects,04_magic_spells/Retro Charge Magic 11_s05.wav
+Magic,Retro Charge Off 11 s05,WAV/Magic/Magic - Retro Charge Off 11 s05.wav,3.32,untamedpixels,https://opengameart.org/content/150-combat-sound-effects,04_magic_spells/Retro Charge Off 11_s05.wav
+Magic,Retro Charge Off StereoUP 02 s05,WAV/Magic/Magic - Retro Charge Off StereoUP 02 s05.wav,2.92,untamedpixels,https://opengameart.org/content/150-combat-sound-effects,04_magic_spells/Retro Charge Off StereoUP 02_s05.wav
+Magic,Retro Charge Off StereoUP 05 s05,WAV/Magic/Magic - Retro Charge Off StereoUP 05 s05.wav,2.63,untamedpixels,https://opengameart.org/content/150-combat-sound-effects,04_magic_spells/Retro Charge Off StereoUP 05_s05.wav
+Magic,Retro Charge StereoUP 01 s05,WAV/Magic/Magic - Retro Charge StereoUP 01 s05.wav,2.05,untamedpixels,https://opengameart.org/content/150-combat-sound-effects,04_magic_spells/Retro Charge StereoUP 01_s05.wav
+Magic,Retro Charge StereoUP 12 s05,WAV/Magic/Magic - Retro Charge StereoUP 12 s05.wav,1.43,untamedpixels,https://opengameart.org/content/150-combat-sound-effects,04_magic_spells/Retro Charge StereoUP 12_s05.wav
+Magic,Retro Electric 02 s05,WAV/Magic/Magic - Retro Electric 02 s05.wav,3.62,untamedpixels,https://opengameart.org/content/150-combat-sound-effects,04_magic_spells/Retro Electric 02_s05.wav
+Magic,Retro Electric 21 s05,WAV/Magic/Magic - Retro Electric 21 s05.wav,2.84,untamedpixels,https://opengameart.org/content/150-combat-sound-effects,04_magic_spells/Retro Electric 21_s05.wav
+Magic,Retro Electric 32 s05,WAV/Magic/Magic - Retro Electric 32 s05.wav,5.26,untamedpixels,https://opengameart.org/content/150-combat-sound-effects,04_magic_spells/Retro Electric 32_s05.wav
+Magic,Retro Electric LoFi 01 s05,WAV/Magic/Magic - Retro Electric LoFi 01 s05.wav,3.61,untamedpixels,https://opengameart.org/content/150-combat-sound-effects,04_magic_spells/Retro Electric LoFi 01_s05.wav
+Magic,Retro Electric Long 09 s05,WAV/Magic/Magic - Retro Electric Long 09 s05.wav,9.17,untamedpixels,https://opengameart.org/content/150-combat-sound-effects,04_magic_spells/Retro Electric Long 09_s05.wav
+Magic,Retro Electric Short 03 s05,WAV/Magic/Magic - Retro Electric Short 03 s05.wav,0.57,untamedpixels,https://opengameart.org/content/150-combat-sound-effects,04_magic_spells/Retro Electric Short 03_s05.wav
+Magic,Retro Electric Short 17 s05,WAV/Magic/Magic - Retro Electric Short 17 s05.wav,0.77,untamedpixels,https://opengameart.org/content/150-combat-sound-effects,04_magic_spells/Retro Electric Short 17_s05.wav
+Magic,Retro Electric Sparks 01 s05,WAV/Magic/Magic - Retro Electric Sparks 01 s05.wav,1.87,untamedpixels,https://opengameart.org/content/150-combat-sound-effects,04_magic_spells/Retro Electric Sparks 01_s05.wav
+Magic,Retro Electric Sparks 22 s05,WAV/Magic/Magic - Retro Electric Sparks 22 s05.wav,3.63,untamedpixels,https://opengameart.org/content/150-combat-sound-effects,04_magic_spells/Retro Electric Sparks 22_s05.wav
+Magic,Retro Electronic Burst 05 s05,WAV/Magic/Magic - Retro Electronic Burst 05 s05.wav,2.56,untamedpixels,https://opengameart.org/content/150-combat-sound-effects,04_magic_spells/Retro Electronic Burst 05_s05.wav
+Magic,Retro Electronic Burst StereoUP 04 s05,WAV/Magic/Magic - Retro Electronic Burst StereoUP 04 s05.wav,2.44,untamedpixels,https://opengameart.org/content/150-combat-sound-effects,04_magic_spells/Retro Electronic Burst StereoUP 04_s05.wav
+Magic,Water Spell Impact 1 s06,WAV/Magic/Magic - Water Spell Impact 1 s06.wav,2.11,untamedpixels,https://opengameart.org/content/150-combat-sound-effects,04_magic_spells/Water Spell Impact 1_s06.wav
+Magic,Water Spell Impact 2 s06,WAV/Magic/Magic - Water Spell Impact 2 s06.wav,2.57,untamedpixels,https://opengameart.org/content/150-combat-sound-effects,04_magic_spells/Water Spell Impact 2_s06.wav
+Magic,Water Spell Impact 3 s06,WAV/Magic/Magic - Water Spell Impact 3 s06.wav,3.06,untamedpixels,https://opengameart.org/content/150-combat-sound-effects,04_magic_spells/Water Spell Impact 3_s06.wav
+Magic,Water Spell Impact 4 s06,WAV/Magic/Magic - Water Spell Impact 4 s06.wav,1.88,untamedpixels,https://opengameart.org/content/150-combat-sound-effects,04_magic_spells/Water Spell Impact 4_s06.wav
+Magic,Water Spell Impact 5 s06,WAV/Magic/Magic - Water Spell Impact 5 s06.wav,2.58,untamedpixels,https://opengameart.org/content/150-combat-sound-effects,04_magic_spells/Water Spell Impact 5_s06.wav
+Magic,Wind Spell Impact 1 s07,WAV/Magic/Magic - Wind Spell Impact 1 s07.wav,3.57,untamedpixels,https://opengameart.org/content/150-combat-sound-effects,04_magic_spells/Wind Spell Impact 1_s07.wav
+Magic,Wind Spell Impact 2 s07,WAV/Magic/Magic - Wind Spell Impact 2 s07.wav,3.32,untamedpixels,https://opengameart.org/content/150-combat-sound-effects,04_magic_spells/Wind Spell Impact 2_s07.wav
+Magic,Wind Spell Impact 3 s07,WAV/Magic/Magic - Wind Spell Impact 3 s07.wav,3.25,untamedpixels,https://opengameart.org/content/150-combat-sound-effects,04_magic_spells/Wind Spell Impact 3_s07.wav
+Magic,Wind Spell Impact 4 s07,WAV/Magic/Magic - Wind Spell Impact 4 s07.wav,3.72,untamedpixels,https://opengameart.org/content/150-combat-sound-effects,04_magic_spells/Wind Spell Impact 4_s07.wav
+Magic,Wind Spell Impact 5 s07,WAV/Magic/Magic - Wind Spell Impact 5 s07.wav,3.3,untamedpixels,https://opengameart.org/content/150-combat-sound-effects,04_magic_spells/Wind Spell Impact 5_s07.wav
+Sword clashes,sword clash 1,WAV/Sword clashes/Sword clashes - sword clash 1.wav,1.03,StarNinjas,https://opengameart.org/content/20-sword-sound-effects-attacks-and-clashes,sword_clash.1.ogg
+Sword clashes,sword clash 10,WAV/Sword clashes/Sword clashes - sword clash 10.wav,0.85,StarNinjas,https://opengameart.org/content/20-sword-sound-effects-attacks-and-clashes,sword_clash.10.ogg
+Sword clashes,sword clash 2,WAV/Sword clashes/Sword clashes - sword clash 2.wav,0.8,StarNinjas,https://opengameart.org/content/20-sword-sound-effects-attacks-and-clashes,sword_clash.2.ogg
+Sword clashes,sword clash 3,WAV/Sword clashes/Sword clashes - sword clash 3.wav,0.93,StarNinjas,https://opengameart.org/content/20-sword-sound-effects-attacks-and-clashes,sword_clash.3.ogg
+Sword clashes,sword clash 4,WAV/Sword clashes/Sword clashes - sword clash 4.wav,0.92,StarNinjas,https://opengameart.org/content/20-sword-sound-effects-attacks-and-clashes,sword_clash.4.ogg
+Sword clashes,sword clash 5,WAV/Sword clashes/Sword clashes - sword clash 5.wav,0.66,StarNinjas,https://opengameart.org/content/20-sword-sound-effects-attacks-and-clashes,sword_clash.5.ogg
+Sword clashes,sword clash 6,WAV/Sword clashes/Sword clashes - sword clash 6.wav,1.32,StarNinjas,https://opengameart.org/content/20-sword-sound-effects-attacks-and-clashes,sword_clash.6.ogg
+Sword clashes,sword clash 7,WAV/Sword clashes/Sword clashes - sword clash 7.wav,1.17,StarNinjas,https://opengameart.org/content/20-sword-sound-effects-attacks-and-clashes,sword_clash.7.ogg
+Sword clashes,sword clash 8,WAV/Sword clashes/Sword clashes - sword clash 8.wav,1.02,StarNinjas,https://opengameart.org/content/20-sword-sound-effects-attacks-and-clashes,sword_clash.8.ogg
+Sword clashes,sword clash 9,WAV/Sword clashes/Sword clashes - sword clash 9.wav,1.09,StarNinjas,https://opengameart.org/content/20-sword-sound-effects-attacks-and-clashes,sword_clash.9.ogg
+Sword attacks,sword 1,WAV/Sword attacks/Sword attacks - sword 1.wav,0.97,StarNinjas,https://opengameart.org/content/20-sword-sound-effects-attacks-and-clashes,sword - StarNinjas/sword.1.ogg
+Sword attacks,sword 10,WAV/Sword attacks/Sword attacks - sword 10.wav,1.14,StarNinjas,https://opengameart.org/content/20-sword-sound-effects-attacks-and-clashes,sword - StarNinjas/sword.10.ogg
+Sword attacks,sword 2,WAV/Sword attacks/Sword attacks - sword 2.wav,1.08,StarNinjas,https://opengameart.org/content/20-sword-sound-effects-attacks-and-clashes,sword - StarNinjas/sword.2.ogg
+Sword attacks,sword 3,WAV/Sword attacks/Sword attacks - sword 3.wav,0.62,StarNinjas,https://opengameart.org/content/20-sword-sound-effects-attacks-and-clashes,sword - StarNinjas/sword.3.ogg
+Sword attacks,sword 4,WAV/Sword attacks/Sword attacks - sword 4.wav,0.58,StarNinjas,https://opengameart.org/content/20-sword-sound-effects-attacks-and-clashes,sword - StarNinjas/sword.4.ogg
+Sword attacks,sword 5,WAV/Sword attacks/Sword attacks - sword 5.wav,1.06,StarNinjas,https://opengameart.org/content/20-sword-sound-effects-attacks-and-clashes,sword - StarNinjas/sword.5.ogg
+Sword attacks,sword 6,WAV/Sword attacks/Sword attacks - sword 6.wav,0.54,StarNinjas,https://opengameart.org/content/20-sword-sound-effects-attacks-and-clashes,sword - StarNinjas/sword.6.ogg
+Sword attacks,sword 7,WAV/Sword attacks/Sword attacks - sword 7.wav,0.77,StarNinjas,https://opengameart.org/content/20-sword-sound-effects-attacks-and-clashes,sword - StarNinjas/sword.7.ogg
+Sword attacks,sword 8,WAV/Sword attacks/Sword attacks - sword 8.wav,0.96,StarNinjas,https://opengameart.org/content/20-sword-sound-effects-attacks-and-clashes,sword - StarNinjas/sword.8.ogg
+Sword attacks,sword 9,WAV/Sword attacks/Sword attacks - sword 9.wav,1.38,StarNinjas,https://opengameart.org/content/20-sword-sound-effects-attacks-and-clashes,sword - StarNinjas/sword.9.ogg
+Spells and monsters,blade 01,WAV/Spells and monsters/Spells and monsters - blade 01.wav,0.29,rubberduck,https://opengameart.org/content/80-cc0-rpg-sfx,blade_01.ogg
+Spells and monsters,blade 02,WAV/Spells and monsters/Spells and monsters - blade 02.wav,0.31,rubberduck,https://opengameart.org/content/80-cc0-rpg-sfx,blade_02.ogg
+Spells and monsters,blade 03,WAV/Spells and monsters/Spells and monsters - blade 03.wav,0.4,rubberduck,https://opengameart.org/content/80-cc0-rpg-sfx,blade_03.ogg
+Spells and monsters,book 01,WAV/Spells and monsters/Spells and monsters - book 01.wav,0.72,rubberduck,https://opengameart.org/content/80-cc0-rpg-sfx,book_01.ogg
+Spells and monsters,book 02,WAV/Spells and monsters/Spells and monsters - book 02.wav,0.88,rubberduck,https://opengameart.org/content/80-cc0-rpg-sfx,book_02.ogg
+Spells and monsters,book 03,WAV/Spells and monsters/Spells and monsters - book 03.wav,1.22,rubberduck,https://opengameart.org/content/80-cc0-rpg-sfx,book_03.ogg
+Spells and monsters,book 04,WAV/Spells and monsters/Spells and monsters - book 04.wav,1.15,rubberduck,https://opengameart.org/content/80-cc0-rpg-sfx,book_04.ogg
+Spells and monsters,chain 01,WAV/Spells and monsters/Spells and monsters - chain 01.wav,0.51,rubberduck,https://opengameart.org/content/80-cc0-rpg-sfx,chain_01.ogg
+Spells and monsters,chain 02,WAV/Spells and monsters/Spells and monsters - chain 02.wav,0.49,rubberduck,https://opengameart.org/content/80-cc0-rpg-sfx,chain_02.ogg
+Spells and monsters,chain 03,WAV/Spells and monsters/Spells and monsters - chain 03.wav,0.93,rubberduck,https://opengameart.org/content/80-cc0-rpg-sfx,chain_03.ogg
+Spells and monsters,creature die 01,WAV/Spells and monsters/Spells and monsters - creature die 01.wav,1.06,rubberduck,https://opengameart.org/content/80-cc0-rpg-sfx,creature_die_01.ogg
+Spells and monsters,creature hurt 01,WAV/Spells and monsters/Spells and monsters - creature hurt 01.wav,0.62,rubberduck,https://opengameart.org/content/80-cc0-rpg-sfx,creature_hurt_01.ogg
+Spells and monsters,creature hurt 02,WAV/Spells and monsters/Spells and monsters - creature hurt 02.wav,0.68,rubberduck,https://opengameart.org/content/80-cc0-rpg-sfx,creature_hurt_02.ogg
+Spells and monsters,creature misc 01,WAV/Spells and monsters/Spells and monsters - creature misc 01.wav,0.26,rubberduck,https://opengameart.org/content/80-cc0-rpg-sfx,creature_misc_01.ogg
+Spells and monsters,creature misc 02,WAV/Spells and monsters/Spells and monsters - creature misc 02.wav,0.19,rubberduck,https://opengameart.org/content/80-cc0-rpg-sfx,creature_misc_02.ogg
+Spells and monsters,creature misc 03,WAV/Spells and monsters/Spells and monsters - creature misc 03.wav,0.64,rubberduck,https://opengameart.org/content/80-cc0-rpg-sfx,creature_misc_03.ogg
+Spells and monsters,creature misc 04,WAV/Spells and monsters/Spells and monsters - creature misc 04.wav,0.55,rubberduck,https://opengameart.org/content/80-cc0-rpg-sfx,creature_misc_04.ogg
+Spells and monsters,creature misc 05,WAV/Spells and monsters/Spells and monsters - creature misc 05.wav,0.6,rubberduck,https://opengameart.org/content/80-cc0-rpg-sfx,creature_misc_05.ogg
+Spells and monsters,creature misc 06,WAV/Spells and monsters/Spells and monsters - creature misc 06.wav,0.42,rubberduck,https://opengameart.org/content/80-cc0-rpg-sfx,creature_misc_06.ogg
+Spells and monsters,creature misc 07,WAV/Spells and monsters/Spells and monsters - creature misc 07.wav,0.35,rubberduck,https://opengameart.org/content/80-cc0-rpg-sfx,creature_misc_07.ogg
+Spells and monsters,creature misc 08,WAV/Spells and monsters/Spells and monsters - creature misc 08.wav,0.46,rubberduck,https://opengameart.org/content/80-cc0-rpg-sfx,creature_misc_08.ogg
+Spells and monsters,creature monster 01,WAV/Spells and monsters/Spells and monsters - creature monster 01.wav,0.26,rubberduck,https://opengameart.org/content/80-cc0-rpg-sfx,creature_monster_01.ogg
+Spells and monsters,creature monster 02,WAV/Spells and monsters/Spells and monsters - creature monster 02.wav,0.24,rubberduck,https://opengameart.org/content/80-cc0-rpg-sfx,creature_monster_02.ogg
+Spells and monsters,creature monster 03,WAV/Spells and monsters/Spells and monsters - creature monster 03.wav,0.99,rubberduck,https://opengameart.org/content/80-cc0-rpg-sfx,creature_monster_03.ogg
+Spells and monsters,creature monster 04,WAV/Spells and monsters/Spells and monsters - creature monster 04.wav,0.72,rubberduck,https://opengameart.org/content/80-cc0-rpg-sfx,creature_monster_04.ogg
+Spells and monsters,creature roar 01,WAV/Spells and monsters/Spells and monsters - creature roar 01.wav,0.64,rubberduck,https://opengameart.org/content/80-cc0-rpg-sfx,creature_roar_01.ogg
+Spells and monsters,creature roar 02,WAV/Spells and monsters/Spells and monsters - creature roar 02.wav,1.04,rubberduck,https://opengameart.org/content/80-cc0-rpg-sfx,creature_roar_02.ogg
+Spells and monsters,creature roar 03,WAV/Spells and monsters/Spells and monsters - creature roar 03.wav,1.16,rubberduck,https://opengameart.org/content/80-cc0-rpg-sfx,creature_roar_03.ogg
+Spells and monsters,creature slime 01,WAV/Spells and monsters/Spells and monsters - creature slime 01.wav,0.67,rubberduck,https://opengameart.org/content/80-cc0-rpg-sfx,creature_slime_01.ogg
+Spells and monsters,creature slime 02,WAV/Spells and monsters/Spells and monsters - creature slime 02.wav,0.74,rubberduck,https://opengameart.org/content/80-cc0-rpg-sfx,creature_slime_02.ogg
+Spells and monsters,creature slime 03,WAV/Spells and monsters/Spells and monsters - creature slime 03.wav,0.48,rubberduck,https://opengameart.org/content/80-cc0-rpg-sfx,creature_slime_03.ogg
+Spells and monsters,creature slime 04,WAV/Spells and monsters/Spells and monsters - creature slime 04.wav,0.62,rubberduck,https://opengameart.org/content/80-cc0-rpg-sfx,creature_slime_04.ogg
+Spells and monsters,item coins 01,WAV/Spells and monsters/Spells and monsters - item coins 01.wav,0.41,rubberduck,https://opengameart.org/content/80-cc0-rpg-sfx,item_coins_01.ogg
+Spells and monsters,item coins 02,WAV/Spells and monsters/Spells and monsters - item coins 02.wav,0.62,rubberduck,https://opengameart.org/content/80-cc0-rpg-sfx,item_coins_02.ogg
+Spells and monsters,item coins 03,WAV/Spells and monsters/Spells and monsters - item coins 03.wav,0.48,rubberduck,https://opengameart.org/content/80-cc0-rpg-sfx,item_coins_03.ogg
+Spells and monsters,item coins 04,WAV/Spells and monsters/Spells and monsters - item coins 04.wav,1.61,rubberduck,https://opengameart.org/content/80-cc0-rpg-sfx,item_coins_04.ogg
+Spells and monsters,item gem 01,WAV/Spells and monsters/Spells and monsters - item gem 01.wav,0.25,rubberduck,https://opengameart.org/content/80-cc0-rpg-sfx,item_gem_01.ogg
+Spells and monsters,item gem 02,WAV/Spells and monsters/Spells and monsters - item gem 02.wav,0.2,rubberduck,https://opengameart.org/content/80-cc0-rpg-sfx,item_gem_02.ogg
+Spells and monsters,item gem 03,WAV/Spells and monsters/Spells and monsters - item gem 03.wav,0.29,rubberduck,https://opengameart.org/content/80-cc0-rpg-sfx,item_gem_03.ogg
+Spells and monsters,item gem 04,WAV/Spells and monsters/Spells and monsters - item gem 04.wav,0.59,rubberduck,https://opengameart.org/content/80-cc0-rpg-sfx,item_gem_04.ogg
+Spells and monsters,item misc 01,WAV/Spells and monsters/Spells and monsters - item misc 01.wav,0.41,rubberduck,https://opengameart.org/content/80-cc0-rpg-sfx,item_misc_01.ogg
+Spells and monsters,item misc 02,WAV/Spells and monsters/Spells and monsters - item misc 02.wav,0.44,rubberduck,https://opengameart.org/content/80-cc0-rpg-sfx,item_misc_02.ogg
+Spells and monsters,item misc 03,WAV/Spells and monsters/Spells and monsters - item misc 03.wav,0.34,rubberduck,https://opengameart.org/content/80-cc0-rpg-sfx,item_misc_03.ogg
+Spells and monsters,item misc 04,WAV/Spells and monsters/Spells and monsters - item misc 04.wav,0.38,rubberduck,https://opengameart.org/content/80-cc0-rpg-sfx,item_misc_04.ogg
+Spells and monsters,item misc 05,WAV/Spells and monsters/Spells and monsters - item misc 05.wav,0.39,rubberduck,https://opengameart.org/content/80-cc0-rpg-sfx,item_misc_05.ogg
+Spells and monsters,item misc 06,WAV/Spells and monsters/Spells and monsters - item misc 06.wav,0.72,rubberduck,https://opengameart.org/content/80-cc0-rpg-sfx,item_misc_06.ogg
+Spells and monsters,item stone 01,WAV/Spells and monsters/Spells and monsters - item stone 01.wav,0.73,rubberduck,https://opengameart.org/content/80-cc0-rpg-sfx,item_stone_01.ogg
+Spells and monsters,item stone 02,WAV/Spells and monsters/Spells and monsters - item stone 02.wav,0.3,rubberduck,https://opengameart.org/content/80-cc0-rpg-sfx,item_stone_02.ogg
+Spells and monsters,item stone 03,WAV/Spells and monsters/Spells and monsters - item stone 03.wav,0.39,rubberduck,https://opengameart.org/content/80-cc0-rpg-sfx,item_stone_03.ogg
+Spells and monsters,item stone 04,WAV/Spells and monsters/Spells and monsters - item stone 04.wav,0.3,rubberduck,https://opengameart.org/content/80-cc0-rpg-sfx,item_stone_04.ogg
+Spells and monsters,item wood 01,WAV/Spells and monsters/Spells and monsters - item wood 01.wav,0.54,rubberduck,https://opengameart.org/content/80-cc0-rpg-sfx,item_wood_01.ogg
+Spells and monsters,item wood 02,WAV/Spells and monsters/Spells and monsters - item wood 02.wav,0.26,rubberduck,https://opengameart.org/content/80-cc0-rpg-sfx,item_wood_02.ogg
+Spells and monsters,item wood 03,WAV/Spells and monsters/Spells and monsters - item wood 03.wav,0.33,rubberduck,https://opengameart.org/content/80-cc0-rpg-sfx,item_wood_03.ogg
+Spells and monsters,lock 01,WAV/Spells and monsters/Spells and monsters - lock 01.wav,0.41,rubberduck,https://opengameart.org/content/80-cc0-rpg-sfx,lock_01.ogg
+Spells and monsters,lock 02,WAV/Spells and monsters/Spells and monsters - lock 02.wav,0.4,rubberduck,https://opengameart.org/content/80-cc0-rpg-sfx,lock_02.ogg
+Spells and monsters,lock 03,WAV/Spells and monsters/Spells and monsters - lock 03.wav,0.34,rubberduck,https://opengameart.org/content/80-cc0-rpg-sfx,lock_03.ogg
+Spells and monsters,metal 01,WAV/Spells and monsters/Spells and monsters - metal 01.wav,0.58,rubberduck,https://opengameart.org/content/80-cc0-rpg-sfx,metal_01.ogg
+Spells and monsters,metal 02,WAV/Spells and monsters/Spells and monsters - metal 02.wav,0.56,rubberduck,https://opengameart.org/content/80-cc0-rpg-sfx,metal_02.ogg
+Spells and monsters,metal 03,WAV/Spells and monsters/Spells and monsters - metal 03.wav,0.43,rubberduck,https://opengameart.org/content/80-cc0-rpg-sfx,metal_03.ogg
+Spells and monsters,misc 01,WAV/Spells and monsters/Spells and monsters - misc 01.wav,0.34,rubberduck,https://opengameart.org/content/80-cc0-rpg-sfx,misc_01.ogg
+Spells and monsters,misc 02,WAV/Spells and monsters/Spells and monsters - misc 02.wav,0.54,rubberduck,https://opengameart.org/content/80-cc0-rpg-sfx,misc_02.ogg
+Spells and monsters,misc 03,WAV/Spells and monsters/Spells and monsters - misc 03.wav,0.24,rubberduck,https://opengameart.org/content/80-cc0-rpg-sfx,misc_03.ogg
+Spells and monsters,spell 01,WAV/Spells and monsters/Spells and monsters - spell 01.wav,0.63,rubberduck,https://opengameart.org/content/80-cc0-rpg-sfx,spell_01.ogg
+Spells and monsters,spell 02,WAV/Spells and monsters/Spells and monsters - spell 02.wav,0.55,rubberduck,https://opengameart.org/content/80-cc0-rpg-sfx,spell_02.ogg
+Spells and monsters,spell fire 01,WAV/Spells and monsters/Spells and monsters - spell fire 01.wav,1.06,rubberduck,https://opengameart.org/content/80-cc0-rpg-sfx,spell_fire_01.ogg
+Spells and monsters,spell fire 02,WAV/Spells and monsters/Spells and monsters - spell fire 02.wav,1.07,rubberduck,https://opengameart.org/content/80-cc0-rpg-sfx,spell_fire_02.ogg
+Spells and monsters,spell fire 03,WAV/Spells and monsters/Spells and monsters - spell fire 03.wav,1.93,rubberduck,https://opengameart.org/content/80-cc0-rpg-sfx,spell_fire_03.ogg
+Spells and monsters,spell fire 04,WAV/Spells and monsters/Spells and monsters - spell fire 04.wav,1.59,rubberduck,https://opengameart.org/content/80-cc0-rpg-sfx,spell_fire_04.ogg
+Spells and monsters,spell fire 05,WAV/Spells and monsters/Spells and monsters - spell fire 05.wav,1.24,rubberduck,https://opengameart.org/content/80-cc0-rpg-sfx,spell_fire_05.ogg
+Spells and monsters,spell fire 06,WAV/Spells and monsters/Spells and monsters - spell fire 06.wav,1.0,rubberduck,https://opengameart.org/content/80-cc0-rpg-sfx,spell_fire_06.ogg
+Spells and monsters,spell fire 07,WAV/Spells and monsters/Spells and monsters - spell fire 07.wav,0.65,rubberduck,https://opengameart.org/content/80-cc0-rpg-sfx,spell_fire_07.ogg
+Spells and monsters,stones 01,WAV/Spells and monsters/Spells and monsters - stones 01.wav,0.68,rubberduck,https://opengameart.org/content/80-cc0-rpg-sfx,stones_01.ogg
+Spells and monsters,stones 02,WAV/Spells and monsters/Spells and monsters - stones 02.wav,0.78,rubberduck,https://opengameart.org/content/80-cc0-rpg-sfx,stones_02.ogg
+Spells and monsters,stones 03,WAV/Spells and monsters/Spells and monsters - stones 03.wav,1.2,rubberduck,https://opengameart.org/content/80-cc0-rpg-sfx,stones_03.ogg
+Spells and monsters,stones 04,WAV/Spells and monsters/Spells and monsters - stones 04.wav,0.38,rubberduck,https://opengameart.org/content/80-cc0-rpg-sfx,stones_04.ogg
+Spells and monsters,wood 01,WAV/Spells and monsters/Spells and monsters - wood 01.wav,0.24,rubberduck,https://opengameart.org/content/80-cc0-rpg-sfx,wood_01.ogg
+Spells and monsters,wood 02,WAV/Spells and monsters/Spells and monsters - wood 02.wav,0.19,rubberduck,https://opengameart.org/content/80-cc0-rpg-sfx,wood_02.ogg
+Spells and monsters,wood 03,WAV/Spells and monsters/Spells and monsters - wood 03.wav,0.3,rubberduck,https://opengameart.org/content/80-cc0-rpg-sfx,wood_03.ogg
+Spells and monsters,wood 04,WAV/Spells and monsters/Spells and monsters - wood 04.wav,0.65,rubberduck,https://opengameart.org/content/80-cc0-rpg-sfx,wood_04.ogg
+Spells and monsters,wood 05,WAV/Spells and monsters/Spells and monsters - wood 05.wav,0.39,rubberduck,https://opengameart.org/content/80-cc0-rpg-sfx,wood_05.ogg
+Ice,coldsnap,WAV/Ice/Ice - coldsnap.wav,2.65,bart,https://opengameart.org/content/ice-spells,coldsnap.wav
+Ice,ice,WAV/Ice/Ice - ice.wav,1.16,bart,https://opengameart.org/content/ice-spells,ice.wav
+RPG NPC,bite small,WAV/RPG NPC/RPG NPC - bite small.wav,0.38,artisticdude,https://opengameart.org/content/rpg-sound-pack,RPG Sound Pack/NPC/beetle/bite-small.wav
+RPG NPC,bite small2,WAV/RPG NPC/RPG NPC - bite small2.wav,0.35,artisticdude,https://opengameart.org/content/rpg-sound-pack,RPG Sound Pack/NPC/beetle/bite-small2.wav
+RPG NPC,bite small3,WAV/RPG NPC/RPG NPC - bite small3.wav,0.52,artisticdude,https://opengameart.org/content/rpg-sound-pack,RPG Sound Pack/NPC/beetle/bite-small3.wav
+RPG NPC,giant1,WAV/RPG NPC/RPG NPC - giant1.wav,0.65,artisticdude,https://opengameart.org/content/rpg-sound-pack,RPG Sound Pack/NPC/giant/giant1.wav
+RPG NPC,giant2,WAV/RPG NPC/RPG NPC - giant2.wav,0.93,artisticdude,https://opengameart.org/content/rpg-sound-pack,RPG Sound Pack/NPC/giant/giant2.wav
+RPG NPC,giant3,WAV/RPG NPC/RPG NPC - giant3.wav,0.62,artisticdude,https://opengameart.org/content/rpg-sound-pack,RPG Sound Pack/NPC/giant/giant3.wav
+RPG NPC,giant4,WAV/RPG NPC/RPG NPC - giant4.wav,0.54,artisticdude,https://opengameart.org/content/rpg-sound-pack,RPG Sound Pack/NPC/giant/giant4.wav
+RPG NPC,giant5,WAV/RPG NPC/RPG NPC - giant5.wav,0.71,artisticdude,https://opengameart.org/content/rpg-sound-pack,RPG Sound Pack/NPC/giant/giant5.wav
+RPG NPC,mnstr1,WAV/RPG NPC/RPG NPC - mnstr1.wav,0.44,artisticdude,https://opengameart.org/content/rpg-sound-pack,RPG Sound Pack/NPC/gutteral beast/mnstr1.wav
+RPG NPC,mnstr10,WAV/RPG NPC/RPG NPC - mnstr10.wav,0.54,artisticdude,https://opengameart.org/content/rpg-sound-pack,RPG Sound Pack/NPC/gutteral beast/mnstr10.wav
+RPG NPC,mnstr11,WAV/RPG NPC/RPG NPC - mnstr11.wav,0.75,artisticdude,https://opengameart.org/content/rpg-sound-pack,RPG Sound Pack/NPC/gutteral beast/mnstr11.wav
+RPG NPC,mnstr12,WAV/RPG NPC/RPG NPC - mnstr12.wav,0.44,artisticdude,https://opengameart.org/content/rpg-sound-pack,RPG Sound Pack/NPC/gutteral beast/mnstr12.wav
+RPG NPC,mnstr13,WAV/RPG NPC/RPG NPC - mnstr13.wav,0.54,artisticdude,https://opengameart.org/content/rpg-sound-pack,RPG Sound Pack/NPC/gutteral beast/mnstr13.wav
+RPG NPC,mnstr14,WAV/RPG NPC/RPG NPC - mnstr14.wav,1.06,artisticdude,https://opengameart.org/content/rpg-sound-pack,RPG Sound Pack/NPC/gutteral beast/mnstr14.wav
+RPG NPC,mnstr15,WAV/RPG NPC/RPG NPC - mnstr15.wav,0.38,artisticdude,https://opengameart.org/content/rpg-sound-pack,RPG Sound Pack/NPC/gutteral beast/mnstr15.wav
+RPG NPC,mnstr2,WAV/RPG NPC/RPG NPC - mnstr2.wav,0.5,artisticdude,https://opengameart.org/content/rpg-sound-pack,RPG Sound Pack/NPC/gutteral beast/mnstr2.wav
+RPG NPC,mnstr3,WAV/RPG NPC/RPG NPC - mnstr3.wav,0.54,artisticdude,https://opengameart.org/content/rpg-sound-pack,RPG Sound Pack/NPC/gutteral beast/mnstr3.wav
+RPG NPC,mnstr4,WAV/RPG NPC/RPG NPC - mnstr4.wav,0.7,artisticdude,https://opengameart.org/content/rpg-sound-pack,RPG Sound Pack/NPC/gutteral beast/mnstr4.wav
+RPG NPC,mnstr5,WAV/RPG NPC/RPG NPC - mnstr5.wav,0.92,artisticdude,https://opengameart.org/content/rpg-sound-pack,RPG Sound Pack/NPC/gutteral beast/mnstr5.wav
+RPG NPC,mnstr6,WAV/RPG NPC/RPG NPC - mnstr6.wav,0.71,artisticdude,https://opengameart.org/content/rpg-sound-pack,RPG Sound Pack/NPC/gutteral beast/mnstr6.wav
+RPG NPC,mnstr7,WAV/RPG NPC/RPG NPC - mnstr7.wav,0.65,artisticdude,https://opengameart.org/content/rpg-sound-pack,RPG Sound Pack/NPC/gutteral beast/mnstr7.wav
+RPG NPC,mnstr8,WAV/RPG NPC/RPG NPC - mnstr8.wav,0.58,artisticdude,https://opengameart.org/content/rpg-sound-pack,RPG Sound Pack/NPC/gutteral beast/mnstr8.wav
+RPG NPC,mnstr9,WAV/RPG NPC/RPG NPC - mnstr9.wav,0.75,artisticdude,https://opengameart.org/content/rpg-sound-pack,RPG Sound Pack/NPC/gutteral beast/mnstr9.wav
+RPG NPC,wolfman,WAV/RPG NPC/RPG NPC - wolfman.wav,0.41,artisticdude,https://opengameart.org/content/rpg-sound-pack,RPG Sound Pack/NPC/misc/wolfman.wav
+RPG NPC,ogre1,WAV/RPG NPC/RPG NPC - ogre1.wav,0.4,artisticdude,https://opengameart.org/content/rpg-sound-pack,RPG Sound Pack/NPC/ogre/ogre1.wav
+RPG NPC,ogre2,WAV/RPG NPC/RPG NPC - ogre2.wav,0.59,artisticdude,https://opengameart.org/content/rpg-sound-pack,RPG Sound Pack/NPC/ogre/ogre2.wav
+RPG NPC,ogre3,WAV/RPG NPC/RPG NPC - ogre3.wav,0.58,artisticdude,https://opengameart.org/content/rpg-sound-pack,RPG Sound Pack/NPC/ogre/ogre3.wav
+RPG NPC,ogre4,WAV/RPG NPC/RPG NPC - ogre4.wav,0.58,artisticdude,https://opengameart.org/content/rpg-sound-pack,RPG Sound Pack/NPC/ogre/ogre4.wav
+RPG NPC,ogre5,WAV/RPG NPC/RPG NPC - ogre5.wav,0.34,artisticdude,https://opengameart.org/content/rpg-sound-pack,RPG Sound Pack/NPC/ogre/ogre5.wav
+RPG NPC,shade1,WAV/RPG NPC/RPG NPC - shade1.wav,0.53,artisticdude,https://opengameart.org/content/rpg-sound-pack,RPG Sound Pack/NPC/shade/shade1.wav
+RPG NPC,shade10,WAV/RPG NPC/RPG NPC - shade10.wav,1.01,artisticdude,https://opengameart.org/content/rpg-sound-pack,RPG Sound Pack/NPC/shade/shade10.wav
+RPG NPC,shade11,WAV/RPG NPC/RPG NPC - shade11.wav,1.12,artisticdude,https://opengameart.org/content/rpg-sound-pack,RPG Sound Pack/NPC/shade/shade11.wav
+RPG NPC,shade12,WAV/RPG NPC/RPG NPC - shade12.wav,1.31,artisticdude,https://opengameart.org/content/rpg-sound-pack,RPG Sound Pack/NPC/shade/shade12.wav
+RPG NPC,shade13,WAV/RPG NPC/RPG NPC - shade13.wav,1.15,artisticdude,https://opengameart.org/content/rpg-sound-pack,RPG Sound Pack/NPC/shade/shade13.wav
+RPG NPC,shade14,WAV/RPG NPC/RPG NPC - shade14.wav,0.56,artisticdude,https://opengameart.org/content/rpg-sound-pack,RPG Sound Pack/NPC/shade/shade14.wav
+RPG NPC,shade15,WAV/RPG NPC/RPG NPC - shade15.wav,0.65,artisticdude,https://opengameart.org/content/rpg-sound-pack,RPG Sound Pack/NPC/shade/shade15.wav
+RPG NPC,shade2,WAV/RPG NPC/RPG NPC - shade2.wav,0.55,artisticdude,https://opengameart.org/content/rpg-sound-pack,RPG Sound Pack/NPC/shade/shade2.wav
+RPG NPC,shade3,WAV/RPG NPC/RPG NPC - shade3.wav,0.59,artisticdude,https://opengameart.org/content/rpg-sound-pack,RPG Sound Pack/NPC/shade/shade3.wav
+RPG NPC,shade4,WAV/RPG NPC/RPG NPC - shade4.wav,0.67,artisticdude,https://opengameart.org/content/rpg-sound-pack,RPG Sound Pack/NPC/shade/shade4.wav
+RPG NPC,shade5,WAV/RPG NPC/RPG NPC - shade5.wav,0.67,artisticdude,https://opengameart.org/content/rpg-sound-pack,RPG Sound Pack/NPC/shade/shade5.wav
+RPG NPC,shade6,WAV/RPG NPC/RPG NPC - shade6.wav,1.1,artisticdude,https://opengameart.org/content/rpg-sound-pack,RPG Sound Pack/NPC/shade/shade6.wav
+RPG NPC,shade7,WAV/RPG NPC/RPG NPC - shade7.wav,1.24,artisticdude,https://opengameart.org/content/rpg-sound-pack,RPG Sound Pack/NPC/shade/shade7.wav
+RPG NPC,shade8,WAV/RPG NPC/RPG NPC - shade8.wav,1.64,artisticdude,https://opengameart.org/content/rpg-sound-pack,RPG Sound Pack/NPC/shade/shade8.wav
+RPG NPC,shade9,WAV/RPG NPC/RPG NPC - shade9.wav,1.56,artisticdude,https://opengameart.org/content/rpg-sound-pack,RPG Sound Pack/NPC/shade/shade9.wav
+RPG NPC,slime1,WAV/RPG NPC/RPG NPC - slime1.wav,0.28,artisticdude,https://opengameart.org/content/rpg-sound-pack,RPG Sound Pack/NPC/slime/slime1.wav
+RPG NPC,slime10,WAV/RPG NPC/RPG NPC - slime10.wav,0.35,artisticdude,https://opengameart.org/content/rpg-sound-pack,RPG Sound Pack/NPC/slime/slime10.wav
+RPG NPC,slime2,WAV/RPG NPC/RPG NPC - slime2.wav,0.32,artisticdude,https://opengameart.org/content/rpg-sound-pack,RPG Sound Pack/NPC/slime/slime2.wav
+RPG NPC,slime3,WAV/RPG NPC/RPG NPC - slime3.wav,0.25,artisticdude,https://opengameart.org/content/rpg-sound-pack,RPG Sound Pack/NPC/slime/slime3.wav
+RPG NPC,slime4,WAV/RPG NPC/RPG NPC - slime4.wav,0.28,artisticdude,https://opengameart.org/content/rpg-sound-pack,RPG Sound Pack/NPC/slime/slime4.wav
+RPG NPC,slime5,WAV/RPG NPC/RPG NPC - slime5.wav,0.28,artisticdude,https://opengameart.org/content/rpg-sound-pack,RPG Sound Pack/NPC/slime/slime5.wav
+RPG NPC,slime6,WAV/RPG NPC/RPG NPC - slime6.wav,0.42,artisticdude,https://opengameart.org/content/rpg-sound-pack,RPG Sound Pack/NPC/slime/slime6.wav
+RPG NPC,slime7,WAV/RPG NPC/RPG NPC - slime7.wav,0.35,artisticdude,https://opengameart.org/content/rpg-sound-pack,RPG Sound Pack/NPC/slime/slime7.wav
+RPG NPC,slime8,WAV/RPG NPC/RPG NPC - slime8.wav,0.56,artisticdude,https://opengameart.org/content/rpg-sound-pack,RPG Sound Pack/NPC/slime/slime8.wav
+RPG NPC,slime9,WAV/RPG NPC/RPG NPC - slime9.wav,0.49,artisticdude,https://opengameart.org/content/rpg-sound-pack,RPG Sound Pack/NPC/slime/slime9.wav
+RPG battle,magic1,WAV/RPG battle/RPG battle - magic1.wav,0.88,artisticdude,https://opengameart.org/content/rpg-sound-pack,RPG Sound Pack/battle/magic1.wav
+RPG battle,spell,WAV/RPG battle/RPG battle - spell.wav,3.25,artisticdude,https://opengameart.org/content/rpg-sound-pack,RPG Sound Pack/battle/spell.wav
+RPG battle,swing,WAV/RPG battle/RPG battle - swing.wav,0.23,artisticdude,https://opengameart.org/content/rpg-sound-pack,RPG Sound Pack/battle/swing.wav
+RPG battle,swing2,WAV/RPG battle/RPG battle - swing2.wav,0.15,artisticdude,https://opengameart.org/content/rpg-sound-pack,RPG Sound Pack/battle/swing2.wav
+RPG battle,swing3,WAV/RPG battle/RPG battle - swing3.wav,0.14,artisticdude,https://opengameart.org/content/rpg-sound-pack,RPG Sound Pack/battle/swing3.wav
+RPG battle,sword unsheathe,WAV/RPG battle/RPG battle - sword unsheathe.wav,0.54,artisticdude,https://opengameart.org/content/rpg-sound-pack,RPG Sound Pack/battle/sword-unsheathe.wav
+RPG battle,sword unsheathe2,WAV/RPG battle/RPG battle - sword unsheathe2.wav,0.37,artisticdude,https://opengameart.org/content/rpg-sound-pack,RPG Sound Pack/battle/sword-unsheathe2.wav
+RPG battle,sword unsheathe3,WAV/RPG battle/RPG battle - sword unsheathe3.wav,0.51,artisticdude,https://opengameart.org/content/rpg-sound-pack,RPG Sound Pack/battle/sword-unsheathe3.wav
+RPG battle,sword unsheathe4,WAV/RPG battle/RPG battle - sword unsheathe4.wav,0.48,artisticdude,https://opengameart.org/content/rpg-sound-pack,RPG Sound Pack/battle/sword-unsheathe4.wav
+RPG battle,sword unsheathe5,WAV/RPG battle/RPG battle - sword unsheathe5.wav,0.42,artisticdude,https://opengameart.org/content/rpg-sound-pack,RPG Sound Pack/battle/sword-unsheathe5.wav
+RPG interface,interface1,WAV/RPG interface/RPG interface - interface1.wav,0.19,artisticdude,https://opengameart.org/content/rpg-sound-pack,RPG Sound Pack/interface/interface1.wav
+RPG interface,interface2,WAV/RPG interface/RPG interface - interface2.wav,0.45,artisticdude,https://opengameart.org/content/rpg-sound-pack,RPG Sound Pack/interface/interface2.wav
+RPG interface,interface3,WAV/RPG interface/RPG interface - interface3.wav,0.45,artisticdude,https://opengameart.org/content/rpg-sound-pack,RPG Sound Pack/interface/interface3.wav
+RPG interface,interface4,WAV/RPG interface/RPG interface - interface4.wav,0.41,artisticdude,https://opengameart.org/content/rpg-sound-pack,RPG Sound Pack/interface/interface4.wav
+RPG interface,interface5,WAV/RPG interface/RPG interface - interface5.wav,0.41,artisticdude,https://opengameart.org/content/rpg-sound-pack,RPG Sound Pack/interface/interface5.wav
+RPG interface,interface6,WAV/RPG interface/RPG interface - interface6.wav,0.5,artisticdude,https://opengameart.org/content/rpg-sound-pack,RPG Sound Pack/interface/interface6.wav
+RPG inventory,armor light,WAV/RPG inventory/RPG inventory - armor light.wav,0.5,artisticdude,https://opengameart.org/content/rpg-sound-pack,RPG Sound Pack/inventory/armor-light.wav
+RPG inventory,beads,WAV/RPG inventory/RPG inventory - beads.wav,0.5,artisticdude,https://opengameart.org/content/rpg-sound-pack,RPG Sound Pack/inventory/beads.wav
+RPG inventory,bottle,WAV/RPG inventory/RPG inventory - bottle.wav,0.48,artisticdude,https://opengameart.org/content/rpg-sound-pack,RPG Sound Pack/inventory/bottle.wav
+RPG inventory,bubble,WAV/RPG inventory/RPG inventory - bubble.wav,0.46,artisticdude,https://opengameart.org/content/rpg-sound-pack,RPG Sound Pack/inventory/bubble.wav
+RPG inventory,bubble2,WAV/RPG inventory/RPG inventory - bubble2.wav,0.44,artisticdude,https://opengameart.org/content/rpg-sound-pack,RPG Sound Pack/inventory/bubble2.wav
+RPG inventory,bubble3,WAV/RPG inventory/RPG inventory - bubble3.wav,0.73,artisticdude,https://opengameart.org/content/rpg-sound-pack,RPG Sound Pack/inventory/bubble3.wav
+RPG inventory,chainmail1,WAV/RPG inventory/RPG inventory - chainmail1.wav,0.58,artisticdude,https://opengameart.org/content/rpg-sound-pack,RPG Sound Pack/inventory/chainmail1.wav
+RPG inventory,chainmail2,WAV/RPG inventory/RPG inventory - chainmail2.wav,0.75,artisticdude,https://opengameart.org/content/rpg-sound-pack,RPG Sound Pack/inventory/chainmail2.wav
+RPG inventory,cloth heavy,WAV/RPG inventory/RPG inventory - cloth heavy.wav,0.41,artisticdude,https://opengameart.org/content/rpg-sound-pack,RPG Sound Pack/inventory/cloth-heavy.wav
+RPG inventory,cloth,WAV/RPG inventory/RPG inventory - cloth.wav,0.46,artisticdude,https://opengameart.org/content/rpg-sound-pack,RPG Sound Pack/inventory/cloth.wav
+RPG inventory,coin,WAV/RPG inventory/RPG inventory - coin.wav,0.6,artisticdude,https://opengameart.org/content/rpg-sound-pack,RPG Sound Pack/inventory/coin.wav
+RPG inventory,coin2,WAV/RPG inventory/RPG inventory - coin2.wav,1.0,artisticdude,https://opengameart.org/content/rpg-sound-pack,RPG Sound Pack/inventory/coin2.wav
+RPG inventory,coin3,WAV/RPG inventory/RPG inventory - coin3.wav,0.31,artisticdude,https://opengameart.org/content/rpg-sound-pack,RPG Sound Pack/inventory/coin3.wav
+RPG inventory,metal ringing,WAV/RPG inventory/RPG inventory - metal ringing.wav,0.52,artisticdude,https://opengameart.org/content/rpg-sound-pack,RPG Sound Pack/inventory/metal-ringing.wav
+RPG inventory,metal small1,WAV/RPG inventory/RPG inventory - metal small1.wav,0.53,artisticdude,https://opengameart.org/content/rpg-sound-pack,RPG Sound Pack/inventory/metal-small1.wav
+RPG inventory,metal small2,WAV/RPG inventory/RPG inventory - metal small2.wav,0.33,artisticdude,https://opengameart.org/content/rpg-sound-pack,RPG Sound Pack/inventory/metal-small2.wav
+RPG inventory,metal small3,WAV/RPG inventory/RPG inventory - metal small3.wav,0.46,artisticdude,https://opengameart.org/content/rpg-sound-pack,RPG Sound Pack/inventory/metal-small3.wav
+RPG inventory,wood small,WAV/RPG inventory/RPG inventory - wood small.wav,0.31,artisticdude,https://opengameart.org/content/rpg-sound-pack,RPG Sound Pack/inventory/wood-small.wav
+RPG misc,burp,WAV/RPG misc/RPG misc - burp.wav,1.21,artisticdude,https://opengameart.org/content/rpg-sound-pack,RPG Sound Pack/misc/burp.wav
+RPG misc,random1,WAV/RPG misc/RPG misc - random1.wav,0.99,artisticdude,https://opengameart.org/content/rpg-sound-pack,RPG Sound Pack/misc/random1.wav
+RPG misc,random2,WAV/RPG misc/RPG misc - random2.wav,0.42,artisticdude,https://opengameart.org/content/rpg-sound-pack,RPG Sound Pack/misc/random2.wav
+RPG misc,random3,WAV/RPG misc/RPG misc - random3.wav,0.4,artisticdude,https://opengameart.org/content/rpg-sound-pack,RPG Sound Pack/misc/random3.wav
+RPG misc,random4,WAV/RPG misc/RPG misc - random4.wav,0.69,artisticdude,https://opengameart.org/content/rpg-sound-pack,RPG Sound Pack/misc/random4.wav
+RPG misc,random5,WAV/RPG misc/RPG misc - random5.wav,0.39,artisticdude,https://opengameart.org/content/rpg-sound-pack,RPG Sound Pack/misc/random5.wav
+RPG misc,random6,WAV/RPG misc/RPG misc - random6.wav,0.5,artisticdude,https://opengameart.org/content/rpg-sound-pack,RPG Sound Pack/misc/random6.wav
+RPG world,door,WAV/RPG world/RPG world - door.wav,1.0,artisticdude,https://opengameart.org/content/rpg-sound-pack,RPG Sound Pack/world/door.wav
+Dungeon,apple cut 01,WAV/Dungeon/Dungeon - apple cut 01.wav,0.57,Vehicle,https://opengameart.org/content/fantasy-sound-effects-tinysized-sfx,sfx-cc0/apple-cut-01.wav
+Dungeon,apple cut 02,WAV/Dungeon/Dungeon - apple cut 02.wav,0.6,Vehicle,https://opengameart.org/content/fantasy-sound-effects-tinysized-sfx,sfx-cc0/apple-cut-02.wav
+Dungeon,apple cut 03,WAV/Dungeon/Dungeon - apple cut 03.wav,0.5,Vehicle,https://opengameart.org/content/fantasy-sound-effects-tinysized-sfx,sfx-cc0/apple-cut-03.wav
+Dungeon,arrow feathers 01,WAV/Dungeon/Dungeon - arrow feathers 01.wav,0.54,Vehicle,https://opengameart.org/content/fantasy-sound-effects-tinysized-sfx,sfx-cc0/arrow-feathers-01.wav
+Dungeon,arrow grab from quiver 01,WAV/Dungeon/Dungeon - arrow grab from quiver 01.wav,0.62,Vehicle,https://opengameart.org/content/fantasy-sound-effects-tinysized-sfx,sfx-cc0/arrow-grab-from-quiver-01.wav
+Dungeon,arrow grab from quiver 02,WAV/Dungeon/Dungeon - arrow grab from quiver 02.wav,1.23,Vehicle,https://opengameart.org/content/fantasy-sound-effects-tinysized-sfx,sfx-cc0/arrow-grab-from-quiver-02.wav
+Dungeon,arrow return to quiver 01,WAV/Dungeon/Dungeon - arrow return to quiver 01.wav,0.73,Vehicle,https://opengameart.org/content/fantasy-sound-effects-tinysized-sfx,sfx-cc0/arrow-return-to-quiver-01.wav
+Dungeon,arrow return to quiver 02,WAV/Dungeon/Dungeon - arrow return to quiver 02.wav,0.52,Vehicle,https://opengameart.org/content/fantasy-sound-effects-tinysized-sfx,sfx-cc0/arrow-return-to-quiver-02.wav
+Dungeon,book page 01,WAV/Dungeon/Dungeon - book page 01.wav,1.5,Vehicle,https://opengameart.org/content/fantasy-sound-effects-tinysized-sfx,sfx-cc0/book-page-01.wav
+Dungeon,book page 02,WAV/Dungeon/Dungeon - book page 02.wav,0.73,Vehicle,https://opengameart.org/content/fantasy-sound-effects-tinysized-sfx,sfx-cc0/book-page-02.wav
+Dungeon,boots leather jump 01,WAV/Dungeon/Dungeon - boots leather jump 01.wav,0.5,Vehicle,https://opengameart.org/content/fantasy-sound-effects-tinysized-sfx,sfx-cc0/boots-leather-jump-01.wav
+Dungeon,boots leather step 01,WAV/Dungeon/Dungeon - boots leather step 01.wav,0.68,Vehicle,https://opengameart.org/content/fantasy-sound-effects-tinysized-sfx,sfx-cc0/boots-leather-step-01.wav
+Dungeon,bottle clay uncork 01,WAV/Dungeon/Dungeon - bottle clay uncork 01.wav,0.37,Vehicle,https://opengameart.org/content/fantasy-sound-effects-tinysized-sfx,sfx-cc0/bottle-clay-uncork-01.wav
+Dungeon,bottle glass cork 01,WAV/Dungeon/Dungeon - bottle glass cork 01.wav,0.49,Vehicle,https://opengameart.org/content/fantasy-sound-effects-tinysized-sfx,sfx-cc0/bottle-glass-cork-01.wav
+Dungeon,bottle glass cork twist 01,WAV/Dungeon/Dungeon - bottle glass cork twist 01.wav,0.62,Vehicle,https://opengameart.org/content/fantasy-sound-effects-tinysized-sfx,sfx-cc0/bottle-glass-cork-twist-01.wav
+Dungeon,bottle glass uncork 01,WAV/Dungeon/Dungeon - bottle glass uncork 01.wav,0.48,Vehicle,https://opengameart.org/content/fantasy-sound-effects-tinysized-sfx,sfx-cc0/bottle-glass-uncork-01.wav
+Dungeon,bottle pills shake 01,WAV/Dungeon/Dungeon - bottle pills shake 01.wav,0.28,Vehicle,https://opengameart.org/content/fantasy-sound-effects-tinysized-sfx,sfx-cc0/bottle-pills-shake-01.wav
+Dungeon,bottle pills shake 02,WAV/Dungeon/Dungeon - bottle pills shake 02.wav,0.27,Vehicle,https://opengameart.org/content/fantasy-sound-effects-tinysized-sfx,sfx-cc0/bottle-pills-shake-02.wav
+Dungeon,bottle plastic lid screw 01,WAV/Dungeon/Dungeon - bottle plastic lid screw 01.wav,1.16,Vehicle,https://opengameart.org/content/fantasy-sound-effects-tinysized-sfx,sfx-cc0/bottle-plastic-lid-screw-01.wav
+Dungeon,bottle plastic lid unscrew 01,WAV/Dungeon/Dungeon - bottle plastic lid unscrew 01.wav,1.26,Vehicle,https://opengameart.org/content/fantasy-sound-effects-tinysized-sfx,sfx-cc0/bottle-plastic-lid-unscrew-01.wav
+Dungeon,chimes wood rattle,WAV/Dungeon/Dungeon - chimes wood rattle.wav,95.48,Vehicle,https://opengameart.org/content/fantasy-sound-effects-tinysized-sfx,sfx-cc0/chimes-wood-rattle.wav
+Dungeon,cloth pouch shake 01,WAV/Dungeon/Dungeon - cloth pouch shake 01.wav,0.48,Vehicle,https://opengameart.org/content/fantasy-sound-effects-tinysized-sfx,sfx-cc0/cloth-pouch-shake-01.wav
+Dungeon,cloth pouch shake 02,WAV/Dungeon/Dungeon - cloth pouch shake 02.wav,0.45,Vehicle,https://opengameart.org/content/fantasy-sound-effects-tinysized-sfx,sfx-cc0/cloth-pouch-shake-02.wav
+Dungeon,coin spin fall 01,WAV/Dungeon/Dungeon - coin spin fall 01.wav,1.43,Vehicle,https://opengameart.org/content/fantasy-sound-effects-tinysized-sfx,sfx-cc0/coin-spin-fall-01.wav
+Dungeon,coinflip 01,WAV/Dungeon/Dungeon - coinflip 01.wav,0.35,Vehicle,https://opengameart.org/content/fantasy-sound-effects-tinysized-sfx,sfx-cc0/coinflip-01.wav
+Dungeon,coins shake 01,WAV/Dungeon/Dungeon - coins shake 01.wav,1.19,Vehicle,https://opengameart.org/content/fantasy-sound-effects-tinysized-sfx,sfx-cc0/coins-shake-01.wav
+Dungeon,compressed air spray 01,WAV/Dungeon/Dungeon - compressed air spray 01.wav,0.58,Vehicle,https://opengameart.org/content/fantasy-sound-effects-tinysized-sfx,sfx-cc0/compressed-air-spray-01.wav
+Dungeon,compressed air spray 02,WAV/Dungeon/Dungeon - compressed air spray 02.wav,2.0,Vehicle,https://opengameart.org/content/fantasy-sound-effects-tinysized-sfx,sfx-cc0/compressed-air-spray-02.wav
+Dungeon,cover paper tear 01,WAV/Dungeon/Dungeon - cover paper tear 01.wav,1.26,Vehicle,https://opengameart.org/content/fantasy-sound-effects-tinysized-sfx,sfx-cc0/cover-paper-tear-01.wav
+Dungeon,cover paper tear 02,WAV/Dungeon/Dungeon - cover paper tear 02.wav,1.39,Vehicle,https://opengameart.org/content/fantasy-sound-effects-tinysized-sfx,sfx-cc0/cover-paper-tear-02.wav
+Dungeon,drawer close 01,WAV/Dungeon/Dungeon - drawer close 01.wav,0.72,Vehicle,https://opengameart.org/content/fantasy-sound-effects-tinysized-sfx,sfx-cc0/drawer-close-01.wav
+Dungeon,drawer open 01,WAV/Dungeon/Dungeon - drawer open 01.wav,1.61,Vehicle,https://opengameart.org/content/fantasy-sound-effects-tinysized-sfx,sfx-cc0/drawer-open-01.wav
+Dungeon,floor creak 01,WAV/Dungeon/Dungeon - floor creak 01.wav,0.65,Vehicle,https://opengameart.org/content/fantasy-sound-effects-tinysized-sfx,sfx-cc0/floor-creak-01.wav
+Dungeon,handcuffs metal lock 01,WAV/Dungeon/Dungeon - handcuffs metal lock 01.wav,0.6,Vehicle,https://opengameart.org/content/fantasy-sound-effects-tinysized-sfx,sfx-cc0/handcuffs-metal-lock-01.wav
+Dungeon,handcuffs metal lock 02,WAV/Dungeon/Dungeon - handcuffs metal lock 02.wav,0.79,Vehicle,https://opengameart.org/content/fantasy-sound-effects-tinysized-sfx,sfx-cc0/handcuffs-metal-lock-02.wav
+Dungeon,handcuffs metal open 01,WAV/Dungeon/Dungeon - handcuffs metal open 01.wav,0.94,Vehicle,https://opengameart.org/content/fantasy-sound-effects-tinysized-sfx,sfx-cc0/handcuffs-metal-open-01.wav
+Dungeon,handsaw knife scrape 01,WAV/Dungeon/Dungeon - handsaw knife scrape 01.wav,0.77,Vehicle,https://opengameart.org/content/fantasy-sound-effects-tinysized-sfx,sfx-cc0/handsaw-knife-scrape-01.wav
+Dungeon,handsaw knife scrape 02,WAV/Dungeon/Dungeon - handsaw knife scrape 02.wav,0.49,Vehicle,https://opengameart.org/content/fantasy-sound-effects-tinysized-sfx,sfx-cc0/handsaw-knife-scrape-02.wav
+Dungeon,handsaw sawing wood 01,WAV/Dungeon/Dungeon - handsaw sawing wood 01.wav,6.44,Vehicle,https://opengameart.org/content/fantasy-sound-effects-tinysized-sfx,sfx-cc0/handsaw-sawing-wood-01.wav
+Dungeon,keyhole lockbox insert 01,WAV/Dungeon/Dungeon - keyhole lockbox insert 01.wav,0.87,Vehicle,https://opengameart.org/content/fantasy-sound-effects-tinysized-sfx,sfx-cc0/keyhole-lockbox-insert-01.wav
+Dungeon,keyhole lockbox remove 01,WAV/Dungeon/Dungeon - keyhole lockbox remove 01.wav,0.76,Vehicle,https://opengameart.org/content/fantasy-sound-effects-tinysized-sfx,sfx-cc0/keyhole-lockbox-remove-01.wav
+Dungeon,keyhole lockbox turn 01,WAV/Dungeon/Dungeon - keyhole lockbox turn 01.wav,0.92,Vehicle,https://opengameart.org/content/fantasy-sound-effects-tinysized-sfx,sfx-cc0/keyhole-lockbox-turn-01.wav
+Dungeon,knife sheathe 01,WAV/Dungeon/Dungeon - knife sheathe 01.wav,0.62,Vehicle,https://opengameart.org/content/fantasy-sound-effects-tinysized-sfx,sfx-cc0/knife-sheathe-01.wav
+Dungeon,knife unsheathe 02,WAV/Dungeon/Dungeon - knife unsheathe 02.wav,0.48,Vehicle,https://opengameart.org/content/fantasy-sound-effects-tinysized-sfx,sfx-cc0/knife-unsheathe-02.wav
+Dungeon,lighter light 01,WAV/Dungeon/Dungeon - lighter light 01.wav,0.32,Vehicle,https://opengameart.org/content/fantasy-sound-effects-tinysized-sfx,sfx-cc0/lighter-light-01.wav
+Dungeon,match light 01,WAV/Dungeon/Dungeon - match light 01.wav,0.76,Vehicle,https://opengameart.org/content/fantasy-sound-effects-tinysized-sfx,sfx-cc0/match-light-01.wav
+Dungeon,metal fork scrape 01,WAV/Dungeon/Dungeon - metal fork scrape 01.wav,1.41,Vehicle,https://opengameart.org/content/fantasy-sound-effects-tinysized-sfx,sfx-cc0/metal-fork-scrape-01.wav
+Dungeon,metal fork scrape 02,WAV/Dungeon/Dungeon - metal fork scrape 02.wav,0.88,Vehicle,https://opengameart.org/content/fantasy-sound-effects-tinysized-sfx,sfx-cc0/metal-fork-scrape-02.wav
+Dungeon,metal hammer hit 01,WAV/Dungeon/Dungeon - metal hammer hit 01.wav,2.03,Vehicle,https://opengameart.org/content/fantasy-sound-effects-tinysized-sfx,sfx-cc0/metal-hammer-hit-01.wav
+Dungeon,metal hammer hit 02,WAV/Dungeon/Dungeon - metal hammer hit 02.wav,1.6,Vehicle,https://opengameart.org/content/fantasy-sound-effects-tinysized-sfx,sfx-cc0/metal-hammer-hit-02.wav
+Dungeon,metal knife scrape 01,WAV/Dungeon/Dungeon - metal knife scrape 01.wav,2.28,Vehicle,https://opengameart.org/content/fantasy-sound-effects-tinysized-sfx,sfx-cc0/metal-knife-scrape-01.wav
+Dungeon,metal knife scrape 02,WAV/Dungeon/Dungeon - metal knife scrape 02.wav,2.52,Vehicle,https://opengameart.org/content/fantasy-sound-effects-tinysized-sfx,sfx-cc0/metal-knife-scrape-02.wav
+Dungeon,metal knife scrape 03,WAV/Dungeon/Dungeon - metal knife scrape 03.wav,1.2,Vehicle,https://opengameart.org/content/fantasy-sound-effects-tinysized-sfx,sfx-cc0/metal-knife-scrape-03.wav
+Dungeon,mud steps 01,WAV/Dungeon/Dungeon - mud steps 01.wav,4.23,Vehicle,https://opengameart.org/content/fantasy-sound-effects-tinysized-sfx,sfx-cc0/mud-steps-01.wav
+Dungeon,mud steps 02,WAV/Dungeon/Dungeon - mud steps 02.wav,2.41,Vehicle,https://opengameart.org/content/fantasy-sound-effects-tinysized-sfx,sfx-cc0/mud-steps-02.wav
+Dungeon,mud steps 03,WAV/Dungeon/Dungeon - mud steps 03.wav,1.3,Vehicle,https://opengameart.org/content/fantasy-sound-effects-tinysized-sfx,sfx-cc0/mud-steps-03.wav
+Dungeon,mud steps 04,WAV/Dungeon/Dungeon - mud steps 04.wav,1.37,Vehicle,https://opengameart.org/content/fantasy-sound-effects-tinysized-sfx,sfx-cc0/mud-steps-04.wav
+Dungeon,mud steps 05,WAV/Dungeon/Dungeon - mud steps 05.wav,1.18,Vehicle,https://opengameart.org/content/fantasy-sound-effects-tinysized-sfx,sfx-cc0/mud-steps-05.wav
+Dungeon,paralyzer discharge 01,WAV/Dungeon/Dungeon - paralyzer discharge 01.wav,0.92,Vehicle,https://opengameart.org/content/fantasy-sound-effects-tinysized-sfx,sfx-cc0/paralyzer-discharge-01.wav
+Dungeon,paralyzer discharge 02,WAV/Dungeon/Dungeon - paralyzer discharge 02.wav,1.34,Vehicle,https://opengameart.org/content/fantasy-sound-effects-tinysized-sfx,sfx-cc0/paralyzer-discharge-02.wav
+Dungeon,plastic bag drop 01,WAV/Dungeon/Dungeon - plastic bag drop 01.wav,0.5,Vehicle,https://opengameart.org/content/fantasy-sound-effects-tinysized-sfx,sfx-cc0/plastic-bag-drop-01.wav
+Dungeon,plastic bag drop 02,WAV/Dungeon/Dungeon - plastic bag drop 02.wav,0.55,Vehicle,https://opengameart.org/content/fantasy-sound-effects-tinysized-sfx,sfx-cc0/plastic-bag-drop-02.wav
+Dungeon,plastic bag pickup 01,WAV/Dungeon/Dungeon - plastic bag pickup 01.wav,0.69,Vehicle,https://opengameart.org/content/fantasy-sound-effects-tinysized-sfx,sfx-cc0/plastic-bag-pickup-01.wav
+Dungeon,plastic bag pickup 02,WAV/Dungeon/Dungeon - plastic bag pickup 02.wav,0.73,Vehicle,https://opengameart.org/content/fantasy-sound-effects-tinysized-sfx,sfx-cc0/plastic-bag-pickup-02.wav
+Dungeon,quiver leather squeeze 01,WAV/Dungeon/Dungeon - quiver leather squeeze 01.wav,0.45,Vehicle,https://opengameart.org/content/fantasy-sound-effects-tinysized-sfx,sfx-cc0/quiver-leather-squeeze-01.wav
+Dungeon,quiver leather squeeze 02,WAV/Dungeon/Dungeon - quiver leather squeeze 02.wav,1.37,Vehicle,https://opengameart.org/content/fantasy-sound-effects-tinysized-sfx,sfx-cc0/quiver-leather-squeeze-02.wav
+Dungeon,scissors close 01,WAV/Dungeon/Dungeon - scissors close 01.wav,0.18,Vehicle,https://opengameart.org/content/fantasy-sound-effects-tinysized-sfx,sfx-cc0/scissors-close-01.wav
+Dungeon,seax sheathe 01,WAV/Dungeon/Dungeon - seax sheathe 01.wav,0.41,Vehicle,https://opengameart.org/content/fantasy-sound-effects-tinysized-sfx,sfx-cc0/seax-sheathe-01.wav
+Dungeon,seax sheathe 02,WAV/Dungeon/Dungeon - seax sheathe 02.wav,0.99,Vehicle,https://opengameart.org/content/fantasy-sound-effects-tinysized-sfx,sfx-cc0/seax-sheathe-02.wav
+Dungeon,seax unsheathe 01,WAV/Dungeon/Dungeon - seax unsheathe 01.wav,0.5,Vehicle,https://opengameart.org/content/fantasy-sound-effects-tinysized-sfx,sfx-cc0/seax-unsheathe-01.wav
+Dungeon,seax unsheathe 02,WAV/Dungeon/Dungeon - seax unsheathe 02.wav,0.51,Vehicle,https://opengameart.org/content/fantasy-sound-effects-tinysized-sfx,sfx-cc0/seax-unsheathe-02.wav
+Dungeon,sheath squeeze 01,WAV/Dungeon/Dungeon - sheath squeeze 01.wav,0.87,Vehicle,https://opengameart.org/content/fantasy-sound-effects-tinysized-sfx,sfx-cc0/sheath-squeeze-01.wav
+Dungeon,soil steps 01,WAV/Dungeon/Dungeon - soil steps 01.wav,1.26,Vehicle,https://opengameart.org/content/fantasy-sound-effects-tinysized-sfx,sfx-cc0/soil-steps-01.wav
+Dungeon,sword clash 01,WAV/Dungeon/Dungeon - sword clash 01.wav,1.34,Vehicle,https://opengameart.org/content/fantasy-sound-effects-tinysized-sfx,sfx-cc0/sword-clash-01.wav
+Dungeon,sword clash 02,WAV/Dungeon/Dungeon - sword clash 02.wav,1.29,Vehicle,https://opengameart.org/content/fantasy-sound-effects-tinysized-sfx,sfx-cc0/sword-clash-02.wav
+Dungeon,sword clash 03,WAV/Dungeon/Dungeon - sword clash 03.wav,0.8,Vehicle,https://opengameart.org/content/fantasy-sound-effects-tinysized-sfx,sfx-cc0/sword-clash-03.wav
+Dungeon,sword clash 04,WAV/Dungeon/Dungeon - sword clash 04.wav,1.32,Vehicle,https://opengameart.org/content/fantasy-sound-effects-tinysized-sfx,sfx-cc0/sword-clash-04.wav
+Dungeon,sword clash 05,WAV/Dungeon/Dungeon - sword clash 05.wav,0.76,Vehicle,https://opengameart.org/content/fantasy-sound-effects-tinysized-sfx,sfx-cc0/sword-clash-05.wav
+Dungeon,tin whistle whoosh 01,WAV/Dungeon/Dungeon - tin whistle whoosh 01.wav,0.48,Vehicle,https://opengameart.org/content/fantasy-sound-effects-tinysized-sfx,sfx-cc0/tin-whistle-whoosh-01.wav
+Dungeon,tin whistle whoosh 02,WAV/Dungeon/Dungeon - tin whistle whoosh 02.wav,0.49,Vehicle,https://opengameart.org/content/fantasy-sound-effects-tinysized-sfx,sfx-cc0/tin-whistle-whoosh-02.wav
+Dungeon,tube plastic whoosh 01,WAV/Dungeon/Dungeon - tube plastic whoosh 01.wav,0.34,Vehicle,https://opengameart.org/content/fantasy-sound-effects-tinysized-sfx,sfx-cc0/tube-plastic-whoosh-01.wav
+Dungeon,tube plastic whoosh 02,WAV/Dungeon/Dungeon - tube plastic whoosh 02.wav,0.4,Vehicle,https://opengameart.org/content/fantasy-sound-effects-tinysized-sfx,sfx-cc0/tube-plastic-whoosh-02.wav
+Dungeon,vial glass close 01,WAV/Dungeon/Dungeon - vial glass close 01.wav,0.5,Vehicle,https://opengameart.org/content/fantasy-sound-effects-tinysized-sfx,sfx-cc0/vial-glass-close-01.wav
+Dungeon,vial glass open 01,WAV/Dungeon/Dungeon - vial glass open 01.wav,0.35,Vehicle,https://opengameart.org/content/fantasy-sound-effects-tinysized-sfx,sfx-cc0/vial-glass-open-01.wav
+Dungeon,vial glass uncork 01,WAV/Dungeon/Dungeon - vial glass uncork 01.wav,0.5,Vehicle,https://opengameart.org/content/fantasy-sound-effects-tinysized-sfx,sfx-cc0/vial-glass-uncork-01.wav
+Dungeon,water drop 01,WAV/Dungeon/Dungeon - water drop 01.wav,0.35,Vehicle,https://opengameart.org/content/fantasy-sound-effects-tinysized-sfx,sfx-cc0/water-drop-01.wav
+Dungeon,water drop 02,WAV/Dungeon/Dungeon - water drop 02.wav,0.4,Vehicle,https://opengameart.org/content/fantasy-sound-effects-tinysized-sfx,sfx-cc0/water-drop-02.wav
+Dungeon,water drop 03,WAV/Dungeon/Dungeon - water drop 03.wav,0.59,Vehicle,https://opengameart.org/content/fantasy-sound-effects-tinysized-sfx,sfx-cc0/water-drop-03.wav
+Dungeon,water pour 01,WAV/Dungeon/Dungeon - water pour 01.wav,1.61,Vehicle,https://opengameart.org/content/fantasy-sound-effects-tinysized-sfx,sfx-cc0/water-pour-01.wav
+Dungeon,water vial fill 01,WAV/Dungeon/Dungeon - water vial fill 01.wav,2.29,Vehicle,https://opengameart.org/content/fantasy-sound-effects-tinysized-sfx,sfx-cc0/water-vial-fill-01.wav
+Dungeon,wood bowl spoon 01,WAV/Dungeon/Dungeon - wood bowl spoon 01.wav,0.8,Vehicle,https://opengameart.org/content/fantasy-sound-effects-tinysized-sfx,sfx-cc0/wood-bowl-spoon-01.wav
+Dungeon,wood bowl spoon 02,WAV/Dungeon/Dungeon - wood bowl spoon 02.wav,0.6,Vehicle,https://opengameart.org/content/fantasy-sound-effects-tinysized-sfx,sfx-cc0/wood-bowl-spoon-02.wav
+Dungeon,wood bowl spoon 03,WAV/Dungeon/Dungeon - wood bowl spoon 03.wav,0.7,Vehicle,https://opengameart.org/content/fantasy-sound-effects-tinysized-sfx,sfx-cc0/wood-bowl-spoon-03.wav
+Dungeon,wood bowl spoon 04,WAV/Dungeon/Dungeon - wood bowl spoon 04.wav,0.59,Vehicle,https://opengameart.org/content/fantasy-sound-effects-tinysized-sfx,sfx-cc0/wood-bowl-spoon-04.wav
+Dungeon,wood twigs break 01,WAV/Dungeon/Dungeon - wood twigs break 01.wav,0.4,Vehicle,https://opengameart.org/content/fantasy-sound-effects-tinysized-sfx,sfx-cc0/wood-twigs-break-01.wav
+Dungeon,wood twigs break 02,WAV/Dungeon/Dungeon - wood twigs break 02.wav,0.76,Vehicle,https://opengameart.org/content/fantasy-sound-effects-tinysized-sfx,sfx-cc0/wood-twigs-break-02.wav
+Weapons and apparel,arrow feathers 02,WAV/Weapons and apparel/Weapons and apparel - arrow feathers 02.wav,0.91,Vehicle,https://opengameart.org/content/fantasy-weapons-and-apparel-sfx-library,sfx/arrow-feathers-02.wav
+Weapons and apparel,arrow feathers 03,WAV/Weapons and apparel/Weapons and apparel - arrow feathers 03.wav,0.27,Vehicle,https://opengameart.org/content/fantasy-weapons-and-apparel-sfx-library,sfx/arrow-feathers-03.wav
+Weapons and apparel,arrow grab from quiver 03,WAV/Weapons and apparel/Weapons and apparel - arrow grab from quiver 03.wav,0.71,Vehicle,https://opengameart.org/content/fantasy-weapons-and-apparel-sfx-library,sfx/arrow-grab-from-quiver-03.wav
+Weapons and apparel,arrow grab from quiver 04,WAV/Weapons and apparel/Weapons and apparel - arrow grab from quiver 04.wav,1.04,Vehicle,https://opengameart.org/content/fantasy-weapons-and-apparel-sfx-library,sfx/arrow-grab-from-quiver-04.wav
+Weapons and apparel,arrow grab from quiver 05,WAV/Weapons and apparel/Weapons and apparel - arrow grab from quiver 05.wav,0.81,Vehicle,https://opengameart.org/content/fantasy-weapons-and-apparel-sfx-library,sfx/arrow-grab-from-quiver-05.wav
+Weapons and apparel,arrow grab from quiver 06,WAV/Weapons and apparel/Weapons and apparel - arrow grab from quiver 06.wav,0.6,Vehicle,https://opengameart.org/content/fantasy-weapons-and-apparel-sfx-library,sfx/arrow-grab-from-quiver-06.wav
+Weapons and apparel,arrow grab from quiver 07,WAV/Weapons and apparel/Weapons and apparel - arrow grab from quiver 07.wav,1.23,Vehicle,https://opengameart.org/content/fantasy-weapons-and-apparel-sfx-library,sfx/arrow-grab-from-quiver-07.wav
+Weapons and apparel,arrow return to quiver 03,WAV/Weapons and apparel/Weapons and apparel - arrow return to quiver 03.wav,1.14,Vehicle,https://opengameart.org/content/fantasy-weapons-and-apparel-sfx-library,sfx/arrow-return-to-quiver-03.wav
+Weapons and apparel,arrow return to quiver 04,WAV/Weapons and apparel/Weapons and apparel - arrow return to quiver 04.wav,0.81,Vehicle,https://opengameart.org/content/fantasy-weapons-and-apparel-sfx-library,sfx/arrow-return-to-quiver-04.wav
+Weapons and apparel,arrow return to quiver 05,WAV/Weapons and apparel/Weapons and apparel - arrow return to quiver 05.wav,1.08,Vehicle,https://opengameart.org/content/fantasy-weapons-and-apparel-sfx-library,sfx/arrow-return-to-quiver-05.wav
+Weapons and apparel,arrow return to quiver 06,WAV/Weapons and apparel/Weapons and apparel - arrow return to quiver 06.wav,1.02,Vehicle,https://opengameart.org/content/fantasy-weapons-and-apparel-sfx-library,sfx/arrow-return-to-quiver-06.wav
+Weapons and apparel,arrow return to quiver 07,WAV/Weapons and apparel/Weapons and apparel - arrow return to quiver 07.wav,0.72,Vehicle,https://opengameart.org/content/fantasy-weapons-and-apparel-sfx-library,sfx/arrow-return-to-quiver-07.wav
+Weapons and apparel,belt buckle 01,WAV/Weapons and apparel/Weapons and apparel - belt buckle 01.wav,0.2,Vehicle,https://opengameart.org/content/fantasy-weapons-and-apparel-sfx-library,sfx/belt-buckle-01.wav
+Weapons and apparel,belt buckle 02,WAV/Weapons and apparel/Weapons and apparel - belt buckle 02.wav,0.67,Vehicle,https://opengameart.org/content/fantasy-weapons-and-apparel-sfx-library,sfx/belt-buckle-02.wav
+Weapons and apparel,belt buckle 03,WAV/Weapons and apparel/Weapons and apparel - belt buckle 03.wav,0.84,Vehicle,https://opengameart.org/content/fantasy-weapons-and-apparel-sfx-library,sfx/belt-buckle-03.wav
+Weapons and apparel,belt buckle 04,WAV/Weapons and apparel/Weapons and apparel - belt buckle 04.wav,0.3,Vehicle,https://opengameart.org/content/fantasy-weapons-and-apparel-sfx-library,sfx/belt-buckle-04.wav
+Weapons and apparel,belt buckle 05,WAV/Weapons and apparel/Weapons and apparel - belt buckle 05.wav,0.4,Vehicle,https://opengameart.org/content/fantasy-weapons-and-apparel-sfx-library,sfx/belt-buckle-05.wav
+Weapons and apparel,boots leather jump 02,WAV/Weapons and apparel/Weapons and apparel - boots leather jump 02.wav,0.86,Vehicle,https://opengameart.org/content/fantasy-weapons-and-apparel-sfx-library,sfx/boots-leather-jump-02.wav
+Weapons and apparel,boots leather jump 03,WAV/Weapons and apparel/Weapons and apparel - boots leather jump 03.wav,0.46,Vehicle,https://opengameart.org/content/fantasy-weapons-and-apparel-sfx-library,sfx/boots-leather-jump-03.wav
+Weapons and apparel,boots leather step 02,WAV/Weapons and apparel/Weapons and apparel - boots leather step 02.wav,0.6,Vehicle,https://opengameart.org/content/fantasy-weapons-and-apparel-sfx-library,sfx/boots-leather-step-02.wav
+Weapons and apparel,boots leather step 03,WAV/Weapons and apparel/Weapons and apparel - boots leather step 03.wav,0.58,Vehicle,https://opengameart.org/content/fantasy-weapons-and-apparel-sfx-library,sfx/boots-leather-step-03.wav
+Weapons and apparel,boots leather step 04,WAV/Weapons and apparel/Weapons and apparel - boots leather step 04.wav,0.66,Vehicle,https://opengameart.org/content/fantasy-weapons-and-apparel-sfx-library,sfx/boots-leather-step-04.wav
+Weapons and apparel,knife sheathe 02,WAV/Weapons and apparel/Weapons and apparel - knife sheathe 02.wav,0.54,Vehicle,https://opengameart.org/content/fantasy-weapons-and-apparel-sfx-library,sfx/knife-sheathe-02.wav
+Weapons and apparel,knife sheathe 03,WAV/Weapons and apparel/Weapons and apparel - knife sheathe 03.wav,0.56,Vehicle,https://opengameart.org/content/fantasy-weapons-and-apparel-sfx-library,sfx/knife-sheathe-03.wav
+Weapons and apparel,knife sheathe 04,WAV/Weapons and apparel/Weapons and apparel - knife sheathe 04.wav,0.79,Vehicle,https://opengameart.org/content/fantasy-weapons-and-apparel-sfx-library,sfx/knife-sheathe-04.wav
+Weapons and apparel,knife sheathe 05,WAV/Weapons and apparel/Weapons and apparel - knife sheathe 05.wav,0.62,Vehicle,https://opengameart.org/content/fantasy-weapons-and-apparel-sfx-library,sfx/knife-sheathe-05.wav
+Weapons and apparel,knife unsheathe 01,WAV/Weapons and apparel/Weapons and apparel - knife unsheathe 01.wav,2.81,Vehicle,https://opengameart.org/content/fantasy-weapons-and-apparel-sfx-library,sfx/knife-unsheathe-01.wav
+Weapons and apparel,knife unsheathe 03,WAV/Weapons and apparel/Weapons and apparel - knife unsheathe 03.wav,0.66,Vehicle,https://opengameart.org/content/fantasy-weapons-and-apparel-sfx-library,sfx/knife-unsheathe-03.wav
+Weapons and apparel,knife unsheathe 04,WAV/Weapons and apparel/Weapons and apparel - knife unsheathe 04.wav,0.55,Vehicle,https://opengameart.org/content/fantasy-weapons-and-apparel-sfx-library,sfx/knife-unsheathe-04.wav
+Weapons and apparel,quiver leather squeeze 01,WAV/Weapons and apparel/Weapons and apparel - quiver leather squeeze 01.wav,0.72,Vehicle,https://opengameart.org/content/fantasy-weapons-and-apparel-sfx-library,sfx/quiver-leather-squeeze-01.wav
+Weapons and apparel,quiver leather squeeze 02,WAV/Weapons and apparel/Weapons and apparel - quiver leather squeeze 02.wav,0.73,Vehicle,https://opengameart.org/content/fantasy-weapons-and-apparel-sfx-library,sfx/quiver-leather-squeeze-02.wav
+Weapons and apparel,quiver leather squeeze 03,WAV/Weapons and apparel/Weapons and apparel - quiver leather squeeze 03.wav,0.82,Vehicle,https://opengameart.org/content/fantasy-weapons-and-apparel-sfx-library,sfx/quiver-leather-squeeze-03.wav
+Weapons and apparel,quiver leather squeeze 04,WAV/Weapons and apparel/Weapons and apparel - quiver leather squeeze 04.wav,1.09,Vehicle,https://opengameart.org/content/fantasy-weapons-and-apparel-sfx-library,sfx/quiver-leather-squeeze-04.wav
+Weapons and apparel,quiver leather squeeze 07,WAV/Weapons and apparel/Weapons and apparel - quiver leather squeeze 07.wav,0.36,Vehicle,https://opengameart.org/content/fantasy-weapons-and-apparel-sfx-library,sfx/quiver-leather-squeeze-07.wav
+Weapons and apparel,quiver leather squeeze 08,WAV/Weapons and apparel/Weapons and apparel - quiver leather squeeze 08.wav,0.37,Vehicle,https://opengameart.org/content/fantasy-weapons-and-apparel-sfx-library,sfx/quiver-leather-squeeze-08.wav
+Weapons and apparel,quiver leather squeeze 09,WAV/Weapons and apparel/Weapons and apparel - quiver leather squeeze 09.wav,0.75,Vehicle,https://opengameart.org/content/fantasy-weapons-and-apparel-sfx-library,sfx/quiver-leather-squeeze-09.wav
+Weapons and apparel,quiver leather squeeze 10,WAV/Weapons and apparel/Weapons and apparel - quiver leather squeeze 10.wav,0.68,Vehicle,https://opengameart.org/content/fantasy-weapons-and-apparel-sfx-library,sfx/quiver-leather-squeeze-10.wav
+Weapons and apparel,quiver leather squeeze 11,WAV/Weapons and apparel/Weapons and apparel - quiver leather squeeze 11.wav,0.45,Vehicle,https://opengameart.org/content/fantasy-weapons-and-apparel-sfx-library,sfx/quiver-leather-squeeze-11.wav
+Weapons and apparel,quiver leather squeeze 12,WAV/Weapons and apparel/Weapons and apparel - quiver leather squeeze 12.wav,0.56,Vehicle,https://opengameart.org/content/fantasy-weapons-and-apparel-sfx-library,sfx/quiver-leather-squeeze-12.wav
+Weapons and apparel,quiver leather squeeze 13,WAV/Weapons and apparel/Weapons and apparel - quiver leather squeeze 13.wav,0.5,Vehicle,https://opengameart.org/content/fantasy-weapons-and-apparel-sfx-library,sfx/quiver-leather-squeeze-13.wav
+Weapons and apparel,quiver leather squeeze 14,WAV/Weapons and apparel/Weapons and apparel - quiver leather squeeze 14.wav,0.93,Vehicle,https://opengameart.org/content/fantasy-weapons-and-apparel-sfx-library,sfx/quiver-leather-squeeze-14.wav
+Weapons and apparel,quiver leather squeeze 15,WAV/Weapons and apparel/Weapons and apparel - quiver leather squeeze 15.wav,0.8,Vehicle,https://opengameart.org/content/fantasy-weapons-and-apparel-sfx-library,sfx/quiver-leather-squeeze-15.wav
+Weapons and apparel,seax sheathe 01,WAV/Weapons and apparel/Weapons and apparel - seax sheathe 01.wav,0.55,Vehicle,https://opengameart.org/content/fantasy-weapons-and-apparel-sfx-library,sfx/seax-sheathe-01.wav
+Weapons and apparel,seax sheathe 04,WAV/Weapons and apparel/Weapons and apparel - seax sheathe 04.wav,0.86,Vehicle,https://opengameart.org/content/fantasy-weapons-and-apparel-sfx-library,sfx/seax-sheathe-04.wav
+Weapons and apparel,seax sheathe 05,WAV/Weapons and apparel/Weapons and apparel - seax sheathe 05.wav,0.32,Vehicle,https://opengameart.org/content/fantasy-weapons-and-apparel-sfx-library,sfx/seax-sheathe-05.wav
+Weapons and apparel,seax unsheathe 02,WAV/Weapons and apparel/Weapons and apparel - seax unsheathe 02.wav,1.3,Vehicle,https://opengameart.org/content/fantasy-weapons-and-apparel-sfx-library,sfx/seax-unsheathe-02.wav
+Weapons and apparel,sheath buckle 01,WAV/Weapons and apparel/Weapons and apparel - sheath buckle 01.wav,1.23,Vehicle,https://opengameart.org/content/fantasy-weapons-and-apparel-sfx-library,sfx/sheath-buckle-01.wav
+Weapons and apparel,sheath squeeze 02,WAV/Weapons and apparel/Weapons and apparel - sheath squeeze 02.wav,0.79,Vehicle,https://opengameart.org/content/fantasy-weapons-and-apparel-sfx-library,sfx/sheath-squeeze-02.wav
+Weapons and apparel,sheath squeeze 03,WAV/Weapons and apparel/Weapons and apparel - sheath squeeze 03.wav,1.05,Vehicle,https://opengameart.org/content/fantasy-weapons-and-apparel-sfx-library,sfx/sheath-squeeze-03.wav
+Weapons and apparel,sheath squeeze 04,WAV/Weapons and apparel/Weapons and apparel - sheath squeeze 04.wav,1.39,Vehicle,https://opengameart.org/content/fantasy-weapons-and-apparel-sfx-library,sfx/sheath-squeeze-04.wav
+Weapons and apparel,sheath squeeze 05,WAV/Weapons and apparel/Weapons and apparel - sheath squeeze 05.wav,0.92,Vehicle,https://opengameart.org/content/fantasy-weapons-and-apparel-sfx-library,sfx/sheath-squeeze-05.wav
+Weapons and apparel,sheath squeeze 06,WAV/Weapons and apparel/Weapons and apparel - sheath squeeze 06.wav,2.52,Vehicle,https://opengameart.org/content/fantasy-weapons-and-apparel-sfx-library,sfx/sheath-squeeze-06.wav
+Weapons and apparel,sheath squeeze 07,WAV/Weapons and apparel/Weapons and apparel - sheath squeeze 07.wav,1.75,Vehicle,https://opengameart.org/content/fantasy-weapons-and-apparel-sfx-library,sfx/sheath-squeeze-07.wav
+Weapons and apparel,sheath squeeze 08,WAV/Weapons and apparel/Weapons and apparel - sheath squeeze 08.wav,2.21,Vehicle,https://opengameart.org/content/fantasy-weapons-and-apparel-sfx-library,sfx/sheath-squeeze-08.wav
+Weapons and apparel,sheath unbuckle 01,WAV/Weapons and apparel/Weapons and apparel - sheath unbuckle 01.wav,2.06,Vehicle,https://opengameart.org/content/fantasy-weapons-and-apparel-sfx-library,sfx/sheath-unbuckle-01.wav
+Weapons and apparel,sheath unbuckle 02,WAV/Weapons and apparel/Weapons and apparel - sheath unbuckle 02.wav,0.8,Vehicle,https://opengameart.org/content/fantasy-weapons-and-apparel-sfx-library,sfx/sheath-unbuckle-02.wav
+Weapons and apparel,sheath unbuckle 03,WAV/Weapons and apparel/Weapons and apparel - sheath unbuckle 03.wav,1.24,Vehicle,https://opengameart.org/content/fantasy-weapons-and-apparel-sfx-library,sfx/sheath-unbuckle-03.wav
+Weapons and apparel,sword knife clash 02,WAV/Weapons and apparel/Weapons and apparel - sword knife clash 02.wav,1.54,Vehicle,https://opengameart.org/content/fantasy-weapons-and-apparel-sfx-library,sfx/sword-knife-clash-02.wav
+Weapons and apparel,sword knife clash 04,WAV/Weapons and apparel/Weapons and apparel - sword knife clash 04.wav,3.61,Vehicle,https://opengameart.org/content/fantasy-weapons-and-apparel-sfx-library,sfx/sword-knife-clash-04.wav
+Weapons and apparel,sword knife clash 05,WAV/Weapons and apparel/Weapons and apparel - sword knife clash 05.wav,3.12,Vehicle,https://opengameart.org/content/fantasy-weapons-and-apparel-sfx-library,sfx/sword-knife-clash-05.wav
+Weapons and apparel,sword knife clash 06,WAV/Weapons and apparel/Weapons and apparel - sword knife clash 06.wav,3.18,Vehicle,https://opengameart.org/content/fantasy-weapons-and-apparel-sfx-library,sfx/sword-knife-clash-06.wav
+Weapons and apparel,sword knife clash 07,WAV/Weapons and apparel/Weapons and apparel - sword knife clash 07.wav,3.29,Vehicle,https://opengameart.org/content/fantasy-weapons-and-apparel-sfx-library,sfx/sword-knife-clash-07.wav
+Weapons and apparel,sword knife clash 08,WAV/Weapons and apparel/Weapons and apparel - sword knife clash 08.wav,2.73,Vehicle,https://opengameart.org/content/fantasy-weapons-and-apparel-sfx-library,sfx/sword-knife-clash-08.wav
+Weapons and apparel,sword knife clash 09,WAV/Weapons and apparel/Weapons and apparel - sword knife clash 09.wav,2.54,Vehicle,https://opengameart.org/content/fantasy-weapons-and-apparel-sfx-library,sfx/sword-knife-clash-09.wav
+Weapons and apparel,sword knife clash 10,WAV/Weapons and apparel/Weapons and apparel - sword knife clash 10.wav,2.08,Vehicle,https://opengameart.org/content/fantasy-weapons-and-apparel-sfx-library,sfx/sword-knife-clash-10.wav
+Weapons and apparel,sword knife clash 11,WAV/Weapons and apparel/Weapons and apparel - sword knife clash 11.wav,3.55,Vehicle,https://opengameart.org/content/fantasy-weapons-and-apparel-sfx-library,sfx/sword-knife-clash-11.wav
+Weapons and apparel,sword knife clash 12,WAV/Weapons and apparel/Weapons and apparel - sword knife clash 12.wav,2.56,Vehicle,https://opengameart.org/content/fantasy-weapons-and-apparel-sfx-library,sfx/sword-knife-clash-12.wav
+Weapons and apparel,sword knife clash 13,WAV/Weapons and apparel/Weapons and apparel - sword knife clash 13.wav,0.73,Vehicle,https://opengameart.org/content/fantasy-weapons-and-apparel-sfx-library,sfx/sword-knife-clash-13.wav
+Weapons and apparel,sword knife clash 14,WAV/Weapons and apparel/Weapons and apparel - sword knife clash 14.wav,0.5,Vehicle,https://opengameart.org/content/fantasy-weapons-and-apparel-sfx-library,sfx/sword-knife-clash-14.wav
+Weapons and apparel,sword knife clash 15,WAV/Weapons and apparel/Weapons and apparel - sword knife clash 15.wav,0.49,Vehicle,https://opengameart.org/content/fantasy-weapons-and-apparel-sfx-library,sfx/sword-knife-clash-15.wav
+Weapons and apparel,sword knife clash 16,WAV/Weapons and apparel/Weapons and apparel - sword knife clash 16.wav,0.5,Vehicle,https://opengameart.org/content/fantasy-weapons-and-apparel-sfx-library,sfx/sword-knife-clash-16.wav
+Weapons and apparel,sword knife clash 17,WAV/Weapons and apparel/Weapons and apparel - sword knife clash 17.wav,2.71,Vehicle,https://opengameart.org/content/fantasy-weapons-and-apparel-sfx-library,sfx/sword-knife-clash-17.wav
+Weapons and apparel,sword knife clash 18,WAV/Weapons and apparel/Weapons and apparel - sword knife clash 18.wav,2.19,Vehicle,https://opengameart.org/content/fantasy-weapons-and-apparel-sfx-library,sfx/sword-knife-clash-18.wav
+Weapons and apparel,sword knife clash 19,WAV/Weapons and apparel/Weapons and apparel - sword knife clash 19.wav,1.31,Vehicle,https://opengameart.org/content/fantasy-weapons-and-apparel-sfx-library,sfx/sword-knife-clash-19.wav
+Weapons and apparel,sword knife clash 20,WAV/Weapons and apparel/Weapons and apparel - sword knife clash 20.wav,0.6,Vehicle,https://opengameart.org/content/fantasy-weapons-and-apparel-sfx-library,sfx/sword-knife-clash-20.wav
+Weapons and apparel,sword knife clash 22,WAV/Weapons and apparel/Weapons and apparel - sword knife clash 22.wav,0.72,Vehicle,https://opengameart.org/content/fantasy-weapons-and-apparel-sfx-library,sfx/sword-knife-clash-22.wav
+Weapons and apparel,sword knife clash 23,WAV/Weapons and apparel/Weapons and apparel - sword knife clash 23.wav,0.82,Vehicle,https://opengameart.org/content/fantasy-weapons-and-apparel-sfx-library,sfx/sword-knife-clash-23.wav
+Weapons and apparel,sword knife clash 24,WAV/Weapons and apparel/Weapons and apparel - sword knife clash 24.wav,0.55,Vehicle,https://opengameart.org/content/fantasy-weapons-and-apparel-sfx-library,sfx/sword-knife-clash-24.wav
+Weapons and apparel,sword knife clash 25,WAV/Weapons and apparel/Weapons and apparel - sword knife clash 25.wav,0.69,Vehicle,https://opengameart.org/content/fantasy-weapons-and-apparel-sfx-library,sfx/sword-knife-clash-25.wav
+Weapons and apparel,sword knife clash 26,WAV/Weapons and apparel/Weapons and apparel - sword knife clash 26.wav,0.8,Vehicle,https://opengameart.org/content/fantasy-weapons-and-apparel-sfx-library,sfx/sword-knife-clash-26.wav
+Weapons and apparel,sword knife clash 27,WAV/Weapons and apparel/Weapons and apparel - sword knife clash 27.wav,1.76,Vehicle,https://opengameart.org/content/fantasy-weapons-and-apparel-sfx-library,sfx/sword-knife-clash-27.wav
+Weapons and apparel,sword knife clash 28,WAV/Weapons and apparel/Weapons and apparel - sword knife clash 28.wav,0.95,Vehicle,https://opengameart.org/content/fantasy-weapons-and-apparel-sfx-library,sfx/sword-knife-clash-28.wav
+Weapons and apparel,sword knife clash 29,WAV/Weapons and apparel/Weapons and apparel - sword knife clash 29.wav,0.5,Vehicle,https://opengameart.org/content/fantasy-weapons-and-apparel-sfx-library,sfx/sword-knife-clash-29.wav
+Weapons and apparel,sword knife clash 30,WAV/Weapons and apparel/Weapons and apparel - sword knife clash 30.wav,0.78,Vehicle,https://opengameart.org/content/fantasy-weapons-and-apparel-sfx-library,sfx/sword-knife-clash-30.wav
+Weapons and apparel,sword knife clash 31,WAV/Weapons and apparel/Weapons and apparel - sword knife clash 31.wav,0.69,Vehicle,https://opengameart.org/content/fantasy-weapons-and-apparel-sfx-library,sfx/sword-knife-clash-31.wav
+Weapons and apparel,sword knife clash 33,WAV/Weapons and apparel/Weapons and apparel - sword knife clash 33.wav,0.69,Vehicle,https://opengameart.org/content/fantasy-weapons-and-apparel-sfx-library,sfx/sword-knife-clash-33.wav
+Weapons and apparel,sword knife clash 34,WAV/Weapons and apparel/Weapons and apparel - sword knife clash 34.wav,1.0,Vehicle,https://opengameart.org/content/fantasy-weapons-and-apparel-sfx-library,sfx/sword-knife-clash-34.wav
+Weapons and apparel,sword knife clash 35,WAV/Weapons and apparel/Weapons and apparel - sword knife clash 35.wav,1.18,Vehicle,https://opengameart.org/content/fantasy-weapons-and-apparel-sfx-library,sfx/sword-knife-clash-35.wav
+Weapons and apparel,sword knife clash 36,WAV/Weapons and apparel/Weapons and apparel - sword knife clash 36.wav,1.17,Vehicle,https://opengameart.org/content/fantasy-weapons-and-apparel-sfx-library,sfx/sword-knife-clash-36.wav
+Weapons and apparel,sword knife clash 37,WAV/Weapons and apparel/Weapons and apparel - sword knife clash 37.wav,1.0,Vehicle,https://opengameart.org/content/fantasy-weapons-and-apparel-sfx-library,sfx/sword-knife-clash-37.wav
+Weapons and apparel,sword knife clash 39,WAV/Weapons and apparel/Weapons and apparel - sword knife clash 39.wav,1.01,Vehicle,https://opengameart.org/content/fantasy-weapons-and-apparel-sfx-library,sfx/sword-knife-clash-39.wav
+Weapons and apparel,sword knife clash 40,WAV/Weapons and apparel/Weapons and apparel - sword knife clash 40.wav,1.04,Vehicle,https://opengameart.org/content/fantasy-weapons-and-apparel-sfx-library,sfx/sword-knife-clash-40.wav
+Weapons and apparel,sword knife clash 41,WAV/Weapons and apparel/Weapons and apparel - sword knife clash 41.wav,2.59,Vehicle,https://opengameart.org/content/fantasy-weapons-and-apparel-sfx-library,sfx/sword-knife-clash-41.wav
+Weapons and apparel,sword knife clash 42,WAV/Weapons and apparel/Weapons and apparel - sword knife clash 42.wav,0.8,Vehicle,https://opengameart.org/content/fantasy-weapons-and-apparel-sfx-library,sfx/sword-knife-clash-42.wav
+Weapons and apparel,sword knife clash 43,WAV/Weapons and apparel/Weapons and apparel - sword knife clash 43.wav,0.7,Vehicle,https://opengameart.org/content/fantasy-weapons-and-apparel-sfx-library,sfx/sword-knife-clash-43.wav
+Weapons and apparel,sword table leg scrape 01,WAV/Weapons and apparel/Weapons and apparel - sword table leg scrape 01.wav,3.7,Vehicle,https://opengameart.org/content/fantasy-weapons-and-apparel-sfx-library,sfx/sword-table-leg-scrape-01.wav
+Weapons and apparel,sword table leg scrape 02,WAV/Weapons and apparel/Weapons and apparel - sword table leg scrape 02.wav,2.69,Vehicle,https://opengameart.org/content/fantasy-weapons-and-apparel-sfx-library,sfx/sword-table-leg-scrape-02.wav
+Weapons and apparel,sword table leg scrape 03,WAV/Weapons and apparel/Weapons and apparel - sword table leg scrape 03.wav,3.17,Vehicle,https://opengameart.org/content/fantasy-weapons-and-apparel-sfx-library,sfx/sword-table-leg-scrape-03.wav
+Weapons and apparel,sword table leg scrape 04,WAV/Weapons and apparel/Weapons and apparel - sword table leg scrape 04.wav,2.3,Vehicle,https://opengameart.org/content/fantasy-weapons-and-apparel-sfx-library,sfx/sword-table-leg-scrape-04.wav
+Weapons and apparel,sword thermos hit 01,WAV/Weapons and apparel/Weapons and apparel - sword thermos hit 01.wav,4.02,Vehicle,https://opengameart.org/content/fantasy-weapons-and-apparel-sfx-library,sfx/sword-thermos-hit-01.wav
+Weapons and apparel,sword thermos scrape 01,WAV/Weapons and apparel/Weapons and apparel - sword thermos scrape 01.wav,3.0,Vehicle,https://opengameart.org/content/fantasy-weapons-and-apparel-sfx-library,sfx/sword-thermos-scrape-01.wav
+Weapons and apparel,sword thermos scrape 02,WAV/Weapons and apparel/Weapons and apparel - sword thermos scrape 02.wav,3.0,Vehicle,https://opengameart.org/content/fantasy-weapons-and-apparel-sfx-library,sfx/sword-thermos-scrape-02.wav
+Weapons and apparel,sword thermos scrape 03,WAV/Weapons and apparel/Weapons and apparel - sword thermos scrape 03.wav,2.69,Vehicle,https://opengameart.org/content/fantasy-weapons-and-apparel-sfx-library,sfx/sword-thermos-scrape-03.wav
+Weapons and apparel,sword thermos scrape 04,WAV/Weapons and apparel/Weapons and apparel - sword thermos scrape 04.wav,2.39,Vehicle,https://opengameart.org/content/fantasy-weapons-and-apparel-sfx-library,sfx/sword-thermos-scrape-04.wav
+Weapons and apparel,sword thermos scrape 05,WAV/Weapons and apparel/Weapons and apparel - sword thermos scrape 05.wav,2.5,Vehicle,https://opengameart.org/content/fantasy-weapons-and-apparel-sfx-library,sfx/sword-thermos-scrape-05.wav

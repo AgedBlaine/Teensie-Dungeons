@@ -1,10 +1,12 @@
 #pragma once
 #include <steam/steam_api.h>
+#include <steam/isteamnetworkingmessages.h>
+constexpr int pointerChannel=0x5444;
 #include <cstring>
 #include "game.hpp"
 extern bool studio;
 extern float now;
-enum View { Home, Choose, Build, Play, Settings, Join, Waiting };
+enum View { Home, Choose, Build, Play, Settings, Join, Waiting, LocalJoin };
 View view = Home;
 Game game;
 int editing = 3;
@@ -25,19 +27,20 @@ struct BuildIds {
     }
     Kit kit() const { return {animal, {a, b}, {c, d}}; }
 };
-enum Msg { Hello, Seats, Ready, Launch, Request, Commit, CancelReady, Shutdown };
-#pragma pack(push, 1)
+enum Msg { Hello, Seats, Ready, Launch, Request, Commit, CancelReady, Shutdown, PreviewKit, AssignHero };
+
 struct Packet {
-    uint64 magic = 0x54444E4154495609ULL, version = 0;
+    uint64 magic = 0x54444E415449560BULL, version = 0;
     int type, revision = 0;
     unsigned seed = 0;
     Cmd cmd;
     BuildIds builds[4]{};
     array<uint64, 4> members{};
+    array<int,4> assignment{0,1,2,3};
     array<int, 4> ready{};
+    vector<Cmd> placements;
 };
-#pragma pack(pop)
-static_assert(is_trivially_copyable_v<Packet> && sizeof(Packet) <= 4096);
+#include "wire.hpp"
 uint64 catalogVersion() {
     J copy = dataSet;
     copy.erase("Labels");
@@ -50,7 +53,7 @@ uint64 catalogVersion() {
                 self(self, v);
     };
     stripSound(stripSound, copy);
-    copy["CombatRules"]="class-equipment-v1"; // Reject pre-change peers before turn simulation.
+    copy["CombatRules"]="path-d6-runes-v1"; // Reject pre-change peers before turn simulation.
     uint64 hash = 1469598103934665603ULL;
     for (unsigned char c : copy.dump())
         hash = (hash ^ c) * 1099511628211ULL;
@@ -65,30 +68,48 @@ struct Lobby {
     bool steam = false, creating = false;
     uint64 id = 0, host = 0, self = 0, pending = 0, version = 0;
     array<uint64, 4> members{};
+    array<int,4> assignment{0,1,2,3};
     array<int, 4> ready{};
     int revision = 0;
-    bool owner() const { return !id || host == self; }
-    int seat() const { return id ? indexOf(members, self) : 3; }
-    bool controls(int i, uint64 who) const {
-        return valid(members, i) && (!id || (members[i] ? members[i] == who : who == host));
+    // Offline players use the same descending seat numbers as Steam. Never
+    // put synthetic users into the Steam roster or the packet transport.
+    int couch=0, activeSeat=3;
+    bool multiplayer() const {return couch || id;}
+    bool occupied(int n) const {return couch ? n>=4-couch && n<4 : id ? members[n]!=0 : n==3;}
+    void localGame(int count){
+        solo();
+        couch=clamp(count,1,4);
+        activeSeat=3;
+        for(int i=0;i<4;++i)assignment[3-i]=3-i%couch;
     }
-    bool mine(int i) const { return controls(i, self); }
+    bool owner() const { return !id || host == self; }
+    int seat() const { return couch ? activeSeat : id ? indexOf(members, self) : 3; }
+    int controller(int i) const {return occupied(assignment[i])?assignment[i]:3;}
+    bool controls(int i, uint64 who) const {
+        return valid(members, i) && (!id || (id ? members[controller(i)]==who : true));
+    }
+    bool mine(int i) const { return couch ? valid(assignment,i) && controller(i)==activeSeat : controls(i, self); }
     bool allRested() const {
-        if(!id) return game.resting[seat()];
-        for(int i=0;i<4;++i) if(members[i] && !game.resting[i]) return false;
+        if(!multiplayer()) return game.resting[seat()];
+        for(int i=0;i<4;++i) if(occupied(i) && !game.resting[i]) return false;
+        return true;
+    }
+    bool forgeReady()const{
+        for(int j=0;j<4;j++)if(occupied(j) && !game.forged[j])return false;
         return true;
     }
     bool authorized(Cmd c, uint64 who) const {
+        if(c.op==Next && game.phase==Forge && !forgeReady())return false;
+        if(c.op==Engrave)return valid(members,c.k) && members[c.k]==who && (c.i==-1 || controls(c.j,who));
         if(c.op==RestVote) return valid(members,c.k)&&members[c.k]==who;
         if(c.op==Next && game.phase==Camp && !allRested()) return false;
-        if(c.op==CampUse) return controls(c.k,who);
-        if(c.op==Give) return c.k==4 ? (c.j==4 || controls(c.j,who)) : controls(c.k,who);
+        if(c.op==CampUse || c.op==Give) return indexOf(members,who)>=0;
         if (c.op == PickPath || c.op == Next || c.op == EnemyTick || c.op == RollTurn)
             return ownerId(who);
         if (c.op == Vote)
             return valid(members, c.k) && members[c.k] == who;
         if (c.op == Buy || c.op == Sell || c.op == Move || c.op == BreakBank || c.op == Stew)
-            return controls(c.k, who);
+            return indexOf(members,who)>=0;
         return game.phase == Battle && controls(game.actor, who);
     }
     bool ownerId(uint64 who) const { return who == host; }
@@ -97,17 +118,28 @@ struct Lobby {
     bool send(Packet p) {
         p.version = version;
         p.revision = revision;
-        if (testSend)
-            return testSend(p);
-        return SteamMatchmaking()->SendLobbyChatMsg(id, &p, sizeof(p));
+        auto bytes=wire::encode(p);
+        if(bytes.empty())return false;
+        if(testSend){
+            Packet decoded{};
+            return wire::decode(bytes.data(),int(bytes.size()),decoded) && testSend(decoded);
+        }
+        return SteamMatchmaking()->SendLobbyChatMsg(id,bytes.data(),int(bytes.size()));
     }
+    STEAM_CALLBACK(Lobby, pointerRequest, SteamNetworkingMessagesSessionRequest_t);
     void leave(string reason = "") {
+        if(steam && id) for(auto peer:members)if(peer && peer!=self){
+            SteamNetworkingIdentity remote{};remote.SetSteamID64(peer);
+            SteamNetworkingMessages()->CloseChannelWithUser(remote,pointerChannel);
+        }
         if (id) {
             if (owner())
                 send(Packet{.type = Shutdown});
             if (steam)
                 SteamMatchmaking()->LeaveLobby(id);
         }
+        couch=0;activeSeat=3;
+        assignment={0,1,2,3};
         members = {};
         ready = {};
         id = host = pending = 0;
@@ -162,26 +194,47 @@ struct Lobby {
     }
     void roster() {
         Packet p{.type = Seats};
-        p.members = members;
+        p.members = members; p.assignment=assignment;
         p.ready = ready;
         for (int i = 0; i < 4; i++)
-            if (ready[i])
+            if (game.phase==Draft)
                 p.builds[i].pack(game.u[i].kit);
         send(p);
     }
+    bool previewOK(const Kit &k){
+        if(!valid(dataSet["Classes"],k.animal))return false;
+        for(int v:k.skills)if(v!=-1 && !has(cls(k.animal)["Innates"],v))return false;
+        for(int v:k.items)if(v!=-1 && !has(cls(k.animal)["Gear"],v))return false;
+        return true;
+    }
+    void refreshEditing(){
+        if(mine(editing))return;
+        for(int j=3;j>=0;--j)if(mine(j)){editing=j;return;}
+    }
+    void assign(int hero,int player){
+        if(couch){if(valid(assignment,hero)&&occupied(player))assignment[hero]=player;return;}
+        if(!valid(members,hero)||!valid(members,player)||!members[player])return;
+        if(!owner()){Packet p{.type=AssignHero};p.cmd.i=hero;p.cmd.k=player;send(p);return;}
+        assignment[hero]=player;ready[hero]=0;refreshEditing();roster();
+    }
+    void preview(int hero){
+        if(!id||!mine(hero))return;
+        ready[hero]=0;
+        Packet p{.type=PreviewKit};p.cmd.i=hero;p.builds[hero].pack(game.u[hero].kit);send(p);
+    }
     void submit(bool done) {
         Packet p{.type = done ? Ready : CancelReady};
-        if (done)
-            p.builds[0].pack(game.u[seat()].kit);
-        if (send(p))
-            view = done ? Waiting : Build;
-        else toast("Steam could not send your choices. Try again.");
+        for(int j=0;j<4;j++)if(mine(j)){
+            if(done && !game.u[j].kit.ok()){toast("Finish all your heroes");return;}
+            p.builds[j].pack(game.u[j].kit);
+        }
+        if(send(p))view=done?Waiting:Build;
     }
     void start() {
         Packet p{.type = Launch};
         p.seed = random_device{}();
         for (int i = 0; i < 4; i++) {
-            if (!game.u[i].kit.ok() || (!mine(i) && !ready[i])) {
+            if (!game.u[i].kit.ok() || (id && !mine(i) && !ready[i])) {
                 toast("Waiting for all four builds");
                 return;
             }
@@ -199,27 +252,83 @@ struct Lobby {
         game.begin(p.seed);
         view = Play;
     }
-    bool action(Cmd c) {
-        if (!id)
-            return game.act(c);
-        if (!authorized(c, self))
-            return false;
-        if (!owner()) {
-            auto preview = game;
-            if (!preview.act(c))
-                return false;
-            return send(Packet{.type = Request, .cmd = c});
+    // Player slot choices are local until an action actually depends on them.
+    static bool needsSlots(int op){return op==Cast || op==Reroll || op==Use;}
+    static bool replay(Game &g,const Packet &p){
+        if(p.cmd.op==Slot || p.cmd.op==Undo)return false;
+        if(needsSlots(p.cmd.op)){
+            if(g.phase!=Battle)return false;
+            g.slots.clear();g.target=g.first=-1;
+            for(auto c:p.placements)
+                if(c.op!=Slot || !g.command(c))return false;
+            if(p.cmd.op==Cast && p.cmd.amount){
+                if(g.target<0 || p.cmd.amount<1 || p.cmd.amount>4 ||
+                   !hasEffect(g.activeTech(g.target),"Swap Allies") ||
+                   !g.command({Cast,p.cmd.amount-1}))return false;
+            }
         }
-        return commit(c);
+        return g.act(p.cmd) && !(p.cmd.op==Cast && g.first>=0);
     }
-    bool commit(Cmd c) {
-        auto next = game;
-        if (!next.act(c))
+    bool action(Cmd c) {
+        if(couch){
+            if(game.phase==Battle && c.op!=RollTurn && !mine(game.actor))return false;
+            if((c.op==RestVote || c.op==Vote || c.op==Engrave) && c.k!=activeSeat)return false;
+            if(c.op==Engrave && c.i!=-1 && !mine(c.j))return false;
+            if(c.op==PickPath && activeSeat!=3)return false;
+            if(c.op==Next && game.phase==Camp && !allRested())return false;
+        }
+        if(c.op==Engrave){
+            if(!multiplayer() && c.k!=3)return false;
+            c.x=game.floor;c.y=game.leg;
+        }
+        if(c.op==Next && game.phase==Forge && !forgeReady())return false;
+        if(c.op==Slot){
+            if((id && !authorized(c,self)) || !game.command(c))return false;
+            if(game.target<0)return true;
+            const auto &t=game.activeTech(game.target);
+            if(givesDie(t)||hasEffect(t,"Swap")||hasEffect(t,"Swap Allies"))return true;
+            for(auto &e:t.at("Effects"))
+                if(e["Target"]=="Target" || e["Target"]=="Others")return true;
+            // Area effects expand in apply(). Supply a legal anchor for normal cast validation.
+            int anchor=game.actor;
+            if(!game.validTarget(anchor)){
+                anchor=-1;
+                for(int id:game.foes)if(game.validTarget(id)){anchor=id;break;}
+            }
+            if(anchor>=0 && action({Cast,anchor}))return true;
+            game.command({Undo,c.i});
             return false;
-        if (!send(Packet{.type = Commit, .cmd = c}))
-            return false;
+        }
+        if(!id)return game.act(c);
+        if(!authorized(c,self))return false;
+        if(c.op==Undo)return game.command(c);
+        if(c.op==Cast){
+            if(game.target<0)return false;
+            if(game.first<0 && hasEffect(game.activeTech(game.target),"Swap Allies"))return game.command(c);
+            c.amount=game.first+1;
+        }
+        Packet p{.type=Request,.cmd=c};
+        if(needsSlots(c.op)){
+            // Rebuild partial assignments first. Completing a row enters targeting.
+            for(int pass=0;pass<2;++pass)for(auto &[key,row]:game.slots)
+                if((game.target==key)==bool(pass))
+                    for(int j=0;j<int(row.size());++j)
+                        if(row[j]>=0)p.placements.push_back({Slot,row[j],key,j});
+        }
+        if(owner())return commit(p);
+        if(c.op!=End){
+            auto preview=game;
+            if(!preview.act(c))return false;
+        }
+        return send(p);
+    }
+    bool commit(Packet p) {
+        auto next=game;
+        if(!replay(next,p))return false;
+        p.type=Commit;
+        if(!send(p))return false;
         ++revision;
-        game = move(next);
+        game=move(next);
         return true;
     }
     void receive(const Packet &p, uint64 sender) {
@@ -238,7 +347,7 @@ struct Lobby {
                 if (i < 0) {
                     for (int a = 2; a >= 0; a--)
                         if (!members[a]) {
-                            members[a] = sender;
+                            members[a] = sender; assignment[a]=a;
                             ready[a] = 0;
                             if (editing == a)
                                 editing = 3;
@@ -250,19 +359,26 @@ struct Lobby {
             }
             if (i < 0)
                 return;
-            if (game.phase == Draft && (p.type == Ready || p.type == CancelReady)) {
-                if (p.type == Ready) {
-                    Kit k = p.builds[0].kit();
-                    if (!k.ok())
-                        return;
-                    game.u[i].kit = k;
+            if(p.type==AssignHero){assign(p.cmd.i,p.cmd.k);return;}
+            if(game.phase==Draft && p.type==PreviewKit && controls(p.cmd.i,sender)){
+                int j=p.cmd.i;auto k=p.builds[j].kit();
+                if(previewOK(k)){game.u[j].kit=k;ready[j]=0;send(p);}
+                return;
+            }
+            if(game.phase==Draft && (p.type==Ready || p.type==CancelReady)){
+                for(int j=0;j<4;j++)if(controls(j,sender)){
+                    auto k=p.builds[j].kit();
+                    if(p.type==Ready && !k.ok())return;
+                    if(p.type==Ready)game.u[j].kit=k;
+                    ready[j]=p.type==Ready;
                 }
-                ready[i] = p.type == Ready;
                 roster();
             }
-            if (p.type == Request && game.phase != Draft && p.revision == revision &&
+            // Distinct players can commit forge choices at the same time.
+            bool sameForge=p.cmd.op==Engrave && game.phase==Forge && p.cmd.x==game.floor && p.cmd.y==game.leg;
+            if (p.type == Request && game.phase != Draft && (p.revision == revision || sameForge) &&
                 authorized(p.cmd, sender))
-                commit(p.cmd);
+                commit(p);
             return;
         }
         if (sender != host)
@@ -271,17 +387,25 @@ struct Lobby {
             leave("The host closed the room");
             return;
         }
+        if(p.type==PreviewKit && game.phase==Draft && valid(members,p.cmd.i)){
+            int j=p.cmd.i;
+            ready[j]=0;
+            if(!mine(j) && previewOK(p.builds[j].kit())) game.u[j].kit=p.builds[j].kit();
+            return;
+        }
         if (p.type == Seats) {
             if(p.members[3]!=host) return;
             bool first = seat() < 0;
-            members = p.members;
-            ready = p.ready;
-            if(game.phase!=Draft) return;
-            if (seat() < 0)
-                return;
-            for (int i = 0; i < 4; i++)
-                if (i != seat() && ready[i] && p.builds[i].kit().ok())
-                    game.u[i].kit = p.builds[i].kit();
+            for(int v:p.assignment)if(!valid(members,v))return;
+            auto old=assignment;
+            members=p.members;assignment=p.assignment;ready=p.ready;
+            if(game.phase!=Draft || seat()<0)return;
+            for(int j=0;j<4;j++){
+                bool acquired=mine(j) && old[j]!=assignment[j];
+                if((first||!mine(j)||acquired) && previewOK(p.builds[j].kit()))game.u[j].kit=p.builds[j].kit();
+                if(acquired && view==Waiting)view=Build;
+            }
+            refreshEditing();
             if (first) {
                 connectingUntil = 0;
                 editing = seat();
@@ -303,7 +427,7 @@ struct Lobby {
             return;
         }
         if (p.type == Commit && game.phase != Draft) {
-            if (p.revision != revision || !game.act(p.cmd)) {
+            if (p.revision != revision || !replay(game,p)) {
                 leave("Party lost synchronization");
                 return;
             }
@@ -319,6 +443,11 @@ struct Lobby {
 void Lobby::created(LobbyCreated_t *e) {
     if (creating && e->m_eResult != k_EResultOK)
         leave("Steam could not create a lobby");
+}
+void Lobby::pointerRequest(SteamNetworkingMessagesSessionRequest_t *e){
+    auto peer=e->m_identityRemote.GetSteamID64();
+    if(steam && id && peer && peer!=self && indexOf(members,peer)>=0 && present(peer))
+        SteamNetworkingMessages()->AcceptSessionWithUser(e->m_identityRemote);
 }
 void Lobby::entered(LobbyEnter_t *e) {
     auto mm = SteamMatchmaking();
@@ -340,12 +469,12 @@ void Lobby::entered(LobbyEnter_t *e) {
     if (creating && host == self) {
         connectingUntil = 0;
         members[3] = self;
-        if(!mm->SetLobbyData(id,"teensie_build","3")){
+        if(!mm->SetLobbyData(id,"teensie_build","6")){
             leave("Steam could not configure the lobby");
             return;
         }
         view = Choose;
-    } else if (host == self || string(mm->GetLobbyData(id, "teensie_build")) != "3")
+    } else if (host == self || string(mm->GetLobbyData(id, "teensie_build")) != "6")
         leave("Not a Teensie Dungeons lobby");
     else if (!send(Packet{.type = Hello}))
         leave("Steam connection failed");
@@ -354,15 +483,17 @@ void Lobby::entered(LobbyEnter_t *e) {
 void Lobby::message(LobbyChatMsg_t *e) {
     if (!id || e->m_ulSteamIDLobby != id)
         return;
+    if(!onEcho && e->m_ulSteamIDUser==self)return;
+    if(!owner() && e->m_ulSteamIDUser!=host && e->m_ulSteamIDUser!=self)return;
     Packet p{};
     CSteamID sender;
     EChatEntryType type;
     char buf[4096];
     int n = SteamMatchmaking()->GetLobbyChatEntry(id, e->m_iChatID, &sender, buf, sizeof(buf), &type);
-    if (n != sizeof(p) || type != k_EChatEntryTypeChatMsg || sender.ConvertToUint64() != e->m_ulSteamIDUser ||
+    if (n<=0 || n>sizeof(buf) || type != k_EChatEntryTypeChatMsg || sender.ConvertToUint64() != e->m_ulSteamIDUser ||
         !present(e->m_ulSteamIDUser))
         return;
-    memcpy(&p, buf, sizeof(p));
+    if(!wire::decode(buf,n,p))return;
     if(onEcho && e->m_ulSteamIDUser==self) onEcho(p);
     receive(p, e->m_ulSteamIDUser);
 }
@@ -376,6 +507,7 @@ void Lobby::changed(LobbyChatUpdate_t *e) {
     if (owner()) {
         for (int i = 0; i < 3; i++)
             if (members[i] && !present(members[i])) {
+                for(int j=0;j<4;j++)if(assignment[j]==i){assignment[j]=3;ready[j]=0;}
                 members[i] = 0;
                 ready[i] = 0;
             }

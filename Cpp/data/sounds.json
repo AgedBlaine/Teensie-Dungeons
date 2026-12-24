@@ -3080,6 +3080,28 @@
         ]
       ]
     },
+    "card-shove-3": {
+      "start": 0,
+      "end": 1,
+      "high": 0,
+      "low": 12000,
+      "intensity": 0,
+      "wet": 0.25,
+      "pitch": 0,
+      "jitter": 5,
+      "speed": 1,
+      "volume": 0,
+      "points": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
     "TD Turn page 01": {
       "start": 0,
       "end": 1,
@@ -3921,10 +3943,7 @@
       "TD Dungeon overture 03"
     ],
     "Turn page": [
-      "TD Turn page 01",
-      "TD Turn page 02",
-      "TD Turn page 03",
-      "TD Turn page 04"
+      "card-shove-3"
     ],
     "Lift gold": [
       "TD Lift gold 01",

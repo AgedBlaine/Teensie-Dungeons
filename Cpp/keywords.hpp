@@ -17,9 +17,10 @@ const map<string,string> glossary={
  {"Sneak Attack","Extra damage if already attacked this turn. Blocked hits count."},
  {"Combo","Use this skill's other technique first this turn. For gear, use any technique first."},
  {"Lose Health","Lose health directly, ignoring armor and cover."},
- {"Heal","Restore up to 2 HP per character per turn from techniques. Wither blocks healing."},
+ {"Heal","Restore the full amount up to maximum HP. Wither blocks healing."},
  {"Armor","Reduce each incoming hit by this amount until broken or combat ends. Piercing damage bypasses armor."},
- {"Purge","Remove every harmful status die at or below this strength. Does not remove Empower, Shame or locks."},
+ {"Purge","Reduce every affliction by X. Clear any that reach zero. Does not remove Empower, Shame or locks."},
+ {"Decoy","A copy of the protected ally takes damage first. Replaces existing cover. Never attacks. Fades at 0 HP or combat end."},
  {"Summon","Replaces existing cover. Takes hits before armor. Acts on the caster's turn. Leaves at 0 HP or combat end."},
  {"Become","Use the form's health, armor, dice and techniques. Use Revert to restore your previous body."},
  {"Unlock","Release one locked die. It returns on the next turn's roll."},
@@ -39,12 +40,15 @@ const map<string,string> glossary={
  {"Borrowed die","Use this heart like a die this turn. You cannot lock or lend it. It returns automatically."},
  {"Increment Refund","Return each unlocked die used with its value increased by 1, up to 6."},
  {"Decrement Refund","Return each unlocked die used with its value decreased by 1, down to 1."},
- {"Ward","Reduces each hit alongside Armor. Expires at the start of this unit's next turn. Break Armor strips Ward first. Piercing damage bypasses both."},
+ {"Flip Refund","Turn the die to its opposite face and return it. A 1 becomes 6, a 2 becomes 5, and a 3 becomes 4."},
+ {"Mirror Refund","Copy the spent value onto your lowest loose die if it improves it. Return the original die too."},
+ {"Quills","Retaliate against each hit, even if blocked. Bypasses Armor and Ward. Expires at the start of your next turn."},
+ {"Ward","Reduces each hit alongside Armor. Each grant expires when its caster starts their next turn or falls. Break Armor strips Ward first. Piercing damage bypasses both."},
  {"Shame","All dice start at 1 on the next turn. Clears after that roll. Rerolls work normally."},
  {"Hide","Opponents cannot target or hit you until your next turn starts."},
  {"Switch Ranks","Swap the target with a random living teammate. Both can trigger Bleed."},
  {"Revert","Leave the form and restore your previous health, maximum health and armor."},
- {"Gold","Add coins to the user's backpack, up to 10 per stack."}
+ {"Gold","Add coins to the user's backpack, up to 30 per stack."}
 };
 string keywordHelp(const string &k,int level=0){
     auto it=glossary.find(k);
@@ -54,7 +58,7 @@ string keywordHelp(const string &k,int level=0){
     if(has(conditions,k) && k!="Empower"){
         if(k!="Poison" && k!="Burn")
             s+=" Roll a D6 at turn end. Clear on "+(level?str(level)+"+":string("the status number or higher"))+".";
-        s+=" Purge "+(level?str(level)+"+":string("of equal or greater strength"))+" also clears it.";
+        s+=" Purge X reduces it by X.";
     }
     for(size_t p=0;(p=s.find(". ",p))!=string::npos;p+=2) s[p+1]='\n';
     return s;

@@ -3,6 +3,41 @@ TEENSIE DUNGEONS    /    Windows x64 development build
 Extract the whole ZIP, then open Teensie Dungeons.exe. Leave data,
 steam_api64.dll and steam_appid.txt next to it. Solo Play works offline.
 
+LOCAL MULTIPLAYER    /    2–4 players on one PC
+
+Choose Local Multiplayer. The device that opens it joins first.
+Press A (Xbox), Cross (PlayStation) or Space (mouse and keyboard)
+to join, or select Join next to a device. Select Choose heroes.
+Seats follow join order. Mouse and keyboard count as one player.
+For four controllers, select Leave on the mouse + keyboard row if it
+joined first. Join all four pads. Mouse and keyboard now share P1.
+
+Select your hero portrait before changing a build. Use the numbered
+badges to reassign heroes, or open Party Management during play.
+Each player can point. One player at a time interacts with the shared
+board. During combat the acting hero's player controls the turn.
+At a fork P2–P4 can vote and P1 picks the route. Everyone votes to
+rest at camp and chooses an upgrade or passes at the Runeforge.
+
+Reconnect a dropped pad to resume. The keyboard can take that hero's
+turn. Outside combat, Tab cycles keyboard control through missing seats.
+Local and Steam lobbies are separate. Solo and online play accept a pad.
+
+CONTROLS    /    Xbox and PlayStation
+
+Left stick moves the cursor. Hold LT or L2 for precision.
+D-pad snaps between controls. Right stick scrolls. Press it to right-click.
+A or Cross selects. Tap to pick up and tap again to place, or hold to drag.
+Hold on gold to lift a stack. B or Circle cancels or goes back.
+X or Square rotates gear. Y or Triangle toggles the combat backpack.
+Bumpers page through gear. Hold RT or R2 to end the turn.
+Menu or Options opens the guide. Choose Glyphs there to override Auto
+if a driver presents a PlayStation pad as an Xbox controller.
+Press the left stick for fullscreen. View or Create/Share toggles Studio.
+When editing text use D-pad and A/Cross to type, B/Circle to erase,
+X/Square for space, Y/Triangle to shift and bumpers to move the caret.
+Menu/Options confirms text. View or Create/Share cancels text entry.
+
 STEAM CO-OP    /    1–4 players
 
 Use the same release. Open Steam and sign in on each PC
@@ -12,24 +47,24 @@ Your own Studio settings return when you leave the lobby.
 
 Host Game opens a friends-only lobby. Use Invite, or click Copy ID and
 share the number privately with a Steam friend. On the other PC, open
-Join Game, copy that number and click Paste lobby ID & join. This works
+Join Game and paste or enter that number, then select Join party. This works
 without the overlay. Keep the game open when accepting an overlay invite.
 
-Guests pick a hero and use Ready up. The host controls the front seat
-and all unclaimed seats. The host starts the run, chooses the final route
-and advances events. Guests can recommend paths by clicking dice.
-Shop stock is shared. Each hero starts broke and pays from their pack.
-Gold stacks up to 10 per cell. Click repeatedly to count coins or hold
+Click the player silhouettes above each hero to assign control. Change
+assignments during play from Settings > Party Management. Guests ready
+their heroes together. The host starts the run and advances events.
+Guests can recommend paths by clicking dice.
+Shop purchases draw gold from the whole party. Place purchases in any
+pack with space. Everyone can move gear between packs.
+Gold stacks up to 30 per cell. Click repeatedly to count coins or hold
 to lift the pile. Click a destination, or right-click to cancel.
-At shops, camps and rewards, drag gear into any pack with space. Only
-the owner can take items out. Select a buyer before buying or selling.
 At camp, use healing supplies and vote Rest. Every player must agree.
 Standard packs have 3x3 cells. Bigger Backpack gives the Pig Merchant
 and Turtle Cleric 4x4 cells. Drag unwanted gear into the spoils chest.
 Anything left there is abandoned when the party continues.
 
-Each class has a signature starting item. Gear remains tradeable.
-In Studio, use Gear FX to choose a passive ability. Mark consumables as
+Choose two innates and two starting items. Gear remains tradeable.
+In Studio, use Gear FX > Passives to choose a passive ability. Mark consumables as
 potions for Flask Saver and skills or gear as spells for Prism Buckler.
 Empty flasks stack in one cell. If the pack is full they wait for space.
 Velvet Coin Purse discounts the party's first purchase per shop,
@@ -50,13 +85,21 @@ Select a portrait at the top to edit that seat. The rightmost hero is
 in front. Choose two innates and two items per hero. Select a checked
 choice to remove it or pick a new choice to replace the oldest one.
 
-Pick one of the D20 results. Four legs lead to a floor boss. Camp
+Roll three D6s. Faces 1-4 are minor, 5 major and 6 mystery.
+An even pair opens the Bogren shop. Three odd dice including a pair
+open the Runeforge. Extra dice count. Click Path odds for details.
+Each visitor may upgrade one controlled hero's innate technique per
+forge visit. The upgrade lasts until the run ends. Edit upgrades in
+F1 > Catalog > Skills > technique > Runeforge.
+Camp is optional on Path 3 and guaranteed after Path 5 before the boss. Camp
 heals 30% of maximum HP and releases all locked dice. During combat,
 only Unlock techniques can release dice. Mystery spaces are
 placeholders for future events.
 
 Each combatant rolls initiative at the start of every round. Heroes
-win ties. Hover an enemy before targeting to inspect its techniques.
+win ties. Click an enemy to inspect its techniques.
+Click again or elsewhere to return. Targeting takes priority.
+Party cursors show player numbers, dice placements and aiming in real time.
 Enemies assign available dice in card order. Drag a die onto
 a technique or click a die and then the technique. Fill both slots
 when needed. A ? slot accepts any die. Frontline reaches the first two
@@ -64,7 +107,10 @@ living ranks. Backline reaches ranks three and four. Hover an enemy card
 to see its legal targets. Each valid target is equally likely. Choose a glowing target. Click a slotted die to undo.
 Rerolls come from gear and techniques. Armor reduces every hit until
 broken. The blue shield shows Armor. The violet rune shows Ward.
-Both reduce each hit. Ward expires when its owner's next turn begins.
+Both reduce each hit. Each Ward grant expires at the start of its caster's
+next turn or when the caster falls. Break removes the oldest Ward first.
+Only gear grants starting Armor to heroes. Armor Mastery can add Armor
+during combat. Armor clears after battle. Healing stops at maximum HP.
 Break removes Ward first. Pierce bypasses both. Use End Turn when finished.
 
 Burn marks one die per point for the turn. Casting costs 2 HP per burning die.
@@ -81,7 +127,7 @@ Consumables and camp healing have separate rules.
 A moving green border marks active equipment and usable items.
 Click the pack to open it. Drag an item to move it.
 Press R to rotate. Switch gear pages to see more equipment and shared
-skills. At the Bogrin shop, select a hero and an item to sell it.
+skills. At the Bogren shop, select a hero and an item to sell it.
 The Bigger Backpack is worn. Empty its fourth row and column before
 selling it. Break a Piggy Bank to claim its gold.
 
@@ -90,20 +136,28 @@ F11    Toggle borderless fullscreen
 F1     Open Studio in solo play and offline menus
 
 STUDIO
+Click a field in the game to edit it directly. On Build your hero,
+drag cards to reorder starting choices. The first two are defaults.
+Open Catalog to browse records. Ctrl+F searches names and techniques.
+Select a technique to edit its effects, dice, sound and text.
+Ctrl+Z and Ctrl+Y undo and redo changes in the current record.
+Ctrl+S saves the current record. Revert restores the last saved version.
+Defaults loads the original game values for review before saving.
+Duplicate saves a new copy. Save or revert pending edits first.
 
 Click highlighted names, prices or numbers. Press Enter to apply or Esc
 to cancel. Click a requirement die to change a slot, its lock or its
 partner. Use FX beside a formula to change targets, amounts, effects,
-and order. Target an ally selects your party for a targeted technique.
+and order. Selected target chooses which side a technique can target.
 Simple formulas such as "?+2 dmg, +2 Splash" update effects. Other text
 is a custom caption. Use {die} for a live value. Clear the caption to
 show automatic effect text again.
 
 Use the add and remove controls on Build your hero to change a class's
 available choices. The Catalog includes monsters, summons and dungeon
-settings. Save & apply writes the current record. Search by name to find a record.
-Save or reset before switching. Close discards the current draft. Live HP and dice last for the
-current run. Design changes persist between sessions.
+settings. Save or revert before switching records. Close asks before
+discarding unsaved edits. Live HP and dice last for the current run.
+Design changes persist between sessions.
 
 Your personal catalog is %APPDATA%\Teensie Dungeons\studio.json.
 The prior save is studio.json.bak. To restore packaged rules, close the
@@ -119,8 +173,8 @@ Audio changes do not affect the multiplayer catalog.
 
 COMBAT SOUND ASSIGNMENTS
 
-In offline Studio, click FX beside a technique. Choose Sound pool to pick
-a specific event. Preview auditions a variation. Save & apply stores the
+In offline Studio, click FX beside a technique. Open Sound & text to pick
+a specific event. Preview auditions a variation. Save changes stores the
 choice locally. This also works in Catalog for skills, gear and monsters.
 
 Automatic uses the attack type and the actual outcome. Armor block plays

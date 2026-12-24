@@ -13,3 +13,6 @@ Teensie-Dungeons-Windows-x64.zip
 *.pem
 *.key
 *.pfx
+
+/Teensie Dungeons.lnk
+/Releases/*.zip

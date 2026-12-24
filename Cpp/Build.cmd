@@ -1,6 +1,7 @@
 @echo off
 setlocal
 cd /d "%~dp0"
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File ArtTools\Check-Assets.ps1 || exit /b 1
 if not defined STEAM_SDK set "STEAM_SDK=..\.tools\sdk"
 if not defined RAY_SRC set "RAY_SRC=vendor\raylib\src"
 for /f "usebackq tokens=*" %%v in (`"%ProgramFiles(x86)%\Microsoft Visual Studio\Installer\vswhere.exe" -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath`) do set "VS=%%v"
@@ -20,9 +21,10 @@ cl /nologo /wd4828 /MT /O2 /EHsc /std:c++20 /fp:strict /bigobj /utf-8 /D_CRT_SEC
 copy /y "%STEAM_SDK%\redistributable_bin\win64\steam_api64.dll" dist\ >nul
 echo 480>dist\steam_appid.txt
 xcopy data dist\data\ /E /I /Y /Q
-copy /y vendor\imgui\LICENSE.txt dist\imgui-license.txt >nul
-copy /y "%RAY_SRC%\..\LICENSE" dist\raylib-license.txt >nul
-copy /y *-license.txt dist\ >nul
+if not exist dist\licenses mkdir dist\licenses
+copy /y vendor\imgui\LICENSE.txt dist\licenses\imgui-license.txt >nul
+copy /y "%RAY_SRC%\..\LICENSE" dist\licenses\raylib-license.txt >nul
+copy /y licenses\*-license.txt dist\licenses\ >nul
 copy /y Guide.txt dist\ >nul
 
 

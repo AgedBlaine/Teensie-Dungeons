@@ -43,6 +43,16 @@ foreach($i in 0..3){
     }
     $src.Dispose()
 }
+# Cell 43 follows the original ability icons.
+$src=[Drawing.Bitmap]::new("$PSScriptRoot/Icons/mirage.png")
+try {
+    $l,$t,$r,$b=[SpriteBounds]::Find((Read-Rgba $src),$src.Width,0,0,$src.Width,$src.Height)
+    $scale=176/[Math]::Max(($r-$l),($b-$t))
+    $dw=($r-$l)*$scale
+    $dh=($b-$t)*$scale
+    $dest=[Drawing.RectangleF]::new((672-$dw/2),(1056-$dh/2),$dw,$dh)
+    $g.DrawImage($src,$dest,[Drawing.RectangleF]::new($l,$t,($r-$l),($b-$t)),[Drawing.GraphicsUnit]::Pixel)
+} finally {$src.Dispose()}
 $g.Dispose()
 $atlas.Save("$PSScriptRoot/../../.tools/abilities.png",[Drawing.Imaging.ImageFormat]::Png)
 $atlas.Dispose()

@@ -1,5 +1,6 @@
 #pragma once
 #include "render.hpp"
+#include "sprite_sheets.hpp"
 void loadUI() {
     ui::CreateContext();
     auto &io = ui::GetIO();
@@ -11,6 +12,9 @@ void loadUI() {
     cfg.OversampleH = 2;
     io.Fonts->AddFontFromFileTTF("data/Art/Nunito.ttf", 19, &cfg, ranges);
     studioFont=io.Fonts->AddFontFromFileTTF("data/Art/Lilita.ttf",20,&cfg,ranges);
+    auto editorConfig=cfg;
+    editorConfig.RasterizerMultiply=2.3f;
+    editorBody=io.Fonts->AddFontFromFileTTF("data/Art/Nunito.ttf",20,&editorConfig,ranges);
     title = io.Fonts->AddFontFromFileTTF("data/Art/Lilita.ttf", 43, &cfg, ranges);
     // Small counters need glyphs rasterized close to their physical screen size.
     static const ImWchar digits[] = {0x20,0x20,0x2f,0x39,0};
@@ -23,27 +27,7 @@ void loadUI() {
     textures["font"] = LoadTextureFromImage({pixels, w, h, 1, PIXELFORMAT_UNCOMPRESSED_R8G8B8A8});
     io.Fonts->SetTexID(textures["font"].id);
     for (auto &p : fs::directory_iterator("data/Art"))
-        if (p.path().extension() == ".png") {
-            auto t = LoadTexture(p.path().string().c_str());
-            if (!t.id)
-                throw runtime_error("Image missing");
-            GenTextureMipmaps(&t);
-            string name=p.path().stem().string();
-            textures[name] = t;
-            if(has(VS{"beasts1","beasts2","beasts3","actors","party0","party1","frog","bat","weasel","beetle","fire","status"},name)){
-                Image gray=LoadImage(p.path().string().c_str());
-                ImageFormat(&gray,PIXELFORMAT_UNCOMPRESSED_R8G8B8A8);
-                auto *pixels=static_cast<Color*>(gray.data);
-                for(int i=0;i<gray.width*gray.height;++i){
-                    auto &c=pixels[i];
-                    c.r=c.g=c.b=(54*c.r+183*c.g+19*c.b)/256;
-                }
-                auto muted=LoadTextureFromImage(gray);
-                UnloadImage(gray);
-                GenTextureMipmaps(&muted);
-                textures[name+"-inactive"]=muted;
-            }
-        }
+        if (p.path().extension() == ".png") sheets::load(p.path());
     for (auto &[s, t] : textures)
         SetTextureFilter(t, TEXTURE_FILTER_TRILINEAR);
     auto &style = ui::GetStyle();
@@ -85,7 +69,10 @@ void loadUI() {
         SetClipboardText(s);
     };
 }
-void beginUI() {
+float margin=0,padY=0;
+R viewportBounds(){return {-margin,-padY,1440+2*margin,900+2*padY};}
+#include "controllers.hpp"
+void beginUI(P testMouse={-200,-200},bool testClick=false) {
     labelsOnScreen.clear();
     auto &io = ui::GetIO();
     io.DisplaySize = {1440, 900};
@@ -96,14 +83,22 @@ void beginUI() {
     scale = max(scale, .01f);
     dx = (GetScreenWidth() - 1440 * scale) / 2;
     dy = (GetScreenHeight() - 900 * scale) / 2;
-    mouse = testing ? P{-200, -200} : P{(GetMouseX() - dx) / scale, (GetMouseY() - dy) / scale};
+    mouse = testing ? testMouse : P{(GetMouseX() - dx) / scale, (GetMouseY() - dy) / scale};
     press = !testing && IsMouseButtonPressed(0);
     release = !testing && IsMouseButtonReleased(0);
     rightPress = !testing && IsMouseButtonPressed(1);
+    // Keep button edges paired with the position sampled at event dispatch.
+    if(!testing && IsWindowFocused() && !press && !release && !rightPress){
+        double x,y;
+        glfwGetCursorPos(glfwGetCurrentContext(),&x,&y);
+        mouse={float((x-dx)/scale),float((y-dy)/scale)};
+    }
+    padUI::poll();
+    padUI::stops.clear();
     io.AddMousePosEvent(mouse.x, mouse.y);
     for (int i = 0; i < 3; i++)
-        io.AddMouseButtonEvent(i, IsMouseButtonDown(i));
-    io.AddMouseWheelEvent(0, GetMouseWheelMove());
+        io.AddMouseButtonEvent(i, testing ? testClick && i==0 : (padUI::active ? padUI::held(i) : IsMouseButtonDown(i)));
+    io.AddMouseWheelEvent(0, padUI::active ? padUI::wheel : GetMouseWheelMove());
     for (int i = 0; i < 26; i++)
         io.AddKeyEvent(ImGuiKey(ImGuiKey_A + i), IsKeyDown(KEY_A + i));
     io.AddKeyEvent(ImGuiMod_Ctrl, IsKeyDown(KEY_LEFT_CONTROL) || IsKeyDown(KEY_RIGHT_CONTROL));
@@ -122,10 +117,16 @@ void beginUI() {
         io.AddKeyEvent(b, IsKeyDown(a));
     while (int c = GetCharPressed())
         io.AddInputCharacter(c);
+    padUI::typeKeys(io);
     ui::NewFrame();
     dl = ui::GetBackgroundDrawList();
+    margin=dx/scale;padY=dy/scale;
+    dl->PushClipRect({-margin,-padY},{1440+margin,900+padY},false);
+    image(floorScene(),viewportBounds());
+    box(viewportBounds(),rgb(0x100b22,176),0,0);
 }
 void endUI() {
+    dl->PopClipRect();
     ui::Render();
     auto *draw = ui::GetDrawData();
     BeginDrawing();

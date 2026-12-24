@@ -44,11 +44,11 @@ void home() {
     view = Home;
 }
 void backdrop() {
-    image("hall", {-641, 0, 2722, 900});
-    box({0, 0, 1440, 900}, rgb(0x0a071c, 203), 0, 0);
+    image(floorScene(), {-641, 0, 2722, 900});
+    box({-margin,-padY,1440+2*margin,900+2*padY}, rgb(0x0a071c, 203), 0, 0);
 }
 void popup(string title, float w = 660, float h = 430, bool dim = true) {
-    if (dim) box({0, 0, 1440, 900}, rgb(0x070516, 183), 0, 0);
+    if (dim) box({-margin,-padY,1440+2*margin,900+2*padY}, rgb(0x070516, 183), 0, 0);
     box(center(720, 450, w, h), rgb(0x302940), rgb(0xcf9158), 21, 4);
     text(title, 720, 500 - h / 2, 34, gold, w - 50);
 }
@@ -72,34 +72,46 @@ void copyRoom() {
     SetClipboardText(to_string(lobby->id).c_str());
     toast("Steam lobby ID copied");
 }
+#include "local_play.hpp"
+string roomDigits;
 void menu() {
-    image("menu", {0, 0, 1440, 900});
+    // Anchor the painted logo above the buttons and let the walls fill wide windows.
+    float height=max(900+2*padY,(1440+2*margin)/3.f);
+    float left=clamp(350.f-750.f*height/724.f,1440+margin-3*height,-margin);
+    image("menu", {left,450-height*.5f,3*height,height});
     for (auto [id, x, y, w] : array<array<int, 4>, 4>{
              {{1, 1216, 686, 296}, {7, 790, 707, 256}, {0, 1008, 783, 318}, {3, 1250, 813, 219}}}) {
         dl->AddEllipseFilled({float(x), y - 5.f}, {w * .45f, 24}, rgb(0x10091e, 170));
         portrait(id, x, y - w * .5f - 3 * sinf(now * 3 + id), w, .02f * sinf(now + id), 1, 0xffffffff,
                  id == 1 || id == 3);
     }
+    if(view==LocalJoin){padUI::setup();return;}
     if (view == Home) {
         int i = 0;
-        for (auto s : {"Solo Play", "Host Game", "Join Game", "Settings", "Quit"}) {
-            R b = {167, 389 + i * 86.f, 367, 67};
+        for (auto s : {"Solo Play", "Local Multiplayer", "Host Game", "Join Game", "Settings", "Quit"}) {
+            R b = {167, 383 + i * 77.f, 367, 61};
             if (button(b, s, !i, true, 32)) {
                 if (!i)
                     lobby->solo();
-                if (i == 1)
-                    lobby->open(true);
-                if (i == 2)
-                    view = Join;
-                if (i == 3)
-                    view = Settings;
-                if (i == 4)
-                    exitGame = true;
+                if(i==1){
+                    padUI::joined.clear();
+                    padUI::toggle(padUI::active);
+                    view=LocalJoin;
+                }
+                if(i==2)lobby->open(true);
+                if(i==3){roomDigits.clear();view=Join;}
+                if(i==4)view=Settings;
+                if(i==5)exitGame=true;
             }
             if (studio)
                 field(b, dataSet["Labels"].value(s, string(s)),
                       [s](string val) { dataSet["Labels"][s] = val; });
             i++;
+        }
+        if(padUI::active){
+            box(center(928,850,610,52),rgb(0x211d31,235),gold,14);
+            padUI::hints(680,850);
+            text("D-pad   Snap     •     Left stick   Move     •     Menu   Controls",928,800,19,cream,580,true);
         }
     } else if (view == Settings) {
         popup("Settings");
@@ -110,19 +122,28 @@ void menu() {
         if (button(center(720, 574, 240, 55), "Back", true))
             view = Home;
     } else if (view == Join) {
-        popup("Join a Steam party");
-        text("Accept a friend’s invite or paste their Steam lobby ID.", 720, 372, 22);
-        text("Use the same release as the host. Co-op uses its shared rules.", 720, 412, 18, peach);
-        if (button(center(720, 501, 295, 54), "Paste lobby ID & join", true)) {
-            auto clip = GetClipboardText();
-            try {
-                lobby->open(false, stoull(clip ? clip : ""));
-            } catch (...) {
-                toast("Copy the numeric lobby ID first");
-            }
+        popup("Join a Steam party",720,640);
+        text("Accept an invite or enter the host’s Steam lobby ID.",720,236,21);
+        box(center(720,300,532,61),ink,rgb(0x62516a),12);
+        text(roomDigits.empty()?"Lobby ID":roomDigits,720,300,29,roomDigits.empty()?peach:cream,500);
+        for(int j=0;j<10;j++){
+            string digit=str((j+1)%10);
+            if(button(center(516+j%5*102,384+j/5*71,91,58),digit,false,true,27) && roomDigits.size()<20)roomDigits+=digit;
         }
-        if (button(center(720, 579, 175, 47), "Back"))
-            view = Home;
+        if(button(center(553,528,164,46),"Clear"))roomDigits.clear();
+        if(button(center(720,528,146,46),"Paste")){
+            auto clip=GetClipboardText();
+            string raw=clip?clip:"";
+            if(!raw.empty() && raw.size()<=20 && raw.find_first_not_of("0123456789")==string::npos)roomDigits=raw;
+            else toast("Copy a numeric Steam lobby ID first");
+        }
+        if(button(center(887,528,164,46),"Erase",false,!roomDigits.empty()))roomDigits.pop_back();
+        text("Use the same release as the host.",720,590,18,peach);
+        if(button(center(592,670,235,54),"Back"))view=Home;
+        if(button(center(850,670,235,54),"Join party",true,!roomDigits.empty())){
+            try{lobby->open(false,stoull(roomDigits));}
+            catch(const out_of_range &){toast("Check the lobby ID");}
+        }
     } else {
         popup("Steam party");
         text(lobby->id && lobby->seat() >= 0 ? "Ready • Waiting for the host" : "Connecting to Steam…", 720,
@@ -328,7 +349,11 @@ void techniqueText(J &t,float x,float y,float width,bool parchment,VI values={},
         for(auto &e:t["Effects"]){
             string k=txt(e,"Kind");
             if(k=="Damage" && txt(e,"Target")=="Others") k="Splash";
-            if(k=="Summon" && petDef(e.value("Creature",0)).value("Form",false)) k="Become";
+            if(k=="Summon"){
+                auto &pet=petDef(e.value("Creature",0));
+                if(pet.value("Form",false)) k="Become";
+                if(pet.value("Decoy",false)) k="Decoy";
+            }
             add(k);
             if(k=="Combo") add(e.value("BonusKind","Damage"));
         }
@@ -356,31 +381,64 @@ void pager(int &page, int count, int per, float x, float y, float spread) {
             page = (page + sign + n) % n;
     }
 }
-void choiceTools(bool innate) {
-    auto &c = cls(game.u[editing].kit.animal);
-    string key = innate ? "Innates" : "Gear";
-    VI ids = c[key];
-    auto labels = names(innate ? "Skills" : "Gear");
-    for (bool add : {true, false}) {
-        VI pool;
-        VS options;
-        for (int i = innate ? 0 : 2; i < labels.size(); i++)
-            if (add != has(ids, i)) {
-                pool.push_back(i);
-                options.push_back(labels[i]);
+struct ChoiceDrag {
+    int from=-1, animal=-1;
+    bool innate=false, moving=false;
+    P start{};
+    int arrow=0;
+    float entered=0;
+} choiceDrag;
+bool addingInnate=false;
+int addPage=0,addAnimal=0;
+void addChoice(bool innate) {
+    int animal=game.u[editing].kit.animal;
+    bool available=cls(animal)[innate?"Innates":"Gear"].size()<dataSet[innate?"Skills":"Gear"].size()-(innate?0:1);
+    R r=center(innate?549:1239,235,42,36);
+    button(r,"+",true,available,28);
+    if(available && mark(r)){
+        addingInnate=innate;addAnimal=animal;addPage=0;
+        mode=AddStartingChoice;fresh=false;
+    }
+}
+void startingPicker(){
+    bool innate=addingInnate;
+    string key=innate?"Innates":"Gear";
+    auto &c=cls(addAnimal);
+    VI ids=c[key],pool;
+    auto labels=names(innate?"Skills":"Gear");
+    for(int i=0;i<labels.size();++i) if((innate || i!=retiredSword) && !has(ids,i))pool.push_back(i);
+    int pages=max(1,(int(pool.size())+23)/24);
+    R panel=center(720,450,1200,680);
+    box({0,0,1440,900},rgb(0x08051a,208),0,0);
+    box(panel,rgb(0x231f36),gold,22,3);
+    text(innate?"Add innate":"Add gear",720,151,32,gold);
+    auto hit=[](R r){if(!press || !over(r))return false;press=false;return true;};
+    R close=center(1271,152,54,43);
+    button(close,"X");
+    if(hit(close)||(press&&!over(panel))){press=false;cancel();return;}
+    for(int j=0;j<24 && addPage*24+j<pool.size();++j){
+        int id=pool[addPage*24+j];
+        float x=291+286*(j%4),y=235+84*(j/4);
+        R tile=center(x,y,278,76);
+        box(tile,rgb(over(tile)?0x534055:0x353148),over(tile)?gold:rgb(0x62516a),12,2);
+        icon(innate?int(skill(id)["Art"]):int(gear(id)["art"]),x-102,y,54);
+        text(labels[id],x+31,y,20,cream,196);
+        if(hit(tile)){
+            change([&]{c[key].push_back(id);});
+            if(has(cls(addAnimal)[key].get<VI>(),id)){
+                (innate?innatePage:gearPage)=ids.size()/(innate?4:8);
+                toast("Added "+labels[id]);
             }
-        R r = center((innate ? 362 : 753) + (add ? 0 : 177), 820, 168, 47);
-        bool enabled = !pool.empty() && (add || ids.size() > 2);
-        button(r, string(add ? "+ Add " : "− Remove ") + (innate ? "innate" : "gear"), false, enabled, 18);
-        if (enabled)
-            option(r, options, [=, &c](int j) mutable {
-                if (add) {
-                    ids.push_back(pool[j]);
-                    (innate ? innatePage : gearPage) = (ids.size() - 1) / (innate ? 4 : 8);
-                } else
-                    erase(ids, pool[j]);
-                c[key] = ids;
-            });
+            return;
+        }
+    }
+    if(pages>1){
+        text(str(addPage+1)+" / "+str(pages),720,740,22,cream);
+        for(int sign:{-1,1}){
+            R r=center(720+sign*144,740,125,43);
+            button(r,sign<0?"Back":"Next");
+            if(hit(r))addPage=(addPage+sign+pages)%pages;
+        }
     }
 }
 int partyCardStat(const Kit &kit, const string &key) {
@@ -436,18 +494,34 @@ Kit previewKit(const Kit &kit) {
 }
 Ink changeColor(int delta) { return delta > 0 ? rgb(0x7fff9b) : rgb(0xff8080); }
 string signedChange(int delta) { return (delta > 0 ? "+" : "") + str(delta); }
+bool manageParty=false;
+void assignments(int hero,float x,float y){
+    int n=0;for(int s=0;s<4;s++)n+=lobby->occupied(s);
+    int j=0;
+    for(int i=3;i>=0;--i)if(lobby->occupied(i)){
+        float cx=x+(j-(n-1)*.5f)*50;
+        bool selected=lobby->controller(hero)==i;
+        auto b=center(cx,y,46,30);
+        box(b,selected?gold:over(b)?rgb(0x695585):rgb(0x302940),lobby->seat()==i?mint:ink,10);
+        Ink col=selected?brown:cream;
+        circle(cx-8,y-5,4,col);box(center(cx-8,y+4,14,7),col,0,3);
+        text(str(++j),cx+8,y,17,col);
+        if(click(b))lobby->assign(hero,i);
+    }
+}
 void choose() {
     backdrop();
-    if (button({34, 24, 152, 52}, "‹  Menu"))
-        home();
     if (lobby->id) {
-        if (button({1050, 24, 166, 52}, "Copy ID"))
+        text(to_string(lobby->id),175,23,18,peach,280);
+        if (button({994, 9, 160, 40}, "Copy ID"))
             copyRoom();
-        if (button({1230, 24, 175, 52}, "Invite"))
+        if (button({1165, 9, 144, 40}, "Invite"))
             invite();
     }
     bool build = view == Build;
-    text(build ? "Build your hero" : "Choose your heroes", 720, studio ? 62 : 51, studio ? 34 : 43, gold, 650,
+    if(lobby->couch && !studio)text("P"+str(4-lobby->seat())+"   •   Select your hero",183,24,18,mint);
+    if(lobby->multiplayer())for(int i=0;i<4;i++)assignments(i,204+i*341,71);
+    text(build ? "Build your hero" : "Choose your heroes", 720, lobby->multiplayer()?27:studio ? 62 : 51, studio ? 34 : 43, gold, 650,
          true);
     for (int i = 0; i < 4; i++) {
         auto &k = game.u[i].kit;
@@ -457,8 +531,9 @@ void choose() {
         portrait(k.animal, x + 46, 146, 76);
         text(txt(cls(k.animal)), x + 199, 113, 23, cream, 233);
         string role = i == 0 ? "Rear" : i == 3 ? "Front" : "Rank " + str(4 - i);
-        if (lobby->id)
-            role += string("  •  ") + (lobby->seat() == i ? "You"
+        if(lobby->couch)role+="   •   P"+str(4-lobby->controller(i));
+        else if (lobby->id)
+            role += string("  •  ") + (lobby->mine(i) ? "You"
                                        : lobby->mine(i)   ? "Open"
                                        : lobby->ready[i]  ? "Ready"
                                                           : "Choosing");
@@ -499,6 +574,7 @@ void choose() {
             die(a + 68 + (j + .5f) * pitch, 173, pitch * .79f, 6,{},false,classHue(k.animal));
         if (diceDelta)
             text(signedChange(diceDelta),a+84+n*pitch,174,18,changeColor(diceDelta),31);
+        if(lobby->couch)padUI::focus(r);
         if (lobby->mine(i) && (click(r) || mark(center(x + 46, 146, 76, 76)))) {
             editing = i;
             innatePage = gearPage = 0;
@@ -507,24 +583,33 @@ void choose() {
         prop(center(a + 43, 174, 49, 28), cls(k.animal), "Health");
         prop(center(a + 68 + n * pitch / 2, 173, n * pitch, 28), cls(k.animal), "Dice");
     }
+    if(lobby->couch && !lobby->mine(editing)){
+        // Keep the current loadout visible until a player explicitly selects
+        // their own portrait. Prevent edits to another seat's build.
+        if(!studio && press && mouse.y>202){
+            press=false;toast("P"+str(4-lobby->seat())+"   •   Select your hero first");
+        }
+    }
+    if(!lobby->couch && !lobby->mine(editing)){text("Select a player above a hero to take control",720,415,29,gold);if(lobby->owner() && button(center(720,515,320,55),"Start run"))lobby->start();return;}
     auto &kit = game.u[editing].kit;
     static float selectedAt=-1;
     if (!build) {
         int total = dataSet["Classes"].size();
-        pager(rosterPage, total, 20, 720, 77, 300);
-        for (int i = 0; i < 20 && rosterPage * 20 + i < total; i++) {
-            int id = rosterPage * 20 + i;
-            R r = {43.f + i % 5 * 169, 215.f + i / 5 * 164, 158, 153};
+        pager(rosterPage, total, 30, 1154, 755, 165);
+        for (int i = 0; i < 30 && rosterPage * 30 + i < total; i++) {
+            int id = rosterPage * 30 + i;
+            R r = {43.f + i % 5 * 169, 215.f + i / 5 * 109, 158, 103};
             box(r,
                 id == kit.animal ? rgb(0x775131)
                 : over(r)        ? rgb(0x403951)
                                  : rgb(0x282539),
                 id == kit.animal ? gold : rgb(0x64516a), 16, 3);
-            portrait(id, r.cx(), r.cy() - 12, over(r) ? 128 : 116);
-            text(txt(cls(id)), r.cx(), r.cy() + 56, 18, id == kit.animal ? gold : cream, 146);
-            prop(center(r.cx(), r.cy() + 56, 148, 21), cls(id), "Name");
-            if (click(r) || mark(center(r.cx(), r.cy() - 15, 140, 110))) {
+            portrait(id, r.cx(), r.cy() - 11, over(r) ? 88 : 80);
+            text(txt(cls(id)), r.cx(), r.cy() + 37, 18, id == kit.animal ? gold : cream, 146);
+            prop(center(r.cx(), r.cy() + 37, 148, 21), cls(id), "Name");
+            if (click(r) || mark(center(r.cx(), r.cy() - 11, 140, 80))) {
                 kit.choose(id);
+                lobby->preview(editing);
                 selectedAt=now;
                 innatePage = gearPage = 0;
             }
@@ -549,6 +634,18 @@ void choose() {
         return;
     }
     auto &c=cls(kit.animal);
+    string changedList;
+    VI revised;
+    // Wait for a click or a drag before letting an inline field consume the press.
+    if(!studio || mode!=None || choiceDrag.animal!=kit.animal || rightPress)choiceDrag={};
+    if(choiceDrag.from>=0){
+        auto &d=choiceDrag;
+        if(hypotf(mouse.x-d.start.x,mouse.y-d.start.y)>6)d.moving=true;
+        if(release && !d.moving){
+            choiceDrag={};
+            press=true;
+        }
+    }
     for (bool innate : {true, false}) {
         string key = innate ? "Innates" : "Gear";
         VI ids = c[key];
@@ -556,18 +653,53 @@ void choose() {
         int per = innate ? 4 : 8;
         int &page = innate ? innatePage : gearPage;
         float x = innate ? 375 : 1065;
+        if(studio)addChoice(innate);
+        if(choiceDrag.from>=0 && choiceDrag.innate==innate && ids.size()>per){
+            int arrow=0;
+            for(int sign:{-1,1})if(over(center(x+sign*261,235,93,36)))arrow=sign;
+            if(arrow!=choiceDrag.arrow){choiceDrag.arrow=arrow;choiceDrag.entered=now;}
+            if(arrow && now-choiceDrag.entered>.48f){
+                int pages=(int(ids.size())+per-1)/per;
+                page=(page+arrow+pages)%pages;
+                choiceDrag.entered=now;
+            }
+        }
         pager(page, ids.size(), per, x, 235, 261);
         text(string(innate ? "Innate skills" : "Starting gear") + "    •    " +
                  str(2 - count(picks.begin(), picks.end(), -1)) + " / 2",
              x, 235, 29, gold);
-        if (studio)
-            choiceTools(innate);
+
         for (int j = 0; j < per && page * per + j < ids.size(); j++) {
             int slot = page * per + j, id = ids[slot];
             bool selected = has(picks, id), compact = ids.size() > 6;
             R r = innate ? R{42.f + j % 2 * 336, 271.f + j / 2 * 236, 324, 223}
                          : gearBounds(j,compact);
             float cx = r.cx(), cy = r.cy();
+            R minus=center(innate?r.x+r.w-19:r.x+18,r.y+17,28,28);
+            if(studio){
+                selected=slot<2;
+                if(mode==None && !blockMark && press && !release && over(r)){
+                    press=false;
+                    if(over(minus)){
+                        if(ids.size()>2){
+                            changedList=key;
+                            revised=ids;
+                            revised.erase(revised.begin()+slot);
+                        }
+                        toast("Keep at least two choices");
+                    }else choiceDrag={slot,kit.animal,innate,false,mouse};
+                }
+                if(choiceDrag.moving && choiceDrag.innate==innate && over(r) && release){
+                    int from=choiceDrag.from;
+                    choiceDrag={};
+                    if(valid(ids,from) && from!=slot){
+                        changedList=key;
+                        revised=ids;
+                        revised.erase(revised.begin()+from);
+                        revised.insert(revised.begin()+slot,ids[from]);
+                    }
+                }
+            }
             box(r,
                 selected  ? rgb(0x3c3943)
                 : over(r) ? rgb(0x403951)
@@ -575,13 +707,18 @@ void choose() {
                 selected ? gold : rgb(0x62516a), 15, selected ? 3 : 2);
             if (click(r)) {
                 togglePick(picks,id);
+                lobby->preview(editing);
                 if (!innate) clickedGear=id;
             }
-            if (selected) {
+            if (selected && !studio) {
                 float mx = innate ? r.x + r.w - 20 : r.x + 19;
-                circle(mx, r.y + 19, 12, gold);
-                line(mx - 6, r.y + 19, mx - 2, r.y + 23, brown, 3);
-                line(mx - 2, r.y + 23, mx + 6, r.y + 14, brown, 3);
+                float my=r.y+19;
+                circle(mx,my+1,12.5f,rgb(0x372236));
+                circle(mx,my,12,gold);
+                circle(mx,my-1,10.6f,rgb(0xffe58a));
+                P check[]={{mx-5.4f,my},{mx-1.5f,my+4},{mx+5.8f,my-4.5f}};
+                dl->AddPolyline(check,3,brown,0,3.1f);
+                for(P p:check)circle(p.x,p.y,1.55f,brown);
             }
             if (studio)
                 option(center(cx - 115, cy - (innate ? 71 : 22), 52, 48), names(innate ? "Skills" : "Gear"),
@@ -598,8 +735,19 @@ void choose() {
                 icon(d["Art"], cx - 121, cy - 71, 52);
                 text(txt(d), cx + 10, cy - 71, 24, gold, 224);
                 prop(center(cx + 10, cy - 71, 219, 27), d, "Name");
-                for (int n = 0; n < 2; n++) {
-                    auto &t = d[n ? "Second" : "First"];
+                bool three=triple(d);
+                for(int n=0;n<(three?3:2);++n){
+                    auto &t=d[n==2?"Third":n?"Second":"First"];
+                    if(three){
+                        float top=cy-46+n*51;
+                        box({cx-148,top,296,49},rgb(0x1d1a2d));
+                        need(t,cx-123,top+24,txt(t,"Rule").find('&')==string::npos?32:21,true);
+                        text(txt(t),cx+10,top+9,17,cream,168);
+                        useMarker(t,cx+125,top+10);
+                        techniqueText(t,cx+10,top+25,studio?173:214,false,{},13);
+                        editTech(t,center(cx+10,top+9,188,17),center(cx+10,top+25,174,15));
+                        continue;
+                    }
                     float y = cy - 31 + n * 74;
                     box({cx - 148, y - 13, 296, 70}, rgb(0x1d1a2d));
                     float side = txt(t,"Rule").find('&') == string::npos ? 34 : 27;
@@ -636,13 +784,39 @@ void choose() {
                         text(bonuses(g), cx + 18, y + (compact?32:36), compact?12:14, mint, 220);
                 }
             }
+            if(studio){
+                bool enabled=ids.size()>2;
+                circle(minus.cx(),minus.cy(),14,ink);
+                circle(minus.cx(),minus.cy(),12,enabled?rgb(over(minus)?0xff6259:0xb54151):rgb(0x575268));
+                line(minus.cx()-6,minus.cy(),minus.cx()+6,minus.cy(),cream,3);
+                padUI::focus(minus);
+                if(choiceDrag.moving && choiceDrag.innate==innate){
+                    if(slot==choiceDrag.from)box(r,rgb(0x100b22,152),gold,15,2);
+                    else if(over(r))box(r,rgb(0x81ffc6,40),mint,15,4);
+                }
+            }
         }
+    }
+    if(studio){
+        text("Drag to reorder   •   First two are defaults",675,820,22,gold,680);
+        if(choiceDrag.moving){
+            auto &d=choiceDrag;
+            int id=c[d.innate?"Innates":"Gear"].at(d.from);
+            auto &obj=d.innate?skill(id):gear(id);
+            float x=clamp(mouse.x,140.f,1300.f),y=clamp(mouse.y-48,40.f,860.f);
+            box(center(x,y+5,266,64),rgb(0x100b22,185));
+            box(center(x,y,266,64),rgb(0x39324a),gold,14,3);
+            icon(obj[d.innate?"Art":"art"],x-100,y,44);
+            text(txt(obj,d.innate?"Name":"name"),x+24,y,21,cream,193);
+        }
+        if(release)choiceDrag={};
+        if(!changedList.empty())change([&]{c[changedList]=revised;});
     }
     if (button({42, 790, 225, 62}, "‹  Classes"))
         view = Choose;
     bool ready = true;
     for (int i = 0; i < 4; i++)
-        ready &= game.u[i].kit.ok() && (lobby->mine(i) || lobby->ready[i]);
+        ready &= game.u[i].kit.ok() && (!lobby->id || lobby->mine(i) || lobby->ready[i]);
     if (button({1080, 790, 316, 62},
                !lobby->owner() ? "Ready up"
                : ready         ? "Enter dungeon  »"
@@ -667,8 +841,29 @@ void pack(bool shop) {
             return;
         }
     }
+    for(int j=0;j<n*n;j++)padUI::focus({x+j%n*cell,y+j/n*cell,cell,cell});
     for (int j = 0; j < n * n; j++)
         box({x + j % n * cell, y + j / n * cell, cell - 1, cell - 1}, rgb(0x181322), rgb(0x48394e), 9);
+    if(!shop) for(int i=0;i<4;++i){
+        auto b=center(455+i*177,132,170,59);
+        box(b,rgb(0x322940),i==packSeat?gold:ink,12);
+        portrait(game.u[i].kit.animal,b.x+26,132,47);
+        text(game.u[i].name(),b.cx()+21,132,17,cream,110);
+        if(i!=packSeat && (click(b) || (release && over(b) && (moving>=0||pile>=0)))){
+            int id=pile>=0?pile:moving;
+            if(id>=0){
+                auto &dst=game.u[i];auto slot=dst.fit(id);
+                if(coin(id)){
+                    slot=dst.fit(dst.newPile());
+                    for(auto q:dst.bag)if(coin(q.id)&&q.stored+coinsHeld<=goldStackLimit)slot=q;
+                }
+                if(slot)send({Give,id,packSeat,i,slot->x,slot->y,slot->r,coinsHeld});
+                else toast("No room in that pack");
+            }else packSeat=i;
+            picked=moving=pile=-1;return;
+        }
+    }
+    if(moving>=0 && h.item(moving)<0)moving=-1;
     if (h.item(picked) < 0)
         picked = h.bag.empty() ? -1 : h.bag[0].id;
     if(pile>=0 && h.item(pile)<0) pile=-1;
@@ -700,11 +895,12 @@ void pack(bool shop) {
             }
         }
     }
-    bool rotate = IsKeyPressed(KEY_R) && !studio && !blockMark;
+    if(rightPress)moving=-1;
+    bool rotate = padUI::rotate && !studio && !blockMark;
     auto draw = [&](Piece p, bool ghost) {
         R r = p.worn() ? shop ? center(906, 318, 69, 69) : center(425, 239, 65, 65)
                        : R{x + p.x * cell + 2, y + p.y * cell + 2, p.w() * cell - 4, p.h() * cell - 4};
-        if (!ghost && (click(r,false) || mark(r))) {
+        if (!ghost && moving<0 && (click(r,false) || mark(r))) {
             picked = p.id;
             if (!p.worn() && !studio) {
                 moving = p.id;
@@ -735,7 +931,7 @@ void pack(bool shop) {
         icon(9,915,354,104);
         text(str(p.stored)+" gold",915,440,25,gold);
         text("Click to count, hold for all",915,484,18);
-        text("Right-click to cancel",915,511,17,peach);
+        text(padUI::active?"Press right stick to cancel":"Right-click to cancel",915,511,17,peach);
         if(pile>=0){
             icon(9,mouse.x,mouse.y,48);
             text(str(coinsHeld),mouse.x,mouse.y+12,20,cream,42,true);
@@ -788,7 +984,7 @@ void pack(bool shop) {
             }
         } else {
             if (!p.worn())
-                rotate |= button({798, 531, 234, 51}, "Rotate   (R)",false,true,22,false);
+                rotate |= button({798, 531, 234, 51}, padUI::active?"Rotate":"Rotate   (R)",false,true,22,false);
             if (g.value("Bank", false) &&
                 button({798, 592, 234, 51}, "Break   +" + str(stored) + " gold", true))
                 send({BreakBank, p.id, packSeat});
@@ -798,7 +994,7 @@ void pack(bool shop) {
                 startItem(p.id);
             }
         }
-        text("Drag to rearrange. Press R to rotate.", 720, 690, 21);
+        if(padUI::active)padUI::hints(477,690);else text("Drag to rearrange. Press R to rotate.", 720, 690, 21);
     }
     if (rotate && !p.worn()) {
         lastMoved = p.id;
@@ -815,7 +1011,7 @@ void pack(bool shop) {
         p.x = clamp(p.x, 0, n - p.w());
         p.y = clamp(p.y, 0, n - p.h());
         draw(p, true);
-        if (release || moving < 0) {
+        if ((release && abs(mouse.x-origin.x)+abs(mouse.y-origin.y)>5) || (press && over({x,y,360,360})) || moving < 0) {
             bool turnOnly = moving < 0;
             moving = -1;
             if (h.fits(p)) {
@@ -839,10 +1035,11 @@ void miniPack() {
     if (bagOpen) return;
     R r = packPreview();
     bool hot = over(r) && drag < 0 && !guide;
+    padUI::focus(r);
     if (hot && (click(r) || mark(r))) {
         bagOpen = true;
         packStarted = now;
-        packSeat = seat;
+        picked=moving=pile=-1;packSeat = seat;
     }
     auto &h = game.u[seat];
     box(r, hot ? rgb(0x504162) : rgb(0x312a42), hot ? gold : rgb(0x79677b), 10, hot ? 3 : 2);
@@ -862,9 +1059,10 @@ void miniPack() {
 void openPackPanel() {
     float t = clamp((now - packStarted) / .23f, 0.f, 1.f);
     float ease = 1 - powf(1 - t, 3);
-    box({0,0,1440,900}, rgb(0x070516, int(183*ease)), 0, 0);
+    box({-margin,-padY,1440+2*margin,900+2*padY}, rgb(0x070516, int(183*ease)), 0, 0);
+    padUI::stops.clear();
     if (t >= 1) {
-        if(press && !over(center(720,450,760,555)) && mode==None) {
+        if(press && !over(center(720,132,710,60)) && !over(center(720,450,760,555)) && mode==None) {
             press=false; moving=pile=-1; bagOpen=false; return;
         }
         pack(false);
@@ -887,71 +1085,181 @@ void openPackPanel() {
 }
 #include "supplies.hpp"
 void corridor(float progress, bool departing, bool stopped);
-void paths() {
-    corridor(1, false, true);
-    box({0,0,1440,900},rgb(0x080419,143),0,0);
-    text("FLOOR " + str(game.floor) + "     •     LEG " + str(game.leg + 1) + " OF 4", 720, 129, 23, gold);
-    text("Choose your path", 720, 192, 57, cream, 800, true);
-    text(lobby->owner() ? "Pick a die to lead the party onward" : "Recommend a route • The host chooses", 720,
-         250, 23);
-    int count = game.paths.size();
-    float spacing = min(370.f, 1360.f / count), radius = min(126.f, spacing * .365f);
-    float t = clamp(rollAge()/pathTumble, 0.f, 1.f);
-    int frame = int(t*144);
-    VI order(count);
-    iota(order.begin(),order.end(),0);
-    stable_sort(order.begin(),order.end(),[&](int a,int b) {
-        return motion[a].centers[frame].z < motion[b].centers[frame].z;
-    });
-    for (int i : order) {
-        int n = game.paths[i], kind = n <= 10 ? 0 : n <= 13 ? 1 : n <= 16 ? 2 : n <= 18 ? 3 : 4;
-        Ink tint =
-            array<Ink, 5>{rgb(0x379bc9), rgb(0xe95246), rgb(0x9865d8), rgb(0xe98b34), rgb(0x48b68c)}[kind];
-        float x = 720 + (i - (count - 1) * .5f) * spacing;
-        auto &roll = motion.at(i);
-        float settle = clamp((t-.78f)/.22f,0.f,1.f);
-        settle *= settle*(3-2*settle);
-        float unit = min(144.f, 670.f/max(1.7f,.96f*count));
-        float px = 720+roll.centers[frame].x*unit, py = 448+roll.centers[frame].y*unit;
-        px += (x-px)*settle;
-        py += (440-py)*settle;
-        float size = .66f*unit*(1-settle)+radius*settle;
-        float lift = roll.lift[frame]*(1-settle);
-        R r = center(x, 494, spacing * .92f, 392);
-        bool hot = over(r) && rollAge() > pathTumble;
-        if (hot) {
-            box(r, rgb(0xfff8d6, 30), gold, 28, 3);
-            if (click(r))
-                send({lobby->owner() ? PickPath : Vote, i, lobby->seat()});
-        }
-        dl->AddEllipseFilled({px,py+size*.96f}, {size*.92f, 21}, rgb(0, int(118-70*lift)));
-        d20(px, py - 62*lift - (hot ? 15 : 0),
-            size*(1+.12f*lift+(hot ? .07f : 0)), roll.frames[frame],
-            t == 1 ? tint : rgb(0x9877ef));
-        if (t < 1)
-            continue;
-        box(center(x, 631, spacing * .87f, 87), rgb(0x211b33), hot ? gold : tint, 17, 3);
-        if (count <= 4) {
-            float ix = x - spacing * .32f;
-            if (kind == 3)
-                bogrin(ix, 631, 57);
-            else if (kind == 2)
-                text("?", ix, 631, 48, gold);
-            else
-                icon(kind == 0 ? 11 : kind == 1 ? 10 : 2, ix, 631, 56);
-        }
-        float cx = x + (count <= 4 ? 29 : 0);
-        text(VS{"Minor encounter", "Major encounter", "Mystery", "Bogrin merchant", "Campsite"}[kind], cx,
-             617, 25, cream, spacing * .66f);
-        text(VS{"1–3 goblins", "Elite patrol", "Unknown event", "Buy & sell gear",
-                "Heal " + str(dungeon()["CampHeal"]) + "% HP • Unlock dice"}[kind],
-             cx, 648, 17, peach, spacing * .64f);
-        for (int j = 0; j < 4; j++)
-            if (game.votes[j] == i)
-                portrait(game.u[j].kit.animal, x + 45 * (j - 1), 706, 47);
+bool oddsOpen=false;
+int forgeHero=-1,forgeKey=-1;
+array<int,5> pathOdds(int count){
+    static map<int,array<int,5>> cache;
+    if(cache.count(count))return cache.at(count);
+    array<int,5> hits{};
+    int total=1;
+    for(int i=0;i<count;i++)total*=6;
+    VI roll(count);
+    for(int n=0;n<total;n++){
+        int m=n;
+        for(auto &v:roll){v=1+m%6;m/=6;}
+        PathBonuses b(roll);
+        hits[0]+=*min_element(roll.begin(),roll.end())<=4;
+        hits[1]+=has(roll,5);hits[2]+=has(roll,6);
+        hits[3]+=b.merchant;hits[4]+=b.forge;
     }
-    text(str(count) + " path dice    •    The Goblin King awaits after four legs", 720, 764, 20, cream);
-    if (button({35, 35, 139, 45}, "Menu"))
-        guide = true;
-
+    for(auto &v:hits)v=int(round(100.*v/total));
+    return cache[count]=hits;
+}
+const VS routes={"Minor encounter","Major encounter","Mystery event","Bogren merchant","Runeforge","Campsite"};
+const array<Ink,6> routeInk={rgb(0x64caff),rgb(0xff8574),rgb(0xcda0ff),gold,rgb(0xe7aaff),mint};
+void oddsPanel(int n){
+    box({-margin,-padY,1440+2*margin,900+2*padY},rgb(0x080419,193),0,0);
+    R r=center(720,470,810,570);
+    box(r,rgb(0x241e35),gold,23,4);
+    text("Path odds   /   "+str(n)+"D6",720,233,36,gold);
+    text("Chance of seeing each route at least once",720,273,21,cream);
+    auto odds=pathOdds(n);
+    VS rule={"1, 2, 3 or 4","5","6","Two matching even dice","Any three odd dice with a pair","Optional on Path 3   /   Always before boss"};
+    for(int j=0;j<6;j++){
+        float y=331+56*j;
+        box(center(720,y,750,49),rgb(j%2?0x332c46:0x19172a),0,9);
+        text(routes[j],470,y,23,routeInk[j],227);
+        text(rule[j],786,y,21,cream,380);
+        text(j==5?"Fixed":str(odds[j])+"%",1040,y,24,routeInk[j]);
+    }
+    text("Triples count. Bonus routes leave the original choices available.",720,673,20,gold,750);
+    text("Click outside to close",720,716,18,cream);
+    if(button(center(1080,227,46,42),"X") || (press && !over(r)))oddsOpen=false;
+    press=false;
+}
+void paths(){
+    corridor(1,false,true);
+    box({-margin,-padY,1440+2*margin,900+2*padY},rgb(0x080419,154),0,0);
+    int count=int(game.paths.size());
+    text("Choose your path",720,177,53,cream,780,true);
+    R summary=center(164,145,249,191);
+    auto chances=pathOdds(count);
+    box(summary,rgb(0x201b31,236),over(summary)?gold:rgb(0x81718f),14,3);
+    text("Path odds   /   "+str(count)+"D6",149,77,21,cream);
+    text("+",261,75,26,gold);
+    for(int k=0;k<5;k++){
+        text(routes[k],130,108+26*k,18,routeInk[k],160);
+        text(str(chances[k])+"%",243,108+26*k,18,cream);
+    }
+    if(!oddsOpen && click(summary))oddsOpen=true;
+    float t=clamp(rollAge()/pathTumble,0.f,1.f);
+    int frame=int(t*144);
+    float spacing=min(356.f+margin*.4f,1350.f/count);
+    VI order(count);iota(order.begin(),order.end(),0);
+    stable_sort(order.begin(),order.end(),[&](int a,int b){return motion[a].centers[frame].z<motion[b].centers[frame].z;});
+    auto choice=[&](int id,int kind,float x,float y,float w,bool hot){
+        box(center(x,y,w,74),hot?rgb(0x463550):rgb(0x211b33),hot?cream:routeInk[kind],16,3);
+        float left=x-w/2+41;
+        if(kind==3)bogrin(left,y,53);
+        else if(kind==2)text("?",left,y,41,routeInk[kind]);
+        else if(kind==4){
+            for(int s:{-1,1}){line(left,y-22,left+s*16,y,routeInk[kind],4);line(left+s*16,y,left,y+22,routeInk[kind],4);}
+            line(left,y-9,left,y+9,cream,5);
+        }else if(kind==5){
+            float spin=clamp((rollAge()-pathTumble)*2,0.f,1.f);
+            die(left,y,48,1,QuaternionFromEuler(6.283f*(1-spin),0,-.13f),false,DieHue::Green);
+            if(spin>=1)image("fire",center(left,y-2,31,37));
+        }
+        else icon(kind==0?11:10,left,y,49);
+        text(routes[kind],x+26,y,24,cream,w-82);
+        for(int j=0;j<4;j++)if(game.votes[j]==id){
+            if(lobby->couch)text("P"+str(4-j),x+38*(j-1.5f),y+46,19,gold,37,true);
+            else portrait(game.u[j].kit.animal,x+38*(j-1.5f),y+46,38);
+        }
+    };
+    auto select=[&](R r,int id){
+        if(!oddsOpen)padUI::focus(r);
+        bool hot=!oddsOpen && t>=1 && over(r);
+        if(hot && click(r))send({(lobby->couch?lobby->seat()==3:lobby->owner())?PickPath:Vote,id,lobby->seat()});
+        return hot;
+    };
+    PathBonuses bonus(game.paths);
+    for(int i:order){
+        int face=game.paths[i],kind=face<=4?0:face-4;
+        float x=720+(i-(count-1)*.5f)*spacing;
+        auto &roll=motion[i];
+        float s=clamp((t-.78f)/.22f,0.f,1.f);s*=s*(3-2*s);
+        float unit=min(125.f,630.f/max(1.7f,.96f*count));
+        float px=720+roll.centers[frame].x*unit,py=412+roll.centers[frame].y*unit;
+        px+=(x-px)*s;py+=(389-py)*s;
+        float size=unit*(1-s)+min(166.f,spacing*.55f)*s,lift=roll.lift[frame]*(1-s);
+        bool hot=select(center(x,436,spacing*.93f,348),i);
+        dl->AddEllipseFilled({px,py+size*.69f},{size*.65f,17},rgb(0,110));
+        if(t==1 && ((bonus.forge && face%2) || (bonus.merchant && face%2==0 && std::count(game.paths.begin(),game.paths.end(),face)>1))){
+            for(int j=1;j<=9;j++)circle(x,389,size*(.63f+.026f*j+.024f*sinf(now*5)),rgb(face%2?0xb066ff:0xffbd34,13));
+        }
+        if(t==1 && bonus.forge && face%2){
+            float a=19+3*sinf(now*4+i);
+            for(int sign:{-1,1}){
+                line(x,247-a,x+sign*13,247,routeInk[4],4);
+                line(x+sign*13,247,x,247+a,routeInk[4],4);
+            }
+            circle(x,247,5,cream);
+        }
+        die(px,py-54*lift-(hot?13:0),size*(hot?1.06f:1),face,roll.frames[frame],false,
+            t<1?DieHue::Ivory:kind==0?DieHue::Blue:kind==1?DieHue::Red:DieHue::Pink);
+        if(t==1)choice(i,kind,x,569,spacing*.9f,hot);
+    }
+    VI extras;
+    for(int id:{merchantRoute,forgeRoute,campRoute})if(game.pathChoice(id))extras.push_back(id);
+    if(t==1 && !extras.empty()){
+        text("Bonus routes",720,681,25,gold);
+        int j=0;
+        for(int id:extras){
+            float x=720+(j++-(extras.size()-1)*.5f)*352;
+            bool hot=select(center(x,757,330,76),id);
+            choice(id,id==merchantRoute?3:id==forgeRoute?4:5,x,757,330,hot);
+        }
+    }
+    if(oddsOpen)oddsPanel(count);
+}
+void runeforge(){
+    backdrop();
+    int seat=lobby->seat();
+    bool done=game.forged[seat];
+    text("Runeforge",720,134,52,gold,670,true);
+    text(done?"Your choice is sealed":"Upgrade one innate technique for the rest of this run",720,183,23,cream);
+    if(forgeHero<0 || !lobby->mine(forgeHero)){
+        forgeHero=-1;forgeKey=-1;
+        for(int i:game.party)if(lobby->mine(i)){forgeHero=i;break;}
+    }
+    for(int j=0;j<4;j++){
+        int id=game.party[j];float x=300+j*280;
+        if(button(center(x,250,260,65),game.u[id].name(),id==forgeHero,lobby->mine(id)&&!done,20)){
+            forgeHero=id;forgeKey=-1;
+        }
+    }
+    if(forgeHero>=0){
+        auto keys=game.innates(forgeHero);
+        int j=0;
+        for(int key:keys){
+            bool used=game.runes[forgeHero].count(key);
+            if(button(center(310,349+j++*66,334,52),txt(technique(key))+(used?"   +":""),forgeKey==key,!used&&!done,21))forgeKey=key;
+        }
+        if(forgeKey>=0){
+            auto &base=technique(forgeKey);
+            auto upgrade=runeVersion(base);
+            for(int i=0;i<2;i++){
+                J &t=i?upgrade:base;float x=708+395*i;
+                box(center(x,509,370,372),rgb(0x231c32),i?gold:rgb(0x857797),20,4);
+                text(i?"UPGRADED":"CURRENT",x,362,21,i?gold:cream);
+                text(txt(t),x,416,30,cream,340);
+                techniqueText(t,x,467,341,false,{},21);
+                need(t,x,555,46);
+                text(VS{"Unlimited","Once per round","Twice per round"}[t.value("Uses",1)],x,613,22,gold);
+                text("Front rank bonus   +"+str(t.value("Front",0)),x,654,18,cream);
+            }
+        }else text(done?"Waiting for the party":"Choose a technique to compare",898,504,29,gold);
+    }
+    if(lobby->multiplayer()){
+        int n=0;
+        for(int j=3;j>=0;--j)if(lobby->occupied(j)){
+            text("P"+str(n+1)+(game.forged[j]?"   Ready":"   Choosing"),460+n*174,731,18,game.forged[j]?mint:gold);
+            n++;
+        }
+    }
+    if(!done){
+        if(button(center(310,799,238,58),"Pass"))send({Engrave,-1,seat});
+        if(button(center(953,799,346,60),"Apply upgrade",true,forgeKey>=0))send({Engrave,forgeKey,seat,forgeHero});
+    }else if(button(center(720,799,354,60),lobby->forgeReady()?"Continue":"Waiting for party",true,lobby->owner()&&lobby->forgeReady()))send({Next});
 }

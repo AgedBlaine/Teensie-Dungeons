@@ -1,8 +1,218 @@
 [
   {
     "op": "replace",
+    "path": "/Classes/0/Gear/1",
+    "value": 1
+  },
+  {
+    "op": "replace",
+    "path": "/Classes/0/Gear/2",
+    "value": 7
+  },
+  {
+    "op": "replace",
+    "path": "/Classes/0/Gear/3",
+    "value": 8
+  },
+  {
+    "op": "replace",
+    "path": "/Classes/0/Gear/4",
+    "value": 9
+  },
+  {
+    "op": "replace",
+    "path": "/Classes/0/Gear/5",
+    "value": 21
+  },
+  {
+    "op": "remove",
+    "path": "/Classes/2/Innates/4"
+  },
+  {
+    "op": "replace",
     "path": "/Classes/3/Dice",
     "value": 3
+  },
+  {
+    "op": "replace",
+    "path": "/Classes/4/Gear/0",
+    "value": 31
+  },
+  {
+    "op": "replace",
+    "path": "/Classes/4/Gear/1",
+    "value": 13
+  },
+  {
+    "op": "replace",
+    "path": "/Classes/4/Gear/2",
+    "value": 9
+  },
+  {
+    "op": "replace",
+    "path": "/Classes/4/Gear/3",
+    "value": 15
+  },
+  {
+    "op": "replace",
+    "path": "/Classes/4/Gear/4",
+    "value": 23
+  },
+  {
+    "op": "replace",
+    "path": "/Classes/4/Gear/5",
+    "value": 20
+  },
+  {
+    "op": "remove",
+    "path": "/Classes/7/Innates/4"
+  },
+  {
+    "op": "replace",
+    "path": "/Classes/8/Dice",
+    "value": 3
+  },
+  {
+    "op": "replace",
+    "path": "/Classes/8/Gear/0",
+    "value": 35
+  },
+  {
+    "op": "replace",
+    "path": "/Classes/8/Gear/2",
+    "value": 16
+  },
+  {
+    "op": "replace",
+    "path": "/Classes/8/Gear/3",
+    "value": 13
+  },
+  {
+    "op": "replace",
+    "path": "/Classes/8/Gear/4",
+    "value": 19
+  },
+  {
+    "op": "replace",
+    "path": "/Classes/8/Gear/5",
+    "value": 20
+  },
+  {
+    "op": "remove",
+    "path": "/Classes/8/Innates/4"
+  },
+  {
+    "op": "replace",
+    "path": "/Classes/11/Innates/3",
+    "value": 34
+  },
+  {
+    "op": "remove",
+    "path": "/Classes/11/Innates/4"
+  },
+  {
+    "op": "replace",
+    "path": "/Classes/12/Gear/1",
+    "value": 9
+  },
+  {
+    "op": "replace",
+    "path": "/Classes/12/Gear/2",
+    "value": 15
+  },
+  {
+    "op": "replace",
+    "path": "/Classes/12/Gear/3",
+    "value": 21
+  },
+  {
+    "op": "replace",
+    "path": "/Classes/12/Gear/4",
+    "value": 12
+  },
+  {
+    "op": "replace",
+    "path": "/Classes/18/Innates/2",
+    "value": 24
+  },
+  {
+    "op": "replace",
+    "path": "/Classes/18/Innates/3",
+    "value": 34
+  },
+  {
+    "op": "remove",
+    "path": "/Classes/18/Innates/4"
+  },
+  {
+    "op": "replace",
+    "path": "/Classes/19/Dice",
+    "value": 2
+  },
+  {
+    "op": "replace",
+    "path": "/Classes/21/Dice",
+    "value": 2
+  },
+  {
+    "op": "replace",
+    "path": "/Classes/23/Dice",
+    "value": 2
+  },
+  {
+    "op": "replace",
+    "path": "/Classes/24/Gear/0",
+    "value": 52
+  },
+  {
+    "op": "replace",
+    "path": "/Classes/24/Gear/1",
+    "value": 9
+  },
+  {
+    "op": "replace",
+    "path": "/Classes/24/Gear/2",
+    "value": 46
+  },
+  {
+    "op": "replace",
+    "path": "/Classes/24/Gear/3",
+    "value": 15
+  },
+  {
+    "op": "replace",
+    "path": "/Classes/24/Gear/4",
+    "value": 26
+  },
+  {
+    "op": "replace",
+    "path": "/Classes/28/Dice",
+    "value": 2
+  },
+  {
+    "op": "add",
+    "path": "/Dungeon/0/Encounters",
+    "value": []
+  },
+  {
+    "op": "replace",
+    "path": "/Gear/0/desc",
+    "value": "+2 Starting armor"
+  },
+  {
+    "op": "replace",
+    "path": "/Gear/1/Use/0/Amount",
+    "value": 12
+  },
+  {
+    "op": "replace",
+    "path": "/Gear/1/desc",
+    "value": "Eat to restore 12 HP."
+  },
+  {
+    "op": "replace",
+    "path": "/Gear/1/h",
+    "value": 1
   },
   {
     "op": "replace",
@@ -22,17 +232,22 @@
   {
     "op": "replace",
     "path": "/Gear/8/BattleArmor",
-    "value": 3
+    "value": 2
   },
   {
     "op": "replace",
-    "path": "/Gear/8/Health",
+    "path": "/Gear/8/Dice",
     "value": 0
   },
   {
     "op": "replace",
+    "path": "/Gear/8/Health",
+    "value": 5
+  },
+  {
+    "op": "replace",
     "path": "/Gear/8/desc",
-    "value": "+3 Armor, -1 Dice"
+    "value": ""
   },
   {
     "op": "replace",
@@ -48,6 +263,61 @@
     "op": "replace",
     "path": "/Gear/9/desc",
     "value": "+1 Armor"
+  },
+  {
+    "op": "replace",
+    "path": "/Gear/12/Skill/Effects/1/Kind",
+    "value": "Break Defense"
+  },
+  {
+    "op": "replace",
+    "path": "/Gear/12/Skill/Effects/1/Target",
+    "value": "Target"
+  },
+  {
+    "op": "replace",
+    "path": "/Gear/15/Skill/Effects/0/Amount",
+    "value": 2
+  },
+  {
+    "op": "replace",
+    "path": "/Gear/15/Skill/Effects/0/Dice",
+    "value": false
+  },
+  {
+    "op": "replace",
+    "path": "/Gear/15/Skill/Rule",
+    "value": "3-"
+  },
+  {
+    "op": "add",
+    "path": "/Gear/15/Skill/Uses",
+    "value": 0
+  },
+  {
+    "op": "replace",
+    "path": "/Gear/39/h",
+    "value": 2
+  },
+  {
+    "op": "replace",
+    "path": "/Monsters/5/Armor",
+    "value": 2
+  },
+  {
+    "op": "replace",
+    "path": "/Monsters/8/Armor",
+    "value": 5
+  },
+  {
+    "op": "replace",
+    "path": "/Monsters/8/Health",
+    "value": 10
+  },
+  {
+    "op": "replace",
+    "path": "/Monsters/9/Dice",
+    "value": 5
   },
   {
     "op": "replace",
@@ -105,7 +375,7 @@
   },
   {
     "op": "replace",
-    "path": "/Skills/6/First/Effects/0/Amount",
+    "path": "/Skills/5/First/Effects/1/Amount",
     "value": 1
   },
   {
@@ -114,9 +384,173 @@
     "value": false
   },
   {
+    "op": "add",
+    "path": "/Skills/6/First/Uses",
+    "value": 0
+  },
+  {
+    "op": "replace",
+    "path": "/Skills/7/Second/Effects/0/Amount",
+    "value": 2
+  },
+  {
+    "op": "replace",
+    "path": "/Skills/7/Second/Effects/0/Dice",
+    "value": false
+  },
+  {
+    "op": "replace",
+    "path": "/Skills/7/Second/Effects/0/Target",
+    "value": "Enemies"
+  },
+  {
+    "op": "replace",
+    "path": "/Skills/7/Second/Effects/1/Target",
+    "value": "Enemies"
+  },
+  {
+    "op": "replace",
+    "path": "/Skills/7/Second/Name",
+    "value": "Blizzard"
+  },
+  {
+    "op": "replace",
+    "path": "/Skills/7/Second/Rule",
+    "value": "6"
+  },
+  {
+    "op": "replace",
+    "path": "/Skills/9/First/Effects/0/Target",
+    "value": "Self"
+  },
+  {
+    "op": "replace",
+    "path": "/Skills/15/First/Effects/0/Amount",
+    "value": 3
+  },
+  {
+    "op": "replace",
+    "path": "/Skills/15/First/Effects/0/Dice",
+    "value": false
+  },
+  {
+    "op": "replace",
+    "path": "/Skills/15/First/Effects/0/Kind",
+    "value": "Damage"
+  },
+  {
+    "op": "replace",
+    "path": "/Skills/15/First/Rule",
+    "value": "3-"
+  },
+  {
+    "op": "add",
+    "path": "/Skills/15/First/Uses",
+    "value": 0
+  },
+  {
+    "op": "replace",
+    "path": "/Skills/16/Second/Effects/0/Amount",
+    "value": 3
+  },
+  {
+    "op": "replace",
+    "path": "/Skills/16/Second/Effects/0/Dice",
+    "value": false
+  },
+  {
+    "op": "replace",
+    "path": "/Skills/16/Second/Effects/1/Kind",
+    "value": "Decrement Refund"
+  },
+  {
+    "op": "replace",
+    "path": "/Skills/16/Second/Rule",
+    "value": "Even"
+  },
+  {
+    "op": "add",
+    "path": "/Skills/18/Third",
+    "value": {
+      "Bonus": 2,
+      "Caption": "",
+      "Effect": "fire",
+      "Effects": [
+        {
+          "Amount": 2,
+          "BonusKind": "Damage",
+          "Creature": 0,
+          "Dice": false,
+          "Hits": 2,
+          "Kind": "Damage",
+          "Target": "Target"
+        }
+      ],
+      "Friendly": false,
+      "Front": 0,
+      "LockMask": 0,
+      "Name": "New technique",
+      "Rule": "Any"
+    }
+  },
+  {
+    "op": "add",
+    "path": "/Skills/18/ThreeTechniques",
+    "value": true
+  },
+  {
+    "op": "replace",
+    "path": "/Skills/19/First/Effects/0/Amount",
+    "value": 0
+  },
+  {
+    "op": "replace",
+    "path": "/Skills/19/First/Effects/0/Creature",
+    "value": 5
+  },
+  {
+    "op": "replace",
+    "path": "/Skills/19/First/Effects/0/Dice",
+    "value": false
+  },
+  {
+    "op": "replace",
+    "path": "/Skills/19/First/Effects/0/Kind",
+    "value": "Summon"
+  },
+  {
+    "op": "replace",
+    "path": "/Skills/19/First/Effects/0/Target",
+    "value": "Self"
+  },
+  {
+    "op": "remove",
+    "path": "/Skills/19/First/Effects/1"
+  },
+  {
+    "op": "replace",
+    "path": "/Skills/19/First/Name",
+    "value": "Bear Form"
+  },
+  {
+    "op": "replace",
+    "path": "/Skills/19/First/Rule",
+    "value": "Any"
+  },
+  {
     "op": "replace",
     "path": "/Skills/19/Second/Effect",
     "value": "guard"
+  },
+  {
+    "op": "replace",
+    "path": "/Skills/19/Second/Effects/0/Amount",
+    "value": 0
+  },
+  {
+    "op": "replace",
+    "path": "/Skills/19/Second/Effects/0/Creature",
+    "value": 7
   },
   {
     "op": "remove",
@@ -127,8 +561,43 @@
     "path": "/Skills/19/Second/Melee"
   },
   {
+    "op": "replace",
+    "path": "/Skills/19/Second/Name",
+    "value": "Hawk Form"
+  },
+  {
     "op": "remove",
     "path": "/Skills/19/Second/Uses"
+  },
+  {
+    "op": "add",
+    "path": "/Skills/19/Third",
+    "value": {
+      "Bonus": 2,
+      "Caption": "",
+      "Effect": "fire",
+      "Effects": [
+        {
+          "Amount": 0,
+          "BonusKind": "Damage",
+          "Creature": 6,
+          "Dice": false,
+          "Hits": 2,
+          "Kind": "Summon",
+          "Target": "Self"
+        }
+      ],
+      "Friendly": false,
+      "Front": 0,
+      "LockMask": 0,
+      "Name": "Turtle Form",
+      "Rule": "Any"
+    }
+  },
+  {
+    "op": "add",
+    "path": "/Skills/19/ThreeTechniques",
+    "value": true
   },
   {
     "op": "add",
@@ -177,5 +646,43 @@
       "Kind": "Empower",
       "Target": "Target"
     }
+  },
+  {
+    "op": "replace",
+    "path": "/Skills/32/First/Rule",
+    "value": "Odd"
+  },
+  {
+    "op": "replace",
+    "path": "/Skills/41/First/Effects/0/Kind",
+    "value": "Heal"
+  },
+  {
+    "op": "add",
+    "path": "/Skills/41/First/Effects/-",
+    "value": {
+      "Amount": 1,
+      "BonusKind": "Damage",
+      "Creature": 0,
+      "Dice": false,
+      "Hits": 2,
+      "Kind": "Refund and Reroll",
+      "Target": "Self"
+    }
+  },
+  {
+    "op": "replace",
+    "path": "/Skills/45/First/Name",
+    "value": "Chorus of Clarity"
+  },
+  {
+    "op": "replace",
+    "path": "/Skills/45/Second/Name",
+    "value": "Bellowing Tide"
+  },
+  {
+    "op": "replace",
+    "path": "/Summons/0/Health",
+    "value": 5
   }
 ]

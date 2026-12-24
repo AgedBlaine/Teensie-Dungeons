@@ -10,7 +10,7 @@ void sidePassage(float x, float base) {
     // Reuse the painted vault at a smaller scale, clipped to the curved opening.
     auto vault = [&](float left,float right,float top,float bottom) {
         R bounds{x+left,base+top,right-left,bottom-top};
-        image("hall",bounds,{.5f+left/1280,.77f+top/410},
+        image(floorScene(),bounds,{.5f+left/1280,.77f+top/410},
               {.5f+right/1280,.77f+bottom/410},0,rgb(0x97d4e8));
     };
     vault(-106,106,-203,0);
@@ -62,8 +62,8 @@ void corridor(float progress, bool departing, bool stopped) {
     float t=clamp(progress,0.f,1.f);
     float travel=t*t*(3-2*t);
     float offset=departing ? -travel*670 : (1-travel)*470;
-    image("hall",{-780+offset,0,2810,900});
-    sidePassage(1070+offset,640);
+    image(floorScene(),{-780+offset,0,2810,900});
+
     for(int rank=3;rank>=0;--rank) {
         int id=game.party[rank];
         auto &hero=game.u[id];
@@ -114,7 +114,7 @@ bool draw(Phase previous) {
             press=release=false;
             choose();
             view=Play;
-            box({0,0,1440,900},rgb(0,int(255*rollingTray::ease(age/3))),0,0);
+            box(viewportBounds(),rgb(0,int(255*rollingTray::ease(age/3))),0,0);
             return true;
         }
         age-=3;
@@ -123,7 +123,7 @@ bool draw(Phase previous) {
     corridor(age/2,step==Departure,false);
     float fade = (step==Entry || (previous==Camp && step==Approach)) ? 1-rollingTray::ease(age/.74f) : 0;
     if(step==Departure) fade=rollingTray::ease((age-1.79f)/.21f);
-    if(fade>0) box({0,0,1440,900},rgb(0,int(255*fade)),0,0);
+    if(fade>0) box(viewportBounds(),rgb(0,int(255*fade)),0,0);
     return true;
 }
 }

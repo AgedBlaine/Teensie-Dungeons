@@ -25,8 +25,9 @@ Carry those observations into each sprite's prompt individually. The player's ex
 | Mana Mites | Faceless stars |
 | Shrub Man | Uncanny spiral eyes |
 | Turtle | Sleepy, smooth shell without moss |
+| Snake Chronomancer | Limbless coils, relaxed golden slit eye, forked tongue, clock clasp on cloak. No hand or held hourglass. |
 | Earth Familiar | Upturned stone fangs |
 
 ## Acceptance checks
 
-Keep the source sheets outside the runtime data directory. Request full bodies on transparent backgrounds with clear gutters. Check at the 179-pixel battle size and again at carousel size. Compare neighboring characters for repeated eye shapes and expressions. If the face reads incorrectly, regenerate that cell before packing. Compare unused cells against the previous sheets pixel for pixel. Preserve the 5 by 2 atlas order and the custom boundary between Molten Maw and Tetra Djinn in `battle.hpp`.
+Keep the source sheets outside the runtime data directory. Request full bodies on transparent backgrounds with clear gutters. Check at the 179-pixel battle size and again at carousel size. Compare neighboring characters for repeated eye shapes and expressions. If the face reads incorrectly, regenerate that cell before packing. Compare unused cells against the previous sheets pixel for pixel. Preserve the 5 by 2 atlas order and the custom boundary between Molten Maw and Tetra Djinn in `sprite_sheets.hpp`.

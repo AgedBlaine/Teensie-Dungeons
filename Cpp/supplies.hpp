@@ -27,7 +27,7 @@ void drawPiece(Piece p,R r,bool highlight){
     if(coin(p.id)||gear(p.id).value("EmptyFlask",false)) text(str(p.stored),r.cx(),r.cy()+r.h*.21f,21,cream,r.w,true);
 }
 void campfire(){
-    image("hall",{0,-73,1440,485});
+    image(floorScene(),{-margin,-73,1440+2*margin,485});
     dl->AddRectFilledMultiColor({0,0},{1440,413},rgb(0x100d23,180),rgb(0x100d23,180),rgb(0x100d23,40),rgb(0x100d23,40));
     for(int i=0;i<12;++i) circle(720,282,265-i*18,rgb(0xff8121,10));
     for(int i=0;i<4;++i){
@@ -39,30 +39,20 @@ void campfire(){
             int id=coin(held.id)?h.newPile():held.id;
             auto p=id<0?optional<Piece>{}:h.fit(id);
             if(coin(held.id)) for(auto q:h.bag)
-                if(coin(q.id)&&q.stored+amount<=10){p=q;break;}
+                if(coin(q.id)&&q.stored+amount<=goldStackLimit){p=q;break;}
             if(p) send({Give,held.id,source,i,p->x,p->y,p->r,amount});
             else toast("No room in that pack");
             clearHand();
         }
     }
-    for(int i=0;i<12;++i) {
-        float a=i*PI/6;
-        circle(720+86*cosf(a),340+22*sinf(a),16,ink);
-        circle(720+86*cosf(a),337+22*sinf(a),13,rgb(0x716071));
-    }
-    for(int sign:{-1,1}) {
-        line(654,332-sign*18,786,332+sign*18,ink,27);
-        line(654,332-sign*18,786,332+sign*18,rgb(0x97442a),19);
-    }
-    for(int i=-1;i<=1;++i){
-        float h=(i==0?153:94)+9*sinf(now*9+i);
-        image("fire",center(720+38*i,336-h/2,h*.83f,h),{0,0},{1,1},.1f*sinf(6*now+i)+i*.17f);
-    }
+    float flicker=5*sinf(8*now)+3*sinf(13*now);
+    dl->AddEllipseFilled({720,350},{112,21},rgb(0,130));
+    cryptSprite(7,720,237-flicker*.5f,256,0,0xffffffff,1+flicker/256);
     for(int j=0;j<22;++j) {
         float t=fmodf(now*.53f+j*.191f,1.f);
         circle(720+52*sinf(j*37+t*4),269-t*167,1+j%3,rgb(0xffbd50,int(225*(1-t))));
     }
-    text("Campfire",720,50,43,gold,500,true);
+    text("Campfire",220,50,43,gold,500,true);
     text("Rest to recover "+str(dungeon()["CampHeal"])+"% HP and unlock all dice",720,99,21,cream,650,true);
 }
 void treasure(float age) {
@@ -70,7 +60,7 @@ void treasure(float age) {
     while(pops && pops<=initial && age>=.86f+(pops-1)*.16f){sound(fx::lootPop);++pops;}
     float p=clamp((age-.13f)/.55f,0.f,1.f);
     p=1-powf(1-p,3);
-    text("Victory spoils",720,44,42,gold,600,true);
+    text("Victory spoils",220,44,42,gold,600,true);
     float x=526+5*sinf(age*54)*(1-p);
     dl->AddEllipseFilled({526,339},{176,24},rgb(0,124));
     float top=199-62*p;
@@ -95,38 +85,43 @@ void treasure(float age) {
     text("Take loot or leave gear behind in the chest",720,380,22,cream);
 }
 void shop() {
-    bogrin(274,52,87);
-    text("Bogrin’s trading post",720,47,38,gold,550);
+    image("market",{-margin,-padY,1440+2*margin,450+padY});
+    float bob=3*sinf(now*2.9f);
+    dl->AddEllipseFilled({182,349},{116,18},rgb(0,134));
+    cryptSprite(6,171,227+bob,271,.019f*sinf(now*2));
+    cryptSprite(8,277,330,106);
+    text("Bogren’s Trading Post",653,46,39,gold,520,true);
+    box(center(170,59,166,43),rgb(0x231728,235),rgb(0xda9845),15,2);
+    text(str(game.funds())+" gold",170,59,25,gold);
     int price=game.shopCost(dungeon()["StewCost"]);
-    if(button(center(1190,49,250,44),"Party stew  •  "+str(price),false,
-              game.u[packSeat].funds()>=price && game.needsStew(),18)) send({Stew,-1,packSeat});
-    prop(center(1190,49,250,44),dungeon(),"StewCost");
+    if(button(center(1160,49,250,44),"Party stew  •  "+str(price),false,
+              game.funds()>=price && game.needsStew(),18)) send({Stew,-1,packSeat});
+    prop(center(1160,49,250,44),dungeon(),"StewCost");
     for(int j=0;j<game.stock.size();++j) {
         int id=game.stock[j];
-        float x=269+j%3*451, y=157+j/3*151;
-        box(center(x,y,433,139),rgb(0x302940),rgb(0x9b7558),14,3);
+        float x=509+j%3*365, y=157+j/3*151;
+        box(center(x,y,352,139),rgb(0x302940),rgb(0x9b7558),14,3);
         if(id<0){text("Sold",x,y,21,peach);continue;}
         auto &g=gear(id);
-        icon(g["art"],x-155,y,76);
-        footprint(g,x+205,y-59,13);
+        icon(g["art"],x-135,y,64);
+        footprint(g,x+166,y-59,13);
         text(txt(g,"name"),x+20,y-43,23,gold,227);
         prop(center(x+20,y-43,225,23),g,"name");
         auto &t=g["Skill"];
         if(t.is_null()){
-            gearText(desc(g),x+26,y-8,17,cream,289);
-            prop(center(x+26,y-9,280,21),g,"desc");
+            gearText(desc(g),x+30,y-8,16,cream,246);
+            prop(center(x+30,y-9,246,21),g,"desc");
         } else {
             need(t,x-75,y,29);
             text(txt(t),x+49,y-22,17,cream,170);
             techniqueText(t,x+49,y-4,163,false,{},15);
             editTech(t,center(x+49,y-22,165,20),center(x+49,y-4,160,18));
-            if(studio)useMarker(t,x+175,y-17);
+            if(studio)useMarker(t,x+145,y-17);
         }
         int cost=game.shopCost(g["Price"]);
-        auto buyer=game.u[packSeat];
-        string reason=buyer.item(id)>=0?"Already packed":!buyer.money(-cost)?"Need gold":!buyer.fit(id)?"No room":"Buy";
+        string reason=game.funds()<cost?"Need gold":"Buy";
         R b=center(x+36,y+41,222,36);
-        if(button(b,reason+"  •  "+str(cost)+" gold",true,reason=="Buy",17)) send({Buy,id,packSeat});
+        if(button(b,reason+"  •  "+str(cost)+" gold",true,reason=="Buy",17)) {source=5;held=Piece{id};carrying=true;selected=-1;origin=mouse;}
         prop(b,g,"Price");
     }
 }
@@ -137,16 +132,16 @@ void draw() {
     if(camp) campfire();
     else if(loot) treasure(age);
     else shop();
-    if(source>=0 && (owner(source).item(held.id)<0 || studio)) clearHand();
+    if(source>=0 && ((source==5?!has(game.stock,held.id):owner(source).item(held.id)<0) || studio)) clearHand();
     if(source>=0 && (rightPress || IsKeyPressed(KEY_ESCAPE))) clearHand();
-    if(source>=0 && IsKeyPressed(KEY_R) && !coin(held.id)) held.r=(held.r+1)%4;
+    if(source>=0 && padUI::rotate && !coin(held.id)) held.r=(held.r+1)%4;
     int hover=-1, dest=-1;
 
     for(int i=0;i<(loot?5:4);++i) {
         auto &h=owner(i);
         auto g=grid(i);
         float cell=g.w/h.size();
-        bool mine=i==4||lobby->mine(i);
+        bool mine=true;
         int first=dl->VtxBuffer.Size;
         if(i<4) {
             R panel=center(g.cx(),586,330,355);
@@ -160,6 +155,8 @@ void draw() {
             }
             
         } else box(center(g.cx(),g.cy(),260,260),ink,gold,15,3);
+        for(int n=0;n<h.size()*h.size();++n)
+            padUI::focus({g.x+cell*(n%h.size()),g.y+cell*(n/h.size()),cell,cell});
         if(over(g)) dest=i;
         for(int n=0;n<h.size()*h.size();++n)
             box({g.x+cell*(n%h.size()),g.y+cell*(n/h.size()),cell-2,cell-2},rgb(0x161328),rgb(0x56475d),7);
@@ -195,7 +192,7 @@ void draw() {
                 press=false;
             }
             if(same && coin(p.id)) p.stored-=amount;
-            if(!same || !carrying || (coin(p.id)&&p.stored>0))
+            if(!same || !carrying || (!coin(p.id) && abs(mouse.x-origin.x)+abs(mouse.y-origin.y)<=6) || (coin(p.id)&&p.stored>0))
                 drawPiece(p,r,hot||(selectedSeat==i&&selected==p.id));
         }
     }
@@ -206,18 +203,21 @@ void draw() {
             carrying=true;
             if(cash) amount=held.stored;
         }
-        if(cash && release && !drag) carrying=true;
+        if(release && !drag) carrying=true;
         else if((release && (carrying||drag)) || (press && carrying)) {
-            if(dest>=0 && held.w()<=owner(dest).size() && held.h()<=owner(dest).size() && (source!=4||dest==4||lobby->mine(dest))){
+            if(dest>=0 && held.w()<=owner(dest).size() && held.h()<=owner(dest).size()){
                 R g=grid(dest);
                 float s=g.w/owner(dest).size();
                 int x=clamp(int(roundf((mouse.x-g.x)/s-held.w()*.5f)),0,owner(dest).size()-held.w());
                 int y=clamp(int(roundf((mouse.y-g.y)/s-held.h()*.5f)),0,owner(dest).size()-held.h());
-                send({Give,held.id,source,dest,x,y,held.r,amount});
+                Cmd drop=source==5?Cmd{Buy,held.id,dest,1,x,y,held.r}:Cmd{Give,held.id,source,dest,x,y,held.r,amount};
+                auto probe=game;
+                if(probe.act(drop)){send(drop);clearHand();}
+                else toast("Choose a free space");
             }
-            clearHand(); press=false;
+            if(dest>=0)press=false;else if(press)clearHand();
         } else if(release) clearHand();
-        if(source>=0 && carrying){
+        if(source>=0 && carrying && (source==5 || drag || cash)){
             Piece p=held;if(cash)p.stored=amount;
             drawPiece(p,center(mouse.x,mouse.y,held.w()*52,held.h()*52),true);
         }
@@ -225,7 +225,7 @@ void draw() {
     if(hover>=0){
         if(coin(hover)){
             text("Click to pick one more coin. Hold for the stack.",720,771,18,gold);
-            text("Right-click to cancel.",720,794,18,cream);
+            text(padUI::active?"Press right stick to cancel":"Right-click to cancel.",720,794,18,cream);
         }else{
             auto &g=gear(hover);
             text(txt(g,"name"),720,771,20,gold);
@@ -233,10 +233,13 @@ void draw() {
             text(detail,720,794,18,cream,1090);
         }
     }else{
-        text(game.phase==Shop?"Select a buyer's backpack.":"Drag between packs to give an item.",720,771,18,gold);
-        text("Drag to move. Press R to rotate.",720,794,18,cream);
+        text(game.phase==Shop?"Choose an item, then place it in any backpack.":"Drag between packs to give an item.",720,771,18,gold);
+        if(padUI::active){
+            padUI::glyph(613,794,2,padUI::dev[padUI::active].ps());
+            text("Rotate   •   Hold to drag",737,794,18,cream);
+        }else text("Drag to move. Press R to rotate.",720,794,18,cream);
     }
-    if(valid(game.party,selectedSeat) && lobby->mine(selectedSeat) && game.u[selectedSeat].item(selected)>=0 && !coin(selected)){
+    if(valid(game.party,selectedSeat) && game.u[selectedSeat].item(selected)>=0 && !coin(selected)){
         auto &g=gear(selected);
         text(txt(g,"name"),160,846,21,gold,245);
         if(!camp&&!loot&&button(center(422,846,225,47),string(g.value("EmptyFlask",false)?"Sell one  •  ":"Sell  •  ")+str(g.value("Price",0)/2)+" gold"))
@@ -248,13 +251,13 @@ void draw() {
     }
     if(camp){
         int seat=lobby->seat(), votes=0,total=0;
-        for(int i=0;i<4;++i) if(lobby->id?lobby->members[i]!=0:i==seat){++total;votes+=game.resting[i];}
+        for(int i=0;i<4;++i) if(lobby->occupied(i)){++total;votes+=game.resting[i];}
         if(button(center(1211,846,309,54),string(game.resting[seat]?"Ready":"Rest")+"  "+str(votes)+" / "+str(total),true))
             send({RestVote,-1,seat});
         if(lobby->allRested()) {
             if(restAt<0) restAt=now;
             float t=clamp((now-restAt)/.85f,0.f,1.f);
-            box({0,0,1440,900},rgb(0,int(255*t)),0,0);
+            box(viewportBounds(),rgb(0,int(255*t)),0,0);
             if(t==1&&lobby->owner()) send({Next});
         } else restAt=-1;
     } else if(button(center(1211,846,309,54),lobby->owner()?(loot?"Continue":"Leave shop"):"Waiting for host",true,lobby->owner()&&(!loot||age>1.65f))) send({Next});

@@ -1,0 +1,25 @@
+$ErrorActionPreference='Stop'
+Add-Type -AssemblyName System.Drawing
+$root=Split-Path $PSScriptRoot
+$art=Join-Path $root 'data/Art'
+# New paintings are checked by default. Only sprite assets may use other dimensions.
+$sprites='abilities','accessories','actors','beasts1','beasts2','beasts3','enemytech','classgear','cryptfolk','fire','gear','icons','party0','party1','party2','party3','recruitgear','recruiticons','status','tideicons'
+foreach($name in 'hall','garden','crypt','market','menu'){
+    if(!(Test-Path -LiteralPath "$art/$name.png")){throw "Missing background $name.png"}
+}
+foreach($file in Get-ChildItem -LiteralPath $art -File){
+    if($file.Extension -notin '.png','.jpg','.jpeg','.bmp' -or $file.BaseName -in $sprites){continue}
+    $img=[Drawing.Image]::FromFile($file.FullName)
+    try {
+        if($img.Width -ne 2172 -or $img.Height -ne 724){
+            throw "$($file.Name) is $($img.Width)x$($img.Height). Backgrounds must be 2172x724."
+        }
+    } finally {$img.Dispose()}
+}
+$utf8=[Text.UTF8Encoding]::new($false,$true)
+foreach($file in Get-ChildItem -Path "$root/*.hpp","$root/*.cpp","$root/data/*.json" -File){
+    $content=[IO.File]::ReadAllText($file.FullName,$utf8)
+    if($content -match '\uFFFD|\u00E2\u20AC|[\u00C2\u00C3][\u0080-\u00BF\u2014]'){
+        throw "Possible double-encoded UTF-8 punctuation in $($file.Name)"
+    }
+}

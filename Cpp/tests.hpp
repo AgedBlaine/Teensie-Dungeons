@@ -45,35 +45,50 @@ void tests() {
         log << "PASS " << message << endl;
     };
     check(!IsAudioDeviceReady() && !lobby->steam, "audio and Steam disabled");
+    for(const auto *catalog:{&defaults,&releaseCatalog})
+        for(auto &c:catalog->at("Classes")){
+            VI ids=c.at("Gear");
+            require(ids.size()>=4 && ids.size()<=6 && !has(ids,10) && !has(ids,24),"No starting Band or Pearl");
+        }
+    auto checkStarts=[&](const J &catalog){
+        for(auto [animal,item]:retiredStarts)
+            require(!has(catalog.at("Classes").at(animal).at("Gear").get<VI>(),item)
+                    || !needsRetirement(catalog,animal,item),"unsupported starting passive");
+        require(!needsRetirement(catalog,7,34),"Crystal Storm accepts matching dice");
+    };
+    for(auto *rules:{&defaults,&releaseCatalog})for(auto &c:rules->at("Classes"))
+        require(!has(c.at("Gear"),retiredSword),"Longsword removed from starting gear");
+    checkStarts(defaults);checkStarts(releaseCatalog);
+    check(true,"audited starting gear and Wizard doubles");
+    check(txt(gear(10),"name")=="Band of Potential","Band retained outside starting kits");
     if(fs::exists(savePath)){
         dataSet=readFile(savePath);
         checkCatalog();
         auto original=J::parse(ifstream(savePath));
+        if(!original.contains("InnateGearAudit"))checkStarts(dataSet);
         for(int i=0;i<20;++i){
             auto old=original["Classes"][i];
             require(cls(i)["Innates"]==old["Innates"],"class innate choices changed");
             if(!original.contains("ClassEquipment")){
-                auto choices=old["Gear"];
-                for(auto &v:choices) if(v>=27) v=v.get<int>()+21;
+                VI choices=old["Gear"];
+                for(auto &v:choices) if(v>=27) v+=21;
                 choices.push_back(27+i);
+                if(!original.contains("StartingGearRevision")){
+                    erase(choices,10);
+                    if(i==9 && choices.size()>6) erase(choices,8);
+                    if(i==19 && choices.size()>6) erase(choices,19);
+                    if(i==19 && choices.size()>6) erase(choices,3);
+                }
+                erase(choices,24);erase(choices,retiredSword);
+                for(auto [animal,item]:retiredStarts) if(animal==i && needsRetirement(dataSet,i,item))erase(choices,item);
                 require(cls(i)["Gear"]==choices,"Studio equipment import");
             }
         }
+        check(dataSet["Classes"].size()>=25 && dataSet["Skills"].size()>=41 && dataSet["Summons"].size()>=11,"new classes imported into Studio");
+        for(int i=0;i<5;++i)require(has(cls(20+i)["Gear"],48+i),"Studio recruit equipment import");
         check(dataSet["ClassEquipment"]==1,"Studio class choices preserved");
         check(dataSet["Monsters"].size()>=28 && dataSet["Summons"].size()>=9,"existing Studio catalog imports with bestiary");
         dataSet=defaults;
-    }
-    {
-        int healers=0;
-        auto countHeals=[&](const J &t){
-            for(auto &e:t.at("Effects")) if(e.at("Kind")=="Heal"){
-                require(!e.value("Dice",false) && e.at("Amount")<=2,"no scaling healing");
-                healers++;
-            }
-        };
-        for(auto &s:dataSet["Skills"]){countHeals(s["First"]);countHeals(s["Second"]);}
-        for(auto &g:dataSet["Gear"]) if(!g["Skill"].is_null()) countHeals(g["Skill"]);
-        check(healers==4,"four limited healing techniques across skills and gear");
     }
     using namespace fx;
     for(auto &id:inventorySounds) check(live.pools.at(id).front().pool.size()>=(id==campfire?3:5),id+" variations");
@@ -304,14 +319,30 @@ void tests() {
     auto &hero = g.u[3];
     hero.hp = 1;
     hero.locks[1] = {4};
-    for (int roll : {19, 14, 17, 20}) {
-        g.paths = {roll};
-        require(g.act({PickPath, 0}) && g.act({Next}), "path transition");
-        if (roll == 19)
-            check(hero.hp == 1 + (hero.maximum * 30 + 99) / 100 && hero.locks.empty(),
-                  "camp heals and releases all locked dice");
+    check(pathOdds(3)==array<int,5>{96,42,42,22,10},"enumerate all 216 Path rolls");
+    check(PathBonuses({2,2,3,3,1}).merchant && PathBonuses({2,2,3,3,1}).forge &&
+        !PathBonuses({1,3,5}).forge && PathBonuses({5,5,5}).forge,"bonus routes on extra dice and triples");
+    for(int i=0;i<3;i++)require(cube.top(g.replay[i].frames.back())==g.paths[i],"physical path D6");
+    {
+        Game f=g;f.paths={1,1,3};
+        int key=f.innates(3).front();
+        auto original=technique(key);
+        auto upgraded=original;
+        upgraded["Name"]="Runic Rally";upgraded["Rule"]="3-";upgraded["Uses"]=2;
+        technique(key)["Runeforge"]=upgraded;checkCatalog();
+        check(!f.act({PickPath,merchantRoute}) && f.act({PickPath,forgeRoute}) &&
+            f.act({Engrave,key,3,3}) && !f.act({Engrave,key,3,3}) && f.act({Next}) &&
+            f.activeTech(key)==upgraded && technique(key)["Name"]==original["Name"],"custom rune persists without changing base");
+        technique(key)=original;
     }
-    check(g.leg == 4 && g.u[5].kind == 3, "boss on fifth leg");
+    for(int step=0;step<5;step++){
+        g.paths={6,6,1};
+        check(g.pathChoice(campRoute)==(step==2),"camp option only on third path");
+        require(g.act({PickPath,step==2?campRoute:step==3?merchantRoute:0}) && g.act({Next}),"path transition");
+        if(step==2)check(hero.hp==1+(hero.maximum*30+99)/100 && hero.locks.empty(),"camp heals and releases all locked dice");
+    }
+    check(g.phase==Camp && g.act({Next}),"guaranteed pre-boss camp");
+    check(g.leg == 5 && g.u[5].kind == 3, "boss on sixth leg");
     for (auto &h : g.u)
         h.hp = h.maximum = 999;
     auto initialOrder = turnOrder(g);
@@ -380,13 +411,13 @@ void tests() {
         auto &a=stash.u[0]; auto &b=stash.u[1];
         a.hp=b.hp=10;
         a.refresh(); b.refresh();
-        require(a.money(17),"add coins");
-        check(a.bag.size()==2 && a.bag[0].stored==10 && a.bag[1].stored==7 &&
-              stash.act({Give,coinBase,0,1,0,0,0,3}) && b.funds()==3 && a.funds()==14,
+        require(a.money(37),"add coins");
+        check(a.bag.size()==2 && a.bag[0].stored==30 && a.bag[1].stored==7 &&
+              stash.act({Give,coinBase,0,1,0,0,0,3}) && b.funds()==3 && a.funds()==34,
               "gold splits across packs");
-        check(!stash.act({Give,coinBase,0,1,0,0,0,9}) && a.funds()==14 && b.funds()==3,
+        check(!stash.act({Give,coinBase,0,1,0,0,0,28}) && a.funds()==34 && b.funds()==3,
               "invalid split rolls back");
-        check(stash.act({Give,coinBase,0,1,0,0,0,7}) && b.funds()==10 &&
+        check(stash.act({Give,coinBase,0,1,0,0,0,27}) && b.funds()==30 &&
               !stash.act({Give,coinBase+1,0,1,0,0,0,1}) && a.funds()==7,
               "stack merge limit");
         a.bag.push_back(*a.fit(2));
@@ -402,7 +433,14 @@ void tests() {
         check(stash.act({Give,6,1,4,1,1,0}) && b.item(6)<0 && stash.chest.item(6)>=0 &&
               stash.act({Give,6,4,1,1,0,0}),"deposit and recover owned gear");
         stash.phase=Battle;
-        check(!stash.act({Give,6,1,0,1,0,0}),"no combat handoffs");
+        auto freeCell=a.fit(6);
+        check(freeCell && stash.act({Give,6,1,0,freeCell->x,freeCell->y,freeCell->r}),"combat handoffs");
+        check(matches(3,"3-") && matches(1,"3-") && !matches(4,"3-"),"low dice");
+        stash.foes={4,5,6,7};stash.spawnedCount=4;stash.majorFight=true;stash.floor=2;
+        for(int i:stash.foes)stash.u[i].hp=i%2;
+        check(!stash.result() && stash.foes==VI{5,7},"survivors close ranks");
+        stash.u[5].hp=stash.u[7].hp=0;
+        check(stash.result() && stash.foes.empty() && stash.reward==32,"all original enemies pay out");
     }
     Game fight;
     fight.begin(31);
@@ -414,6 +452,134 @@ void tests() {
     fight.dice = {3, 2, 5};
     fight.rerolls = 0;
     testClassGear(check,fight);
+    for(int i=0;i<5;++i){
+        auto g=fight;
+        auto &h=g.hero();
+        h.kit.choose(20+i);h.kit.items[1]=48+i;
+        require(h.kit.ok(),"recruit gear choice");
+        h.bag.clear();h.bag.push_back(h.fit(48+i).value());
+        g.nativeDice=3;g.foes={4,5,6};
+        for(int j:g.foes){g.u[j].hp=g.u[j].maximum=30;g.u[j].armor=0;}
+        auto cast=[&](int k,int d,int target){
+            require(g.act({Slot,d,k,0}) && g.act({Cast,target}),"recruit gear cast "+str(k));
+        };
+        if(i==0){
+            cast(72,1,1);
+            g.apply(skill(36)["First"]["Effects"],2);
+            require(g.u[4].hp+g.u[5].hp+g.u[6].hp==88,"one immediate attack");
+            g.rollTurn();
+            require(g.u[4].hp+g.u[5].hp+g.u[6].hp==84,"both turrets act normally");
+        }else if(i==1){
+            cast(75,0,4);
+            require(g.dice==VI{0,6,6} && h.locks[75]==VI{3},"turn only loose dice");
+        }else if(i==2){
+            cast(77,1,1);
+            g.apply(skill(38)["Second"]["Effects"],2);
+            require(h.quills==2 && g.u[1].quills==2 && !g.u[2].quills,"briar once");
+        }else if(i==3){
+            h.kit.skills[1]=8;g.dice={5,5,1};
+            g.u[1].hp=1;g.u[1].cover=2;g.u[2].hp=2;
+            require(g.act({Slot,0,17,0}) && g.act({Slot,1,17,1}) && g.act({Cast,4}) &&
+                g.u[2].cover==4 && petDef(g.u[2].pet).value("Decoy",false) && g.u[1].cover==2,"inkpot");
+        }else{
+            cast(80,0,6);
+            g.apply(skill(40)["First"]["Effects"],5);
+            require(h.funds()==2,"first pull only");
+        }
+        check(true,txt(gear(48+i),"name")+" passive");
+    }
+    for(int id=20;id<30;++id){
+        Game g=fight;
+        g.hero().kit.choose(id);
+        g.hero().bag.clear();
+        g.nativeDice=3;
+        g.foes={4,5,6};
+        for(int foe:g.foes){g.u[foe].hp=g.u[foe].maximum=20;g.u[foe].armor=0;}
+        Packet packet{.type=Launch};packet.builds[3].pack(g.hero().kit);
+        auto bytes=wire::encode(packet); Packet decoded{};
+        require(wire::decode(bytes.data(),bytes.size(),decoded) && decoded.builds[3].kit().ok() &&
+                decoded.builds[3].animal==id,"new hero wire round trip");
+        auto cast=[&](int n,int die,int victim){
+            int k=g.hero().kit.skills[0]*2+n;
+            require(g.act({Slot,die,k,0}) && g.act({Cast,victim}),"new technique "+txt(technique(k)));
+        };
+        if(id==20){
+            cast(0,1,2);
+            g.u[4].armor=1;
+            cast(1,0,4);
+            require(g.u[2].cover==5 && g.u[4].hp==17,"wind up and strip");
+            g.rollTurn();
+            require(g.u[4].hp+g.u[5].hp+g.u[6].hp==55,"turret fires on owner turn");
+        }else if(id==21){
+            cast(0,1,3);cast(1,0,4);
+            require(g.dice[1]==5 && g.u[4].shame && !g.hero().locks.empty(),"oracle");
+            g.actor=4;g.roll();
+            require(all_of(g.dice.begin(),g.dice.end(),[](int d){return d==1;}),"ill omen");
+        }else if(id==22){
+            cast(0,0,3);cast(1,1,1);
+            require(g.party[0]==1 && g.u[1].ward==2,"intercept");
+            g.actor=4;g.hitUnit(g.u[3],1);
+            require(g.hero().hp==18,"quills retaliate against a blocked hit");
+        }else if(id==23){
+            cast(0,2,3);cast(1,0,4);
+            require(g.dice==VI{0,5,5} && g.foes.front()!=4 && g.u[4].status[4],"mirrorcraft");
+            g.dice[1]=4;
+            require(g.act({Slot,1,thirdBase+39,0}) && g.act({Cast,1}) && g.u[1].cover==4,"body double");
+            g.rollTurn();
+            require(g.u[4].hp+g.u[5].hp+g.u[6].hp==60,"decoys do not attack");
+            int hp=g.u[1].hp;g.hitUnit(g.u[1],3);
+            require(g.u[1].hp==hp && g.u[1].cover==1,"decoy takes damage");
+        }else if(id>=25){
+            auto &h=g.hero();
+            h.bag.push_back(h.fit(h.kit.items.front()).value());
+            h.ward=0;
+            if(id==25){
+                cast(0,0,3);
+                require(g.dice[0]>0,"gambler reroll");
+                g.dice[2]=6;cast(1,2,4);
+                require(h.ward==2 && g.u[4].hp==12,"clover chip");
+            }else if(id==26){
+                cast(0,0,4);cast(1,1,2);
+                require(g.u[4].status[2]==3 && g.u[2].extra==1,"atomizer and salts");
+            }else if(id==27){
+                cast(0,0,6);cast(1,1,6);
+                require(h.ward==2 && g.u[6].hp==14 && g.foes[1]==6,"champion belt");
+            }else if(id==28){
+                cast(0,0,3);cast(1,2,4);
+                require(g.dice[0]==4 && g.rerolls==1 && g.u[4].status[1]==2,"violet watch");
+            }else{
+                h.status[2]=2;
+                g.u[6].armor=1;
+                cast(0,1,3);cast(1,0,4);
+                require(!h.status[2] && h.ward==1 && g.u[6].hp==18,"echo conch");
+            }
+        }else{
+            cast(0,0,6);cast(1,1,6);
+            require(g.foes[0]==6 && g.u[6].hp==16 && g.u[4].hp==19 && g.u[5].hp==19,"privateering");
+        }
+        check(true,txt(cls(id))+" starting kit and signature techniques");
+    }
+    {
+        auto saved=game;game=fight;
+        Lobby peer;peer.id=1;peer.host=peer.self=peer.members[3]=10;
+        Packet sent{};int sends=0;
+        peer.testSend=[&](const Packet &p){sent=p;++sends;return true;};
+        auto remote=game;
+        int key=game.cards(3).front();
+        int die=0;while(die<3 && !game.slotOK(die,key,0))++die;
+        check(die<3 && peer.action({Slot,die,key,0}) && peer.action({Undo,die}) &&
+              peer.action({Slot,die,key,0}) && !sends,"local slot and undo use no packets");
+        int victim=0;while(victim<8 && !game.validTarget(victim))++victim;
+        check(victim<8 && peer.action({Cast,victim}) && sends==1 &&
+              Lobby::replay(remote,sent) && remote.dice==game.dice && remote.used==game.used,
+              "single cast packet replays on unprepared peer");
+        auto bytes=wire::encode(sent);
+        Packet decoded{};
+        for(int i=0;i<int(bytes.size());i++)require(!wire::decode(bytes.data(),i,decoded),"short packet accepted");
+        check(bytes.size()<40 && wire::encode(Packet{.type=Commit,.cmd={End}}).size()==26,
+              "compact commands and truncated packet checks");
+        game=move(saved);
+    }
     {
         Game guard = fight;
         guard.actor = 4;
@@ -463,17 +629,22 @@ void tests() {
         set<int> hit;
         for(int n=0;n<100;n++)hit.insert(probe.pick(probe.eligible(far)));
         check(hit==set<int>{0,1},"both rear targets reachable");
-        for(int k=4;k<28;++k){
+        for(int k=4;k<34;++k){
             auto enemy=fight;enemy.phase=Enemy;enemy.actor=4;enemy.hero().kind=k;
             enemy.dice=VI(monster(k).value("Dice",1),6);
             for(int q=0;q<10 && enemy.turn==fight.turn && enemy.phase==Enemy;q++) enemy.enemyTurn();
             require(enemy.turn!=fight.turn || enemy.phase!=Enemy,"enemy turn must finish");
         }
-        check(true,"24 creature turns");
+        check(true,"30 creature turns");
         for(int f=1;f<=3;++f){
             auto group=fight;group.floor=f;group.battle(false);
             for(int id:group.foes) require(monster(group.u[id].kind)["Floor"]==f,"off-floor creature");
         }
+        for(int n=0;n<30;++n){
+            probe.floor=3;probe.leg=2;probe.battle(n%2);
+            for(int id:probe.foes)require(!monster(probe.u[id].kind).value("CryptBoss",false),"random boss");
+        }
+        probe=fight;
         check(true,"floor specific encounters");
         probe=fight;
         probe.u[3].shame=true;probe.roll();
@@ -488,6 +659,19 @@ void tests() {
         check(probe.impact==flashes+2,"Imp rolls for Charm and Knife Throw");
         probe=fight;
         int hp=probe.hero().hp;
+        for(int id:{5,7,6}){
+            auto e=skill(19)["Second"]["Effects"][0];
+            e["Kind"]="Damage";e["Target"]="Target";e["Dice"]=true;
+            selectForm(e,id);
+            auto saved=J::parse(e.dump());
+            auto shaped=fight;
+            shaped.apply(J::array({saved}),3);
+            check(fxForm(saved)==id && saved["Target"]=="Self" && !saved.value("Dice",true) &&
+                  shaped.hero().form==id && shaped.hero().maximum==petDef(id)["Health"],
+                  "Studio FX "+txt(petDef(id))+" Form selection and cast");
+            shaped.apply(technique(formBase+id*2)["Effects"],3);
+            check(shaped.hero().form<0 && shaped.hero().hp==hp,"Studio FX manual Revert");
+        }
         probe.apply(skill(19)["Second"]["Effects"],3);
         check(probe.delta==0 && probe.hit==-1 && probe.hero().form==5 && probe.hero().hp==12 && probe.cards(3)==VI{formBase+10},"bear form");
         probe.apply(technique(formBase+10)["Effects"],3);
@@ -548,12 +732,21 @@ void tests() {
         check(unit.armor==2 && unit.ward==1,"Break removes Ward first");
         guard.apply(J::array({effect("Break Defense",2)}),4);
         check(unit.armor==1 && !unit.ward,"remaining Break reaches Armor");
-        unit.ward=4;
-        guard.queue={2,4};
+        guard.actor=3;
+        guard.apply(J::array({effect("Ward",4)}),1);
+        guard.hero().grantWard(3,2);
+        guard.queue={1,2,3,2};
         guard.nextTurn();
-        require(unit.ward==4,"Ward lasts through other turns");
+        require(guard.hero().ward==4,"Ward survives recipient turn start");
         guard.nextTurn();
-        check(!unit.ward && unit.armor==1,"Ward expires only at recipient turn start");
+        guard.apply(J::array({effect("Ward",3)}),1);
+        guard.u[1].breakDefense(2);
+        require(guard.u[1].ward==5,"Break spends oldest Ward first");
+        guard.nextTurn();
+        check(guard.u[1].ward==3 && !guard.hero().ward,"Caster turn expires only its own Ward grants including self");
+        guard.nextTurn();
+        check(!guard.u[1].ward && unit.armor==1,"Second caster expires remaining Ward independently");
+        check(hasEffect(skill(1)["Second"],"Armor") && hasEffect(skill(6)["Second"],"Ward"),"Armor Mastery retains battle armor");
     }
     {
         Game probe = fight;
@@ -597,6 +790,12 @@ void tests() {
         hot.apply(J::array({effect("Purge",1)}),hot.actor);
         check(count==1 && !hot.burnCost({0,1,2,3}),"Burn 1 marks one die and Purge removes it");
     }
+    {
+        Unit afflicted;
+        afflicted.status={1,2,3,4,5,6,6,4};
+        afflicted.purge(2);
+        check(afflicted.status==array<int,8>{0,0,1,2,3,6,4,2},"Purge reduces all afflictions independently and preserves Empower");
+    }
     auto &ally = fight.u[2];
     ally.locks[0] = {4, 2};
     ally.status[3] = 2;
@@ -605,7 +804,7 @@ void tests() {
         J::array({effect("Purge", 2), effect("Unlock", 0), effect("Give Reroll", 1), effect("Summon", 0)}),
         2, 0, 0, -1, -1, &technique(0));
     ally.damage(2);
-    check(ally.locks[0] == VI{0, 2} && !ally.status[3] && ally.status[2] == 4 && ally.extra == 1 &&
+    check(ally.locks[0] == VI{0, 2} && !ally.status[3] && ally.status[2] == 2 && ally.extra == 1 &&
               ally.cover == 6,
           "purge, unlock, reroll and summon cover");
     fight.apply(J::array({effect("Swap", 0)}), 0);
@@ -616,7 +815,7 @@ void tests() {
         h.hp = 5;
     fight.apply(J::array({effect("Heal", 2, "Allies"), effect("Pierce", 2, "Enemies")}), 4);
     check(all_of(fight.u.begin(), fight.u.begin() + 4, [](auto &h) { return h.hp == 7; }) &&
-              all_of(fight.u.begin() + 4, fight.u.end(), [](auto &h) { return h.hp == 3; }),
+              all_of(fight.foes.begin(), fight.foes.end(), [&](int id) { return fight.u[id].hp == 3; }),
           "group targets");
     {
         Game copy=fight;
@@ -625,13 +824,37 @@ void tests() {
         J heal=J::array({effect("Heal",6)});
         copy.apply(heal,2,0,0,0,-1,&technique(0));
         copy.apply(heal,2,0,0,0,-1,&technique(0));
-        require(copy.u[2].hp==5,"healing limit");
+        require(copy.u[2].hp==15,"full repeated healing");
         copy.nextTurn();
         copy.apply(heal,2,0,0,0,-1,&technique(0));
-        check(copy.u[2].hp==7,"healing budget resets between turns");
+        check(copy.u[2].hp==20,"healing respects maximum HP");
     }
     auto &tech = technique(0);
     auto old = tech;
+    {
+        auto saved=game;
+        for(string group:{"Self","Allies","Enemies"}){
+            game=fight;
+            tech["Effects"]=J::array({effect(group=="Enemies"?"Pierce":"Ward",1,group)});
+            auto remote=game;
+            Lobby peer;peer.id=1;peer.host=peer.self=peer.members[3]=10;
+            int packets=0;Packet sent{};
+            peer.testSend=[&](const Packet &p){++packets;sent=p;return true;};
+            check(peer.action({Slot,0,0,0}) && game.target<0 && game.casts(0)>fight.casts(0)
+                && packets==1 && sent.cmd.op==Cast && Lobby::replay(remote,sent)
+                && remote.dice==game.dice,"automatic "+group+" cast and replay");
+        }
+        tech=old;game=move(saved);
+        pointers::Peer peer;
+        pointers::Sample sample{};
+        sample.seq=15;sample.x=300;sample.y=450;sample.placed[0]={0,1,0};
+        int n=pointers::header+sizeof(pointers::Placement);
+        check(pointers::accept(peer,42,&sample,n) && peer.count==1 && peer.pos.x==300 &&
+            !pointers::accept(peer,42,&sample,n),"accept one cursor snapshot and reject duplicates");
+        sample.seq=14;
+        check(!pointers::accept(peer,42,&sample,n) && !pointers::accept(peer,42,&sample,n-1),
+            "reject old and truncated cursor messages");
+    }
     for(string kind:{"Give","Reroll and Give","Refund and Reroll"}){
         Game loan=fight;
         bool give=kind!="Refund and Reroll";
@@ -756,10 +979,10 @@ void tests() {
     host.receive(up, 27);
     client.receive(down, 13);
     check(client.seat() == 2 && !host.controls(3, 27) && host.controls(1, 13) &&
-              !host.authorized({PickPath, 1}, 27) && !host.authorized({Sell, 7, 3}, 27),
+              !host.authorized({PickPath, 1}, 27) && host.authorized({Sell, 7, 3}, 27),
           "seat and host authorization");
-    check(host.authorized({Give,0,2,3},27) && !host.authorized({Give,0,3,2},27) &&
-          !host.authorized({Give,0,4,3},27) && host.authorized({Give,0,4,2},27),"transfer ownership");
+    check(host.authorized({Give,0,2,3},27) && host.authorized({Give,0,3,2},27) &&
+          host.authorized({Give,0,4,3},27) && host.authorized({Give,0,4,2},27),"transfer ownership");
     game.phase=Camp;
     check(!host.authorized({Next},13) && host.authorized({RestVote,-1,2},27) &&
           !host.authorized({RestVote,-1,3},27),"rest vote ownership");
@@ -768,6 +991,14 @@ void tests() {
     game.act({RestVote,-1,3});
     check(host.allRested() && host.authorized({Next},13),"rest needs all connected players");
     game.phase=Draft;
+    host.assign(1,2);
+    check(host.controls(1,27) && host.controls(2,27),"guest assigned two heroes");
+    host.assign(1,3);
+    client.preview(2);
+    check(up.type==PreviewKit,"live kit preview sent");
+    game.u[2].kit.animal=-1;
+    host.receive(up,27);
+    check(game.u[2].kit.ok(),"live kit preview received before ready");
     client.submit(true);
     host.receive(up, 27);
     host.start();
@@ -811,8 +1042,59 @@ void tests() {
     }
     check(client.revision == host.revision && client.revision > 5,
           "independent co-op replay through " + str(client.revision) + " commits");
+    {
+        game=Game{};
+        game.begin(811);
+        game.paths={3,3,5};
+        require(game.act({PickPath,forgeRoute}),"enter multiplayer forge");
+        server=game;
+        require(client.action({Engrave,game.innates(2).front(),2,2}),"guest engraving request");
+        swap(game,server);
+        require(host.action({Engrave,game.innates(3).front(),3,3}),"host engraving");
+        auto hostChoice=down;
+        host.receive(up,27);
+        auto guestChoice=down;
+        int accepted=host.revision;
+        host.receive(up,27);
+        check(host.forgeReady() && accepted==host.revision && !host.action({Engrave,-1,3}),
+              "concurrent forge submissions commit once per player");
+        swap(game,server);
+        client.receive(hostChoice,13);
+        client.receive(guestChoice,13);
+        check(client.forgeReady() && client.revision==accepted && game.runes==server.runes,
+              "both rune choices replay identically");
+    }
     host.id = client.id = 0;
     dataSet=defaults;
+    beginUI();
+    backdrop();
+    for(int i=0;i<5;++i){
+        float x=180+270*i;
+        box(center(x,450,251,640),rgb(0x282539),gold,16,3);
+        text(txt(cls(25+i)),x,175,26,gold,236);
+        portrait(25+i,x,302,179);
+        portrait(25+i,x-61,434,50);
+        portrait(25+i,x,434,50,0,1,0xffffffff,true);
+        portrait(25+i,x+61,434,50,0,1,rgb(0x909090));
+        icon(120+i,x,532,83);
+        text(txt(skill(41+i)),x,598,22,cream,230);
+        icon(125+i,x,668,83);
+        text(txt(gear(53+i),"name"),x,732,22,mint,230);
+    }
+    endUI();TakeScreenshot("tide-party.png");
+    {
+        beginUI();
+        box(viewportBounds(),rgb(0x211d31),0,0);
+        int j=0;
+        for(auto &m:dataSet["Monsters"])for(auto &t:m["Techniques"]){
+            float x=120+(j%6)*240,y=43+(j/6)*73;
+            box(center(x,y,230,65),rgb(0x39334c),0,10);
+            enemyIcons::draw(enemyIcons::select(t),x-85,y);
+            text(txt(t),x+23,y,20,cream,161);
+            ++j;
+        }
+        endUI();TakeScreenshot("enemy-icons.png");
+    }
     auto shot = [](const char *name) {
         frame();
         TakeScreenshot(name);
@@ -825,7 +1107,7 @@ void tests() {
             bool innate=i<36;
             auto &row=innate?skill(i):gear(i-36);
             int id=row[innate?"Art":"art"];
-            require(id>=0 && id<=92 && art.insert(id).second,"duplicate or missing icon");
+            require(id>=0 && id<=108 && art.insert(id).second,"duplicate or missing icon");
             float x=60+120*(i%12),y=64+128*(i/12);
             box(center(x,y,115,122),innate?rgb(0x29273e):rgb(0x392a36),0,10);
             icon(id,x,y-13,83);
@@ -839,7 +1121,21 @@ void tests() {
     }
     until = 0;
     view = Home;
+    #include "controller_tests.inl"
     shot("title.png");
+    beginUI();
+    {
+        using namespace pointers::nativeCursor;
+        auto arrow=get(false,0),inspect=get(true,0);
+        require(arrow && inspect && arrow!=inspect && arrow==get(false,0),"native cursor shapes and reuse");
+        auto tagged=get(false,4);
+        mouse={1440+margin,900+padY};
+        auto corner=get(false,4);
+        require(tagged && corner && tagged!=corner && get(true,4),"native cursor player tag at screen edges");
+        clear();
+        require(get(false,0)!=nullptr,"native cursor cache rebuild");
+    }
+    endUI();
     beginUI();
     mouse = {306, 416};
     press = true;
@@ -852,6 +1148,28 @@ void tests() {
     for (string key : {"Health", "Dice", "BattleArmor"})
         require(partyCardStat(armored, key) == cls(0).value(key, 0), "gear leaked into hero picker");
     shot("roster.png");
+    {
+        auto original=game;
+        game=fight;
+        for(int i=0;i<4;++i) game.u[i].kit.choose(20+i);
+        game.apply(skill(36)["First"]["Effects"],0);
+        game.apply(skill(39)["Third"]["Effects"],3);
+        game.u[2].quills=2;
+        beginUI();stage();desk();endUI();TakeScreenshot("recruits-battle.png");
+        game=original;
+    }
+    {
+        auto prior=game.u[editing].kit;
+        for(int j=0;j<5;++j){
+            beginUI();mouse={122.f+j*169,700};press=true;choose();if(mode==AddStartingChoice)startingPicker();endUI();
+            require(game.u[editing].kit.animal==20+j,"choose a recruit");
+            if(j==1)shot("recruits-roster.png");
+            view=Build;
+            auto file="recruit-"+str(j)+".png";
+            shot(file.c_str());view=Choose;
+        }
+        game.u[editing].kit=prior;
+    }
     guide=quitCheck=true;
     beginUI();help();endUI();
     TakeScreenshot("confirm.png");
@@ -895,6 +1213,50 @@ void tests() {
     check(previewKit(original).stat("BattleArmor") == 0, "hover selected shield previews removal");
     studio = true;
     shot("studio.png");
+    {
+        auto beforeGame=game;
+        auto beforeData=dataSet, beforeSaved=saved;
+        saved=dataSet;
+        auto tap=[](float x,float y){
+            beginUI();mouse={x,y};press=true;choose();if(mode==AddStartingChoice)startingPicker();endUI();
+            require(!press,"Studio choice button missed");
+        };
+        auto drop=[](float x,float y){
+            beginUI();mouse={x,y};release=true;choose();endUI();
+            require(choiceDrag.from<0 && mode==None,"Studio drop ends without opening field");
+        };
+        for(bool innate:{true,false}){
+            auto &kit=game.u[editing].kit;
+            auto &picks=innate?kit.skills:kit.items;
+            auto other=innate?kit.items:kit.skills;
+            string key=innate?"Innates":"Gear";
+            auto &options=cls(kit.animal)[key];
+            VI initial=options;
+            float x=innate?214:910,y=innate?547:463;
+            tap(x,y);drop(715,236);
+            require(options==initial,"drag outside cancels");
+            tap(x,y);drop(innate?550:1251,311);
+            require(picks==VI{initial[0],initial[2]},"promote third choice");
+            tap(innate?347:745,288);
+            require(picks==VI{initial[2],initial[1]} && options.size()==initial.size()-1,"remove default");
+            tap(innate?549:1239,235);
+            require(mode==AddStartingChoice,"add choice list");
+            if(!innate)shot("add-gear.png");
+            tap(291,235);
+            require(mode==None,"picker closes on selection");
+            Kit freshKit;
+            freshKit.choose(kit.animal);
+            require(options.size()==initial.size() && (innate?freshKit.skills:freshKit.items)==picks &&
+                    other==(innate?kit.items:kit.skills),"default order and independent lists");
+            if(!innate){
+                tap(1239,235);tap(291,235);
+                require(options.size()==7 && gearPage==0 && saved==dataSet,"seventh gear visible and saved");
+            }
+        }
+        check(saved==dataSet,"Studio inline card drag, removal, addition and defaults");
+        game=beforeGame;dataSet=beforeData;saved=beforeSaved;
+        chooseOption={};
+    }
     beginUI();
     box({0,0,1440,900},rgb(0x211d31));
     for(int id=0;id<27;id++){
@@ -943,6 +1305,9 @@ void tests() {
             mouse = {329, 347};
             press = true;
             choose();
+            endUI();
+            beginUI();mouse={329,347};release=true;
+            choose();
             studioUI();
             endUI();
             require(mode == None && !press && t.value("Uses", -1) == expected, "Studio use marker click");
@@ -952,6 +1317,9 @@ void tests() {
             mouse = {x, y};
             press = true;
             choose();
+            if(choiceDrag.from>=0){
+                endUI();beginUI();mouse={x,y};release=true;choose();
+            }
             studioUI();
             endUI();
         };
@@ -993,7 +1361,59 @@ void tests() {
         editingObject = nullptr;
         frame();
         if(s=="Classes") shot("catalog.png");
-        if(s=="Skills") shot("skill-editor.png");
+        if(s=="Skills"){
+            shot("skill-editor.png");
+            auto previewInput=[](P pos,bool down){
+                beginUI(pos,down);studioUI();endUI();
+            };
+            // Preview card coordinates in the 1440 x 900 design space.
+            previewInput({1232,501},false);previewInput({1232,501},true);
+            check(deskUI::session.tab==2,"preview opens second technique");
+            previewInput({1232,501},false);previewInput({1112,403},false);previewInput({1112,403},true);
+            check(deskUI::session.tab==1 && deskUI::session.previewSlot==0,"preview die opens first technique");
+            previewInput({1112,403},false);
+            TakeScreenshot("preview-rule.png");
+            previewInput({900,90},false);previewInput({900,90},true);previewInput({900,90},false);
+        }
+        for(int tab=1;tab<deskUI::pages(draftObject).size();++tab){
+            deskUI::session.tab=tab;
+            frame();
+            if(s=="Skills" && tab==1)shot("studio-tech.png");
+            if(s=="Gear" && tab==1)shot("studio-bonus.png");
+            if(s=="Classes" && tab==2)shot("studio-loadout.png");
+            if(s=="Monsters" && tab==1)shot("studio-enemy.png");
+        }
+        check(!deskUI::dirty(),"Studio browsing preserves "+s);
+        if(s=="Classes"){
+            auto prior=draftObject;
+            draftObject["Name"]="Test";
+            deskUI::session.track(prior,draftObject,0);
+            auto clickPreview=[](P pos){
+                for(bool down:{false,false,true,false}){
+                    beginUI(pos,down);studioUI();endUI();
+                }
+            };
+            for(bool item:{false,true}){
+                clickPreview({1132,item?639.f:529.f});
+                check(deskUI::linked() && section==(item?"Gear":"Skills") && record==prior[item?"Gear":"Innates"][0],"class preview opens "+string(item?"gear":"innate"));
+                clickPreview({255,82});
+                check(!deskUI::linked() && section=="Classes" && draftObject["Name"]=="Test" && deskUI::session.tab==2,"back restores class draft and tab");
+            }
+            require(!deskUI::requestClose(),"dirty draft protected");
+            deskUI::session.restore(draftObject,false);
+            require(!deskUI::dirty(),"Studio undo");
+            deskUI::session.restore(draftObject,true);
+            check(draftObject["Name"]=="Test" && deskUI::matchesEntry(skill(0),txt(skill(0)["First"]).c_str()),"Studio redo and technique search");
+            draftObject["Health"]=0;
+            deskUI::saveDraft(true);
+            check(*editingObject==prior && !deskUI::session.error.empty() && draftObject["Health"]==0,"Studio keeps invalid edits for correction without changing the class");
+            draftObject=prior;
+            draftObject["Name"]="Test";
+            deskUI::saveDraft(true);
+            check(cls(0)["Name"]=="Test" && !deskUI::dirty(),"Studio applies validated draft");
+            draftObject=prior;
+            deskUI::saveDraft(true);
+        }
         cancel();
     }
     studio = false;
@@ -1007,8 +1427,23 @@ void tests() {
     game.begin(56);
     frame();
     check(journey::step == journey::Entry, "entry starts before path dice");
+    int oldWidth=GetScreenWidth(),oldHeight=GetScreenHeight();
+    SetWindowSize(1280,720);
     now += 1.65f;
     shot("entry-fade.png");
+    now=float(journey::started)+2.98f;
+    shot("entry-black.png");
+    Image blackout=LoadImageFromScreen();
+    bool covered=blackout.width==1280 && blackout.height==720;
+    for(int x:{8,640,1271}){
+        auto pixel=GetImageColor(blackout,x,360);
+        covered=covered && pixel.r<6 && pixel.g<6 && pixel.b<6;
+    }
+    UnloadImage(blackout);
+    check(covered,"widescreen entrance fades to black at both edges and center");
+    now=float(journey::started)+3.24f;
+    shot("entry-dungeon.png");
+    SetWindowSize(oldWidth,oldHeight);
     check(journey::doorPlayed && journey::musicPlayed, "entrance audio timing");
     now = float(journey::started)+4.52f;
     shot("march.png");
@@ -1017,6 +1452,22 @@ void tests() {
     check(journey::step == journey::Idle && rollAge() < .1f, "first roll after march");
     now += 2;
     shot("paths.png");
+    auto pathClick=[](P p){beginUI();mouse=p;press=true;paths();endUI();};
+    pathClick({164,145});check(oddsOpen,"expand odds preview");shot("path-odds.png");
+    pathClick({310,434});check(!oddsOpen && !queued,"dismiss odds without choosing route");
+    {
+        auto save=game;auto rolls=motion;
+        game.leg=2;game.paths={1,3,3};
+        for(int j=0;j<3;j++)motion[j].frames.back()=faceRotation(game.paths[j]);
+        shot("path-bonuses.png");game=save;motion=rolls;
+    }
+    {
+        auto before=game;
+        game.phase=Forge;lastPhase=Forge;
+        forgeHero=3;forgeKey=game.innates(3).front();
+        shot("runeforge.png");
+        game=before;lastPhase=Path;forgeHero=forgeKey=-1;
+    }
     auto piece=game.u[3].bag.at(0);
     check(!bagOpen && !game.act({Move,piece.id,3,-1,piece.x,piece.y,piece.r}),"inventory unavailable during path rolls");
     game.shop();
@@ -1025,6 +1476,17 @@ void tests() {
     now += 2.1f;
     game.u[3].money(35);
     shot("bogrin.png");
+    {
+        auto before=game;
+        for(int f:{2,3}){
+            game.floor=f;game.leg=5;game.battle(false);
+            require(game.u[4].kind!=game.u[5].kind && game.u[6].kind!=game.u[5].kind,"no duplicate boss");
+            if(f==3)require(monster(game.u[5].kind).value("CryptBoss",false),"crypt boss");
+            game.awaitingRoll=false;
+            beginUI();stage();desk();endUI();TakeScreenshot(f==2?"garden.png":"crypt.png");
+        }
+        game=before;
+    }
     {
         auto before=game;
         game.phase=Camp;
@@ -1048,7 +1510,7 @@ void tests() {
         }
         handClick(pilePos,true,false);
         handClick(pilePos,false,true,.35f);
-        check(supplies::amount==10 && supplies::carrying,"hold picks full gold pile");
+        check(supplies::amount==30 && supplies::carrying,"hold picks full gold pile");
         supplies::clearHand();
         game.battle(true);
         for(int i:game.foes) game.u[i].hp=0;
@@ -1056,7 +1518,7 @@ void tests() {
         frame();
         now+=2;
         shot("rewards.png");
-        check(game.chest.funds()==dungeon()["VictoryGold"] && game.chest.bag.size()>2,"chest payout");
+        check(game.chest.funds()==15 && game.chest.bag.size()>2,"chest payout");
         game=before;
     }
     game.route();
@@ -1075,8 +1537,9 @@ void tests() {
     game.phase = Battle;
     frame();
     check(game.awaitingRoll && !localTurn() && game.dice.empty(),"initiative precedes hero input");
-    now=opening::started+.48f;
+    now=opening::started+.48f;shot("initiative-roll.png");now+=opening::rolling+opening::linger;
     shot("initiative.png");
+    check(opening::entrance(0)>0 && opening::entrance(2)==0,"initiative dice retire in portrait order");
     check(opening::entrance(0)==1 && opening::entrance(1)>0 && opening::entrance(2)==0 &&
           opening::entry(5)-opening::entry(4)<opening::entry(1)-opening::entry(0),"accelerating portrait reveal");
     now=opening::started+opening::reveal+.05f;
@@ -1101,6 +1564,20 @@ void tests() {
     for (int j = 0; j < 7; j++)
         frame();
     shot("battle.png");
+    {
+        auto before=game;
+        game.hero().kit.skills[0]=7;
+        game.used.clear();
+        game.dice[0]=3;
+        int key=thirdBase+7;
+        shot("elementalism.png");
+        check(triple(skill(7)) && game.slotOK(0,key,0) && lobby->action({Slot,0,key,0})
+              && game.casts(key)==1 && game.combo(14) && game.combo(15),"third technique casts and counts for combo");
+        setTriple(skill(7),false);
+        check(!game.canUse(key) && skill(7).contains("Third"),"hide third row without losing edits");
+        setTriple(skill(7),true);
+        game=before;
+    }
     {
         auto clean=game;
         auto &bear=game.hero();
@@ -1145,6 +1622,44 @@ void tests() {
         game.u[4].ward=2;
         game.u[4].armor=4;
         shot("ward.png");
+        {
+            auto original=game;
+            game.hero().kit.choose(6);
+            game.hero().bag.clear();
+            for(int id:{58,15})game.hero().bag.push_back(game.hero().fit(id).value());
+            shot("mirage.png");
+            game=original;
+        }
+        {
+            auto original=game;
+            auto priorEvents=combatFx::events;
+            auto time=now;
+            combatFx::events.clear();game.feedback.clear();
+            auto &caster=game.hero();
+            caster.hp=caster.maximum-4;
+            game.apply(J::array({
+                {{"Kind","Damage"},{"Amount",8},{"Target","Target"}},
+                {{"Kind","Poison"},{"Amount",2},{"Target","Target"}},
+                {{"Kind","Heal"},{"Amount",2},{"Target","Self"}}
+            }),4);
+            combatFx::collect();
+            bool healed=false,poisoned=false;
+            for(auto &cue:combatFx::events){
+                auto &f=cue.result;
+                if(f.id==4 && f.hp<0 && f.blows==1 && f.status[2]==2)poisoned=true;
+                if(f.id==game.actor && f.hp==2)healed=true;
+            }
+            check(healed && poisoned && game.feedback.empty(),"independent hit, affliction and heal feedback");
+            for(int i=0;i<2;++i){
+                now=time+(i?.46f:.17f);
+                beginUI();stage();desk();miniPack();timeline();
+                pointers::draw({470,510},false,0);
+                endUI();TakeScreenshot(i?"combat-heal.png":"combat-strike.png");
+            }
+            now=time+2;combatFx::collect();
+            check(combatFx::events.empty(),"combat effects expire");
+            game=original;now=time;combatFx::events=priorEvents;
+        }
         game.u=savedUnits;
     }
     {
@@ -1178,7 +1693,12 @@ void tests() {
         TakeScreenshot("status-help.png");
         game.apply(buff,who);
         game.roll();
-        check(!game.giftedRoll && game.empoweredCount==2,"self Empower has no hearts");
+        check(game.giftedRoll==2 && game.empoweredCount==4,"stacked self Empower adds no hearts");
+        J wound=J::array({{{"Kind","Bleed"},{"Target","Target"},{"Amount",2}}});
+        unit.status[3]=0;
+        game.apply(wound,who);
+        game.apply(wound,who);
+        check(unit.status[3]==4,"Bleed 2 plus Bleed 2");
         game=saved;
         rolledAt=now-3;
     }
@@ -1233,6 +1753,27 @@ void tests() {
             queued.reset();
         }
     };
+    {
+        auto before=game;
+        auto oldBodies=bodies;
+        auto oldPads=padUI::dev;
+        padUI::active=1;
+        padUI::dev[1].online=true;
+        padUI::Samples input{};
+        auto playPad=[&](P pos,bool held){
+            padUI::dev[1].pos=pos;
+            input[1].buttons[padUI::Accept]=held;
+            padUI::dispatch(input,false,false,false);
+            pointer(mouse,press,release);
+        };
+        playPad(bodies[0].pos,true);
+        playPad({496,716},false);
+        require(game.target==0,"controller drop on Rally");
+        playPad({608,280},true);
+        check(game.target<0 && game.rerolls==1 && game.dice[0]==0,"controller pickup, drop and target");
+        game=before;bodies=oldBodies;
+        padUI::dev=oldPads;padUI::active=0;
+    }
     pointer(bodies[0].pos, true, false);
     require(drag == 0, "tray pickup");
     pointer({496, 716}, false, true);
@@ -1253,7 +1794,13 @@ void tests() {
     };
     auto diceBefore = game.dice;
     hoverFrame(897,280);
-    check(boardFlip>0 && hoveredFoe==game.foes[0],"hover begins enemy flip immediately");
+    check(boardFlip==0 && inspectHint && hoveredUnit==game.foes[0],"hover offers inspection without flipping");
+    beginUI();mouse={897,280};stage();desk();
+    pointers::draw(mouse,true,1);
+    pointers::draw({549,685},false,2);
+    endUI();TakeScreenshot("party-pointers.png");
+    hoverFrame(897,280,true);
+    check(boardFlip>0 && inspectOpen,"click starts inspection");
     for(int i=0;i<2;++i) hoverFrame(897,280);
     TakeScreenshot("board-flip.png");
     for (int i=0;i<16;++i) hoverFrame(897,280);
@@ -1261,9 +1808,19 @@ void tests() {
     hoverFrame(496,778);
     TakeScreenshot("enemy-range.png");
     check(boardFlip==1,"keep inspection while moving onto a card");
-    check(boardFlip == 1 && previewFoe == game.foes[0] && diceBefore == game.dice, "enemy hover is read-only");
-    hoverFrame(710,199);
+    check(boardFlip == 1 && previewUnit == game.foes[0] && diceBefore == game.dice, "enemy hover is read-only");
+    hoverFrame(710,199,true);
     check(boardFlip<1,"enemy inspection closes without waiting");
+    for(int i=0;i<10;++i) hoverFrame(710,199);
+    int allyRank=game.party[1]==game.actor?2:1;
+    float allyX=combatX(false,allyRank);
+    hoverFrame(allyX,280,true);
+    for(int i=0;i<10;++i)hoverFrame(allyX,280);
+    check(inspectHint && boardFlip==1 && previewUnit==game.party[allyRank] && diceBefore==game.dice,"inspect off-turn ally without changing dice");
+    TakeScreenshot("ally-inspect.png");
+    hoverFrame(allyX,280,true);
+    for(int i=0;i<10;++i)hoverFrame(710,199);
+    check(!inspectOpen && boardFlip==0,"return from ally inspection");
     auto previousUses=game.used;
     game.used.clear();
     game.target = 0;
@@ -1274,7 +1831,7 @@ void tests() {
     hoverFrame(897,280);
     TakeScreenshot("targeting.png");
     check(aimSource.x>0 && aimSource.y==789,"enemy arrow starts at second technique");
-    check(boardFlip == 0 && previewFoe == -1, "no inspection while targeting");
+    check(boardFlip == 0 && previewUnit == -1, "no inspection while targeting");
     game.target = -1;
     game.used=previousUses;
     hoverFrame(1110,514);

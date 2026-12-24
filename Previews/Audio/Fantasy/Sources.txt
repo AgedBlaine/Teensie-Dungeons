@@ -1,0 +1,35 @@
+These packs are published under CC0 1.0. No attribution required for commercial use.
+https://creativecommons.org/publicdomain/zero/1.0/
+Original ZIPs are retained. WAV copies are mono 24 kHz PCM16. Identical decoded files are listed once.
+
+Combat / untamedpixels
+https://opengameart.org/content/150-combat-sound-effects
+150gameeffectsounds.zip SHA256 11891df177ed5f74bcf6798e149733258e5550dc1a4951af323bbf66be30cd47
+
+Sword clashes / StarNinjas
+https://opengameart.org/content/20-sword-sound-effects-attacks-and-clashes
+sword_clash_-_starninjas_0.zip SHA256 f363c80ea1627548d336370750651b0d2d092978148ecfb3642717c2efb54b6b
+
+Sword attacks / StarNinjas
+https://opengameart.org/content/20-sword-sound-effects-attacks-and-clashes
+sword_-_starninjas_1.zip SHA256 87a1fe1cfeee5f282fe06a7a9c25ab9ebf24b7674fe19171b7f2762dffb628c1
+
+Spells and monsters / rubberduck
+https://opengameart.org/content/80-cc0-rpg-sfx
+80-CC0-RPG-SFX_0.zip SHA256 1c2f06ff4e8563b5b8b745b23cf213c1474142a69bb82bd8f5e10d9b3f7a7bbd
+
+Ice / bart
+https://opengameart.org/content/ice-spells
+icespells.zip SHA256 45f02a204fc7cc896a17487080376c521ac2e564fe3da4d24cffa0086f8d6a54
+
+RPG / artisticdude
+https://opengameart.org/content/rpg-sound-pack
+RPG.zip SHA256 f80754a9c04854e30c9da89d0186540ad097309d98b41387b6e83029e2601421
+
+Dungeon / Vehicle
+https://opengameart.org/content/fantasy-sound-effects-tinysized-sfx
+tinysized.zip SHA256 7f00e2b1dae15e68db0e1d6096767f03755e9e7c247128afc3e935e63774d7db
+
+Weapons and apparel / Vehicle
+https://opengameart.org/content/fantasy-weapons-and-apparel-sfx-library
+weapons-apparel.zip SHA256 81cc6317f21b68f8e7f2b23a5a0f5f33c301c39ee41347307eec02201be989e5

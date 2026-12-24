@@ -16,14 +16,18 @@ using VS = vector<string>;
 namespace fs = std::filesystem;
 J dataSet, defaults, releaseCatalog;
 J &cls(int i) { return dataSet.at("Classes").at(i); }
+constexpr int heroSpriteCount=30;
 constexpr int coinBase=100000;
+constexpr int goldStackLimit=30;
 bool coin(int id) { return id>=coinBase && id<coinBase+25; }
 constexpr int chestBase=200000;
 int gearId(int id){return id>=chestBase ? (id-chestBase)%coinBase : id;}
+// Reserve the old ID so saved Studio references never shift.
+constexpr int retiredSword=5;
 J &gear(int i) {
     i=gearId(i);
     static J money={{"name","Gold"},{"art",9},{"Skill",nullptr},{"Use",J::array()},
-        {"w",1},{"h",1},{"Bank",false},{"Price",0},{"desc","Stacks up to 10."}};
+        {"w",1},{"h",1},{"Bank",false},{"Price",0},{"desc","Stacks up to "+to_string(goldStackLimit)+"."}};
     return coin(i) ? money : dataSet.at("Gear").at(i);
 }
 J &skill(int i) { return dataSet.at("Skills").at(i); }
@@ -68,7 +72,7 @@ VS split(string s, char sep) {
     return r;
 }
 bool matches(int v, string rule) {
-    return v > 0 && (rule == "Any" || rule == "Double" || rule == str(v) || (rule == "4+" && v >= 4) ||
+    return v > 0 && ((rule=="3-" && v<=3) || rule == "Any" || rule == "Double" || rule == str(v) || (rule == "4+" && v >= 4) ||
                      (rule == "Odd" && v % 2) || (rule == "Even" && !(v % 2)));
 }
 const VS conditions = {"Stun", "Chilly", "Poison", "Bleed", "Enfeeble", "Empower", "Wither", "Burn"};
@@ -105,9 +109,9 @@ const VS effects = {"Damage",
                     "Empower",
                     "Wither",
                     "Burn",
-                    "Ward","Shame","Hide","Switch Ranks","Revert","Gold"};
+                    "Flip Refund","Mirror Refund","Quills","Ward","Shame","Hide","Switch Ranks","Revert","Gold"};
 const VS targets = {"Target", "Self", "Allies", "Enemies", "Others"},
-         rules = {"Any", "Odd", "Even", "4+", "1", "2", "3", "4", "5", "6"};
+         rules = {"Any", "Odd", "Even", "4+", "3-", "1", "2", "3", "4", "5", "6"};
 struct Kit {
     int animal = 0;
     VI skills, items;
@@ -142,7 +146,7 @@ struct Kit {
         int n = cls(animal).value(key, 0);
         for (int id : items)
             if (id >= 0)
-                n += gear(id).value(key, 0);
+                n += gear(id).value(key, 0) + (key=="Dice" && gear(id).value("Trait","")=="Pearl");
         return key == "Dice" ? clamp(n, 1, 10) : n;
     }
 };
@@ -156,11 +160,12 @@ struct Unit {
     Kit kit;
     int kind = -1, hp = 0, maximum = 0, armor = 0, init = 0, extra = 0, cover = 0, pet = 0,
         owner = -1;
-    int form=-1, baseHp=0, baseMax=0, baseArmor=0, ward=0;
+    int form=-1, baseHp=0, baseMax=0, baseArmor=0, ward=0, quills=0;
     bool hidden=false, shame=false;
     struct Relics {
         bool rage=false, prism=false, fired=false, transformed=false, sealed=false;
-        int drops=0, encoreRound=-1;
+        int drops=0, encoreRound=-1, windRound=-1, briarRound=-1, inkRound=-1;
+        bool eclipse=false, buckled=false;
     } relics;
     int pendingFlasks=0;
     bool hasTrait(const char *trait) const {
@@ -172,17 +177,29 @@ struct Unit {
     }
     void purge(int strength) {
         for(int i=0;i<status.size();++i)
-            if(i!=5 && status[i]<=strength) status[i]=0;
+            if(i!=5) status[i]=max(0,status[i]-max(0,strength));
     }
     void revert(){
         if(form<0) return;
-        form=-1;hp=baseHp;maximum=baseMax;armor=baseArmor;ward=0;
+        form=-1;hp=baseHp;maximum=baseMax;armor=baseArmor;clearWard();
     }
     bool attacked = false;
     struct Loan { int value, lender, animal, form; };
     vector<Loan> incoming;
-    int techniqueHealing=0;
-    bool giftedEmpower=false;
+    // Keep grants in application order so Break consumes the oldest first.
+    vector<pair<int,int>> wards;
+    void clearWard(){wards.clear();ward=0;}
+    void grantWard(int source,int amount){
+        if(amount<=0)return;
+        ward+=amount;
+        if(!wards.empty() && wards.back().first==source)wards.back().second+=amount;
+        else wards.emplace_back(source,amount);
+    }
+    void expireWard(int source){
+        for(auto [id,n]:wards)if(id==source)ward-=n;
+        erase_if(wards,[&](auto &grant){return grant.first==source;});
+    }
+    int giftedEmpower=0;
     array<int, 8> status{};
     vector<Piece> bag;
     map<int, VI> locks;
@@ -260,7 +277,7 @@ struct Unit {
         if(delta < -funds()) return false;
         auto before=bag;
         for(auto &p:bag) if(coin(p.id)) {
-            int amount=clamp(delta,-p.stored,10-p.stored);
+            int amount=clamp(delta,-p.stored,goldStackLimit-p.stored);
             p.stored+=amount;
             delta-=amount;
         }
@@ -270,7 +287,7 @@ struct Unit {
             if(id<0) {bag=before;return false;}
             auto p=fit(id);
             if(!p) {bag=before;return false;}
-            p->stored=min(10,delta);
+            p->stored=min(goldStackLimit,delta);
             delta-=p->stored;
             bag.push_back(*p);
         }
@@ -291,6 +308,13 @@ struct Unit {
     void breakDefense(int amount){
         int removed=min(ward,max(0,amount));
         ward-=removed;
+        int left=removed;
+        for(auto &[source,n]:wards){
+            int spent=min(left,n);
+            n-=spent;left-=spent;
+            if(!left)break;
+        }
+        erase_if(wards,[](auto &grant){return grant.second==0;});
         armor=max(0,armor-max(0,amount-removed));
     }
     void damage(int n, bool pierce = false) {
@@ -311,12 +335,16 @@ struct Unit {
                 status[i] = 0;
     }
 };
-constexpr int itemBase = 2000, formBase=1800;
+constexpr int itemBase = 2000, formBase=1800, thirdBase=30000;
+// Keep existing technique keys stable for locks, animations and network placements.
+bool triple(const J &s){return s.value("ThreeTechniques",false) && s.contains("Third");}
+int cardKey(int k){return k>=thirdBase ? (k-thirdBase)*2 : k>=itemBase?k:k/2*2;}
 J &petDef(int i){return dataSet.at("Summons").at(i);}
 bool inRange(const J &t,int rank){
     return rank>=0 && (!t.value("Melee",false)||rank<2) && (!t.value("LongRange",false)||rank>=2);
 }
 J &technique(int k) {
+    if(k>=thirdBase)return skill(k-thirdBase).at("Third");
     if(k>=formBase && k<itemBase) return petDef((k-formBase)/2).at("Techniques").at(k%2);
     return k >= itemBase ? gear(k - itemBase).at("Skill") : skill(k / 2).at(k % 2 ? "Second" : "First");
 }
@@ -343,7 +371,31 @@ bool friendly(const J &t) {
     }
     return group.empty() ? t.value("Friendly", false) : group == "Allies";
 }
-enum Phase { Draft, Path, Shop, Camp, Mystery, Battle, Enemy, Won, Lost };
+enum Phase { Draft, Path, Shop, Camp, Mystery, Battle, Enemy, Won, Lost, Forge };
+constexpr int merchantRoute=6, forgeRoute=7, campRoute=8;
+struct PathBonuses {
+    bool merchant=false, forge=false;
+    explicit PathBonuses(const VI &roll){
+        int odd=0;bool pair=false;
+        array<int,7> seen{};
+        for(int v:roll)if(v>=1 && v<=6){
+            ++seen[v];
+            if(v%2){++odd;pair|=seen[v]>=2;}
+            else merchant|=seen[v]>=2;
+        }
+        forge=pair && odd>=3;
+    }
+};
+J runeVersion(const J &base){
+    if(base.contains("Runeforge"))return base.at("Runeforge");
+    J t=base;
+    int uses=t.value("Uses",1);
+    if(uses)t["Uses"]=uses==1?2:0;
+    else if(t.value("LockMask",0))t["LockMask"]=0;
+    else if(t["Rule"]!="Any")t["Rule"]=txt(t,"Rule").find('&')==string::npos?"Any":"Any&Any";
+    else {t["Effects"].push_back({{"Kind","Ward"},{"Target","Self"},{"Amount",1},{"Dice",false},{"Hits",2},{"BonusKind","Damage"},{"Creature",0}});t["Caption"]="";}
+    return t;
+}
 enum Op {
     Start,
     PickPath,
@@ -361,7 +413,7 @@ enum Op {
     End,
     Reroll,
     ReservedUnlock, // Old manual unlock command is never accepted.
-    EnemyTick, Give, RestVote, CampUse, RollTurn
+    EnemyTick, Give, RestVote, CampUse, RollTurn, Engrave
 };
 struct Cmd {
     int op = -1, i = -1, k = -1, j = -1, x = 0, y = 0, r = 0, amount = 0;
@@ -370,6 +422,13 @@ struct Game {
     Unit chest;
     array<bool,4> resting{};
     VS combatAudio;
+    // Transient presentation events. Derived on each client during command replay.
+    struct Feedback {
+        int id, rank, hp, blows, armor, ward, cover;
+        array<int,8> status{};
+        bool special=false;
+    };
+    vector<Feedback> feedback;
     struct Binding { int turn, actor, key; VI values; };
     vector<Binding> bindings;
     void bindDice(int key, const VI &values) {
@@ -377,7 +436,17 @@ struct Game {
         row.insert(row.end(), values.begin(), values.end());
         bindings.push_back({turn, actor, key, values});
     }
-    array<Unit, 7> u;
+    array<Unit, 8> u;
+    array<shared_ptr<const Toss>,8> initiativeRolls{};
+    bool majorFight=false;
+    int spawnedCount=0;
+    int funds() const { int n=0;for(int i:party)n+=u[i].funds();return n; }
+    bool pay(int cost){
+        if(cost>funds())return false;
+        for(int i:party){int v=min(cost,u[i].funds());if(v)u[i].money(-v);cost-=v;}
+        return true;
+    }
+    int unbaggedGold=0;
     VI party = {3, 2, 1, 0}, foes, queue, dice, paths, stock, used;
     vector<unsigned> seeds, pathSeeds;
     vector<Toss> replay;
@@ -407,7 +476,7 @@ struct Game {
     }
     bool borrowed(int i) const {return i>=nativeDice && valid(loans,i-nativeDice);}
     int empoweredCount=0;
-    bool giftedRoll=false;
+    int giftedRoll=0;
     VI frozen;
     // Rank by die identity, independent of face value and subsequent rerolls.
     VI burnRanks;
@@ -435,6 +504,46 @@ struct Game {
                 u[i++].kit.choose(a);
         }
     }
+    array<map<int,J>,4> runes;
+    array<bool,4> forged{};
+    bool pathChoice(int i) const {
+        if(valid(paths,i))return true;
+        PathBonuses b(paths);
+        return (i==merchantRoute && b.merchant)||(i==forgeRoute && b.forge)||(i==campRoute && leg==2);
+    }
+    VI innates(int seat)const{
+        VI keys;
+        for(int s:u[seat].kit.skills){
+            keys.push_back(2*s);keys.push_back(2*s+1);
+            if(triple(skill(s)))keys.push_back(thirdBase+s);
+        }
+        return keys;
+    }
+    const J &ownedTech(int seat,int k)const{
+        if(runes[seat].count(k))return runes[seat].at(k);
+        return technique(k);
+    }
+    bool shares(int seat,int s)const{
+        return hasEffect(ownedTech(seat,s*2),"Share Skill") ||
+            hasEffect(ownedTech(seat,s*2+1),"Share Skill") ||
+            (triple(skill(s)) && hasEffect(ownedTech(seat,thirdBase+s),"Share Skill"));
+    }
+    int techniqueOwner(int k,int actor)const{
+        if(actor>=4 || (k>=formBase && k<thirdBase))return actor;
+        int s=cardKey(k)/2;
+        if(!has(u[actor].kit.skills,s))
+            for(int i=0;i<4;++i)if(has(u[i].kit.skills,s) && shares(i,s))return i;
+        return actor;
+    }
+    J &activeTech(int k,int viewer=-1){
+        int seat=techniqueOwner(k,viewer<0?actor:viewer);
+        if(seat<4 && runes[seat].count(k))return runes[seat].at(k);
+        return technique(k);
+    }
+    const J &activeTech(int k)const{
+        int seat=techniqueOwner(k,actor);
+        return seat<4?ownedTech(seat,k):technique(k);
+    }
     Unit &hero() { return u[actor]; }
     VI living(const VI &side) const {
         VI r;
@@ -449,13 +558,14 @@ struct Game {
         if(h.form>=0) return {formBase+2*h.form};
         for (int id : h.kit.skills)
             r.push_back(id * 2);
-        for (auto p : h.bag)
+        auto ordered=h.bag;
+        stable_sort(ordered.begin(),ordered.end(),[](auto a,auto b){return a.y==b.y?a.x<b.x:a.y<b.y;});
+        for (auto p : ordered)
             if (!coin(p.id)) r.push_back(itemBase + p.id);
         for (int i = 0; i < 4; i++)
             if (i != seat) {
                 for (int s : u[i].kit.skills)
-                    if (!has(r, s * 2) && (hasEffect(technique(s * 2), "Share Skill") ||
-                                           hasEffect(technique(s * 2 + 1), "Share Skill")))
+                    if (!has(r,s*2) && shares(i,s))
                         r.push_back(s * 2);
                 for (auto p : u[i].bag)
                     if (!has(r, itemBase + p.id) && !gear(p.id)["Skill"].is_null() &&
@@ -466,12 +576,13 @@ struct Game {
     }
     int casts(int k) const { return count(used.begin(), used.end(), k); }
     bool spent(int k) const {
-        int limit = technique(k).value("Uses", 1);
+        int limit = activeTech(k).value("Uses", 1);
         return limit && casts(k) >= limit;
     }
     bool canUse(int k) const {
         if (actor >= 4 || k < 0 || u[actor].status[0])
             return false;
+        if(k>=thirdBase)return valid(dataSet["Skills"],k-thirdBase) && triple(skill(k-thirdBase)) && has(cards(actor),cardKey(k)) && !spent(k);
         if (k >= itemBase && (!valid(dataSet["Gear"], k - itemBase) || gear(k - itemBase)["Skill"].is_null()))
             return false;
         return has(cards(actor), k < itemBase ? k / 2 * 2 : k) && !spent(k);
@@ -483,8 +594,9 @@ struct Game {
         return false;
     }
     bool loose(int i) const { return valid(dice, i) && dice[i] > 0 && !assigned(i); }
-    int front(int k) const { return indexOf(living(party), actor) < 2 ? technique(k).value("Front", 0) : 0; }
-    bool combo(int k) const { return k < itemBase ? has(used, k ^ 1) : !used.empty(); }
+    int front(int k) const { return indexOf(living(party), actor) < 2 ? activeTech(k).value("Front", 0) : 0; }
+    bool combo(int k) const { if(k>=itemBase && k<thirdBase)return !used.empty();
+        return any_of(used.begin(),used.end(),[&](int a){return a!=k && cardKey(a)==cardKey(k);}); }
     void route() {
         phase = Path;
         actor = 3;
@@ -503,7 +615,7 @@ struct Game {
         }
         VI ids(pathSeeds.size());
         iota(ids.begin(),ids.end(),0);
-        replay=rigid::simulate(pathSeeds,true,ids);
+        replay=rigid::simulate(pathSeeds,false,ids,true);
         // Keep each choice near its landing point as the dice fan out.
         stable_sort(replay.begin(), replay.end(), [](const Toss &a,const Toss &b) {
             return a.centers.back().x < b.centers.back().x;
@@ -512,6 +624,7 @@ struct Game {
     }
     void begin(unsigned seed) {
         rng.seed(seed);
+        runes={};forged={};
 
         for (int i : party) {
             auto &h = u[i];
@@ -523,14 +636,13 @@ struct Game {
         route();
     }
     void advance() {
-        if (++leg == 5) {
+        if (++leg == 6) {
             leg = 0;
             floor++;
             for (int i : party)
                 u[i].heal(dungeon()["FloorHeal"]);
         }
-        if (leg == 4)
-            battle(false);
+        if (leg == 5){resting.fill(false);phase=Camp;}
         else
             route();
     }
@@ -540,7 +652,7 @@ struct Game {
         stock.clear();
         VI equipment, food;
         for (int i = 1; i < dataSet["Gear"].size(); ++i)
-            if (i != 4 && i != 5 && !gear(i).value("LargerPack", false) && !gear(i).value("EmptyFlask",false))
+            if (i != 4 && i != retiredSword && !gear(i).value("LargerPack", false) && !gear(i).value("EmptyFlask",false))
                 (gear(i)["Use"].empty() ? equipment : food).push_back(i);
         shuffle(equipment.begin(), equipment.end(), rng);
         shuffle(food.begin(), food.end(), rng);
@@ -550,22 +662,40 @@ struct Game {
             stock.push_back(food[i]);
     }
     void battle(bool major) {
+        feedback.clear();
         foes.clear();
         queue.clear();
         round = 0;
-        int count = major || leg == 4 ? 3 : 1 + rng() % 3;
+        unbaggedGold=0;
+        majorFight=major || leg==5;
+        int count=majorFight?3:1+rng()%4;
+        VI formation;
+        if(leg!=5 && dungeon().contains("Encounters")){
+            vector<VI> options;
+            for(auto &e:dungeon()["Encounters"])
+                if(e["Floor"]==floor && e["Major"]==major && !e["Units"].empty()) options.push_back(e["Units"].get<VI>());
+            if(!options.empty()){formation=options[rng()%options.size()];count=int(formation.size());}
+        }
         VI pool;
-        for(int k=0;k<dataSet["Monsters"].size();++k)
+        int boss=floor==1?3:floor==2?23:25;
+        for(int k=0;k<dataSet["Monsters"].size();++k){
+            if(monster(k).value("CryptBoss",false)){
+                if(floor>=3)boss=k;
+                continue;
+            }
             if(monster(k).value("Floor",0)==min(floor,3)) pool.push_back(k);
+        }
+        if(leg==5)erase(pool,boss);
         if(pool.empty()) pool={0,1,2};
+        spawnedCount=count;
         shuffle(pool.begin(),pool.end(),rng);
         for (int j = 0; j < count; j++) {
             int i = 4 + j;
             foes.push_back(i);
             auto &f = u[i];
             f = Unit{};
-            f.kind=pool[j%pool.size()];
-            if(leg==4 && j==1) f.kind=floor==1?3:floor==2?23:25;
+            f.kind=formation.empty()?pool[j%pool.size()]:formation[j];
+            if(leg==5 && j==1) f.kind=boss;
             auto &m = monster(f.kind);
             f.hp = f.maximum =
                 m.value("Health", 1) + max(0,floor - 3) * dungeon().value("FloorHealth", 4) + 8 * major;
@@ -574,7 +704,7 @@ struct Game {
         for (int i : party) {
             auto &h = u[i];
             h.relics={};
-            h.ward=0;
+            h.clearWard();h.quills=0;
             h.armor = h.sum("BattleArmor");
             h.cover = 0;
             for (auto &p : h.bag)
@@ -599,6 +729,10 @@ struct Game {
             u[i].revert();
             if(!u[i].hp) u[i].incoming.clear();
         }
+        // A fallen caster will not receive another turn.
+        for(int id=0;id<u.size();++id)if(!u[id].hp && (has(party,id)||has(foes,id)))
+            for(auto &unit:u)unit.expireWard(id);
+        foes=living(foes);
         bool lost = living(party).empty();
         if (!lost && !living(foes).empty())
             return false;
@@ -606,14 +740,15 @@ struct Game {
         loans.clear();
         phase = lost ? Lost : Won;
         if (!lost) {
-            reward = dungeon()[leg == 4 ? "BossGold" : "VictoryGold"];
+            reward=0;
+            for(int n=0;n<spawnedCount;++n) reward+=majorFight?5+3*(floor-1):floor+int(rng()%2);
             chest=Unit{}; chest.stash=true;
-            chest.money(clamp(reward,0,120));
+            chest.money(clamp(reward,0,200)+unbaggedGold);
             VI loot;
             for(int i=1;i<dataSet["Gear"].size();++i)
-                if(!gear(i).value("LargerPack",false) && !gear(i).value("EmptyFlask",false)) loot.push_back(i);
+                if(i!=retiredSword && !gear(i).value("LargerPack",false) && !gear(i).value("EmptyFlask",false)) loot.push_back(i);
             shuffle(loot.begin(),loot.end(),rng);
-            int remaining=leg==4 ? 3 : 2;
+            int remaining=leg==5 ? 3 : 2;
             for(int id:loot) if(auto p=chest.fit(id)) {
                 chest.bag.push_back(*p);
                 if(!--remaining) break;
@@ -621,7 +756,7 @@ struct Game {
         }
         for (auto &h : u) {
             h.relics={};
-            h.incoming.clear(); h.revert();h.giftedEmpower=false;h.hidden=h.shame=false;h.ward=0;h.status[5] = h.cover = h.armor = 0;
+            h.incoming.clear(); h.revert();h.giftedEmpower=0;h.hidden=h.shame=false;h.clearWard();h.quills=0;h.status[5] = h.cover = h.armor = 0;
         }
         target = -1;
         return true;
@@ -630,10 +765,13 @@ struct Game {
         auto &h = hero();
         int best = -1;
         rollId++;
+        int pearl=-1;
         if (!again) {
             int n = h.form>=0 ? petDef(h.form).value("Dice",1) : actor < 4 ? clamp(cls(h.kit.animal).value("Dice", 4) + h.sum("Dice"), 1, 10)
                               : monster(h.kind).value("Dice", 2);
             n = n / (h.status[4] ? 2 : 1) + h.status[5];
+            bool extraOne=actor<4 && h.hasTrait("Pearl");
+            if(extraOne) ++n;
             for (auto &[_, row] : h.locks)
                 for (int v : row)
                     n -= v > 0;
@@ -642,8 +780,9 @@ struct Game {
             dice.assign(h.status[0] ? 0 : max(0, n), 1);
             rageIndex=h.relics.rage && !dice.empty()?0:-1;
             empoweredCount=min(int(dice.size())-(rageIndex>=0),h.status[5]);
-            giftedRoll=empoweredCount>0 && h.giftedEmpower;
+            giftedRoll=min(empoweredCount,h.giftedEmpower);
             nativeDice=int(dice.size());
+            if(extraOne && nativeDice>0) pearl=int(rageIndex==0 && nativeDice>1);
             loans.clear();
             loans.swap(h.incoming);
             if(!h.status[0]) for(auto &loan:loans) dice.push_back(loan.value);
@@ -665,13 +804,13 @@ struct Game {
             }
         replay=rigid::simulate(seeds,false,active);
         if(!again && !h.shame && !active.empty() && h.hasTrait("Stillwater") &&
-           all_of(active.begin(),active.end(),[&](int i){return replay[i].face%2==1;}) &&
+           all_of(active.begin(),active.end(),[&](int i){return i==pearl || replay[i].face%2==1;}) &&
            all_of(loans.begin(),loans.end(),[](auto &loan){return loan.value%2==1;})){
             for(int i:active) seeds[i]=rng();
             replay=rigid::simulate(seeds,false,active);
         }
         for (int i : active) {
-                dice[i] = replay[i].face;
+                dice[i] = i==pearl ? 1 : replay[i].face;
                 if (best < 0 || dice[i] > dice[best])
                     best = i;
             }
@@ -693,11 +832,14 @@ struct Game {
             queue = living(party);
             for (int i : living(foes))
                 queue.push_back(i);
-            for (int i : queue)
-                u[i].init = Toss(rng()).face + (u[i].hasTrait("Quickness")?3:0);
+            for (int i : queue){
+                initiativeRolls[i]=make_shared<const Toss>(rng());
+                u[i].init = initiativeRolls[i]->face + (u[i].hasTrait("Quickness")?3:0);
+            }
             stable_sort(queue.begin(), queue.end(), [&](int a, int b) { return u[a].init > u[b].init; });
         }
         actor = queue.front();
+        for(auto &unit:u)unit.expireWard(actor);
         queue.erase(queue.begin());
         turn++;
         traits={};
@@ -710,12 +852,12 @@ struct Game {
         burnRanks.clear();
         for (auto &a : u){
             a.attacked = false;
-            a.techniqueHealing=0;
+
         }
         auto &h = hero();
         rerolls = h.extra + h.sum("Rerolls");
         h.extra = 0;
-        h.hidden=false;h.ward=0;
+        h.hidden=false;h.quills=0;
         h.armor += h.sum("Armor");
         dice.clear();
         replay.clear();
@@ -725,19 +867,22 @@ struct Game {
         awaitingRoll=false;
         roll();
         auto team=actor<4?party:foes;
-        for(int i:team) {
+        for(int i:team) if(summonAction(i,true))return;
+    }
+    bool summonAction(int i,bool resolve){
             auto &guard=u[i];
-            if(!guard.hp || !guard.cover || guard.owner!=actor) continue;
+            if(!guard.hp || !guard.cover || guard.owner!=actor) return false;
             auto &pet=petDef(guard.pet);
+            if(pet.value("Decoy",false))return false;
             if(!pet.contains("Techniques")){
                 int victim=pick(eligible(J{{"Effects",J::array({J{{"Target","Target"}}})}}));
-                if(victim<0) continue;
+                if(victim<0) return false;
                 int before=u[victim].hp;
                 hitUnit(u[victim],pet.value("Power",1));
                 combatAudio.push_back("Hit");
+                feedback.push_back({victim,indexOf(foes,victim),u[victim].hp-before,1});
                 flash(i,victim,before);
-                if(result()) return;
-                continue;
+                return resolve && result();
             }
             VI rolls(clamp(pet.value("Dice",1),1,10));
             for(auto &v:rolls) v=Toss(rng()).face;
@@ -752,11 +897,11 @@ struct Game {
                     int total=0;
                     for(int j:picks) total+=exchange(rolls[j],0);
                     apply(t["Effects"],pick(options),total,0,-1,-1,&t);
-                    if(result()) return;
+                    if(resolve && result()) return true;
                     options=eligible(t);
                 }
             }
-        }
+            return false;
     }
     VI payment(const VI &values,const VS &ruleset,bool checkSlots) const {
         // Search whole payments, including pairs. Summons roll a separate pool.
@@ -811,8 +956,11 @@ struct Game {
     void hitUnit(Unit &target,int amount,bool piercing=false){
         int cover=target.cover;
         target.damage(amount,piercing);
+        // Only direct hits retaliate. Never recurse from a reflected hit.
+        if(amount>0 && target.quills>0 && (target.kind<0)!=(actor<4) && hero().hp)
+            hero().damage(target.quills,true);
         if(cover && !target.cover && valid(party,target.owner) && u[target.owner].hasTrait("Grave Lantern"))
-            target.ward+=petDef(target.pet).value("Dice",1);
+            target.grantWard(target.owner,petDef(target.pet).value("Dice",1));
     }
     void apply(const J &effectsList, int victim, int sum = 0, int bonus = 0, int key = -1, int other = -1,
                const J *tech = nullptr) {
@@ -821,7 +969,7 @@ struct Game {
         auto &relics=caster.relics;
         bool personal=actor<4 && (key>=0 || !tech); // summoned attacks use their own rules
         bool opening=personal && !relics.fired && caster.hasTrait("Opening Pierce");
-        bool spell=key>=0 && (key>=itemBase ? gear(key-itemBase).value("Spell",false)
+        bool spell=key>=0 && (key>=thirdBase ? skill(key-thirdBase).value("Spell",false) : key>=itemBase ? gear(key-itemBase).value("Spell",false)
                                             : key<formBase && skill(key/2).value("Spell",false));
         bool charge=spell && relics.prism;
         auto strip=[&](Unit &unit,int n,bool wardFirst){
@@ -832,7 +980,10 @@ struct Game {
             if(personal && unit.kind>=0 && old && !unit.armor && caster.hasTrait("Rivet"))
                 traits.brokeLast=true;
         };
+        array<int,8> blows{};
+        array<bool,8> accents{};
         auto strike = [&](Unit &target, int amount, bool pierce = false) {
+            if(amount>0) ++blows[&target-u.data()];
             bool extra=false;
             if(personal && target.kind>=0){
                 relics.fired=true;
@@ -853,6 +1004,7 @@ struct Game {
         auto allies = actor < 4 ? party : foes, enemies = actor < 4 ? foes : party;
         VI meleeRange=living(enemies);
         if(meleeRange.size()>2) meleeRange.resize(2);
+        int quickwind=-1;
         int rankBefore=indexOf(party,actor);
         auto prior = u;
         int before = u[victim].hp;
@@ -865,6 +1017,8 @@ struct Game {
                     continue;
                 kind = e.value("BonusKind", "Damage");
             }
+            if(kind=="Give" || kind=="Reroll and Give") accents[victim]=true;
+            if(kind=="Gold" || kind.find("Refund")!=string::npos) accents[actor]=true;
             if (kind == "Gold") {
                 if(actor<4) hero().money(n);
                 continue;
@@ -872,10 +1026,15 @@ struct Game {
             if (kind == "Swap" || kind == "Swap Allies") {
                 int a = kind == "Swap" ? actor : other;
                 if (a >= 0 && a!=victim && has(allies, victim) && has(allies, a)){
+                    accents[a]=accents[victim]=true;
                     shift(a, indexOf(allies, victim) - indexOf(allies, a), true);
+                    if(personal && relics.briarRound!=round && caster.hasTrait("Briar")){
+                        relics.briarRound=round;
+                        u[a].quills+=2;u[victim].quills+=2;
+                    }
                     if(personal && !traits.reprise && caster.hasTrait("Reprise")){
                         traits.reprise=true;
-                        ++u[a].ward; ++u[victim].ward;
+                        u[a].grantWard(actor,1);u[victim].grantWard(actor,1);
                     }
                 }
                 continue;
@@ -890,13 +1049,16 @@ struct Game {
                 auto &h = u[id];
                 if (!h.hp || (h.hidden && has(enemies,id)) || (dest == "Others" && id == victim))
                     continue;
+                if(kind=="Pull" || kind=="Push" || kind=="Give Reroll" || kind=="Unlock" ||
+                   kind=="Retreat" || kind=="Advance" || kind=="Switch Ranks") accents[id]=true;
                 int status = indexOf(conditions, kind);
                 if (status >= 0) {
-                    if(status==5) h.giftedEmpower=id!=actor;
+                    if(personal && status==2 && id>=4 && n>0 && caster.hasTrait("Atomizer")) ++h.status[2];
+                    if(status==5 && id!=actor) h.giftedEmpower+=clamp(n,0,6-h.status[5]);
                     if (status == 2 || status == 7)
                         h.status[status] += n;
                     else
-                        h.status[status] = clamp(n, 1, 6);
+                        h.status[status] = clamp(h.status[status]+n, 1, 6);
                 } else if (kind == "Damage" || kind == "Pierce" ||
                            (kind == "Sneak Attack" && prior[id].attacked))
                     strike(h, max(0,n), kind == "Pierce");
@@ -905,8 +1067,7 @@ struct Game {
                         strike(h, n);
                 } else if (kind == "Heal") {
                     int oldHp = h.hp;
-                    h.heal(tech ? clamp(n,0,max(0,2-h.techniqueHealing)) : n);
-                    if(tech) h.techniqueHealing+=h.hp-oldHp;
+                    h.heal(max(0,n));
                     healed |= h.hp > oldHp;
                 } else if (kind == "Armor")
                     h.armor += n;
@@ -916,6 +1077,7 @@ struct Game {
                     h.hp = max(0, h.hp - n);
                 else if (kind == "Purge") {
                     h.purge(n);
+                    if(personal && id<4 && caster.hasTrait("Echo Conch")) h.grantWard(actor,1);
                 } else if (kind == "Give Reroll") {
                     if (id == actor)
                         rerolls++;
@@ -932,7 +1094,8 @@ struct Game {
                         }
                     if (accumulate(row.begin(), row.end(), 0) == 0)
                         h.locks.erase(h.locks.begin());
-                } else if(kind=="Ward"){h.ward+=max(0,n);}
+                } else if(kind=="Ward"){h.grantWard(actor,n);}
+                else if(kind=="Quills") h.quills+=max(0,n);
                 else if(kind=="Hide") h.hidden=true;
                 else if(kind=="Shame") h.shame=true;
                 else if(kind=="Switch Ranks"){
@@ -948,14 +1111,18 @@ struct Game {
                     if(spec.value("Form",false)){
                         if(id>=4 || h.form>=0) continue;
                         h.baseHp=h.hp;h.baseMax=h.maximum;h.baseArmor=h.armor;
-                        h.form=pet;h.hp=h.maximum=spec["Health"];h.armor=spec.value("Armor",0);h.ward=0;
+                        h.form=pet;h.hp=h.maximum=spec["Health"];h.armor=spec.value("Armor",0);h.clearWard();h.quills=0;
                         if(!h.relics.transformed && h.hasTrait("Wildflower")){
                             h.relics.transformed=true;
-                            if(pet==5) h.ward+=2;
+                            if(pet==5) h.grantWard(actor,2);
                             if(pet==6) ++h.armor;
                             if(pet==7){if(id==actor) ++rerolls; else ++h.extra;}
                         }
                         continue;
+                    }
+                    if(personal && !spec.value("Decoy",false) && relics.windRound!=round && caster.hasTrait("Quickwind")){
+                        relics.windRound=round;
+                        quickwind=id;
                     }
                     h.owner = actor;
                     h.pet = e.value("Creature", 0);
@@ -963,11 +1130,21 @@ struct Game {
                 } else if (kind == "Advance" || kind == "Retreat")
                     shift(id, kind == "Advance" ? -n : n, true);
                 else if (kind == "Push" || kind == "Pull"){
+                    bool loot=personal && kind=="Pull" && id>=4 && indexOf(foes,id)>0 &&
+                              !relics.buckled && caster.hasTrait("Barnacle");
+                    int previousRank=indexOf(foes,id);
                     shift(id, kind == "Push" ? n : -n);
+                    if(personal && kind=="Pull" && id>=4 && indexOf(foes,id)<previousRank && caster.hasTrait("Champion"))
+                        caster.grantWard(actor,2);
+                    if(loot && foes.front()==id){
+                        relics.buckled=true;
+                        if(!caster.money(2)) unbaggedGold+=2;
+                    }
                     if(personal && id>=4 && n>0 && caster.hasTrait("Crosswind")) strip(h,1,false);
                 }
             }
         }
+        if(quickwind>=0) summonAction(quickwind,false);
         if(personal && caster.hasTrait("Vault") && indexOf(party,actor)<rankBefore)
             traits.vaulted=true;
         // One cue per outcome per cast, including area attacks and repeated hits.
@@ -988,6 +1165,20 @@ struct Game {
             }
             combatAudio.insert(combatAudio.end(), cues.begin(), cues.end());
         }
+        // Martial Arts, first technique. Stable across Studio renames and upgrades.
+        if(personal && key==15*2 && caster.hasTrait("Mirage")) caster.grantWard(actor,1);
+        for(int id=0;id<8;++id){
+            auto &a=prior[id], &b=u[id];
+            int rank=indexOf(id<4?party:foes,id);
+            if(rank<0)continue;
+            bool changedForm=a.form!=b.form;
+            Feedback f{id,rank,changedForm?0:b.hp-a.hp,blows[id],changedForm?0:b.armor-a.armor,
+                       b.ward-a.ward,b.cover-a.cover};
+            f.special=accents[id] || changedForm || b.extra>a.extra || b.quills>a.quills || b.hidden!=a.hidden || b.shame!=a.shame;
+            for(int j=0;j<8;++j)f.status[j]=b.status[j]-a.status[j];
+            if(f.hp || f.blows || f.armor || f.ward || f.cover || f.special || a.status!=b.status)
+                feedback.push_back(f);
+        }
         if(prior[victim].form!=u[victim].form) {
             ++impact;
             source=victim;
@@ -998,7 +1189,7 @@ struct Game {
     int itemSide(int id) const {
         for(auto &e:gear(id)["Use"]) if(e["Target"]=="Target" || e["Target"]=="Others") {
             auto kind=txt(e,"Kind");
-            return has(VS{"Heal","Armor","Give Reroll","Purge","Empower","Summon"},kind)?1:2;
+            return has(VS{"Heal","Armor","Ward","Give Reroll","Purge","Empower","Summon","Quills"},kind)?1:2;
         }
         return 0;
     }
@@ -1012,10 +1203,10 @@ struct Game {
     }
     bool validTarget(int id) const {
         if(target<0 || !valid(u,id) || !u[id].hp || first==id) return false;
-        auto &t=technique(target);
+        auto &t=activeTech(target);
         if(givesDie(t)) return id<4 && id!=actor;
         if(all_of(t.at("Effects").begin(),t.at("Effects").end(),[](auto &e){return e.at("Target")=="Self";})) return id==actor;
-        if(hasEffect(t,"Revert") || (hasEffect(t,"Summon") && t["Effects"][0]["Target"]=="Self")) return id==actor;
+        if(hasEffect(t,"Revert")) return id==actor;
         if(friendly(t)) return id<4 && !(hasEffect(t,"Swap") && id==actor);
         auto side=living(foes);
         int rank=indexOf(side,id);
@@ -1072,7 +1263,7 @@ struct Game {
             payBurn(picks);
             int bonus = enemyFront(actor,t);
             apply(t["Effects"], id, total, bonus, -1, -1, &t);
-            if (!friendly(t) && !m["Effects"].empty())
+            if (h.hp && !friendly(t) && !m["Effects"].empty())
                 apply(m["Effects"], id);
             result();
             return;
@@ -1083,8 +1274,8 @@ struct Game {
     bool slotOK(int i, int k, int pos) const {
         if (phase != Battle || target != -1 || !loose(i) || !canUse(k))
             return false;
-        if(borrowed(i) && (givesDie(technique(k)) || (pos>=0 && pos<2 && (technique(k).value("LockMask",0)&(1<<pos))))) return false;
-        auto r = split(txt(technique(k), "Rule"), '&');
+        if(borrowed(i) && (givesDie(activeTech(k)) || (pos>=0 && pos<2 && (activeTech(k).value("LockMask",0)&(1<<pos))))) return false;
+        auto r = split(txt(activeTech(k), "Rule"), '&');
         if (!valid(r, pos) || !matches(dice[i], r[pos]))
             return false;
         if (slots.count(k)) {
@@ -1105,7 +1296,7 @@ struct Game {
     }
     bool transfer(Cmd c) {
         if((!valid(party,c.j) && !(phase==Won && c.j==4)) || !(valid(party,c.k) || (phase==Won && c.k==4))) return false;
-        if(phase!=Shop && phase!=Won && phase!=Camp && !(coin(c.i)&&c.k==c.j&&phase!=Draft)) return false;
+        if(phase==Draft || phase==Path)return false;
         auto &src=c.k==4 ? chest : u[c.k];
         auto &dst=c.j==4 ? chest : u[c.j];
         int idx=src.item(c.i);
@@ -1120,7 +1311,7 @@ struct Game {
         p.r=c.r;
         if(coin(p.id)) {
             for(auto &q:dst.bag) if(coin(q.id)&&q.x==c.x&&q.y==c.y) {
-                if(q.stored+amount>10) {src.bag=backup;return false;}
+                if(q.stored+amount>goldStackLimit) {src.bag=backup;return false;}
                 q.stored+=amount;
                 return true;
             }
@@ -1176,30 +1367,33 @@ struct Game {
         }
         if(c.op==RollTurn) return false;
         int i = c.i, k = c.k, j = c.j;
-        if (c.op == PickPath && phase == Path && valid(paths, i)) {
-            resting.fill(false);
-            int n = paths[i];
-            if (n <= 13)
-                battle(n >= 11);
-            else if (n <= 16)
-                phase = Mystery;
-            else if (n <= 18)
-                shop();
-            else
-                phase = Camp;
+        if(c.op==Engrave && phase==Forge){
+            if(!valid(forged,k) || forged[k])return false;
+            if(i==-1){forged[k]=true;return true;}
+            if(!valid(party,c.j) || !has(innates(c.j),i) || runes[c.j].count(i))return false;
+            runes[c.j][i]=runeVersion(technique(i));forged[k]=true;
             return true;
         }
-        if (c.op == Vote && phase == Path && valid(votes, k) && valid(paths, i)) {
+        if (c.op == PickPath && phase == Path && pathChoice(i)) {
+            resting.fill(false);
+            if(i==merchantRoute)shop();
+            else if(i==forgeRoute){phase=Forge;forged.fill(false);}
+            else if(i==campRoute)phase=Camp;
+            else if(paths[i]==6)phase=Mystery;
+            else battle(paths[i]==5);
+            return true;
+        }
+        if (c.op == Vote && phase == Path && valid(votes, k) && pathChoice(i)) {
             votes[k] = votes[k] == i ? -1 : i;
             return true;
         }
-        if (c.op == Next && (phase == Won || phase == Camp || phase == Shop || phase == Mystery)) {
+        if (c.op == Next && (phase == Won || phase == Camp || phase == Shop || phase == Mystery || phase==Forge)) {
             if (phase == Camp)
                 for (int id : party) {
                     u[id].locks.clear();
                     u[id].heal((u[id].maximum * dungeon().value("CampHeal", 30) + 99) / 100);
                 }
-            advance();
+            if(phase==Camp && leg==5)battle(false);else advance();
             return true;
         }
         if(c.op==RestVote && phase==Camp && valid(party,k)) {
@@ -1217,7 +1411,7 @@ struct Game {
             return true;
         }
         if(c.op==Give) return transfer(c);
-        if (c.op == Stew && phase == Shop && valid(party,k) && needsStew() && u[k].money(-shopCost(dungeon().value("StewCost", 15)))) {
+        if (c.op == Stew && phase == Shop && valid(party,k) && needsStew() && pay(shopCost(dungeon().value("StewCost", 15)))) {
             firstPurchase=false;
             for (int id : party)
                 u[id].heal(dungeon()["StewHeal"]);
@@ -1230,14 +1424,19 @@ struct Game {
             int pos = h.item(i);
             int price = gear(i)["Price"];
             if (c.op == Buy) {
-                auto buyer=h;
-                if(phase!=Shop || !has(stock,i) || !buyer.money(-shopCost(price))) return false;
-                auto p=buyer.fit(i);
-                if(!p) return false;
+                if(phase!=Shop || !has(stock,i)) return false;
+                auto prior=u;
+                if(!pay(shopCost(price))) return false;
+                auto p=h.fit(i);
+                if(c.j==1){
+                    Piece placed{i,c.x,c.y,c.r};
+                    if(h.item(i)>=0 || !h.fits(placed)){u=move(prior);return false;}
+                    p=placed;
+                }
+                if(!p){u=move(prior);return false;}
                 firstPurchase=false;
                 stock[indexOf(stock,i)]=-1;
-                buyer.bag.push_back(*p);
-                h=move(buyer);
+                h.bag.push_back(*p);
             } else {
                 if (pos < 0)
                     return false;
@@ -1320,7 +1519,7 @@ struct Game {
         }
         if (c.op == Slot && slotOK(i, k, j)) {
             auto &row = slots[k];
-            row.resize(split(txt(technique(k), "Rule"), '&').size(), -1);
+            row.resize(split(txt(activeTech(k), "Rule"), '&').size(), -1);
             row[j] = i;
             if (!has(row, -1))
                 target = k;
@@ -1329,7 +1528,7 @@ struct Game {
         if (c.op != Cast || target < 0 || !canUse(target))
             return false;
         k = target;
-        auto &t = technique(k);
+        auto &t = activeTech(k);
         if (!validTarget(i))
             return false;
         if (hasEffect(t, "Swap") && i == actor)
@@ -1361,11 +1560,18 @@ struct Game {
             auto &lender=u[loans[d-nativeDice].lender];
             if(lender.relics.encoreRound!=round && lender.hasTrait("Encore")){
                 lender.relics.encoreRound=round;
-                h.ward+=2;
+                h.grantWard(loans[d-nativeDice].lender,2);
             }
         }
         if(mask){
             bindDice(k,held);
+            if(!h.relics.eclipse && h.hasTrait("Eclipse")){
+                h.relics.eclipse=true;
+                for(int j=0;j<dice.size();++j) if(loose(j)){
+                    dice[j]=6;
+                    if(valid(frozen,j))frozen[j]=0;
+                }
+            }
             if(!h.relics.sealed && h.hasTrait("Cinder")){
                 h.relics.sealed=true;
                 for(int id:living(foes)) u[id].status[7]+=2;
@@ -1382,11 +1588,23 @@ struct Game {
         for (int d = 0; d < row.size(); d++) {
             auto &v = dice[row[d]];
             int old = v;
+            if(old==6 && h.hasTrait("Clover")) h.grantWard(actor,2);
             v = 0;
             if (held[d] || givesDie(t))
                 continue;
             for (auto &e : t["Effects"]) {
                 auto name = txt(e, "Kind");
+                if(name=="Flip Refund"){
+                    v=old=7-old;
+                    if(h.hasTrait("Violet Watch")) ++rerolls;
+                }
+                if(name=="Mirror Refund"){
+                    v=old;
+                    int lowest=-1;
+                    for(int j=0;j<dice.size();++j)
+                        if(loose(j) && dice[j]<old && (lowest<0 || dice[j]<dice[lowest])) lowest=j;
+                    if(lowest>=0) dice[lowest]=old;
+                }
                 if (name == "Increment Refund")
                     v = old = min(6, old + 1);
                 if (name == "Decrement Refund")
@@ -1397,6 +1615,15 @@ struct Game {
                 }
             }
             if(!v) traits.spentValues[row[d]]=old;
+        }
+        if(doubles && h.relics.inkRound!=round && h.hasTrait("Inkpot")){
+            int ally=-1;
+            for(int j:party) if(u[j].hp && !u[j].cover && (ally<0 || u[j].hp<u[ally].hp))ally=j;
+            if(ally>=0) for(int j=0;j<dataSet["Summons"].size();++j) if(petDef(j).value("Decoy",false)){
+                h.relics.inkRound=round;
+                u[ally].pet=j;u[ally].owner=actor;u[ally].cover=4;
+                break;
+            }
         }
         if(doubles && !traits.charts && h.hasTrait("Star Charts")){
             for(int d:row) if(traits.spentValues[d]){

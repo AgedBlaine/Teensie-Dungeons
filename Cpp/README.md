@@ -24,7 +24,7 @@ Build.cmd statically links the C++ runtime and rendering libraries. It writes to
 
 ## Steam development
 
-Host Game creates a four-person friends-only lobby using the Steamworks matchmaking API. The game sends small binary lobby messages. The host checks Steam sender identity, seat, turn, command legality and revision. Clients replay accepted commands using the shared seed. The catalog fingerprint detects accidental differences. This prototype assumes a trusted host and friends. It has no dedicated server, anti-cheat service or reconnect snapshots. Use identical Windows builds and bump the packet magic and lobby marker when changing the wire format or simulation rules.
+Host Game creates a four-person friends-only lobby using the Steamworks matchmaking API. Protocol 6 adds per-player Runeforge choices and sends typed binary messages. Slot edits, undo and the first swap selection stay local. Cast, Use and Reroll carry the placements they depend on. The host validates them before committing. Players need matching builds. The host checks Steam sender identity, seat, turn, command legality and revision. Clients replay accepted commands using the shared seed. The catalog fingerprint detects accidental differences. This prototype assumes a trusted host and friends. It has no dedicated server, anti-cheat service or reconnect snapshots. Use identical Windows builds and bump the packet magic and lobby marker when changing the wire format or simulation rules.
 
 The silent `--verify-steam` switch needs a signed-in Steam client. It checks App ID 480, creates a private lobby without invites, sends real binary packets, checks their replay and leaves. Read `steam-check.log` beside the executable. The offline suite also runs a host and guest against the release rules.
 
@@ -34,7 +34,7 @@ Steam App ID **480** is for development. Before distribution through Steam use t
 
 ## Rollback
 
-[The local archive](../Archive/Teensie-Godot-rollback.zip) preserves the previous source, player files, previews and Windows hosting scripts. Extract into a separate folder to inspect or recover that version. The original browser prototype and source artwork remain at the project root.
+[The local archive](../Archive/Teensie-Godot-rollback.zip) preserves the previous source, player files, previews and Windows hosting scripts. Extract into a separate folder to inspect or recover that version. The original browser prototype lives in `../Browser` and source artwork in `../source-exports`.
 
 ## Standalone audio editor
 

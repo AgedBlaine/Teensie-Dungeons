@@ -47,7 +47,7 @@ int verifySteam(){
         check(waitFor([]{return view==Choose && lobby->id && lobby->owner();}),"private lobby creation and entry");
         auto mm=SteamMatchmaking();
         check(lobby->seat()==3 && mm->GetLobbyMemberLimit(lobby->id)==4 &&
-              lobby->present(lobby->self) && string(mm->GetLobbyData(lobby->id,"teensie_build"))=="3",
+              lobby->present(lobby->self) && string(mm->GetLobbyData(lobby->id,"teensie_build"))=="6",
               "Steam owner, roster, four slots and build marker");
         lobby->roster();
         check(echoed(Seats,0),"binary roster packet round trip");
