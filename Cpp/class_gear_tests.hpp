@@ -1,5 +1,6 @@
 // Exercise every class item through the same command, hit and turn paths as play.
 void testClassGear(function<void(bool,string)> check,Game base){
+    auto fight=base;
     for(auto &h:base.u){
         h.bag.clear(); h.hp=h.maximum=40;h.armor=h.ward=0;
     }
@@ -133,7 +134,22 @@ void testClassGear(function<void(bool,string)> check,Game base){
     g=item(29);g.hero().armor=4;g.hero().damage(3);g.hero().damage(4);
     g.hero().kit.skills={7,8};
     g.apply(J::array({J{{"Kind","Damage"},{"Target","Target"},{"Amount",3}}}),4,0,0,14);
-    check(g.u[4].hp==35 && !g.hero().relics.prism,"Prism stores one spell charge");
+    check(g.u[4].hp==35 && !g.hero().charges("Armor block"),"Prism stores one spell charge");
+    {
+        auto x=item(29);auto &w=x.hero();w.kit.skills={7,8};w.armor=4;w.grantWard(3,3);
+        w.damage(3);w.cover=4;w.damage(4);
+        auto spellHit=[&]{x.apply(J::array({J{{"Kind","Multi Hit"},{"Target","Target"},{"Amount",2},{"Hits",2}}}),4,0,0,14);};
+        spellHit();check(x.u[4].hp==36,"Cover or Ward alone cannot charge Prism");
+        w.damage(4);w.damage(4);spellHit();spellHit();
+        check(x.u[4].hp==26,"Prism caps at one charge and buffs only one spell hit");
+        x=item(31);x.u[4].armor=x.u[5].armor=20;
+        x.apply(J::array({J{{"Kind","Multi Hit"},{"Target","Enemies"},{"Amount",2},{"Hits",2}}}),4);
+        apply(x,4,"Damage",4);
+        check(x.u[4].hp==36 && x.u[5].hp==36,"Opening Pierce covers the whole first technique only");
+        x=item(35);auto form=[&](int id){x.apply(J::array({J{{"Kind","Summon"},{"Creature",id},{"Target","Self"}}}),3);};
+        form(5);x.hero().revert();form(7);check(x.rerolls==0,"First form is shared across Garland bonuses");
+        x=item(28);x.hero().damage(40);check(!x.hero().relics.rage,"Lethal hits do not activate Rage");
+    }
     g=item(30);auto normal=base;
     normal.queue.clear();g.queue.clear();normal.nextTurn();g.nextTurn();
     check(g.u[3].init==normal.u[3].init+3,"Quickness adds three to initiative");
@@ -155,7 +171,7 @@ void testClassGear(function<void(bool,string)> check,Game base){
     for(int pet:{5,6,7}){
         g=item(35);
         g.apply(J::array({J{{"Kind","Summon"},{"Creature",pet},{"Target","Self"}}}),3);
-        check(g.hero().relics.transformed && (pet==5?g.hero().ward==2:pet==6?g.hero().armor==3:g.rerolls==1),
+        check(g.hero().relics.uses.count("Transform") && (pet==5?g.hero().ward==2:pet==6?g.hero().armor==3:g.rerolls==1),
               "Garland form "+str(pet));
     }
     g=item(36);g.hero().kit.skills={2,1};g.u[2].locks[5]={5};g.u[2].status[0]=6;
@@ -163,7 +179,7 @@ void testClassGear(function<void(bool,string)> check,Game base){
     check(!g.u[2].status[0] && g.u[2].locks.empty(),"Bell purges six on unlock");
     g=base;equip(g.u[2],37);g.hero().incoming.push_back({5,2,10,-1});g.roll();
     cast(g,2,4,{g.nativeDice});
-    check(g.hero().ward==2 && g.u[2].relics.encoreRound==g.round,"Encore rewards using a shared die");
+    check(g.hero().ward==2 && g.u[2].relics.uses.at("Ally spends loan/Ward")==g.round,"Encore rewards using a shared die");
     g=item(38);g.hero().kit.skills={22,1};g.dice[0]=6;cast(g,45,2,{0});
     check(all_of(g.foes.begin(),g.foes.end(),[&](int id){return g.u[id].status[7]==2;}),"Cinder burns all enemies");
     g=item(39);g.hero().kit.skills={29,1};g.u[4].armor=1;
@@ -175,7 +191,12 @@ void testClassGear(function<void(bool,string)> check,Game base){
     check(g.hero().ward==1 && g.u[2].ward==1 && !g.u[1].ward,"Ribbon first swap only");
     g=item(42);g.hero().kit.skills={24,11};g.u[4].armor=20;
     cast(g,48,4,{0});cast(g,23,4,{2});cast(g,2*11,4,{1});
-    check(!g.hero().relics.drops && g.u[4].hp==37,"Chalice converts two costs into piercing damage");
+    check(!g.hero().charges("Health cost") && g.u[4].hp==37,"Chalice converts two costs into piercing damage");
+    g=item(42);g.u[4].armor=20;g.u[4].quills=1;
+    for(int i=0;i<4;i++)g.gainCharge(3,"Health cost");
+    g.apply(J::array({J{{"Kind","Multi Hit"},{"Target","Target"},{"Amount",1},{"Hits",3}}}),4);
+    check(g.u[4].hp==34 && g.hero().hp==35 && !g.hero().charges("Health cost"),
+          "Chalice spends on consecutive hits and each separate hit triggers Quills");
     g=item(43);g.u[4].armor=3;g.u[4].ward=1;apply(g,4,"Push",1);apply(g,4,"Pull",1);
     check(g.u[4].armor==1 && g.u[4].ward==1,"Crosswind breaks Armor on both directions");
     g=item(44);equip(g.u[2],2);g.phase=Camp;g.u[2].hp=5;
@@ -198,4 +219,40 @@ void testClassGear(function<void(bool,string)> check,Game base){
     check(g.shopCost(2)==1 && !g.act({Buy,7,2}) && g.firstPurchase && g.u[2].money(cost) &&
           g.act({Buy,7,2}) && !g.u[2].funds() && g.shopCost(5)==5,"Velvet discounts one completed party purchase");
     g.shop();check(g.shopCost(5)==2,"Velvet resets at a new merchant");
+    for(int i=0;i<5;++i){
+        auto g=fight;
+        auto &h=g.hero();
+        h.kit.choose(20+i);h.kit.items[1]=48+i;
+        require(h.kit.ok(),"recruit gear choice");
+        h.bag.clear();h.bag.push_back(h.fit(48+i).value());
+        g.nativeDice=3;g.foes={4,5,6};
+        for(int j:g.foes){g.u[j].hp=g.u[j].maximum=30;g.u[j].armor=0;}
+        auto cast=[&](int k,int d,int target){
+            require(g.act({Slot,d,k,0}) && g.act({Cast,target}),"recruit gear cast "+str(k));
+        };
+        if(i==0){
+            cast(72,1,1);
+            g.apply(skill(36)["First"]["Effects"],2);
+            require(g.u[4].hp+g.u[5].hp+g.u[6].hp==88,"one immediate attack");
+            g.rollTurn();
+            require(g.u[4].hp+g.u[5].hp+g.u[6].hp==84,"both turrets act normally");
+        }else if(i==1){
+            cast(75,0,4);
+            require(g.dice==VI{0,6,6} && h.locks[75]==VI{3},"turn only loose dice");
+        }else if(i==2){
+            cast(77,1,1);
+            g.apply(skill(38)["Second"]["Effects"],2);
+            require(h.quills==2 && g.u[1].quills==2 && !g.u[2].quills,"briar once");
+        }else if(i==3){
+            h.kit.skills[1]=8;g.dice={5,5,1};
+            g.u[1].hp=1;g.u[1].cover=2;g.u[2].hp=2;
+            require(g.act({Slot,0,17,0}) && g.act({Slot,1,17,1}) && g.act({Cast,4}) &&
+                g.u[2].cover==4 && petDef(g.u[2].pet).value("Decoy",false) && g.u[1].cover==2,"inkpot");
+        }else{
+            cast(80,0,6);
+            g.apply(skill(40)["First"]["Effects"],5);
+            require(h.funds()==2,"first pull only");
+        }
+        check(true,txt(gear(48+i),"name")+" passive");
+    }
 }

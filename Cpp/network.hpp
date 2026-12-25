@@ -53,7 +53,7 @@ uint64 catalogVersion() {
                 self(self, v);
     };
     stripSound(stripSound, copy);
-    copy["CombatRules"]="catalog-passives-v2"; // Reject pre-change peers before turn simulation.
+    copy["CombatRules"]="catalog-passives-v3"; // Reject pre-change peers before turn simulation.
     uint64 hash = 1469598103934665603ULL;
     for (unsigned char c : copy.dump())
         hash = (hash ^ c) * 1099511628211ULL;

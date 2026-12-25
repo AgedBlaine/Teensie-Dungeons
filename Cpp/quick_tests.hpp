@@ -1,4 +1,5 @@
 #pragma once
+#include "passive_tests.hpp"
 // No window, Steam, audio, screenshots or persistent edits.
 void verifyFloors(){
     const auto original=dungeon();
@@ -60,6 +61,22 @@ void quickTests(const string &mode){
         for(int j=0;j<3;j++)base.u[4+j].kind=j;
         base.phase=Battle;base.actor=3;base.dice={3,2,5};base.rerolls=0;
         testClassGear(check,base);
+        auto original=dataSet;
+        int copies=0;
+        for(auto &item:dataSet.at("Gear"))if(item.contains("Trait")){
+            auto key=txt(item,"Trait");
+            item["Passive"]=dataSet.at("Passives").at(key);
+            item.erase("Trait");
+            item["desc"]="";
+            require(!passiveDescription(item.at("Passive")).empty(),"Missing generated text for "+key);
+            ++copies;
+        }
+        check(copies==33,"Every preset can be copied to an independent custom passive");
+        dataSet["Passives"]=J::object();
+        checkCatalog();
+        testClassGear([&](bool ok,string label){check(ok,"Custom / "+label);},base);
+        dataSet=move(original);
+        testRuleBuilder(check,base);
         auto old=gear(6);gear(6).erase("Trait");gear(6)["Passive"]=dataSet.at("Passives").at("Front Pierce");
         auto &p=gear(6)["Passive"];p["Amount"]=4;checkCatalog();
         base.u[3].bag={{6,0,0}};

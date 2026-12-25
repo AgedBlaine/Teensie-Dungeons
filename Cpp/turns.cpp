@@ -4,16 +4,16 @@ void Game::roll(bool again) {
     auto &h = hero();
     int best = -1;
     rollId++;
-    int pearl=-1;
+    int fixed=-1,face=0;
     if (!again) {
         int n = h.form>=0 ? petDef(h.form).value("Dice",1) : actor < 4 ? clamp(cls(h.kit.animal).value("Dice", 4) + h.sum("Dice"), 1, 10)
                           : monster(h.kind).value("Dice", 2);
         // Each combatant rolls once per round. Keep the opening die out of
         // the Empower status so it never consumes a stack or a gift marker.
-        int golden=h.status[5]+bonusFor(actor,"Roll","Golden die");
+        int golden=h.status[5]+triggerBonus(actor,"Roll","Golden die");
         n = n / (h.status[4] ? 2 : 1) + golden;
-        bool extraOne=actor<4 && h.hasTrait("Pearl");
-        if(extraOne) ++n;
+        face=triggerBonus(actor,"Roll","Fixed die");
+        if(face) ++n;
         for (auto &[_, row] : h.locks)
             for (int v : row)
                 n -= v > 0;
@@ -24,7 +24,7 @@ void Game::roll(bool again) {
         empoweredCount=min(int(dice.size())-(rageIndex>=0),golden);
         giftedRoll=min({empoweredCount,h.status[5],h.giftedEmpower});
         nativeDice=int(dice.size());
-        if(extraOne && nativeDice>0) pearl=int(rageIndex==0 && nativeDice>1);
+        if(face && nativeDice>0) fixed=int(rageIndex==0 && nativeDice>1);
         loans.clear();
         loans.swap(h.incoming);
         if(!h.status[0]) for(auto &loan:loans) dice.push_back(loan.value);
@@ -45,14 +45,17 @@ void Game::roll(bool again) {
             active.push_back(i);
         }
     replay=rigid::simulate(seeds,false,active);
-    if(!again && !h.shame && !active.empty() && h.hasTrait("Stillwater") &&
-       all_of(active.begin(),active.end(),[&](int i){return i==pearl || replay[i].face%2==1;}) &&
-       all_of(loans.begin(),loans.end(),[](auto &loan){return loan.value%2==1;})){
-        for(int i:active) seeds[i]=rng();
-        replay=rigid::simulate(seeds,false,active);
+    if(!again && !h.shame && !active.empty())if(auto p=ruleFor(actor,"Starting dice","Reroll dice")){
+        int parity=p->at("Condition")=="All odd";
+        if(all_of(active.begin(),active.end(),[&](int i){return (i==fixed?face:replay[i].face)%2==parity;}) &&
+           all_of(loans.begin(),loans.end(),[&](auto &loan){return loan.value%2==parity;})){
+            activate(actor,*p);
+            for(int i:active) seeds[i]=rng();
+            replay=rigid::simulate(seeds,false,active);
+        }else if(tracePassives)passiveLogMessage("Starting dice skipped, needs "+txt(*p,"Condition"));
     }
     for (int i : active) {
-            dice[i] = i==pearl ? 1 : replay[i].face;
+            dice[i] = i==fixed ? face : replay[i].face;
             if (best < 0 || dice[i] > dice[best])
                 best = i;
         }
@@ -77,7 +80,7 @@ void Game::nextTurn() {
             queue.push_back(i);
         for (int i : queue){
             initiativeRolls[i]=make_shared<const Toss>(rng());
-            u[i].init = initiativeRolls[i]->face + bonusFor(i,"Initiative","Initiative");
+            u[i].init = initiativeRolls[i]->face + triggerBonus(i,"Initiative","Initiative");
         }
         stable_sort(queue.begin(), queue.end(), [&](int a, int b) { return u[a].init > u[b].init; });
     }
@@ -88,6 +91,7 @@ void Game::nextTurn() {
     queue.erase(queue.begin());
     turn++;
     traits={};
+    for(auto &unit:u)erase_if(unit.relics.charges,[](auto &entry){return entry.second.rule.at("Reset")=="Turn";});
     rageIndex=-1;
     phase = actor < 4 ? Battle : Enemy;
     target = first = enemyCard = -1;

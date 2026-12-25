@@ -81,7 +81,7 @@ bool matchesEntry(const J &obj,const char *q){
 }
 struct Session {
     vector<J> undo,redo;
-    int tab=0,tech=0,previewSlot=0;
+    int tab=0,tech=0,previewSlot=0,passiveIndex=0;
     bool jump=false;
     ImGuiID editing=0;
     bool discard=false;

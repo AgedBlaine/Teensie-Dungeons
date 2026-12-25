@@ -103,7 +103,7 @@ vector<J> effectGroups(const J &t,bool enemy){
 }
 string skillPassive(const J &g){
     string s=bonuses(g);
-    if(auto rule=passive(g);rule && (g.contains("Passive") || g.value("Trait","")=="Front Pierce")){
+    if(auto rule=passive(g)){
         if(!s.empty())s+=", ";
         s+=passiveDescription(*rule);
     }
@@ -132,10 +132,7 @@ string generatedDescription(const J &g) {
         describe(J{{"Effects",g.at("Use")},{"Friendly",consumableSide(g.at("Use"))==1},
                    {"LongRange",g.value("LongRange",false)},{"Melee",g.value("Melee",false)}});
     if(!g.at("Skill").is_null()) describe(g.at("Skill"));
-    string trait=g.value("Trait","");
     if(auto rule=passive(g))append(passiveDescription(*rule));
-    else if(!trait.empty()) for(auto &entry:defaults.at("Gear"))
-        if(entry.value("Trait","")==trait){append(txt(entry,"desc"));break;}
     append(bonuses(g));
     if(g.value("Bank",false)) append("Save 2 gold per battle");
     if(g.value("LargerPack",false)) append("Expand your backpack to 4×4");

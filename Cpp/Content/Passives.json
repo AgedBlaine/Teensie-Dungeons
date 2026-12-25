@@ -124,5 +124,171 @@
     "Effect": "Gold",
     "Amount": 2,
     "Frequency": "Per battle"
+  },
+  "Pearl": {
+    "Trigger": "Roll",
+    "Condition": "Always",
+    "Target": "Wearer",
+    "Effect": "Fixed die",
+    "Amount": 1,
+    "Frequency": "Per roll"
+  },
+  "Rage": {
+    "Trigger": "Health drops",
+    "Condition": "Always",
+    "Target": "Wearer",
+    "Effect": "Rage die",
+    "Amount": 1,
+    "Frequency": "Per battle",
+    "Threshold": 50
+  },
+  "Prism": {
+    "Trigger": "Armor block",
+    "Condition": "Always",
+    "Target": "Wearer",
+    "Effect": "Charge",
+    "Amount": 1,
+    "Frequency": "Per event",
+    "Activation": "Spell hit",
+    "Reward": "Damage",
+    "Power": 2,
+    "Required": 1,
+    "Spend": 1,
+    "Capacity": 1,
+    "Reset": "Battle"
+  },
+  "Opening Pierce": {
+    "Trigger": "First attack",
+    "Condition": "Always",
+    "Target": "Enemy targets",
+    "Effect": "Bypass defense",
+    "Amount": 1,
+    "Frequency": "Per battle"
+  },
+  "Vault": {
+    "Trigger": "Advance",
+    "Condition": "Always",
+    "Target": "Wearer",
+    "Effect": "Charge",
+    "Amount": 1,
+    "Frequency": "Per event",
+    "Activation": "Hit",
+    "Reward": "Break armor",
+    "Power": 2,
+    "Required": 1,
+    "Spend": 1,
+    "Capacity": 1,
+    "Reset": "Turn"
+  },
+  "Stillwater": {
+    "Trigger": "Starting dice",
+    "Condition": "All odd",
+    "Target": "Wearer",
+    "Effect": "Reroll dice",
+    "Amount": 1,
+    "Frequency": "Per roll"
+  },
+  "Star Charts": {
+    "Trigger": "Spend doubles",
+    "Condition": "Always",
+    "Target": "First spent",
+    "Effect": "Refund die",
+    "Amount": 1,
+    "Frequency": "Per turn"
+  },
+  "Wildflower": {
+    "Rules": [
+      {
+        "Trigger": "Transform",
+        "Condition": "Always",
+        "Target": "Wearer",
+        "Effect": "Ward",
+        "Amount": 2,
+        "Frequency": "Per battle",
+        "Form": 5
+      },
+      {
+        "Trigger": "Transform",
+        "Condition": "Always",
+        "Target": "Wearer",
+        "Effect": "Armor",
+        "Amount": 1,
+        "Frequency": "Per battle",
+        "Form": 6
+      },
+      {
+        "Trigger": "Transform",
+        "Condition": "Always",
+        "Target": "Wearer",
+        "Effect": "Reroll",
+        "Amount": 1,
+        "Frequency": "Per battle",
+        "Form": 7
+      }
+    ]
+  },
+  "Rivet": {
+    "Trigger": "Break last armor",
+    "Condition": "Always",
+    "Target": "Lowest spent",
+    "Effect": "Refund die",
+    "Amount": 2,
+    "Frequency": "Per turn"
+  },
+  "Chalice": {
+    "Trigger": "Health cost",
+    "Condition": "Always",
+    "Target": "Wearer",
+    "Effect": "Charge",
+    "Amount": 1,
+    "Frequency": "Per event",
+    "Activation": "Hit",
+    "Reward": "Piercing hit",
+    "Power": 3,
+    "Required": 2,
+    "Spend": 2,
+    "Capacity": 0,
+    "Reset": "Battle"
+  },
+  "Flask Saver": {
+    "Trigger": "Party drinks potion",
+    "Condition": "Always",
+    "Target": "Wearer",
+    "Effect": "Empty flask",
+    "Amount": 1,
+    "Frequency": "Per event"
+  },
+  "Grave Lantern": {
+    "Trigger": "Summon falls",
+    "Condition": "Always",
+    "Target": "Protected ally",
+    "Effect": "Ward",
+    "Amount": 1,
+    "Frequency": "Per event",
+    "Source": "Summon dice"
+  },
+  "Quickwind": {
+    "Trigger": "Deploy summon",
+    "Condition": "Always",
+    "Target": "New summon",
+    "Effect": "Act immediately",
+    "Amount": 1,
+    "Frequency": "Per round"
+  },
+  "Eclipse": {
+    "Trigger": "Lock die",
+    "Condition": "Always",
+    "Target": "Loose dice",
+    "Effect": "Set dice",
+    "Amount": 6,
+    "Frequency": "Per battle"
+  },
+  "Inkpot": {
+    "Trigger": "Spend doubles",
+    "Condition": "Always",
+    "Target": "Lowest HP uncovered ally",
+    "Effect": "Decoy",
+    "Amount": 4,
+    "Frequency": "Per round"
   }
 }

@@ -120,13 +120,22 @@ void Game::refund(int d,int value) {
     if(valid(frozen,d)) frozen[d]=0;
 }
 
-void Game::refundRivet() {
-    if(!exchange(traits.brokeLast,false) || traits.rivet) return;
-    int lowest=-1;
-    for(int d=0;d<dice.size();++d)
-        if(!dice[d] && valid(traits.spentValues,d) && traits.spentValues[d] &&
-           (lowest<0 || traits.spentValues[d]<traits.spentValues[lowest])) lowest=d;
-    if(lowest>=0){refund(lowest,2);traits.rivet=true;}
+void Game::refundSpent(const string &event,const VI &row){
+    auto p=ruleFor(actor,event,"Refund die");
+    if(!p)return;
+    int chosen=-1;
+    for(int d:row){
+        if(!valid(dice,d) || dice[d] || !valid(traits.spentValues,d) || !traits.spentValues[d])continue;
+        if(chosen<0 || traits.spentValues[d]<traits.spentValues[chosen])chosen=d;
+        if(p->at("Target")=="First spent")break;
+    }
+    if(chosen>=0)refund(chosen,activate(actor,*p));
+    else if(tracePassives)passiveLogMessage("No spent die to refund for "+event);
+}
+void Game::refundArmorBreak(){
+    if(!exchange(traits.brokeLast,false))return;
+    VI row(dice.size());iota(row.begin(),row.end(),0);
+    refundSpent("Break last armor",row);
 }
 
 bool Game::act(Cmd c) {
@@ -284,7 +293,7 @@ bool Game::command(Cmd c) {
         h.bag.erase(h.bag.begin() + h.item(i));
         drank(i);
         apply(es,victim,0,0,-1,-1,nullptr,true);
-        refundRivet();
+        refundArmorBreak();
         if (!result() && !h.hp)
             nextTurn();
         return true;
@@ -337,39 +346,33 @@ bool Game::command(Cmd c) {
     }
     payBurn(row);
     for(int d:row) if(borrowed(d)){
-        auto &lender=u[loans[d-nativeDice].lender];
-        int grant=bonusFor(loans[d-nativeDice].lender,"Ally spends loan","Ward");
-        if(lender.relics.encoreRound!=round && grant){
-            lender.relics.encoreRound=round;
-            h.grantWard(loans[d-nativeDice].lender,grant);
-        }
+        int owner=loans[d-nativeDice].lender;
+        if(int n=triggerBonus(owner,"Ally spends loan","Ward"))h.grantWard(owner,n);
     }
     if(mask){
         bindDice(k,held);
-        if(!h.relics.eclipse && h.hasTrait("Eclipse")){
-            h.relics.eclipse=true;
+        if(int face=triggerBonus(actor,"Lock die","Set dice")){
             for(int j=0;j<dice.size();++j) if(loose(j)){
-                dice[j]=6;
+                dice[j]=face;
                 if(valid(frozen,j))frozen[j]=0;
             }
         }
-        if(int burn=bonusFor(actor,"Lock die","Burn all"); !h.relics.sealed && burn){
-            h.relics.sealed=true;
+        if(int burn=triggerBonus(actor,"Lock die","Burn all")){
             for(int id:living(foes)) u[id].addStatus(7,burn);
         }
     }
     traits.brokeLast=false;
     apply(t["Effects"], i, total, front(k), k, first, &t);
-    if(h.hasTrait("Chalice") && any_of(t["Effects"].begin(),t["Effects"].end(),[&](auto &e){
+    if(any_of(t["Effects"].begin(),t["Effects"].end(),[&](auto &e){
         return e["Kind"]=="Lose Health" && (e["Target"]=="Self" || (e["Target"]=="Target" && i==actor))
                && (e.value("Amount",0)>0 || e.value("Dice",false));
-    })) ++h.relics.drops;
+    })) gainCharge(actor,"Health cost");
     traits.spentValues.resize(dice.size());
     bool doubles=row.size()==2 && dice[row[0]]==dice[row[1]];
     for (int d = 0; d < row.size(); d++) {
         auto &v = dice[row[d]];
         int old = v;
-        if(old==6) h.grantWard(actor,bonusFor(actor,"Spend a six","Ward"));
+        if(old==6) h.grantWard(actor,triggerBonus(actor,"Spend a six","Ward"));
         v = 0;
         if (held[d] || givesDie(t))
             continue;
@@ -377,7 +380,7 @@ bool Game::command(Cmd c) {
             auto name = txt(e, "Kind");
             if(name=="Flip Refund"){
                 v=old=7-old;
-                rerolls+=bonusFor(actor,"Flip refund","Reroll");
+                rerolls+=triggerBonus(actor,"Flip refund","Reroll");
             }
             if(name=="Mirror Refund"){
                 v=old;
@@ -397,23 +400,21 @@ bool Game::command(Cmd c) {
         }
         if(!v) traits.spentValues[row[d]]=old;
     }
-    if(doubles && h.relics.inkRound!=round && h.hasTrait("Inkpot")){
-        int ally=-1;
-        for(int j:party) if(u[j].hp && !u[j].cover && (ally<0 || u[j].hp<u[ally].hp))ally=j;
-        if(ally>=0) for(int j=0;j<dataSet["Summons"].size();++j) if(petDef(j).value("Decoy",false)){
-            h.relics.inkRound=round;
-            u[ally].pet=j;u[ally].owner=actor;u[ally].cover=4;
-            break;
+    if(doubles){
+        if(auto p=ruleFor(actor,"Spend doubles","Decoy")){
+            int ally=-1;
+            for(int j:party)if(u[j].hp && !u[j].cover && (p->at("Target")!="Wearer" || j==actor) &&
+                              (ally<0 || u[j].hp<u[ally].hp))ally=j;
+            if(ally>=0){
+                for(int j=0;j<dataSet["Summons"].size();++j)if(petDef(j).value("Decoy",false)){
+                    u[ally].pet=j;u[ally].owner=actor;u[ally].cover=activate(actor,*p);
+                    break;
+                }
+            }else if(tracePassives)passiveLogMessage("No uncovered ally for Decoy");
         }
+        refundSpent("Spend doubles",row);
     }
-    if(doubles && !traits.charts && h.hasTrait("Star Charts")){
-        for(int d:row) if(traits.spentValues[d]){
-            refund(d,1);
-            traits.charts=true;
-            break;
-        }
-    }
-    refundRivet();
+    refundArmorBreak();
     used.push_back(k);
     slots.erase(k);
     first = target = -1;

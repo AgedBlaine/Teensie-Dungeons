@@ -25,42 +25,6 @@ Game combatTests(function<void(bool,string)> check){
         check(duel.act({Slot,0,93,0}) && duel.act({Cast,4}) && duel.u[4].hp==23,
               "Bladework Finishing Cut spends the flipped die and triggers Combo");
     }
-    for(int i=0;i<5;++i){
-        auto g=fight;
-        auto &h=g.hero();
-        h.kit.choose(20+i);h.kit.items[1]=48+i;
-        require(h.kit.ok(),"recruit gear choice");
-        h.bag.clear();h.bag.push_back(h.fit(48+i).value());
-        g.nativeDice=3;g.foes={4,5,6};
-        for(int j:g.foes){g.u[j].hp=g.u[j].maximum=30;g.u[j].armor=0;}
-        auto cast=[&](int k,int d,int target){
-            require(g.act({Slot,d,k,0}) && g.act({Cast,target}),"recruit gear cast "+str(k));
-        };
-        if(i==0){
-            cast(72,1,1);
-            g.apply(skill(36)["First"]["Effects"],2);
-            require(g.u[4].hp+g.u[5].hp+g.u[6].hp==88,"one immediate attack");
-            g.rollTurn();
-            require(g.u[4].hp+g.u[5].hp+g.u[6].hp==84,"both turrets act normally");
-        }else if(i==1){
-            cast(75,0,4);
-            require(g.dice==VI{0,6,6} && h.locks[75]==VI{3},"turn only loose dice");
-        }else if(i==2){
-            cast(77,1,1);
-            g.apply(skill(38)["Second"]["Effects"],2);
-            require(h.quills==2 && g.u[1].quills==2 && !g.u[2].quills,"briar once");
-        }else if(i==3){
-            h.kit.skills[1]=8;g.dice={5,5,1};
-            g.u[1].hp=1;g.u[1].cover=2;g.u[2].hp=2;
-            require(g.act({Slot,0,17,0}) && g.act({Slot,1,17,1}) && g.act({Cast,4}) &&
-                g.u[2].cover==4 && petDef(g.u[2].pet).value("Decoy",false) && g.u[1].cover==2,"inkpot");
-        }else{
-            cast(80,0,6);
-            g.apply(skill(40)["First"]["Effects"],5);
-            require(h.funds()==2,"first pull only");
-        }
-        check(true,txt(gear(48+i),"name")+" passive");
-    }
     for(int id=20;id<30;++id){
         Game g=fight;
         g.hero().kit.choose(id);

@@ -16,8 +16,21 @@ void visualTests(const string &modeArg){
                     for(bool down:{false,true,false}){beginUI({374,295},down);studioUI();endUI();}
                     require(draftObject.contains("Passive"),"Enable custom passive");
                     frame();saveTestFrame("passive-builder.png");
+                    auto custom=draftObject;
+                    auto click=[&](float x){for(bool down:{false,true,false}){beginUI({x,380},down);studioUI();endUI();}};
+                    click(888);
+                    require(draftObject.at("Passive").at("Rules").size()==2,"Add linked rule");
+                    frame();click(960);
+                    require(draftObject==custom,"Remove linked rule");
+                    deskUI::session.restore(draftObject,false);
+                    deskUI::session.restore(draftObject,false);
                     deskUI::session.restore(draftObject,false);
                     require(draftObject==prior,"Undo custom passive");
+                    for(string key:{"Prism","Wildflower"}){
+                        draftObject=custom;draftObject["Passive"]=dataSet.at("Passives").at(key);
+                        frame();frame();saveTestFrame(("passive-"+key+".png").c_str());
+                    }
+                    draftObject=prior;
                 }
             }
             require(!deskUI::dirty(),"Studio navigation changed "+group);

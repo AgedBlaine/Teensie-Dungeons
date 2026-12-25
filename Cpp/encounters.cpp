@@ -122,7 +122,7 @@ bool Game::result() {
         int poison=exchange(u[id].status[2],0);
         auto survivors=living(foes);
         if(!survivors.empty()) for(int i:party)
-            if(int limit=bonusFor(i,"Poisoned foe falls","Transfer poison");poison && u[i].hp && limit){
+            if(int limit=poison && u[i].hp?triggerBonus(i,"Poisoned foe falls","Transfer poison"):0){
                 int moved=min(poison,limit);
                 u[pick(survivors)].addStatus(2,moved);
                 poison-=moved;

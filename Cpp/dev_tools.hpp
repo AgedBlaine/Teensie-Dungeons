@@ -12,6 +12,7 @@ bool allowed(){
 }
 void start(){
     Game next;
+    next.tracePassives=true;
     for(int i=0;i<4;i++)next.u[i].kit.choose(party[i]);
     next.begin(seed);
     for(int i=0;i<4;i++)if(extras[i]>=0){
@@ -84,6 +85,14 @@ bool panel(){
     ui::SetNextWindowSize({880,735});
     ui::Begin("Combat sandbox    /    F2",&opened,ImGuiWindowFlags_NoResize|ImGuiWindowFlags_NoCollapse);
     ui::TextUnformatted("Solo testing    /    Starting a new test replaces the current run.");
+    if(game.tracePassives){
+        ui::SeparatorText("Passive history    /    Newest first");
+        if(ui::SmallButton("Clear history"))game.passiveLog.clear();
+        ui::BeginChild("##passive-log",{0,116},ImGuiChildFlags_Borders);
+        if(game.passiveLog.empty())ui::TextUnformatted("No passive events recorded yet.");
+        for(auto it=game.passiveLog.rbegin();it!=game.passiveLog.rend();++it)ui::TextWrapped("%s",it->c_str());
+        ui::EndChild();
+    }
     ui::SeparatorText("Adventure");
     ui::SetNextItemWidth(310);
     if(ui::BeginCombo("Floor", (str(depth)+"   "+txt(floorDef(depth))).c_str())){

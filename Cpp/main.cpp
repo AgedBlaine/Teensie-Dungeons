@@ -378,6 +378,9 @@ int main(int argc, char **argv) {
             auto retained=textures.at("hall").id;
             sheets::stamps.erase(fs::path("data/Art")/"frost.png");
             lab::reload(false);require(textures.at("hall").id==retained,"Reuse unchanged textures");frame();saveTestFrame("sandbox-battle.png");
+            game.u[3].bag={{29}};game.u[3].armor=4;game.hitUnit(game.u[3],3);
+            require(game.tracePassives && !game.passiveLog.empty() && game.passiveLog.back().find("Armor block")!=string::npos,"Sandbox passive history");
+            lab::opened=true;frame();frame();saveTestFrame("sandbox-history.png");
             log<<"PASS sandbox and live reload\nOK"<<endl;
         }else if (testing)
             tests();

@@ -13,18 +13,18 @@ void gearEffects(J &g) {
     string chosen="None";
     for(auto &entry:defaults["Gear"]) if(!trait.empty() && entry.value("Trait","")==trait) chosen=label(entry);
     if(ui::BeginCombo("##ability",chosen.c_str())){
-        if(ui::Selectable("None",trait.empty())){
-            g.erase("Trait");
+        if(ui::Selectable("None",trait.empty()) && !trait.empty()){
+            g.erase("Trait");g["desc"]="";
         }
         for(auto &entry:defaults["Gear"]) if(entry.contains("Trait")){
-            if(gearRow(label(entry),entry,entry["Trait"]==trait)){
-                g["Trait"]=entry["Trait"];
+            if(gearRow(label(entry),entry,entry["Trait"]==trait) && entry["Trait"]!=trait){
+                g["Trait"]=entry["Trait"];g["desc"]="";
             }
             if(ui::IsItemHovered()) ui::SetTooltip("%s",txt(entry,"desc").c_str());
         }
         ui::EndCombo();
     }
-    if(g.contains("Trait")) ui::TextWrapped("%s",desc(g).c_str());
+    if(auto p=passive(g))deskUI::hint(passiveDescription(*p));
     }
     deskUI::heading("Attribute bonuses");
     for (int i = 0; i < bonusKeys.size(); ++i) {

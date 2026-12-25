@@ -330,6 +330,7 @@ void card(int col, int key) {
         string passive=skillPassive(obj);
         techniqueRow(key,x,passive.empty()?710:698,true);
         if(!passive.empty())text(passive,x,840,17,brown,211);
+        if(obj.contains("Passive"))text(game.passiveTag(inspectedHero()<0?game.actor:inspectedHero(),obj),x,812,15,brown,211);
         return;
     }
     bool food = !obj["Use"].empty(), bank = obj["Bank"];
@@ -349,17 +350,7 @@ void card(int col, int key) {
             else startItem(id);
         }
     } else {
-        auto &state=h.relics;
-        string tag="Always active";
-        string trait=obj.value("Trait","");
-        if(trait=="Front Pierce") tag=game.frontmost(inspectedHero()<0?game.actor:inspectedHero())?"Front rank active":"Move to front rank";
-        if(trait=="Rage") tag=state.rage?"Rage active":"Waiting for hit";
-        if(trait=="Prism") tag=state.prism?"Charged":"No charge";
-        if(trait=="Chalice") tag="Drops  "+str(state.drops);
-        if(trait=="Opening Pierce") tag=state.fired?"Spent":"Ready";
-        if(trait=="Cinder") tag=state.sealed?"Spent":"Ready";
-        if(trait=="Vault") tag=game.traits.vaulted?"Ready":"Advance to charge";
-        if(trait=="Flask Saver" && h.pendingFlasks) tag=str(h.pendingFlasks)+" waiting for space";
+        string tag=game.passiveTag(inspectedHero()<0?game.actor:inspectedHero(),obj);
         if(obj.value("EmptyFlask",false)) tag=str(h.bag[h.item(id)].stored)+" in stack";
         text(tag,x,834,17,rgb(0x80573b),212);
     }

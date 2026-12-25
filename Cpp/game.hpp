@@ -126,6 +126,8 @@ inline int consumableSide(const J &effects) {
     }
     return 0;
 }
+const J *passive(const J &g);
+bool addsFixedDie(const J &g);
 struct Kit {
     int animal = 0;
     VI skills, items;
@@ -158,9 +160,12 @@ struct Kit {
     }
     int stat(string key) const {
         int n = cls(animal).value(key, 0);
-        for (int id : items)
-            if (id >= 0)
-                n += gear(id).value(key, 0) + (key=="Dice" && gear(id).value("Trait","")=="Pearl");
+        bool fixed=false;
+        for (int id : items)if(id>=0){
+            n+=gear(id).value(key,0);
+            if(key=="Dice" && addsFixedDie(gear(id)))fixed=true;
+        }
+        if(fixed)++n;
         return key == "Dice" ? clamp(n, 1, 10) : n;
     }
 };
@@ -177,19 +182,20 @@ struct Unit {
     int form=-1, baseHp=0, baseMax=0, baseArmor=0, ward=0, quills=0;
     bool revertNextTurn=false;
     bool hidden=false, shame=false;
+    struct Charge { J rule; int count=0; };
     struct Relics {
-        bool rage=false, prism=false, fired=false, transformed=false, sealed=false;
-        int drops=0, encoreRound=-1, windRound=-1, briarRound=-1, inkRound=-1;
-        bool eclipse=false, buckled=false;
+        bool fired=false;
+        int rage=0;
+        map<string,int> uses;
+        map<string,Charge> charges;
     } relics;
     int pendingFlasks=0;
-    bool hasTrait(const char *trait) const {
-        for(auto &p:bag){
-            auto &g=gear(p.id);
-            if(g.contains("Trait") && g["Trait"]==trait) return true;
-        }
-        return false;
+    int charges(const string &event) const {
+        auto it=relics.charges.find(event);
+        return it==relics.charges.end()?0:it->second.count;
     }
+    void charge(const J &rule,VS *log);
+    void onHit(int before,bool blocked,VS *log);
     void purge(int strength) {
         for(int i=0;i<status.size();++i)
             if(statusRule(i).at("Purgeable")) status[i]=max(0,status[i]-max(0,strength));
@@ -269,14 +275,13 @@ struct Unit {
         erase_if(wards,[](auto &grant){return grant.second==0;});
         armor=max(0,armor-max(0,amount-removed));
     }
-    void damage(int n, bool pierce = false) {
+    void damage(int n, bool pierce = false,VS *log=nullptr) {
         attacked = true;
         n=max(0,n);int blocked = min(cover, n);
         cover -= blocked;
         int before=hp;
         hp = max(0, hp - max(0, n - blocked - (pierce ? 0 : defense())));
-        if(hp && before*2>=maximum && hp*2<maximum && hasTrait("Rage")) relics.rage=true;
-        if(!pierce && n>blocked+ward && hp==before && hasTrait("Prism")) relics.prism=true;
+        if(kind<0 && hp)onHit(before,!pierce && n>blocked+ward && hp==before,log);
     }
     void finishStatuses(mt19937 &rng);
     void addStatus(int i,int amount){
@@ -372,9 +377,23 @@ enum Op {
 struct Cmd {
     int op = -1, i = -1, k = -1, j = -1, x = 0, y = 0, r = 0, amount = 0;
 };
-const J *passive(const J &g);
 string passiveDescription(const J &p);
 struct Game {
+    bool tracePassives=false;
+    VS passiveLog;
+    void passiveLogMessage(const string &line);
+    VS *trace(){return tracePassives?&passiveLog:nullptr;}
+    const J *findRule(int id,const string &event,const string &effect,int form,bool firstHit,VS *log)const;
+    const J *ruleFor(int id,const string &event,const string &effect,int form=-1,bool firstHit=true){
+        return findRule(id,event,effect,form,firstHit,trace());
+    }
+    bool ready(int id,const J &rule)const;
+    int activate(int id,const J &rule);
+    int triggerBonus(int id,const string &event,const string &effect,bool firstHit=true);
+    void spendCharges(bool spell,int &damage,int &strip,int &extra);
+    void gainCharge(int id,const string &event);
+    void refundSpent(const string &event,const VI &row);
+    string passiveTag(int id,const J &obj)const;
     int bonusFor(int id,const string &trigger,const string &effect,bool firstHit=true)const;
     void grantPassives(int id,const string &trigger);
     Unit chest;
@@ -421,7 +440,7 @@ struct Game {
     bool firstPurchase=true;
     struct TurnTraits {
         int goldenSixes=0;
-        bool vaulted=false, charts=false, rivet=false, brokeLast=false, reprise=false;
+        bool brokeLast=false;
         VI spentValues;
     } traits;
     int shopCost(int base) const {
@@ -431,7 +450,7 @@ struct Game {
     }
     void drank(int id){
         if(!gear(id).value("Potion",false)) return;
-        for(int i:party) if(u[i].hasTrait("Flask Saver")) ++u[i].pendingFlasks;
+        for(int i:party) u[i].pendingFlasks+=triggerBonus(i,"Party drinks potion","Empty flask");
     }
     bool borrowed(int i) const {return i>=nativeDice && valid(loans,i-nativeDice);}
     // Temporary dice follow loans so existing slot and lender indices stay stable.
@@ -675,7 +694,7 @@ struct Game {
     bool transfer(Cmd c);
     // Locked, gifted and already refunded dice never enter the spent pool.
     void refund(int d,int value);
-    void refundRivet();
+    void refundArmorBreak();
     bool act(Cmd c);
     bool command(Cmd c);
 };
