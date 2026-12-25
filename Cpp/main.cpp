@@ -76,18 +76,35 @@ void sync() {
         packSeat = lobby->seat();
 }
 void event() {
-    bool loss=game.phase==Lost;
+    bool loss=game.phase==Lost,win=game.phase==Cleared;
     backdrop();
-    popup(loss ? "Party defeated" : "Mystery");
+    if(game.phase==Mystery && !game.mystery.is_null()){
+        auto &entry=game.mystery;
+        popup(txt(entry),860,646);
+        gearText(txt(entry,"Text"),720,265,24,cream,756,4);
+        auto &choices=entry.at("Choices");
+        for(int i=0;i<choices.size();++i){
+            float y=385+103*i;
+            bool available=game.resolveChoice(i,false);
+            if(button(center(720,y,570,53),txt(choices[i],"Label"),true,lobby->owner() && available))
+                send({Next,i});
+            string detail=game.choiceSummary(choices[i]);
+            if(!available)detail="Unavailable   /   "+detail;
+            text(detail,720,y+47,19,available?cream:gold,790);
+        }
+        if(button(center(720,707,290,51),lobby->owner()?"Leave":"Waiting for host",false,lobby->owner()))send({Next});
+        return;
+    }
+    popup(win ? "Dungeon cleared" : loss ? "Party defeated" : "Mystery");
     icon(loss ? 10 : 11,720,405,132);
-    text(loss ? "Gather your party and try again." : "You hear distant footsteps. Nothing stirs.",720,509,24);
+    text(win ? "Your party has conquered the dungeon!" : loss ? "Gather your party and try again." : txt(dungeon(),"MysteryText"),720,509,24,cream,600);
     if (button(center(720, 583, 288, 55),
-               loss              ? "Return to menu"
+               (loss || win)     ? "Return to menu"
                : !lobby->owner() ? "Waiting for host"
-               : game.leg+1 == bossLeg()   ? "Make camp"
+               : game.leg+1 == bossLeg(game.floor) ? (beforeBossCamp(game.floor) ? "Make camp" : "Fight boss")
                                  : "Roll paths",
-               true, loss || lobby->owner())) {
-        if (loss)
+               true, loss || win || lobby->owner())) {
+        if (loss || win)
             home();
         else
             send({Next});

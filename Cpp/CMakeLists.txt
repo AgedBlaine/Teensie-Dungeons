@@ -23,7 +23,7 @@ add_library(gui STATIC vendor/imgui/imgui.cpp vendor/imgui/imgui_draw.cpp
   vendor/imgui/imgui_tables.cpp vendor/imgui/imgui_widgets.cpp)
 target_compile_options(gui PRIVATE /O2)
 target_include_directories(gui PUBLIC vendor/imgui)
-add_executable(game WIN32 main.cpp studio_launch.cpp encounters.cpp effects.cpp commands.cpp passives.cpp statuses.cpp
+add_executable(game WIN32 main.cpp studio_launch.cpp encounters.cpp mysteries.cpp effects.cpp commands.cpp passives.cpp statuses.cpp
   catalog.cpp card_text.cpp inventory.cpp turns.cpp inventory_tests.cpp gear_tests.cpp)
 set_source_files_properties(studio_launch.cpp PROPERTIES SKIP_PRECOMPILE_HEADERS ON)
 target_include_directories(game PRIVATE vendor "${STEAM_SDK}/public")

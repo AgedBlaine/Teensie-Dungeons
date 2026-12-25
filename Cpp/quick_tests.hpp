@@ -2,6 +2,7 @@
 #include "passive_tests.hpp"
 #include "technique_tests.hpp"
 #include "status_tests.hpp"
+#include "journey_tests.hpp"
 // No window, Steam, audio, screenshots or persistent edits.
 void verifyFloors(){
     const auto original=dungeon();
@@ -35,6 +36,21 @@ void verifyFloors(){
     dungeon()["Encounters"]=J::array({J{{"Floor",1},{"Units",VI{2,1}},{"Major",false}}});
     probe.floor=1;probe.leg=0;probe.battle(false);
     require(probe.foes.size()==2 && probe.u[4].kind==2 && probe.u[5].kind==1,"Custom formation");
+    dungeon()["Encounters"][0]["Units"]=VI{2};
+    for(int paths=1;paths<=7;++paths){
+        floorDef(1)["Paths"]=paths;
+        probe.leg=paths-1;probe.battle(false);
+        require(probe.foes.size()==1 && probe.u[4].kind==2,"Regular encounters on every path");
+        probe.awaitingRoll=false;probe.advance();
+        require(probe.phase==Camp && probe.act({Next}) && probe.foes.size()==3 &&
+            probe.u[5].kind==floorDef(1)["Boss"],"Boss protected from minor encounter on path "+str(paths));
+    }
+    floorDef(1)["PreBossCamp"]=false;
+    dungeon()["Encounters"].push_back(J{{"Floor",1},{"Major",false},{"BossFight",true},{"Units",VI{floorDef(1)["Boss"]}},{"ExtraArmor",4}});
+    probe.leg=6;probe.advance();
+    require(probe.foes==VI{4} && probe.u[4].kind==floorDef(1)["Boss"] && probe.u[4].armor>=4,"Authored boss without camp");
+    probe.floor=floorCount();probe.leg=bossLeg(probe.floor);dungeon()["EndAfterFinal"]=true;
+    probe.advance();require(probe.phase==Cleared,"Finite run");
     dungeon()=original;
     auto local=dataSet;
     auto &savedFloors=local["Dungeon"][0];
@@ -57,6 +73,27 @@ void quickTests(const string &mode){
         Game probe;probe.begin(71);probe.shop();check(probe.stock==VI{6},"Merchant inclusion flags");
         probe.battle(true);for(int id:probe.foes)probe.u[id].hp=0;
         check(probe.result() && probe.chest.item(7)>=0 && probe.chest.item(6)<0,"Victory loot inclusion flags");
+        gear(6)["ShopStart"]=2;probe.shop();check(probe.stock.empty(),"Merchant minimum floor");
+        probe.floor=2;probe.shop();check(probe.stock==VI{6},"Merchant floor unlocked");
+        gear(7)["InShop"]=true;gear(7)["ShopWeight"]=999;
+        int preferred=0;
+        for(int i=0;i<40;++i){
+            probe.shop();
+            require(probe.stock.size()==2 && probe.stock[0]!=probe.stock[1],"No duplicate weighted stock");
+            preferred+=probe.stock.front()==7;
+        }
+        check(preferred>=35,"Weighted shop order");
+        gear(7)["BossOnly"]=true;
+        dungeon()["GoldCap"]=3;dungeon()["FloorGold"]=2;
+        probe.battle(true);for(int id:probe.foes)probe.u[id].hp=0;
+        check(probe.result() && probe.chest.item(7)<0 && probe.chest.funds()==3,"Capped payout excludes boss loot");
+        probe.leg=bossLeg(2);probe.battle(false);for(int id:probe.foes)probe.u[id].hp=0;
+        check(probe.result() && probe.chest.item(7)>=0 && probe.chest.funds()==5,"Boss loot and completion bonus");
+        dungeon()["Resale"]=75;dungeon()["StackLimit"]=10;
+        dungeon()["BankGold"]=9;
+        probe.u[3].bag={Piece{26,0,0}};probe.battle(true);
+        check(probe.u[3].bag[0].stored==9,"Configured bank accrual");
+        Unit purse;check(salePrice(7)==5 && purse.money(11) && purse.bag.size()==2,"Resale rounding and custom piles");
         dataSet=move(before);
     }
     if(mode=="--verify-passives"){
@@ -91,10 +128,30 @@ void quickTests(const string &mode){
     for(auto source:{&defaults,&releaseCatalog}){
         dataSet=*source;
         checkCatalog();
-        if(mode=="--verify-floors")verifyFloors();
+        if(mode=="--verify-floors"){verifyFloors();testJourneyRules();log<<"PASS Journey rules and event replay"<<endl;}
         if(mode=="--verify-combat"){
             Game fight;
             fight.begin(31);fight.battle(true);fight.act({RollTurn});
+            {
+                auto g=fight;g.actor=3;g.round=1;
+                for(int id:g.foes){g.u[id].hp=g.u[id].maximum=20;g.u[id].armor=0;}
+                auto &guard=g.u[3];guard.owner=3;guard.cover=3;
+                for(int pet:{0,1,2}){
+                    guard.pet=pet;
+                    auto hits=g.feedback.size();g.summonAction(3,false);
+                    check(g.feedback.size()==hits+1,"Basic summon acts without a technique");
+                }
+                J t={{"Effects",J::array({J{{"Kind","Poison"},{"Target","Target"}}})}};
+                check(g.actionTargets(t,t)==g.eligible(t),"Default NPC target order");
+                g.u[5].hp=1;
+                t["Behavior"]={{"Policy","Lowest HP"},{"Every",2},{"AvoidRepeat",true}};
+                check(g.actionTargets(t,t)==VI{5},"Focus weakest eligible target");
+                g.u[5].addStatus(statusId("Poison"),1);
+                check(!has(g.actionTargets(t,t),5),"Avoid repeated status");
+                g.round=2;check(g.actionTargets(t,t).empty(),"Alternate rounds");
+                g.round=3;t["Behavior"]["MaxHP"]=25;guard.hp=guard.maximum;
+                check(g.actionTargets(t,t).empty(),"Boss phase health threshold");
+            }
             for(int k=0;k<dataSet.at("Monsters").size();++k){
                 auto enemy=fight;
                 enemy.phase=Enemy;enemy.actor=4;enemy.hero().kind=k;enemy.enemyCard=-1;

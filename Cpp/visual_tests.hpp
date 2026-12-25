@@ -3,7 +3,7 @@ void visualTests(const string &modeArg){
     ofstream log("../quick.log");
     if(modeArg=="--verify-studio-ui"){
         view=Home;studio=true;mode=Catalog;
-        for(string group:{"Gear","Dungeon","Skills","Statuses"}){
+        for(string group:{"Gear","Dungeon","Skills","Statuses","Monsters","Summons"}){
             section=group;record=group=="Gear"?6:group=="Skills"?19:group=="Statuses"?2:0;editingObject=nullptr;
             frame();
             auto tabs=deskUI::pages(draftObject);
@@ -11,6 +11,13 @@ void visualTests(const string &modeArg){
                 deskUI::session.tab=i;
                 frame();frame();
                 saveTestFrame(("studio-"+group+"-"+str(i)+".png").c_str());
+                if(group=="Dungeon" && tabs[i]=="Events"){
+                    auto prior=draftObject;
+                    draftObject["Events"]=J::array({J{{"Name","The silent shrine"},{"Text","A carved bowl rests on the altar."},
+                        {"Choices",J::array({J{{"Label","Make an offering"},{"Cost",3},{"Health",2}}})}}});
+                    frame();frame();saveTestFrame("studio-event-example.png");
+                    draftObject=prior;
+                }
                 if(group=="Gear" && tabs[i]=="Passives"){
                     auto prior=draftObject;
                     for(bool down:{false,true,false}){beginUI({374,295},down);studioUI();endUI();}
@@ -36,6 +43,13 @@ void visualTests(const string &modeArg){
             require(!deskUI::dirty(),"Studio navigation changed "+group);
             log<<"PASS "<<group<<" editor"<<endl;
         }
+        studio=false;mode=None;game=Game{};game.begin(18);game.phase=Mystery;
+        game.mystery={{"Name","The silent shrine"},{"Text","A carved bowl rests on the altar. A blue flame flickers inside it."},
+            {"Choices",J::array({J{{"Label","Make an offering"},{"Cost",3},{"Health",2}},
+                J{{"Label","Take the coins"},{"Gold",8},{"Status","Chilly"},{"Stacks",2}},
+                J{{"Label","Challenge the guardian"},{"Fight",2}}})}};
+        beginUI();event();endUI();
+        saveTestFrame("mystery-choices.png");
     }else{
         for(int f=1;f<=floorCount();++f){
             lab::depth=f;lab::kind=2;lab::start();

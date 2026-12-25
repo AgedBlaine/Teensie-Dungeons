@@ -25,7 +25,7 @@ void pack(bool shop) {
                 auto &dst=game.u[i];auto slot=dst.fit(id);
                 if(coin(id)){
                     slot=dst.fit(dst.newPile());
-                    for(auto q:dst.bag)if(coin(q.id)&&q.stored+coinsHeld<=goldStackLimit)slot=q;
+                    for(auto q:dst.bag)if(coin(q.id)&&q.stored+coinsHeld<=goldStackLimit())slot=q;
                 }
                 if(slot)send({Give,id,packSeat,i,slot->x,slot->y,slot->r,coinsHeld});
                 else toast("No room in that pack");
@@ -123,7 +123,7 @@ void pack(bool shop) {
             text("Worn • 0 cells", 1031, 764, 18, mint);
         else
             rotate |= button(center(1031, 764, 183, 53), "Rotate  (R)",false,true,22,false);
-        if (button(center(1241, 764, 202, 53), "Sell  •  " + str(g.value("Price", 0) / 2) + " gold"))
+        if (button(center(1241, 764, 202, 53), "Sell  •  " + str(salePrice(g.value("Price",0))) + " gold"))
             send({Sell, p.id, packSeat});
         text("Select an item in the grid to sell it.", 1136, 814, 16, peach);
     } else {

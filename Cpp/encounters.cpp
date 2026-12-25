@@ -10,7 +10,7 @@ void Game::route() {
     votes.fill(-1);
     paths.clear();
     pathSeeds.clear();
-    int count = dungeon().at("PathDice");
+    int count = floorRule(floor,"PathDice");
     for (int i : party)
         count += u[i].sum("PathDice");
     for (int i = 0; i < clamp(count, 1, 6); i++) {
@@ -28,7 +28,7 @@ void Game::route() {
 
 void Game::begin(unsigned seed) {
     rng.seed(seed);
-    runes={};forged={};
+    runes={};forged={};visitedEvents.clear();mystery=nullptr;
 
     for (int i : party) {
         auto &h = u[i];
@@ -41,30 +41,61 @@ void Game::begin(unsigned seed) {
 }
 
 void Game::advance() {
-    if (++leg > bossLeg()) {
+    if (++leg > bossLeg(floor)) {
+        for (int i : party)u[i].heal(floorRule(floor,"FloorHeal"));
+        if(floor>=floorCount() && dungeon().at("EndAfterFinal").get<bool>()){
+            phase=Cleared;
+            return;
+        }
         leg = 0;
         floor++;
-        for (int i : party)
-            u[i].heal(dungeon()["FloorHeal"]);
     }
-    if (leg == bossLeg()){resting.fill(false);phase=Camp;}
+    if (leg == bossLeg(floor)){
+        resting.fill(false);
+        if(beforeBossCamp(floor))phase=Camp;else battle(false);
+    }
     else
         route();
 }
 
+namespace {
+// Sample without replacement. Equal weights retain the original shuffle and RNG stream.
+void orderPool(VI &pool,mt19937 &rng,const string &key){
+    VI weights;
+    for(int id:pool)weights.push_back(gear(id).value(key,1));
+    if(adjacent_find(weights.begin(),weights.end(),not_equal_to<int>())==weights.end()){
+        shuffle(pool.begin(),pool.end(),rng);
+        return;
+    }
+    int total=accumulate(weights.begin(),weights.end(),0);
+    for(int i=0;i+1<pool.size();++i){
+        int draw=uniform_int_distribution<int>(0,total-1)(rng),j=i;
+        while(draw>=weights[j])draw-=weights[j++];
+        swap(pool[i],pool[j]);swap(weights[i],weights[j]);
+        total-=weights[i];
+    }
+}
+bool inPool(int id,int floor,bool shop,bool boss=false){
+    auto &g=gear(id);
+    if(id==retiredSword || g.value("LargerPack",false) || g.value("EmptyFlask",false))return false;
+    if(!g.value(shop?"InShop":"InLoot",true) || (!shop && !boss && g.value("BossOnly",false)))return false;
+    int last=g.value(shop?"ShopEnd":"LootEnd",0);
+    return floor>=g.value(shop?"ShopStart":"LootStart",1) && (!last || floor<=last);
+}
+}
 void Game::shop() {
     phase = Shop;
     firstPurchase=true;
     stock.clear();
     VI equipment, food;
     for (int i = 1; i < dataSet["Gear"].size(); ++i)
-        if (gear(i).value("InShop",i!=4) && i != retiredSword && !gear(i).value("LargerPack", false) && !gear(i).value("EmptyFlask",false))
+        if(inPool(i,floor,true))
             (gear(i)["Use"].empty() ? equipment : food).push_back(i);
-    shuffle(equipment.begin(), equipment.end(), rng);
-    shuffle(food.begin(), food.end(), rng);
-    for (int i = 0; i < dungeon().at("EquipmentStock") && i < equipment.size(); i++)
+    orderPool(equipment,rng,"ShopWeight");
+    orderPool(food,rng,"ShopWeight");
+    for (int i = 0; i < floorRule(floor,"EquipmentStock") && i < equipment.size(); i++)
         stock.push_back(equipment[i]);
-    for (int i = 0; i < dungeon().at("ConsumableStock") && i < food.size(); i++)
+    for (int i = 0; i < floorRule(floor,"ConsumableStock") && i < food.size(); i++)
         stock.push_back(food[i]);
 }
 
@@ -74,20 +105,36 @@ void Game::battle(bool major,VI formation) {
     queue.clear();
     round = 0;
     unbaggedGold=0;
-    majorFight=major || leg==bossLeg();
-    int count=leg==bossLeg()?3:major?dungeon().at("MajorEnemies").get<int>():1+rng()%dungeon().at("MinorMax").get<int>();
-    if(!formation.empty())count=int(formation.size());
-    if(formation.empty() && leg!=5 && dungeon().contains("Encounters")){
-        vector<VI> options;
-        for(auto &e:dungeon()["Encounters"])
-            if(e["Floor"]==floor && e["Major"]==major && !e["Units"].empty()) options.push_back(e["Units"].get<VI>());
-        if(!options.empty()){formation=options[rng()%options.size()];count=int(formation.size());}
-    }
     const auto &level=floorDef(floor);
-    int boss=level.at("Boss");
+    const bool finale=leg==bossLeg(floor);
+    majorFight=major || finale;
+    int count=finale?floorRule(floor,"BossCount"):major?floorRule(floor,"MajorEnemies"):1+rng()%floorRule(floor,"MinorMax");
+    int boss=level.at("Boss"),bonusHP=0,bonusArmor=0;
+    if(formation.empty() && dungeon().contains("Encounters")){
+        vector<const J*> options;
+        unsigned total=0;
+        for(const auto &e:dungeon().at("Encounters")){
+            if(e.at("Floor")!=floor || e.value("BossFight",false)!=finale ||
+                (!finale && (e.at("Major")!=major || leg+1<e.value("FirstPath",1) || leg+1>e.value("LastPath",7))))continue;
+            total+=e.value("Weight",1);
+            options.push_back(&e);
+        }
+        if(total){
+            auto roll=rng()%total;
+            for(auto e:options){
+                unsigned weight=e->value("Weight",1);
+                if(roll>=weight){roll-=weight;continue;}
+                formation=e->at("Units").get<VI>();
+                bonusHP=e->value("ExtraHP",0);
+                bonusArmor=e->value("ExtraArmor",0);
+                break;
+            }
+        }
+    }
+    if(!formation.empty())count=int(formation.size());
     VI pool=level.at("Roster");
-    if(leg==bossLeg())erase(pool,boss);
-    int extraHealth=max(0,floor-dungeon().at("ScalingStarts").get<int>()+1)*dungeon().value("FloorHealth",4);
+    if(finale)erase(pool,boss);
+    int extraHealth=bonusHP+max(0,floor-floorRule(floor,"ScalingStarts")+1)*floorRule(floor,"FloorHealth");
     spawnedCount=count;
     shuffle(pool.begin(),pool.end(),rng);
     for (int j = 0; j < count; j++) {
@@ -96,11 +143,11 @@ void Game::battle(bool major,VI formation) {
         auto &f = u[i];
         f = Unit{};
         f.kind=formation.empty()?pool[j%pool.size()]:formation[j];
-        if(leg==bossLeg() && j==1) f.kind=boss;
+        if(finale && formation.empty() && j+1==floorRule(floor,"BossRank")) f.kind=boss;
         auto &m = monster(f.kind);
         f.hp = f.maximum =
-            m.value("Health", 1) + extraHealth + dungeon().at("MajorHealth").get<int>() * major;
-        f.armor = m.value("Armor", 0) + major*dungeon().at("MajorArmor").get<int>();
+            m.value("Health", 1) + extraHealth + floorRule(floor,"MajorHealth") * major;
+        f.armor = m.value("Armor", 0) + bonusArmor + major*floorRule(floor,"MajorArmor");
     }
     for (int i : party) {
         auto &h = u[i];
@@ -111,7 +158,7 @@ void Game::battle(bool major,VI formation) {
         grantPassives(i,"Battle start");
         for (auto &p : h.bag)
             if (gear(p.id).value("Bank", false))
-                p.stored += 2;
+                p.stored += dungeon().at("BankGold").get<int>();
     }
     nextTurn();
 }
@@ -145,18 +192,19 @@ bool Game::result() {
     phase = lost ? Lost : Won;
     if (!lost) {
         reward=0;
-        auto &d=dungeon();
-        int base=d.at(majorFight?"MajorGold":"MinorGold");
-        int growth=d.at(majorFight?"MajorGrowth":"MinorGrowth");
+        int base=floorRule(floor,majorFight?"MajorGold":"MinorGold");
+        int growth=floorRule(floor,majorFight?"MajorGrowth":"MinorGrowth");
         for(int n=0;n<spawnedCount;++n)
-            reward+=base+growth*(floor-1)+(majorFight?0:int(rng()%(1+d.at("MinorVariance").get<int>())));
+            reward+=base+growth*(floor-1)+(majorFight?0:int(rng()%(1+floorRule(floor,"MinorVariance"))));
         chest=Unit{}; chest.stash=true;
-        chest.money(clamp(reward,0,200)+unbaggedGold);
+        int payout=clamp(reward,0,floorRule(floor,"GoldCap"))+unbaggedGold;
+        if(leg==bossLeg(floor))payout+=floorRule(floor,"FloorGold");
+        chest.money(min(25*goldStackLimit(),payout));
         VI loot;
         for(int i=1;i<dataSet["Gear"].size();++i)
-            if(gear(i).value("InLoot",true) && i!=retiredSword && !gear(i).value("LargerPack",false) && !gear(i).value("EmptyFlask",false)) loot.push_back(i);
-        shuffle(loot.begin(),loot.end(),rng);
-        int remaining=d.at(leg==bossLeg()?"BossLoot":"Loot");
+            if(inPool(i,floor,false,leg==bossLeg(floor)))loot.push_back(i);
+        orderPool(loot,rng,"LootWeight");
+        int remaining=floorRule(floor,leg==bossLeg(floor)?"BossLoot":"Loot");
         if(!remaining)loot.clear();
         for(int id:loot) if(auto p=chest.fit(id)) {
             chest.bag.push_back(*p);

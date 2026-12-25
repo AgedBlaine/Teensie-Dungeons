@@ -3,8 +3,12 @@ void corridor(float progress, bool departing, bool stopped);
 bool oddsOpen=false;
 int forgeHero=-1,forgeKey=-1;
 array<int,5> pathOdds(int count){
+    static J previous;
     static map<int,array<int,5>> cache;
+    const auto &data=routeData(game.floor);
+    if(previous!=data){previous=data;cache.clear();}
     if(cache.count(count))return cache.at(count);
+    RouteRules rules(data);
     array<int,5> hits{};
     int total=1;
     for(int i=0;i<count;i++)total*=6;
@@ -12,9 +16,10 @@ array<int,5> pathOdds(int count){
     for(int n=0;n<total;n++){
         int m=n;
         for(auto &v:roll){v=1+m%6;m/=6;}
-        PathBonuses b(roll);
-        hits[0]+=*min_element(roll.begin(),roll.end())<=4;
-        hits[1]+=has(roll,5);hits[2]+=has(roll,6);
+        PathBonuses b(roll,rules);
+        array<bool,3> found{};
+        for(int face:roll)found[rules.kind(face)]=true;
+        for(int j=0;j<3;++j)hits[j]+=found[j];
         hits[3]+=b.merchant;hits[4]+=b.forge;
     }
     for(auto &v:hits)v=int(round(100.*v/total));
@@ -29,7 +34,11 @@ void oddsPanel(int n){
     text("Path odds   /   "+str(n)+"D6",720,233,36,gold);
     text("Chance of seeing each route at least once",720,273,21,cream);
     auto odds=pathOdds(n);
-    VS rule={"1, 2, 3 or 4","5","6","Two matching even dice","Any three odd dice with a pair","Path "+str(dungeon().at("CampPath"))+" and before boss"};
+    RouteRules spec(routeData(game.floor));
+    int camp=floorRule(game.floor,"CampPath");
+    string rest=camp && camp<=bossLeg(game.floor)?"Path "+str(camp):"";
+    if(beforeBossCamp(game.floor))rest+=rest.empty()?"Before boss":" and before boss";
+    VS rule={spec.faceLabel(0),spec.faceLabel(1),spec.faceLabel(2),spec.merchant.label(),spec.forge.label(),rest.empty()?"Disabled":rest};
     for(int j=0;j<6;j++){
         float y=331+56*j;
         box(center(720,y,750,49),rgb(j%2?0x332c46:0x19172a),0,9);
@@ -88,9 +97,11 @@ void paths(){
         if(hot && click(r))send({(lobby->couch?lobby->seat()==3:lobby->owner())?PickPath:Vote,id,lobby->seat()});
         return hot;
     };
-    PathBonuses bonus(game.paths);
+    RouteRules spec(routeData(game.floor));
+    PathBonuses bonus(game.paths,spec);
     for(int i:order){
-        int face=game.paths[i],kind=face<=4?0:face-4;
+        int face=game.paths[i],kind=spec.kind(face);
+        bool forgeDie=bonus.forgeMask & (1<<face),shopDie=bonus.merchantMask & (1<<face);
         float x=720+(i-(count-1)*.5f)*spacing;
         auto &roll=motion[i];
         float s=clamp((t-.78f)/.22f,0.f,1.f);s*=s*(3-2*s);
@@ -100,10 +111,10 @@ void paths(){
         float size=unit*(1-s)+min(166.f,spacing*.55f)*s,lift=roll.lift[frame]*(1-s);
         bool hot=select(center(x,436,spacing*.93f,348),i);
         dl->AddEllipseFilled({px,py+size*.69f},{size*.65f,17},rgb(0,110));
-        if(t==1 && ((bonus.forge && face%2) || (bonus.merchant && face%2==0 && std::count(game.paths.begin(),game.paths.end(),face)>1))){
-            for(int j=1;j<=9;j++)circle(x,389,size*(.63f+.026f*j+.024f*sinf(now*5)),rgb(face%2?0xb066ff:0xffbd34,13));
+        if(t==1 && (forgeDie || shopDie)){
+            for(int j=1;j<=9;j++)circle(x,389,size*(.63f+.026f*j+.024f*sinf(now*5)),rgb(forgeDie?0xb066ff:0xffbd34,13));
         }
-        if(t==1 && bonus.forge && face%2){
+        if(t==1 && forgeDie){
             float a=19+3*sinf(now*4+i);
             for(int sign:{-1,1}){
                 line(x,247-a,x+sign*13,247,routeInk[4],4);

@@ -1,5 +1,10 @@
 #pragma once
 
+inline void bounded(const J &obj,const string &key,int lo,int hi){
+    if(!obj.contains(key))return;
+    auto &v=obj.at(key);
+    require(v.is_number_integer() && v>=lo && v<=hi,"Check "+key+" ("+str(lo)+" to "+str(hi)+")");
+}
 void checkFloors(){
     auto &floors=dungeon().at("Floors");
     require(floors.is_array() && !floors.empty(),"Add at least one floor");

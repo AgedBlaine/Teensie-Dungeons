@@ -11,7 +11,7 @@ void Game::enemyTurn() {
     }
     while (h.hp && ++enemyCard < list.size()) {
         auto &t = list[enemyCard];
-        auto options=eligible(t);
+        auto options=actionTargets(t,t);
         if(options.empty()) continue;
         auto ruleset = split(txt(t, "Rule"), '&');
         auto picks=payment(dice,ruleset,true);
@@ -85,7 +85,7 @@ bool Game::transfer(Cmd c) {
     p.r=c.r;
     if(coin(p.id)) {
         for(auto &q:dst.bag) if(coin(q.id)&&q.x==c.x&&q.y==c.y) {
-            if(q.stored+amount>goldStackLimit) {src.bag=backup;return false;}
+            if(q.stored+amount>goldStackLimit()) {src.bag=backup;return false;}
             q.stored+=amount;
             return true;
         }
@@ -145,6 +145,7 @@ bool Game::act(Cmd c) {
 }
 
 bool Game::command(Cmd c) {
+    if(phase==Cleared)return false;
     if(phase==Path && c.op!=PickPath && c.op!=Vote) return false;
     if(awaitingRoll){
         if(c.op!=RollTurn || (phase!=Enemy && phase!=Battle)) return false;
@@ -165,8 +166,10 @@ bool Game::command(Cmd c) {
         if(i==merchantRoute)shop();
         else if(i==forgeRoute){phase=Forge;forged.fill(false);}
         else if(i==campRoute)phase=Camp;
-        else if(paths[i]==6)phase=Mystery;
-        else battle(paths[i]==5);
+        else{
+            int kind=RouteRules(routeData(floor)).kind(paths[i]);
+            if(kind==2)enterMystery();else battle(kind==1);
+        }
         return true;
     }
     if (c.op == Vote && phase == Path && valid(votes, k) && pathChoice(i)) {
@@ -174,12 +177,13 @@ bool Game::command(Cmd c) {
         return true;
     }
     if (c.op == Next && (phase == Won || phase == Camp || phase == Shop || phase == Mystery || phase==Forge)) {
+        if(phase==Mystery && !mystery.is_null() && i!=-1)return resolveChoice(i,true);
         if (phase == Camp)
             for (int id : party) {
                 u[id].locks.clear();
-                u[id].heal((u[id].maximum * dungeon().value("CampHeal", 30) + 99) / 100);
+                u[id].heal((u[id].maximum * floorRule(floor,"CampHeal") + 99) / 100);
             }
-        if(phase==Camp && leg==bossLeg())battle(false);else advance();
+        if(phase==Camp && leg==bossLeg(floor))battle(false);else advance();
         return true;
     }
     if(c.op==RestVote && phase==Camp && valid(party,k)) {
@@ -253,7 +257,7 @@ bool Game::command(Cmd c) {
             auto before=h.bag;
             if(gear(i).value("EmptyFlask",false) && p.stored>1) h.bag[pos].stored--;
             else h.bag.erase(h.bag.begin() + pos);
-            if(!h.money(c.op==Sell ? price/2 : p.stored)) {h.bag=before; return false;}
+            if(!h.money(c.op==Sell ? salePrice(price) : p.stored)) {h.bag=before; return false;}
         }
         h.refresh();
         return true;

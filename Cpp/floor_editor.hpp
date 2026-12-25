@@ -44,5 +44,36 @@ void editFloors(J &obj){
             ui::PopID();
         }
     }
+    if(ui::CollapsingHeader("Floor overrides")){
+        ui::TextWrapped("Unchecked settings inherit the dungeon defaults. A camp path of zero disables the optional camp.");
+        ui::PushID("overrides");
+        auto overrideField=[&](const string &k,int lo,int hi){
+            ui::PushID(k.c_str());
+            bool on=row.contains(k);
+            if(ui::Checkbox("##override",&on)){
+                if(on)row[k]=obj.at(k);else row.erase(k);
+            }
+            ui::SameLine();
+            if(!on)ui::Text("%s   (global)",fieldName(k).c_str());
+            else if(k=="PreBossCamp")boolField(row,k);
+            else{
+                int v=row.at(k);
+                deskUI::label(fieldName(k),252);
+                ui::SetNextItemWidth(176);
+                if(ui::InputInt("##value",&v))row[k]=clamp(v,lo,hi);
+            }
+            ui::PopID();
+        };
+        for(auto &s:settings)
+            if(s.key!="Resale" && s.key!="StackLimit" && s.key!="BankGold")overrideField(s.key,s.lo,s.hi);
+        overrideField("PreBossCamp",0,1);
+        overrideField("ScalingStarts",1,999);
+        overrideField("FloorHealth",0,999);
+        overrideField("FloorHeal",0,999);
+        overrideField("CampHeal",0,100);
+        ui::PopID();
+    }
     number(obj,"ScalingStarts",1,999);
+    boolField(obj,"PreBossCamp");
+    boolField(obj,"EndAfterFinal");
 }

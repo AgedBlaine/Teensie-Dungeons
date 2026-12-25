@@ -32,7 +32,9 @@ inline PartyLineup startingParty(){
 }
 inline int heroSpriteCount=0;
 constexpr int coinBase=100000;
-constexpr int goldStackLimit=30;
+inline J &dungeon() { return dataSet.at("Dungeon").at(0); }
+inline int goldStackLimit(){return dungeon().at("StackLimit");}
+inline int salePrice(int base){return int(1LL*base*dungeon().at("Resale").get<int>()/100);}
 inline bool coin(int id) { return id>=coinBase && id<coinBase+25; }
 constexpr int chestBase=200000;
 inline int gearId(int id){return id>=chestBase ? (id-chestBase)%coinBase : id;}
@@ -41,16 +43,23 @@ constexpr int retiredSword=5;
 inline J &gear(int i) {
     i=gearId(i);
     static J money={{"name","Gold"},{"art",9},{"Skill",nullptr},{"Use",J::array()},
-        {"w",1},{"h",1},{"Bank",false},{"Price",0},{"desc","Stacks up to "+to_string(goldStackLimit)+"."}};
+        {"w",1},{"h",1},{"Bank",false},{"Price",0},{"desc",""}};
+    if(coin(i))money["desc"]="Stacks up to "+to_string(goldStackLimit())+".";
     return coin(i) ? money : dataSet.at("Gear").at(i);
 }
 inline J &skill(int i) { return dataSet.at("Skills").at(i); }
 inline J &monster(int i) { return dataSet.at("Monsters").at(i); }
-inline J &dungeon() { return dataSet.at("Dungeon").at(0); }
 inline int floorCount(){return int(dungeon().at("Floors").size());}
 inline J &floorDef(int depth){return dungeon().at("Floors").at(clamp(depth,1,floorCount())-1);}
 inline VS weatherTypes;
-inline int bossLeg(){return dungeon().at("Paths");}
+// Overrides are sparse so global balance edits still reach unmodified floors.
+inline int floorRule(int depth,const string &key){
+    return floorDef(depth).value(key,dungeon().at(key).get<int>());
+}
+inline int bossLeg(int depth=1){return floorRule(depth,"Paths");}
+inline bool beforeBossCamp(int depth){
+    return floorDef(depth).value("PreBossCamp",dungeon().at("PreBossCamp").get<bool>());
+}
 inline const J &animation(){return dataSet.at("Presentation").at("Combat");}
 inline string str(int n) { return to_string(n); }
 inline string txt(const J &obj, string k = "Name") { return obj.at(k).get<string>(); }
@@ -291,21 +300,10 @@ inline bool friendly(const J &t) {
     }
     return group.empty() ? t.value("Friendly", false) : group == "Allies";
 }
-enum Phase { Draft, Path, Shop, Camp, Mystery, Battle, Enemy, Won, Lost, Forge };
+inline const VS targetPolicies={"Random","Front rank","Rear rank","Lowest HP","Highest HP","Most armor","Lowest HP %"};
+enum Phase { Draft, Path, Shop, Camp, Mystery, Battle, Enemy, Won, Lost, Forge, Cleared };
 constexpr int merchantRoute=6, forgeRoute=7, campRoute=8;
-struct PathBonuses {
-    bool merchant=false, forge=false;
-    explicit PathBonuses(const VI &roll){
-        int odd=0;bool pair=false;
-        array<int,7> seen{};
-        for(int v:roll)if(v>=1 && v<=6){
-            ++seen[v];
-            if(v%2){++odd;pair|=seen[v]>=2;}
-            else merchant|=seen[v]>=2;
-        }
-        forge=pair && odd>=3;
-    }
-};
+#include "route_rules.hpp"
 enum Op {
     Start,
     PickPath,
@@ -368,6 +366,11 @@ struct Game {
     array<shared_ptr<const Toss>,8> initiativeRolls{};
     bool majorFight=false;
     int spawnedCount=0;
+    J mystery;
+    set<string> visitedEvents;
+    void enterMystery();
+    bool resolveChoice(int index,bool commit);
+    string choiceSummary(const J &choice)const;
     int funds() const { int n=0;for(int i:party)n+=u[i].funds();return n; }
     bool pay(int cost){
         if(cost>funds())return false;
@@ -445,8 +448,8 @@ struct Game {
     array<bool,4> forged{};
     bool pathChoice(int i) const {
         if(valid(paths,i))return true;
-        PathBonuses b(paths);
-        return (i==merchantRoute && b.merchant)||(i==forgeRoute && b.forge)||(i==campRoute && leg+1==dungeon().at("CampPath"));
+        PathBonuses b(paths,floor);
+        return (i==merchantRoute && b.merchant)||(i==forgeRoute && b.forge)||(i==campRoute && leg+1==floorRule(floor,"CampPath"));
     }
     VI innates(int seat)const{
         VI keys;
@@ -630,6 +633,7 @@ struct Game {
     int pick(const VI &ids) {
         return ids.empty() ? -1 : ids[uniform_int_distribution<int>(0,int(ids.size())-1)(rng)];
     }
+    VI actionTargets(const J &t,const J &source)const;
     VI eligible(const J &t) const {
         bool support=friendly(t);
         bool self=all_of(t.at("Effects").begin(),t.at("Effects").end(),[](const J &e){return e.at("Target")=="Self";});

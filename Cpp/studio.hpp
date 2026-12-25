@@ -5,7 +5,18 @@ J saved;
 const VS sections = {"Classes", "Skills", "Gear", "Monsters", "Summons", "Dungeon", "Statuses", "Labels"};
 #include "catalog_api.hpp"
 #include "technique_validation.hpp"
+#include "floors.hpp"
+void checkBehavior(const J &obj){
+    if(!obj.contains("Behavior"))return;
+    auto &b=obj.at("Behavior");
+    require(b.is_object() && has(targetPolicies,b.value("Policy","Random")),"Check targeting policy");
+    bounded(b,"FirstRound",1,999);bounded(b,"Every",1,99);
+    bounded(b,"MinHP",0,100);bounded(b,"MaxHP",0,100);
+    require(b.value("MinHP",0)<=b.value("MaxHP",100),"Check acting HP range");
+    for(auto key:{"AvoidRepeat","WoundedOnly"})require(!b.contains(key)||b.at(key).is_boolean(),"Check target filter");
+}
 void checkTech(const J &t,string context="Hero") {
+    checkBehavior(t);
     auto r = split(txt(t, "Rule"), '&');
     require(!txt(t).empty() && r.size() >= 1 && r.size() <= 2 && t.value("LockMask", 0) >= 0 &&
                 t.value("LockMask", 0) < (1 << r.size()),
@@ -26,13 +37,14 @@ void checkTech(const J &t,string context="Hero") {
         checkTech(t.at("Runeforge"),context);
     }
 }
-#include "floors.hpp"
 #include "rules.hpp"
+#include "journey_validation.hpp"
 void checkCatalog() {
     configureRules();
     checkTech(techRules().at("NewTechnique"));
     checkTech(techRules().at("NewAction"),"NPC");
     checkFloors();
+    checkJourney();
     for(auto &g:dataSet.at("Gear"))require(valid(art::current.icons,g.at("art")),"Missing gear icon for "+txt(g,"name"));
     for(auto &s:dataSet.at("Skills"))if(s.contains("Art"))require(valid(art::current.icons,s.at("Art")),"Missing skill icon for "+txt(s));
     for (auto s : sections)
@@ -84,6 +96,7 @@ void checkCatalog() {
                     "Remove bonuses before making a consumable");
     }
     for (auto &p : dataSet["Summons"]) {
+        checkBehavior(p);
         if(p.value("Form",false)) require(p.at("Techniques").size()==2,"Forms need two techniques");
         if(p.contains("Techniques")) require(p.at("Dice")>=1 && p.at("Dice")<=10,"Check summon dice");
         if(p.contains("Techniques")) for(auto &t:p.at("Techniques")) checkTech(t,p.value("Form",false)?"Hero":"NPC");
@@ -102,6 +115,14 @@ void checkCatalog() {
     walk(dataSet);
     if(dungeon().contains("Encounters")) for(auto &row:dungeon()["Encounters"]){
         VI ids=row.at("Units");
+        bounded(row,"Floor",1,999);
+        bounded(row,"Weight",1,999);bounded(row,"ExtraHP",0,999);bounded(row,"ExtraArmor",0,99);
+        bounded(row,"FirstPath",1,7);bounded(row,"LastPath",1,7);
+        require(row.value("FirstPath",1)<=row.value("LastPath",7),"Check encounter path range");
+        if(row.value("BossFight",false)){
+            int boss=floorDef(row.at("Floor")).at("Boss");
+            require(count(ids.begin(),ids.end(),boss)==1,"Include the floor boss exactly once");
+        }
         require(row.at("Major").is_boolean() && row.at("Floor")>0 && ids.size()>=1 && ids.size()<=4,"Invalid formation");
         for(int id:ids)require(valid(dataSet["Monsters"],id),"Invalid enemy");
     }
@@ -147,6 +168,7 @@ void loadData() {
 }
 void persist() {
     checkCatalog();
+    if(view==Play)require(saved.at("Dungeon").at(0).at("StackLimit")==goldStackLimit(),"Change gold pile size between runs");
     if (view == Play)
         for (int i : game.party)
             for (auto p : game.u[i].bag) {
@@ -318,6 +340,13 @@ bool comboBox(string key, const VS &list, int &index,bool items=false) {
 }
 string fieldName(const string &key){
     static const map<string,string> labels={
+        {"RequiredHP","Minimum HP each"},{"Once","Once per run"},{"MysteryText","Fallback text"},{"Gold","Gold reward"},{"Cost","Gold cost"},
+        {"ShopWeight","Merchant weight"},{"LootWeight","Loot weight"},{"BossOnly","Boss loot only"},
+        {"ShopStart","First shop floor"},{"ShopEnd","Last shop floor"},{"LootStart","First loot floor"},{"LootEnd","Last loot floor"},
+        {"FirstRound","First round"},{"Every","Round interval"},{"MinHP","Min acting HP (%)"},{"MaxHP","Max acting HP (%)"},
+        {"WoundedOnly","Only wounded, healable targets"},{"AvoidRepeat","Skip targets with this status"},
+        {"FirstPath","First path"},{"LastPath","Last path"},{"ExtraHP","Extra health"},{"ExtraArmor","Extra armor"},
+        {"BossFight","Boss formation"},{"PreBossCamp","Rest before boss"},{"EndAfterFinal","End run after final boss"},
         {"Front","Front rank bonus"},{"w","Width"},{"h","Height"},{"Price","Buy price"},
         {"CampHeal","Camp healing (%)"},{"Sprite","Portrait ID"},
         {"BossSize","Boss size"},{"Hover","Floating boss"},{"ScalingStarts","HP scaling starts"},{"LargerPack","Bigger backpack"},
@@ -328,18 +357,19 @@ string fieldName(const string &key){
     for(auto &v:settings)if(key==v.key)return v.label;
     return label==labels.end()?key:label->second;
 }
-void number(J &o,string k,int lo,int hi) {
-    int v=o.value(k,0);
+void optionalNumber(J &o,const string &k,int initial,int lo,int hi){
+    int v=o.value(k,initial);
     deskUI::label(fieldName(k));ui::SetNextItemWidth(176);
     if(ui::InputInt(("##"+k).c_str(),&v))o[k]=clamp(v,lo,hi);
 }
+void number(J &o,const string &k,int lo,int hi){optionalNumber(o,k,0,lo,hi);}
 void stringField(J &o,string k) {
     char buf[2048];
     snprintf(buf,sizeof buf,"%s",o.value(k,"").c_str());
     deskUI::label(fieldName(k));
     auto id="##"+k;
     ui::SetNextItemWidth(-1);
-    bool multiline=k=="desc" || (mode==Catalog && section=="Labels");
+    bool multiline=k=="desc" || k=="Text" || (mode==Catalog && section=="Labels");
     if(multiline?ui::InputTextMultiline(id.c_str(),buf,sizeof buf,{-1,78},ImGuiInputTextFlags_CtrlEnterForNewLine)
                 :ui::InputText(id.c_str(),buf,sizeof buf))o[k]=buf;
 }
@@ -367,7 +397,7 @@ VS pages(const J &obj){
         return tabs;
     }
     if(obj.contains("Skill"))return {"Details","Passives","Technique","Consumable"};
-    if(obj.contains("CampHeal"))return {"Floor settings","Encounters","Balance"};
+    if(obj.contains("CampHeal"))return {"Floor settings","Encounters","Balance","Routes","Events"};
     if(obj.contains("Techniques"))return obj.contains("Effects")?VS{"Stats","Techniques","Other effects"}:VS{"Stats","Techniques"};
     return {"Details"};
 }
@@ -410,6 +440,23 @@ void choicesEditor(J &obj,bool items){
         ui::EndCombo();
     }
 }
+void behaviorEditor(J &obj){
+    if(!ui::CollapsingHeader("Combat behavior"))return;
+    if(!obj.contains("Behavior")){
+        hint("Choose a random legal target each round, in normal technique order.");
+        if(action(Add,"Customize behavior"))obj["Behavior"]=J::object();
+        return;
+    }
+    auto &b=obj["Behavior"];
+    int policy=indexOf(targetPolicies,b.value("Policy","Random"));
+    label("Target priority");
+    if(comboBox("##policy",targetPolicies,policy))b["Policy"]=targetPolicies[policy];
+    boolField(b,"WoundedOnly");boolField(b,"AvoidRepeat");
+    hint("HP limits use the actor or summon owner's health. Set interval to 2 for alternating rounds.");
+    optionalNumber(b,"MinHP",0,0,100);optionalNumber(b,"MaxHP",100,0,100);
+    optionalNumber(b,"FirstRound",1,1,999);optionalNumber(b,"Every",1,1,99);
+    if(action(Restore,"Use default behavior"))obj.erase("Behavior");
+}
 void priorityEditor(J &obj){
     auto &v=obj["Techniques"];
     bool form=obj.value("Form",false);
@@ -430,9 +477,10 @@ void priorityEditor(J &obj){
         if(action(Add,"Add")){i=v.size();v.push_back(techRules().at("NewAction"));}
         ui::EndDisabled();
     }
-    ui::Separator();ui::PushID(i);techEditor(v[i]);ui::PopID();
+    ui::Separator();ui::PushID(i);if(!form)behaviorEditor(v[i]);techEditor(v[i]);ui::PopID();
 }
 #include "floor_editor.hpp"
+#include "journey_editor.hpp"
 void objectEditor(J &obj,const string &page) {
     if(mode==Catalog && section=="Statuses"){statusEditor(obj,page);return;}
     if(page=="Text overrides"){
@@ -451,6 +499,8 @@ void objectEditor(J &obj,const string &page) {
         }
         return;
     }
+    if(page=="Routes"){editRoutes(obj);return;}
+    if(page=="Events"){editEvents(obj);return;}
     if(page=="Encounters"){
         ui::SeparatorText("Floor encounters");
         ui::TextWrapped("Add formations by floor and difficulty. Empty pools use random enemies.");
@@ -464,6 +514,15 @@ void objectEditor(J &obj,const string &page) {
             if(ui::InputInt("Floor",&floor))row["Floor"]=clamp(floor,1,999);
             ui::SameLine();if(ui::Checkbox("Major",&major))row["Major"]=major;
             ui::SameLine();if(deskUI::action(deskUI::Remove,"Remove encounter")){rows.erase(i--);ui::PopID();continue;}
+            boolField(row,"BossFight");
+            if(row.value("BossFight",false)){
+                hint("Include the floor boss exactly once, in the desired rank. Major is ignored.");
+            }else{
+                optionalNumber(row,"FirstPath",1,1,7);
+                optionalNumber(row,"LastPath",7,1,7);
+            }
+            optionalNumber(row,"Weight",1,1,999);
+            number(row,"ExtraHP",0,999);number(row,"ExtraArmor",0,99);
             auto &units=row["Units"];
             for(int j=0;j<units.size();++j){
                 ui::PushID(j);
@@ -542,9 +601,23 @@ void objectEditor(J &obj,const string &page) {
             else hint("Clear the description to generate it from the card's effects.");
             heading("Shop and backpack");
             if(record>0 && record!=retiredSword && !obj.value("LargerPack",false) && !obj.value("EmptyFlask",false)){
-                bool sell=obj.value("InShop",record!=4),drop=obj.value("InLoot",true);
+                bool sell=obj.value("InShop",true),drop=obj.value("InLoot",true);
                 if(ui::Checkbox("Merchant stock",&sell))obj["InShop"]=sell;
                 ui::SameLine();if(ui::Checkbox("Victory loot",&drop))obj["InLoot"]=drop;
+                if(ui::CollapsingHeader("Availability and drop weights")){
+                    hint("Higher weights are drawn more often. Last floor 0 means no limit.");
+                    if(sell){
+                        optionalNumber(obj,"ShopWeight",1,1,999);
+                        optionalNumber(obj,"ShopStart",1,1,999);
+                        number(obj,"ShopEnd",0,999);
+                    }
+                    if(drop){
+                        optionalNumber(obj,"LootWeight",1,1,999);
+                        optionalNumber(obj,"LootStart",1,1,999);
+                        number(obj,"LootEnd",0,999);
+                        boolField(obj,"BossOnly");
+                    }
+                }
             }
             number(obj,"Price",1,999);number(obj,"w",1,2);number(obj,"h",1,3);
             if(obj["w"].get<int>()*obj["h"].get<int>()>4)hint("Reduce the footprint to four squares or fewer.");
@@ -555,6 +628,7 @@ void objectEditor(J &obj,const string &page) {
             if(ui::Checkbox("Spell (triggers Prism Buckler)",&spell))obj["Spell"]=spell;
         }
         if(obj.contains("Health") && !item){
+            if(obj.contains("Power") && !obj.contains("Techniques") && !obj.value("Decoy",false))behaviorEditor(obj);
             heading("Base attributes");
             for(string k:{"Health","Dice","Armor","Power"})if(obj.contains(k))
                 number(obj,k,k=="Health" || k=="Dice"?1:0,k=="Dice"?10:999);

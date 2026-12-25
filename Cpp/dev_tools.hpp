@@ -14,6 +14,7 @@ void start(){
     Game next;
     next.tracePassives=true;
     for(int i=0;i<4;i++)next.u[i].kit.choose(party[i]);
+    next.floor=depth;
     next.begin(seed);
     for(int i=0;i<4;i++)if(extras[i]>=0){
         auto &h=next.u[i];
@@ -21,9 +22,8 @@ void start(){
         require(p.has_value(),"No room for extra item on "+h.name());
         h.bag.push_back(*p);h.refresh();h.hp=h.maximum;
     }
-    next.floor=depth;
     if(kind!=4){
-        next.leg=kind==2?bossLeg():0;
+        next.leg=kind==2?bossLeg(depth):0;
         next.battle(kind==1,kind==3?VI(opponents.begin(),opponents.begin()+count):VI{});
     }
     resetInput();cancel();queued.reset();studio=false;inspectOpen=false;boardFlip=0;previewUnit=-1;

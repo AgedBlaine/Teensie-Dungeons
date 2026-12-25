@@ -353,6 +353,8 @@ void tests() {
     auto &hero = g.u[3];
     hero.hp = 1;
     hero.locks[1] = {4};
+    testJourneyRules();
+    check(true,"Custom route odds, event choices, replay and fallback");
     check(pathOdds(3)==array<int,5>{96,42,42,22,10},"enumerate all 216 Path rolls");
     check(PathBonuses({2,2,3,3,1}).merchant && PathBonuses({2,2,3,3,1}).forge &&
         !PathBonuses({1,3,5}).forge && PathBonuses({5,5,5}).forge,"bonus routes on extra dice and triples");

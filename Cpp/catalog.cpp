@@ -405,6 +405,8 @@ J readFile(fs::path p) {
         for(auto &[id,p]:defaults.at("Passives").items())if(!catalog.at("Passives").contains(id))catalog["Passives"][id]=p;
         auto &d=catalog.at("Dungeon").at(0);
         for(auto &v:settings)if(!d.contains(v.key))d[v.key]=defaults.at("Dungeon").at(0).at(v.key);
+        if(!catalog.at("Gear").at(4).contains("InShop"))catalog["Gear"][4]["InShop"]=false;
+        for(auto k:{"PreBossCamp","EndAfterFinal","Routes","MysteryText","Events"})if(!d.contains(k))d[k]=defaults.at("Dungeon").at(0).at(k);
         for(auto k:{"CacheGold","BossGold","VictoryGold"})d.erase(k);
         catalog["FrostRoster"]=1;
     }

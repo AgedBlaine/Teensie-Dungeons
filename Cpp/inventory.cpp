@@ -58,7 +58,7 @@ bool Unit::money(int delta) {
     if(delta < -funds()) return false;
     auto before=bag;
     for(auto &p:bag) if(coin(p.id)) {
-        int amount=clamp(delta,-p.stored,goldStackLimit-p.stored);
+        int amount=clamp(delta,-p.stored,goldStackLimit()-p.stored);
         p.stored+=amount;
         delta-=amount;
     }
@@ -68,7 +68,7 @@ bool Unit::money(int delta) {
         if(id<0) {bag=before;return false;}
         auto p=fit(id);
         if(!p) {bag=before;return false;}
-        p->stored=min(goldStackLimit,delta);
+        p->stored=min(goldStackLimit(),delta);
         delta-=p->stored;
         bag.push_back(*p);
     }

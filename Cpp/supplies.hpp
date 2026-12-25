@@ -39,7 +39,7 @@ void campfire(){
             int id=coin(held.id)?h.newPile():held.id;
             auto p=id<0?optional<Piece>{}:h.fit(id);
             if(coin(held.id)) for(auto q:h.bag)
-                if(coin(q.id)&&q.stored+amount<=goldStackLimit){p=q;break;}
+                if(coin(q.id)&&q.stored+amount<=goldStackLimit()){p=q;break;}
             if(p) send({Give,held.id,source,i,p->x,p->y,p->r,amount});
             else toast("No room in that pack");
             clearHand();
@@ -53,7 +53,7 @@ void campfire(){
         circle(720+52*sinf(j*37+t*4),269-t*167,1+j%3,rgb(0xffbd50,int(225*(1-t))));
     }
     text("Campfire",220,50,43,gold,500,true);
-    text("Rest to recover "+str(dungeon()["CampHeal"])+"% HP and unlock all dice",720,99,21,cream,650,true);
+    text("Rest to recover "+str(floorRule(game.floor,"CampHeal"))+"% HP and unlock all dice",720,99,21,cream,650,true);
 }
 void treasure(float age) {
     if(!pops && age>=.13f){sound(fx::openChest);pops++;}
@@ -243,7 +243,7 @@ void draw() {
     if(valid(game.party,selectedSeat) && game.u[selectedSeat].item(selected)>=0 && !coin(selected)){
         auto &g=gear(selected);
         text(txt(g,"name"),160,846,21,gold,245);
-        if(!camp&&!loot&&button(center(422,846,225,47),string(g.value("EmptyFlask",false)?"Sell one  •  ":"Sell  •  ")+str(g.value("Price",0)/2)+" gold"))
+        if(!camp&&!loot&&button(center(422,846,225,47),string(g.value("EmptyFlask",false)?"Sell one  •  ":"Sell  •  ")+str(salePrice(g.value("Price",0)))+" gold"))
             send({Sell,selected,selectedSeat});
         if(camp&&!g["Use"].empty()&&button(center(422,846,225,47),"Use item",false,
            all_of(g["Use"].begin(),g["Use"].end(),[](const J &e){return operation(e)=="Heal";})))

@@ -121,13 +121,47 @@ void Game::rollTurn() {
     for(int i:team) if(summonAction(i,true))return;
 }
 
+// Pet actions use the summoner's HP. Filter before spending dice.
+VI Game::actionTargets(const J &t,const J &source)const{
+    auto options=eligible(t);
+    if(!source.contains("Behavior") || options.empty())return options;
+    auto &b=source.at("Behavior");
+    auto &owner=u[actor];
+    int start=b.value("FirstRound",1);
+    if(round<start || (round-start)%b.value("Every",1) ||
+       owner.hp*100<owner.maximum*b.value("MinHP",0) || owner.hp*100>owner.maximum*b.value("MaxHP",100))return {};
+    if(b.value("WoundedOnly",false))
+        erase_if(options,[&](int id){return u[id].hp>=u[id].maximum || u[id].cannotHeal();});
+    if(b.value("AvoidRepeat",false)){
+        for(auto &effect:t.at("Effects")){
+            auto &spec=definition(effect);
+            if(spec.at("Op")!="Status" || effect.at("Target")=="Self")continue;
+            int status=statusId(txt(spec,"Status"));
+            erase_if(options,[&](int id){return u[id].level(status)>0;});
+        }
+    }
+    auto policy=b.value("Policy","Random");
+    if(policy=="Random" || options.empty())return options;
+    if(policy=="Front rank")return {options.front()};
+    if(policy=="Rear rank")return {options.back()};
+    auto better=[&](int a,int other){
+        auto &x=u[a],&y=u[other];
+        if(policy=="Lowest HP")return x.hp<y.hp;
+        if(policy=="Highest HP")return x.hp>y.hp;
+        if(policy=="Most armor")return x.armor>y.armor;
+        return x.hp*y.maximum<y.hp*x.maximum;
+    };
+    return {*min_element(options.begin(),options.end(),better)};
+}
+
 bool Game::summonAction(int i,bool resolve) {
         auto &guard=u[i];
         if(!guard.hp || !guard.cover || guard.owner!=actor) return false;
         auto &pet=petDef(guard.pet);
         if(pet.value("Decoy",false))return false;
         if(!pet.contains("Techniques")){
-            int victim=pick(eligible(J{{"Effects",J::array({J{{"Target","Target"}}})}}));
+            static const J basic={{"Effects",J::array({J{{"Kind","Damage"},{"Target","Target"}}})}};
+            int victim=pick(actionTargets(basic,pet));
             if(victim<0) return false;
             int before=u[victim].hp;
             hitUnit(u[victim],pet.value("Power",1));
@@ -139,7 +173,7 @@ bool Game::summonAction(int i,bool resolve) {
         VI rolls(clamp(pet.value("Dice",1),1,10));
         for(auto &v:rolls) v=Toss(rng()).face;
         for(auto &t:pet["Techniques"]){
-            auto options=eligible(t);
+            auto options=actionTargets(t,t);
             if(options.empty()) continue;
             auto ruleset=split(txt(t,"Rule"),'&');
             int left=t.value("Uses",1);
@@ -150,7 +184,7 @@ bool Game::summonAction(int i,bool resolve) {
                 for(int j:picks) total+=exchange(rolls[j],0);
                 apply(t["Effects"],pick(options),total,0,-1,-1,&t);
                 if(resolve && result()) return true;
-                options=eligible(t);
+                options=actionTargets(t,t);
             }
         }
         return false;

@@ -135,13 +135,21 @@ string generatedDescription(const J &g) {
     if(!g.at("Skill").is_null()) describe(g.at("Skill"));
     if(auto rule=passive(g))append(passiveDescription(*rule));
     append(bonuses(g));
-    if(g.value("Bank",false)) append("Save 2 gold per battle");
+    if(g.value("Bank",false)) append("Save "+str(dungeon().at("BankGold"))+" gold per battle");
     if(g.value("LargerPack",false)) append("Expand your backpack to 4×4");
-    if(g.value("EmptyFlask",false)) append("Sell for "+str(g.value("Price",0)/2)+" gold each");
+    if(g.value("EmptyFlask",false)) append("Sell for "+str(salePrice(g.value("Price",0)))+" gold each");
     return out.empty()?"No effects.":out;
 }
 string desc(const J &g) {
     auto s = g.value("desc","");
+    // Preserve custom descriptions. Resolve the original stock text against current prices.
+    if(g.value("Bank",false) && s=="Saves 2 gold per fight.")s="Saves "+str(dungeon().at("BankGold"))+" gold per fight.";
+    if(g.value("EmptyFlask",false) && s=="Sell for 1 gold each.")s="Sell for "+str(salePrice(g.at("Price")))+" gold each.";
+    if(s=="Gain an empty flask whenever an ally drinks a potion. Sell each for 1 gold."){
+        for(const auto &flask:dataSet.at("Gear"))if(flask.value("EmptyFlask",false)){
+            s="Gain an empty flask whenever an ally drinks a potion. Sell each for "+str(salePrice(flask.at("Price")))+" gold.";break;
+        }
+    }
     if(blankCardText(s)) s=generatedDescription(g);
     replace(s.begin(), s.end(), '\n', ' ');
     return s;

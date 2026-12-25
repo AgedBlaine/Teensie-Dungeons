@@ -93,10 +93,27 @@ void configureRules(){
     passiveOptions=move(options);
     auto &d=dungeon();
     for(auto &entry:settings)require(d.at(entry.key).is_number_integer() && d.at(entry.key)>=entry.lo && d.at(entry.key)<=entry.hi,"Check "+entry.label);
+    require(d.at("EndAfterFinal").is_boolean() && d.at("PreBossCamp").is_boolean(),"Check progression switches");
+    require(d.at("BossRank")<=d.at("BossCount"),"Boss rank exceeds formation size");
+    for(int depth=1;depth<=floorCount();++depth){
+        const auto &row=floorDef(depth);
+        for(auto &s:settings)bounded(row,s.key,s.lo,s.hi);
+        bounded(row,"ScalingStarts",1,999);bounded(row,"FloorHealth",0,999);
+        bounded(row,"FloorHeal",0,999);bounded(row,"CampHeal",0,100);
+        require(!row.contains("PreBossCamp") || row.at("PreBossCamp").is_boolean(),"Check pre-boss camp");
+        require(floorRule(depth,"GoldCap")+floorRule(depth,"FloorGold")<=25*goldStackLimit(),"Gold cap and floor bonus must fit in the chest");
+        require(floorRule(depth,"BossRank")<=floorRule(depth,"BossCount"),"Check boss rank on floor "+str(depth));
+        require(floorRule(depth,"EquipmentStock")+floorRule(depth,"ConsumableStock")<=6,"The shop has six slots");
+    }
     require(d.at("CampPath")<=d.at("Paths"),"Camp must be on an available path");
     require(d.at("EquipmentStock").get<int>()+d.at("ConsumableStock").get<int>()<=6,"The shop has six slots");
     for(auto &g:dataSet.at("Gear")){
-        for(auto key:{"InShop","InLoot"})require(!g.contains(key) || g.at(key).is_boolean(),"Invalid gear eligibility");
+        for(string source:{"Shop","Loot"}){
+            bounded(g,source+"Weight",1,999);bounded(g,source+"Start",1,999);bounded(g,source+"End",0,999);
+            int last=g.value(source+"End",0);
+            require(!last || last>=g.value(source+"Start",1),"Check "+source+" floor range");
+        }
+        for(auto key:{"InShop","InLoot","BossOnly"})require(!g.contains(key) || g.at(key).is_boolean(),"Invalid gear eligibility");
         if(g.contains("Trait"))require(dataSet.at("Passives").contains(txt(g,"Trait")),"Unknown passive on "+txt(g,"name"));
         if(g.contains("Passive"))require(!g.contains("Trait") && g.at("Use").empty(),"Custom passives require non-consumable gear without a trait");
     }

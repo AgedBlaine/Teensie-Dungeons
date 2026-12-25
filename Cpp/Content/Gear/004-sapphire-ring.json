@@ -13,5 +13,6 @@
   "PathDice": 0,
   "Price": 8,
   "LargerPack": false,
-  "Bank": false
+  "Bank": false,
+  "InShop": false
 }

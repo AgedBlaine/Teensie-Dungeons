@@ -97,5 +97,36 @@
   "MajorGold": 5,
   "MajorGrowth": 3,
   "Loot": 2,
-  "BossLoot": 3
+  "BossLoot": 3,
+  "BossCount": 3,
+  "BossRank": 2,
+  "FloorGold": 0,
+  "PreBossCamp": true,
+  "EndAfterFinal": false,
+  "GoldCap": 200,
+  "StackLimit": 30,
+  "BankGold": 2,
+  "Resale": 50,
+  "Routes": {
+    "Faces": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      2
+    ],
+    "Merchant": {
+      "Parity": "Even",
+      "Minimum": 2,
+      "Matching": 2
+    },
+    "Forge": {
+      "Parity": "Odd",
+      "Minimum": 3,
+      "Matching": 2
+    }
+  },
+  "MysteryText": "You hear distant footsteps. Nothing stirs.",
+  "Events": []
 }

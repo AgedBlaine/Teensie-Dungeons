@@ -1,15 +1,15 @@
 #pragma once
 void timeline(){
     box({501, 26, 438, 53}, rgb(0x0c0d1e, 216), rgb(0x3b374c), 26);
-    float gap=360.f/bossLeg();
-    for(int i=0;i<=bossLeg();++i){
+    float gap=360.f/bossLeg(game.floor);
+    for(int i=0;i<=bossLeg(game.floor);++i){
         float x=540+i*gap;
         if(i)for(float dx=24;dx<gap-18;dx+=8)circle(x-dx,53,2,rgb(0xa29793));
         bool on = game.leg == i;
         circle(x, 53, on ? 24 : 19, on ? gold : rgb(0x71657e));
         circle(x, 53, on ? 21 : 17, on ? rgb(0xad5a27) : i < game.leg ? rgb(0x418061) : rgb(0x302b42));
-        if (i == bossLeg() || on)
-            icon(i == bossLeg() ? 10 : 11, x, 53, on ? 46 : 35);
+        if (i == bossLeg(game.floor) || on)
+            icon(i == bossLeg(game.floor) ? 10 : 11, x, 53, on ? 46 : 35);
         else
             text(i < game.leg ? "•" : "?", x, 52, 24);
     }
