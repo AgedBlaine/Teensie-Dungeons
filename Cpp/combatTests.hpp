@@ -49,7 +49,7 @@ Game combatTests(function<void(bool,string)> check){
             require(g.u[4].hp+g.u[5].hp+g.u[6].hp==55,"turret fires on owner turn");
         }else if(id==21){
             cast(0,1,3);cast(1,0,4);
-            require(g.dice[1]==5 && g.u[4].shame && !g.hero().locks.empty(),"oracle");
+            require(g.dice[1]==5 && g.u[4].power(StatusOp::StartingFace) && !g.hero().locks.empty(),"oracle");
             g.actor=4;g.roll();
             require(all_of(g.dice.begin(),g.dice.end(),[](int d){return d==1;}),"ill omen");
         }else if(id==22){
@@ -191,11 +191,11 @@ Game combatTests(function<void(bool,string)> check){
         for(int id:probe.party)if(probe.u[id].hp)require(probe.u[id].status[1]>0,"Whiteout chills the party");
         check(probe.u[5].kind==floorDef(4)["Boss"],"Frozen Death Knight");
         probe=fight;
-        probe.u[3].shame=true;probe.roll();
-        check(!probe.hero().shame && all_of(probe.dice.begin(),probe.dice.end(),[](int v){return v==1;}),"Shame forces ones");
+        probe.u[3].addStatus(statusId("Shame"),1);probe.roll();
+        check(!probe.hero().power(StatusOp::StartingFace) && all_of(probe.dice.begin(),probe.dice.end(),[](int v){return v==1;}),"Shame forces ones");
         auto &lone=monster(26)["Techniques"];
         check(lone[0]["Rule"]=="Even" && lone[1]["Rule"]=="Odd","Lonesome split");
-        probe.u[4].hidden=true;probe.target=1;
+        probe.u[4].addStatus(statusId("Hide"),1);probe.target=1;
         check(!probe.validTarget(4),"hidden enemy untargetable");
         probe=fight;probe.u[3].cover=12;probe.u[3].owner=3;probe.u[3].pet=3;
         probe.queue={3};int flashes=probe.impact;
@@ -369,7 +369,7 @@ Game combatTests(function<void(bool,string)> check){
         Unit afflicted;
         afflicted.status={1,2,3,4,5,6,6,4};
         afflicted.purge(2);
-        check(afflicted.status==array<int,8>{0,0,1,2,3,6,4,2},"Purge reduces all afflictions independently and preserves Empower");
+        check(afflicted.status==VI{0,0,1,2,3,6,4,2,0,0,0},"Purge reduces all afflictions independently and preserves Empower");
     }
     auto &ally = fight.u[2];
     ally.locks[0] = {4, 2};

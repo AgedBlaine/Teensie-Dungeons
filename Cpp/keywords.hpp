@@ -1,19 +1,11 @@
 #pragma once
 // The effect ID remains stable when the player changes a caption in Studio.
 string keywordHelp(const string &k,int level=0){
-    const auto &glossary=dataSet.at("Glossary");
-    auto it=glossary.find(k);
-    if(it==glossary.end()) return {};
-    string s=*it;
-    if(k=="Burn" && level>0) s="Up to "+str(level)+(level==1?" die burns.":" dice burn.")+s.substr(s.find('.' )+1);
-    if(auto pos=s.find("{cost}");pos!=string::npos)s.replace(pos,6,str(burnDamage()));
-    if(auto pos=s.find("{decay}");pos!=string::npos)s.replace(pos,7,str(statusRule(2).value("Decay",1)));
-    if(has(conditions,k)){
-        auto &rule=statusRule(indexOf(conditions,k));
-        if(rule.at("Recovery")=="Roll")
-            s+=" Roll a D6 at turn end. Clear on "+(level?str(level)+"+":string("the status number or higher"))+".";
-        if(rule.at("Purgeable"))s+=" Purge X reduces it by X.";
-    }
+    string s;
+    auto &defs=dataSet.at("EffectRules");
+    string key=defs.contains(k) && defs.at(k).at("Op")=="Status"?txt(defs.at(k),"Status"):k;
+    if(dataSet.at("Statuses").contains(key))s=statusHelp(dataSet.at("Statuses").at(key),level);
+    else s=dataSet.at("Glossary").value(k,"");
     for(size_t p=0;(p=s.find(". ",p))!=string::npos;p+=2) s[p+1]='\n';
     return s;
 }

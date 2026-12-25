@@ -32,9 +32,9 @@ void checkEffect(const J &e,string context){
         e.at("Step")>=-5 && e.at("Step")<=5 && e.at("Step")!=0,"Refund adjustment must be between -5 and 5 and nonzero");
 }
 void configureTechniques(){
-    static const VS ops={"Strike","Break Defense","Combo","Armor","Ward","Quills","Hide","Heal","Purge","Share Skill",
+    static const VS ops={"Strike","Break Defense","Combo","Armor","Ward","Heal","Purge","Share Skill",
         "Move","Swap","Swap Allies","Switch Ranks","Unlock","Golden Six","Give Reroll","Lend","Refund","Status",
-        "Shame","Lose Health","Gold","Midas","Summon","Revert"};
+        "Lose Health","Gold","Midas","Summon","Revert"};
     auto groups=dataSet.at("Effects").get<vector<pair<string,VS>>>();
     VS names,requirements;
     auto &defs=dataSet.at("EffectRules");
@@ -64,6 +64,7 @@ void configureTechniques(){
         if(spec.contains("Count"))require(op=="Give Reroll" && spec.at("Count").is_number_integer() && spec.at("Count")>=1 && spec.at("Count")<=99,"Invalid reroll count");
         if(spec.contains("When"))require(conditionalOp(op) && has(effectConditions,txt(spec,"When")),"Invalid default condition for "+name);
         if(op=="Move")require(spec.contains("Hostile") && (spec.at("Direction")==1 || spec.at("Direction")==-1),"Invalid movement "+name);
+        if(spec.contains("Fixed"))require(op=="Status" && spec.at("Fixed").is_number_integer() && spec.at("Fixed")>0,"Invalid fixed stacks for "+name);
         if(op=="Status")require(has(conditions,txt(spec,"Status")),"Unknown status for "+name);
         if(op=="Summon")require(!txt(spec,"FormText").empty(),"Missing form text");
         if(op=="Midas" || op=="Golden Six")require(scope=="Consumable","Consumable dice effects require a consumable");

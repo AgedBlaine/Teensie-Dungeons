@@ -30,7 +30,7 @@ struct BuildIds {
 enum Msg { Hello, Seats, Ready, Launch, Request, Commit, CancelReady, Shutdown, PreviewKit, AssignHero };
 
 struct Packet {
-    uint64 magic = 0x54444E415449560CULL, version = 0;
+    uint64 magic = 0x54444E415449560DULL, version = 0;
     int type, revision = 0;
     unsigned seed = 0;
     Cmd cmd;
@@ -53,7 +53,7 @@ uint64 catalogVersion() {
                 self(self, v);
     };
     stripSound(stripSound, copy);
-    copy["CombatRules"]="catalog-techniques-v4"; // Reject pre-change peers before turn simulation.
+    copy["CombatRules"]="catalog-statuses-v5"; // Reject pre-change peers before turn simulation.
     uint64 hash = 1469598103934665603ULL;
     for (unsigned char c : copy.dump())
         hash = (hash ^ c) * 1099511628211ULL;
@@ -469,12 +469,12 @@ void Lobby::entered(LobbyEnter_t *e) {
     if (creating && host == self) {
         connectingUntil = 0;
         members[3] = self;
-        if(!mm->SetLobbyData(id,"teensie_build","7")){
+        if(!mm->SetLobbyData(id,"teensie_build","8")){
             leave("Steam could not configure the lobby");
             return;
         }
         view = Choose;
-    } else if (host == self || string(mm->GetLobbyData(id, "teensie_build")) != "7")
+    } else if (host == self || string(mm->GetLobbyData(id, "teensie_build")) != "8")
         leave("Not a Teensie Dungeons lobby");
     else if (!send(Packet{.type = Hello}))
         leave("Steam connection failed");

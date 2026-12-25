@@ -1,6 +1,7 @@
 #pragma once
 #include "passive_tests.hpp"
 #include "technique_tests.hpp"
+#include "status_tests.hpp"
 // No window, Steam, audio, screenshots or persistent edits.
 void verifyFloors(){
     const auto original=dungeon();
@@ -46,7 +47,7 @@ void verifyFloors(){
 void quickTests(const string &mode){
     ofstream log("../quick.log");
     auto check=[&](bool pass,string label){require(pass,label);log<<"PASS "<<label<<endl;};
-    if(mode=="--verify-combat")testTechniqueRules(check);
+    if(mode=="--verify-combat"){testTechniqueRules(check);testStatusRules(check);}
     if(mode=="--verify-replay")testReplay(check);
     if(mode=="--verify-inventory"){
         testInventory(check);

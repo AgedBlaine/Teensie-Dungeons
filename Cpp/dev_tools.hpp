@@ -35,6 +35,7 @@ void reload(bool catalog){
     auto oldTextures=textures;
     auto oldStamps=sheets::stamps;
     auto oldHeroCount=heroSpriteCount;
+    auto oldStatuses=statusCatalog;auto oldNames=conditions;
     auto oldOptions=passiveOptions;
     auto oldEffects=effects,oldRules=rules;auto oldMasks=dieMasks;
     auto oldWeather=weatherTypes;auto oldGroups=effectGroupsMenu;
@@ -58,6 +59,7 @@ void reload(bool catalog){
         for(auto &[key,t]:textures)SetTextureFilter(t,TEXTURE_FILTER_TRILINEAR);
     }catch(...){
         for(auto &[key,t]:textures)if(!oldTextures.count(key) || oldTextures.at(key).id!=t.id)UnloadTexture(t);
+        statusCatalog=move(oldStatuses);conditions=move(oldNames);
         passiveOptions=move(oldOptions);
         effects=move(oldEffects);rules=move(oldRules);dieMasks=move(oldMasks);
         weatherTypes=move(oldWeather);effectGroupsMenu=move(oldGroups);
@@ -90,6 +92,23 @@ bool panel(){
     ui::Begin("Combat sandbox    /    F2",&opened,ImGuiWindowFlags_NoResize|ImGuiWindowFlags_NoCollapse);
     ui::TextUnformatted("Solo testing    /    Starting a new test replaces the current run.");
     if(game.tracePassives){
+        if((game.phase==Battle || game.phase==Enemy) && ui::CollapsingHeader("Test status effects")){
+            static int unit=0,status=0,amount=1;
+            VI ids=game.living(game.party);auto foes=game.living(game.foes);
+            ids.insert(ids.end(),foes.begin(),foes.end());
+            VS names;for(int i:ids)names.push_back(game.u[i].name()+"  "+str(i+1));
+            if(!ids.empty()){
+                unit=clamp(unit,0,int(ids.size())-1);status=clamp(status,0,int(conditions.size())-1);
+                ui::SetNextItemWidth(202);comboBox("##unit",names,unit);ui::SameLine();
+                ui::SetNextItemWidth(172);comboBox("##status",conditions,status);ui::SameLine();
+                ui::SetNextItemWidth(124);ui::InputInt("##stacks",&amount);amount=clamp(amount,1,999);
+                auto &h=game.u[ids[unit]];
+                ui::SameLine();if(ui::Button("Apply"))h.addStatus(status,amount);
+                ui::SameLine();if(ui::Button("Clear"))h.setStatus(status,0);
+                ui::SameLine();ui::Text("%d stacks",h.level(status));
+                ui::TextWrapped("Roll effects apply on the next eligible roll.");
+            }
+        }
         ui::SeparatorText("Passive history    /    Newest first");
         if(ui::SmallButton("Clear history"))game.passiveLog.clear();
         ui::BeginChild("##passive-log",{0,116},ImGuiChildFlags_Borders);

@@ -66,7 +66,6 @@ void burst(float x,float y,float age,Ink color,bool blocked){
     affliction::star(x,y,32*fade*fade,.16f,true);
 }
 void draw(){
-    constexpr unsigned hues[]={0xffdf61,0x77eeff,0xd785ff,0xff525c,0xa29bdb,0xffda50,0xc5c6cc,0xff8928};
     for(auto &c:events){
         auto &f=c.result;
         float t=now-c.start;
@@ -77,13 +76,13 @@ void draw(){
         if(f.blows || f.hp<0)burst(x,281,beat(c),blocked?0x88dcff:0xffaf36,blocked);
         int status=-1;
         bool cleanse=false;
-        for(int j=0;j<8;++j){
+        for(int j=0;j<f.status.size();++j){
             if(f.status[j]>0 && status<0)status=j;
             if(f.status[j]<0)cleanse=true;
         }
         bool boon=heal || cleanse || f.ward>0 || f.armor>0 || f.cover>0 || f.special;
         if(boon || status>=0){
-            unsigned hue=heal?0x52ff9c:status>=0?hues[status]:cleanse?0x8affdf:f.ward?0xe297ff:0x85dfff;
+            unsigned hue=heal?0x52ff9c:status>=0?statusCatalog.entries[status].color:cleanse?0x8affdf:f.ward?0xe297ff:0x85dfff;
             float glow=sinf(PI*t/1.05f);
             for(int j=0;j<5;++j)circle(x,285,48+j*13,rgb(hue,int(18*glow)));
             dl->AddEllipse({x,353-104*t},{73+14*glow,14},rgb(hue,int(230*glow)),0,48,4);
@@ -122,10 +121,10 @@ void draw(){
         }else if(blocked){
             text("Blocked",x,y,25*pop,rgb(0xb4eaff),138,true);y+=33;
         }
-        for(int j=0;j<8;++j)if(f.status[j]>0){
-            box(center(x,y,146,34),rgb(0x201629,240),rgb(hues[j]),12,2);
+        for(int j=0;j<f.status.size();++j)if(f.status[j]>0){
+            box(center(x,y,146,34),rgb(0x201629,240),rgb(statusCatalog.entries[j].color),12,2);
             statusDie(j,f.status[j],x-52,y,36,now);
-            text(conditions[j]+" +"+str(f.status[j]),x+17,y,19,rgb(hues[j]),105);
+            text(conditions[j]+" +"+str(f.status[j]),x+17,y,19,rgb(statusCatalog.entries[j].color),105);
             y+=38;
         }
         auto label=[&](string name,int n,Ink color){

@@ -39,14 +39,17 @@
     "Friendly": true
   },
   "Quills": {
-    "Op": "Quills",
+    "Op": "Status",
     "Text": "{value} {self}Quills",
-    "Friendly": true
+    "Friendly": true,
+    "Status": "Quills"
   },
   "Hide": {
-    "Op": "Hide",
+    "Op": "Status",
     "Text": "Vanish Until Next Turn",
-    "UsesAmount": false
+    "UsesAmount": false,
+    "Status": "Hide",
+    "Fixed": 1
   },
   "Heal": {
     "Op": "Heal",
@@ -182,9 +185,11 @@
     "Status": "Chilly"
   },
   "Shame": {
-    "Op": "Shame",
+    "Op": "Status",
     "Text": "Roll Only 1s Next Turn",
-    "UsesAmount": false
+    "UsesAmount": false,
+    "Status": "Shame",
+    "Fixed": 1
   },
   "Enfeeble": {
     "Op": "Status",

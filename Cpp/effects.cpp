@@ -6,8 +6,9 @@ void Game::hitUnit(Unit &target,int amount,bool piercing,int bonusPierce) {
     // The piercing portion belongs to this hit, so Quills retaliates only once.
     if(bonusPierce && target.hp>0)target.damage(bonusPierce,true,trace());
     // Only direct hits retaliate. Never recurse from a reflected hit.
-    if(amount>0 && target.quills>0 && (target.kind<0)!=(actor<4) && hero().hp)
-        hero().damage(target.quills,true,trace());
+    int retaliation=target.power(StatusOp::Retaliate);
+    if(amount>0 && retaliation>0 && (target.kind<0)!=(actor<4) && hero().hp)
+        hero().damage(retaliation,true,trace());
     if(cover && !target.cover && valid(party,target.owner))if(auto p=ruleFor(target.owner,"Summon falls","Ward")){
         auto &recipient=p->at("Target")=="Wearer"?u[target.owner]:target;
         int n=activate(target.owner,*p);
@@ -111,7 +112,7 @@ void Game::apply(const J &effectsList, int victim, int sum, int bonus, int key, 
                 accents[a]=accents[victim]=true;
                 shift(a, indexOf(allies, victim) - indexOf(allies, a), true);
                 if(int n=personal?triggerBonus(actor,"Swap allies","Quills"):0){
-                    u[a].quills+=n;u[victim].quills+=n;
+                    int id=linkedStatus("Quills");u[a].addStatus(id,n);u[victim].addStatus(id,n);
                 }
                 if(int n=personal?triggerBonus(actor,"Swap allies","Ward"):0){
                     u[a].grantWard(actor,n);u[victim].grantWard(actor,n);
@@ -127,7 +128,7 @@ void Game::apply(const J &effectsList, int victim, int sum, int bonus, int key, 
             if(tech && tech->value("Melee",false) && has(enemies,id) &&
                !has(meleeRange,id)) continue;
             auto &h = u[id];
-            if (!h.hp || (h.hidden && has(enemies,id)) || (dest == "Others" && id == victim))
+            if (!h.hp || (h.hidden() && has(enemies,id)) || (dest == "Others" && id == victim))
                 continue;
             // Evaluate target conditions against the pre-cast snapshot. An earlier
             // hit of this same technique must not enable its own sneak bonus.
@@ -136,11 +137,11 @@ void Game::apply(const J &effectsList, int victim, int sum, int bonus, int key, 
                (when=="Has defense" && !prior[id].defense()))continue;
             if(kind=="Move" || kind=="Give Reroll" || kind=="Unlock" || kind=="Switch Ranks")accents[id]=true;
             if(kind=="Status"){
-                int status=indexOf(conditions,txt(spec,"Status"));
-                int bonusPoison=personal && status==2 && id>=4 && n>0?triggerBonus(actor,"Apply poison","Poison"):0;
-                int before=h.status[status];
-                h.addStatus(status,n+bonusPoison);
-                if(status==5 && id!=actor)h.giftedEmpower+=max(0,h.status[status]-before);
+                int idStatus=statusId(txt(spec,"Status"));
+                int amount=spec.value("Fixed",n);
+                if(personal && idStatus==linkedStatus("Apply poison") && id>=4 && amount>0)
+                    amount+=triggerBonus(actor,"Apply poison","Poison");
+                h.addStatus(idStatus,amount,id!=actor);
             } else if(kind=="Strike"){
                 int hits=spec.contains("Hits")?e.value("Hits",spec.value("Hits",2)):1;
                 for(int j=0;j<hits && h.hp;j++)strike(h,max(0,n),spec.value("Pierce",false));
@@ -172,9 +173,6 @@ void Game::apply(const J &effectsList, int victim, int sum, int bonus, int key, 
                 if (accumulate(row.begin(), row.end(), 0) == 0)
                     h.locks.erase(h.locks.begin());
             } else if(kind=="Ward"){h.grantWard(actor,n);}
-            else if(kind=="Quills") h.quills+=max(0,n);
-            else if(kind=="Hide") h.hidden=true;
-            else if(kind=="Shame") h.shame=true;
             else if(kind=="Switch Ranks"){
                 auto candidates=living(enemies);erase(candidates,id);
                 if(!candidates.empty()){
@@ -190,7 +188,7 @@ void Game::apply(const J &effectsList, int victim, int sum, int bonus, int key, 
                     h.baseHp=h.hp;h.baseMax=h.maximum;h.baseArmor=h.armor;
                     auto duration=card?card->value("FormDuration","Until reverted"):"Until reverted";
                     h.revertNextTurn=e.value("Duration",duration)=="Next turn";
-                    h.form=pet;h.hp=h.maximum=creature["Health"];h.armor=creature.value("Armor",0);h.clearWard();h.quills=0;
+                    h.form=pet;h.hp=h.maximum=creature["Health"];h.armor=creature.value("Armor",0);h.clearWard();h.expireStatuses("Transform");
                     if(auto p=ruleFor(id,"Transform","",pet)){
                         int value=activate(id,*p);
                         if(p->at("Effect")=="Ward")h.grantWard(actor,value);
@@ -255,8 +253,15 @@ void Game::apply(const J &effectsList, int victim, int sum, int bonus, int key, 
         bool changedForm=a.form!=b.form;
         Feedback f{id,rank,changedForm?0:b.hp-a.hp,blows[id],changedForm?0:b.armor-a.armor,
                    b.ward-a.ward,b.cover-a.cover};
-        f.special=accents[id] || changedForm || b.extra>a.extra || b.quills>a.quills || b.hidden!=a.hidden || b.shame!=a.shame;
-        for(int j=0;j<8;++j)f.status[j]=b.status[j]-a.status[j];
+        f.special=accents[id] || changedForm || b.extra>a.extra;
+        if(a.status!=b.status){
+            f.status.resize(conditions.size());
+            for(int j=0;j<conditions.size();++j){
+                int delta=b.level(j)-a.level(j);
+                if(statusCatalog.entries[j].display=="Counter")f.status[j]=delta;
+                else if(delta)f.special=true;
+            }
+        }
         if(f.hp || f.blows || f.armor || f.ward || f.cover || f.special || a.status!=b.status)
             feedback.push_back(f);
     }

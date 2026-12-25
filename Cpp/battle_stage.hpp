@@ -125,13 +125,15 @@ void stage() {
             }
         }
         if(inactiveSprite) tint=rgb(0xc4c4cf,184);
-        actorArt(h,ax,ay,size,angle,h.hidden?rgb(0xbdb0fc,55):tint,stretch,
+        actorArt(h,ax,ay,size,angle,h.hidden()?rgb(0xbdb0fc,55):tint,stretch,
                  combatFx::pose(id,cue));
         inactiveSprite=false;
-        if(h.quills && h.hp){
-            icon(111,x-55,336,41);
-            text(str(h.quills),x-41,350,18,cream,30,true);
-            if(!guide && !bagOpen && over(center(x-55,336,46,46))) keywordTip({"Quills"},h.quills);
+        int badges=0;
+        for(int j=0;j<conditions.size();++j)if(h.hp && h.level(j) && statusCatalog.entries[j].display=="Badge"){
+            float bx=x-55+badges++*40;
+            icon(statusCatalog.entries[j].icon,bx,336,41);
+            text(str(h.level(j)),bx+14,350,18,cream,30,true);
+            if(!guide && !bagOpen && over(center(bx,336,46,46)))keywordTip({conditions[j]},h.level(j));
         }
         if (h.cover && h.hp) {
             if(petDef(h.pet).value("Decoy",false)){
@@ -178,21 +180,23 @@ void stage() {
             auto &h = game.u[id];
             h.hp = clamp(stoi(v), 1, h.maximum);
         });
-        int count = 8 - std::count(h.status.begin(), h.status.end(), 0), j = 0;
+        auto visible=[&](int i){return h.level(i)>0 && statusCatalog.entries[i].display=="Counter";};
+        int count=0,j=0;
+        for(int i=0;i<conditions.size();++i)count+=visible(i);
         float side = min(46.f, 156.f / max(count, 1));
-        for (int i = 0; i < 8; i++)
-            if (h.status[i] && h.hp) {
+        for (int i = 0; i < conditions.size(); i++)
+            if (visible(i) && h.hp) {
                 float pos = x + (j++ - (count - 1) * .5f) * side;
                 R r = center(pos, 445, side, side);
-                statusDie(i,h.status[i],pos,445,side,now+id*.31f+i*.47f);
+                statusDie(i,h.level(i),pos,445,side,now+id*.31f+i*.47f);
                 if (over(r)) {
-                    if(!guide && !bagOpen && drag<0) keywordTip({conditions[i]},h.status[i]);
+                    if(!guide && !bagOpen && drag<0) keywordTip({conditions[i]},h.level(i));
                 }
             }
         if(game.burnActor==id && now>=burnAt && now-burnAt<1.1f){
             float top=334-60*(now-burnAt);
             box(center(x,top,113,33),rgb(0x571528),rgb(0xff9637),10);
-            text("Burn  -"+str(game.burnPaid)+" HP",x,top,20,cream,104);
+            text(game.burnLabel+"  -"+str(game.burnPaid)+" HP",x,top,20,cream,104);
         }
     }
     combatFx::draw();

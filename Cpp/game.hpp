@@ -90,9 +90,7 @@ inline VS split(string s, char sep) {
         r.push_back(s);
     return r;
 }
-inline const VS conditions = {"Stun", "Chilly", "Poison", "Bleed", "Enfeeble", "Empower", "Wither", "Burn"};
-inline const J &statusRule(int i){return dataSet.at("Statuses").at(conditions.at(i));}
-inline int burnDamage(){return statusRule(7).at("Cost");}
+#include "status_rules.hpp"
 constexpr int itemBase = 2000, formBase=1800, thirdBase=30000;
 #include "technique_rules.hpp"
 const J *passive(const J &g);
@@ -148,9 +146,8 @@ struct Unit {
     Kit kit;
     int kind = -1, hp = 0, maximum = 0, armor = 0, init = 0, extra = 0, cover = 0, pet = 0,
         owner = -1;
-    int form=-1, baseHp=0, baseMax=0, baseArmor=0, ward=0, quills=0;
+    int form=-1, baseHp=0, baseMax=0, baseArmor=0, ward=0;
     bool revertNextTurn=false;
-    bool hidden=false, shame=false;
     struct Charge { J rule; int count=0; };
     struct Relics {
         bool fired=false;
@@ -165,10 +162,16 @@ struct Unit {
     }
     void charge(const J &rule,VS *log);
     void onHit(int before,bool blocked,VS *log);
-    void purge(int strength) {
-        for(int i=0;i<status.size();++i)
-            if(statusRule(i).at("Purgeable")) status[i]=max(0,status[i]-max(0,strength));
-    }
+    int level(int i)const{return valid(status,i)?status[i]:0;}
+    int power(StatusOp op,bool giftsOnly=false)const;
+    bool stunned()const{return power(StatusOp::PreventActions)>0;}
+    bool hidden()const{return power(StatusOp::Untargetable)>0;}
+    bool cannotHeal()const{return power(StatusOp::PreventHealing)>0;}
+    void purge(int strength);
+    void expireStatuses(const string &event);
+    void setStatus(int id,int amount);
+    void addStatus(int id,int amount,bool gift=false);
+    void moveDamage(){hp=max(0,hp-power(StatusOp::MoveDamage));}
     void revert(){
         if(form<0) return;
         form=-1;revertNextTurn=false;hp=baseHp;maximum=baseMax;armor=baseArmor;clearWard();
@@ -189,8 +192,7 @@ struct Unit {
         for(auto [id,n]:wards)if(id==source)ward-=n;
         erase_if(wards,[&](auto &grant){return grant.first==source;});
     }
-    int giftedEmpower=0;
-    array<int, 8> status{};
+    VI status=VI(conditions.size()),gifted;
     vector<Piece> bag;
     map<int, VI> locks;
     string name() const { return txt(kind < 0 ? cls(kit.animal) : monster(kind)); }
@@ -228,7 +230,7 @@ struct Unit {
         maximum = m;
     }
     void heal(int n) {
-        if (!status[6])
+        if (!cannotHeal())
             hp = min(maximum, hp + n);
     }
     int defense() const { return armor + ward; }
@@ -252,15 +254,7 @@ struct Unit {
         hp = max(0, hp - max(0, n - blocked - (pierce ? 0 : defense())));
         if(kind<0 && hp)onHit(before,!pierce && n>blocked+ward && hp==before,log);
     }
-    void finishStatuses(mt19937 &rng);
-    void addStatus(int i,int amount){
-        int cap=statusRule(i).at("Cap");
-        status.at(i)=cap?clamp(status.at(i)+amount,1,cap):status.at(i)+amount;
-    }
-    void finish(mt19937 &rng) {
-        hp = max(0, hp - status[2]);
-        finishStatuses(rng);
-    }
+    void finish(mt19937 &rng);
 };
 // Keep existing technique keys stable for locks, animations and network placements.
 inline bool triple(const J &s){return s.value("ThreeTechniques",false) && s.contains("Third");}
@@ -359,7 +353,7 @@ struct Game {
     // Transient presentation events. Derived on each client during command replay.
     struct Feedback {
         int id, rank, hp, blows, armor, ward, cover;
-        array<int,8> status{};
+        VI status;
         bool special=false;
     };
     vector<Feedback> feedback;
@@ -419,18 +413,23 @@ struct Game {
     // Rank by die identity, independent of face value and subsequent rerolls.
     VI burnRanks;
     int burnSerial=0,burnActor=-1,burnPaid=0;
-    bool burning(int i) const {
-        return valid(burnRanks,i) && burnRanks[i]<u[actor].status[7];
-    }
+    bool markedDie(int i,int statusId)const{return valid(burnRanks,i) && burnRanks[i]<u[actor].level(statusId);}
+    bool burning(int i)const;
+    int dieCost(int i)const;
+    string burnLabel;
     int burnCost(const VI &row) const {
         int cost=0;
-        for(int i:row) if(burning(i)) cost+=burnDamage();
+        for(int i:row)cost+=dieCost(i);
         return cost;
     }
     void payBurn(const VI &row){
         int amount=burnCost(row);
         if(!amount) return;
         auto &h=u[actor];
+        burnLabel.clear();
+        for(auto &rule:statusCatalog.forOp(StatusOp::DieCost))if(any_of(row.begin(),row.end(),[&](int i){
+            return markedDie(i,rule.id);
+        }))burnLabel=burnLabel.empty()?conditions[rule.id]:"Dice";
         burnActor=actor;burnPaid=amount;++burnSerial;
         h.hp=max(0,h.hp-amount);
     }
@@ -522,7 +521,7 @@ struct Game {
         return limit && casts(k) >= limit;
     }
     bool canUse(int k) const {
-        if (actor >= 4 || k < 0 || u[actor].status[0])
+        if (actor >= 4 || k < 0 || u[actor].stunned())
             return false;
         if(k>=thirdBase)return valid(dataSet["Skills"],k-thirdBase) && triple(skill(k-thirdBase)) && has(cards(actor),cardKey(k)) && !spent(k);
         if (k >= itemBase && (!valid(dataSet["Gear"], k - itemBase) || gear(k - itemBase)["Skill"].is_null()))
@@ -555,14 +554,14 @@ struct Game {
         int limit=checkSlots?u[actor].hp:1;
         for(int i=0;i<values.size();++i){
             if((checkSlots && !loose(i)) || !matches(values[i],ruleset[0])) continue;
-            int firstCost=checkSlots && burning(i)?burnDamage():0;
+            int firstCost=checkSlots?dieCost(i):0;
             if(firstCost>=limit) continue;
             if(ruleset.size()==1){
                 best={i};limit=firstCost;
             }else for(int j=0;j<values.size();++j){
                 if(j==i || (checkSlots && !loose(j)) || !matches(values[j],ruleset[1]) ||
                    (ruleset[0]=="Double" && values[i]!=values[j])) continue;
-                int cost=firstCost+(checkSlots && burning(j)?burnDamage():0);
+                int cost=firstCost+(checkSlots?dieCost(j):0);
                 if(cost<limit){best={i,j};limit=cost;}
                 if(!limit) return best;
             }
@@ -584,7 +583,7 @@ struct Game {
         int to = clamp(j + amount, 0, int(side.size()) - 1);
         if (j == to)
             return;
-        auto bleed = [&](int i) { u[i].hp = max(0, u[i].hp - u[i].status[3]); };
+        auto bleed = [&](int i) {u[i].moveDamage();};
         bleed(id);
         if (swap) {
             bleed(side[to]);
@@ -612,10 +611,10 @@ struct Game {
         const auto &use=gear(id).at("Use");
         if(use.size()==1 && operation(use[0])=="Unlock" && u[victim].locks.empty())return false;
         if(use.size()==1 && operation(use[0])=="Heal" &&
-           (u[victim].hp>=u[victim].maximum || u[victim].status[6]))return false;
+           (u[victim].hp>=u[victim].maximum || u[victim].cannotHeal()))return false;
         if(side==1) return victim<4;
         int rank=indexOf(living(foes),victim);
-        return !u[victim].hidden && inRange(gear(id),rank);
+        return !u[victim].hidden() && inRange(gear(id),rank);
     }
     bool validTarget(int id) const {
         if(target<0 || !valid(u,id) || !u[id].hp || first==id) return false;
@@ -626,7 +625,7 @@ struct Game {
         if(friendly(t)) return id<4 && !(hasOperation(t,"Swap") && id==actor);
         auto side=living(foes);
         int rank=indexOf(side,id);
-        return !u[id].hidden && inRange(t,rank);
+        return !u[id].hidden() && inRange(t,rank);
     }
     int pick(const VI &ids) {
         return ids.empty() ? -1 : ids[uniform_int_distribution<int>(0,int(ids.size())-1)(rng)];
@@ -638,7 +637,7 @@ struct Game {
         auto side=living((actor<4)==support ? party : foes);
         VI options;
         for(int rank=0;rank<side.size();++rank)
-            if(support || (!u[side[rank]].hidden && inRange(t,rank))) options.push_back(side[rank]);
+            if(support || (!u[side[rank]].hidden() && inRange(t,rank))) options.push_back(side[rank]);
         if(hasOperation(t,"Switch Ranks") && side.size()<2) options.clear();
         return options;
     }

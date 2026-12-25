@@ -2,7 +2,7 @@
 #include "backend.hpp"
 fs::path userDir, savePath;
 J saved;
-const VS sections = {"Classes", "Skills", "Gear", "Monsters", "Summons", "Dungeon", "Labels"};
+const VS sections = {"Classes", "Skills", "Gear", "Monsters", "Summons", "Dungeon", "Statuses", "Labels"};
 #include "catalog_api.hpp"
 #include "technique_validation.hpp"
 void checkTech(const J &t,string context="Hero") {
@@ -114,6 +114,7 @@ void loadData() {
     defaults = readFile("data/catalog.json");
     defaults["Dungeon"][0]["ShippedFloors"]=defaults.at("Dungeon").at(0).at("Floors").size();
     dataSet = defaults;
+    configureStatuses();
     configureTechniques();
     // All online peers play the same validated release snapshot. The offline
     // test fixtures keep their original data and exercise the snapshot separately.
@@ -186,6 +187,8 @@ void persist() {
             game.target = game.first = -1;
             game.slots.clear();
         }
+        if(dataSet.at("Statuses")!=saved.at("Statuses"))for(auto &unit:game.u)
+            for(int i=0;i<conditions.size();++i)unit.setStatus(i,unit.level(i));
         if (game.phase == Enemy) {
             for (auto &[k, row] : game.slots)
                 for (int i : row)
@@ -347,6 +350,7 @@ void boolField(J &o,string k) {
 #include "technique_editor.hpp"
 #include "card_text.hpp"
 #include "gear_editor.hpp"
+#include "status_editor.hpp"
 void swapTechniques(J &s,int){swap(s.at("First"),s.at("Second"));}
 void setTriple(J &s,bool on){
     if(on && !s.contains("Third"))s["Third"]=techRules().at("NewTechnique");
@@ -354,6 +358,7 @@ void setTriple(J &s,bool on){
 }
 namespace deskUI {
 VS pages(const J &obj){
+    if(mode==Catalog && section=="Statuses")return {"Mechanics","Duration","Display"};
     if(mode==Catalog && section=="Labels")return {"Text overrides"};
     if(obj.contains("Innates"))return {"Profile","Innate skills","Starting gear"};
     if(obj.contains("First")){
@@ -429,6 +434,7 @@ void priorityEditor(J &obj){
 }
 #include "floor_editor.hpp"
 void objectEditor(J &obj,const string &page) {
+    if(mode==Catalog && section=="Statuses"){statusEditor(obj,page);return;}
     if(page=="Text overrides"){
         static char filter[80]{};
         ui::SetNextItemWidth(-1);ui::InputTextWithHint("##labels","Filter original or replacement text",filter,sizeof filter);
@@ -686,6 +692,7 @@ void previewRule(J &t,int slot){
 }
 }
 void studioPreview(float x,float y,J &obj,bool catalog){
+    if(catalog && section=="Statuses"){deskUI::drawStatusPreview(x,y,obj);return;}
     auto *previous=dl;
     dl=ui::GetWindowDrawList();
     if(catalog && (section=="Labels" || section=="Dungeon")){

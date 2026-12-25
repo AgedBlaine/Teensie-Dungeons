@@ -3,8 +3,8 @@ void visualTests(const string &modeArg){
     ofstream log("../quick.log");
     if(modeArg=="--verify-studio-ui"){
         view=Home;studio=true;mode=Catalog;
-        for(string group:{"Gear","Dungeon","Skills"}){
-            section=group;record=group=="Gear"?6:group=="Skills"?19:0;editingObject=nullptr;
+        for(string group:{"Gear","Dungeon","Skills","Statuses"}){
+            section=group;record=group=="Gear"?6:group=="Skills"?19:group=="Statuses"?2:0;editingObject=nullptr;
             frame();
             auto tabs=deskUI::pages(draftObject);
             for(int i=0;i<tabs.size();i++){

@@ -174,7 +174,7 @@ void studioTests(function<void(bool,string)> check,Game &fight,ostream &log){
         for(int i=0;i<4;++i) game.u[i].kit.choose(20+i);
         game.apply(skill(36)["First"]["Effects"],0);
         game.apply(skill(39)["Third"]["Effects"],3);
-        game.u[2].quills=2;
+        game.u[2].addStatus(statusId("Quills"),2);
         beginUI();stage();desk();endUI();saveTestFrame("recruits-battle.png");
         game=original;
     }

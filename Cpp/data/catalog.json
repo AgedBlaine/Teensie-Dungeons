@@ -8228,6 +8228,7 @@
   "PearlRevision": 1,
   "InnateGearAudit": 1,
   "TechniqueRevision": 1,
+  "StatusRevision": 1,
   "Passives": {
     "Front Pierce": {
       "Trigger": "Attack",
@@ -8649,14 +8650,17 @@
       "Friendly": true
     },
     "Quills": {
-      "Op": "Quills",
+      "Op": "Status",
       "Text": "{value} {self}Quills",
-      "Friendly": true
+      "Friendly": true,
+      "Status": "Quills"
     },
     "Hide": {
-      "Op": "Hide",
+      "Op": "Status",
       "Text": "Vanish Until Next Turn",
-      "UsesAmount": false
+      "UsesAmount": false,
+      "Status": "Hide",
+      "Fixed": 1
     },
     "Heal": {
       "Op": "Heal",
@@ -8792,9 +8796,11 @@
       "Status": "Chilly"
     },
     "Shame": {
-      "Op": "Shame",
+      "Op": "Status",
       "Text": "Roll Only 1s Next Turn",
-      "UsesAmount": false
+      "UsesAmount": false,
+      "Status": "Shame",
+      "Fixed": 1
     },
     "Enfeeble": {
       "Op": "Status",
@@ -9043,55 +9049,238 @@
     "Stun": {
       "Cap": 6,
       "Recovery": "Roll",
-      "Purgeable": true
+      "Purgeable": true,
+      "Index": 0,
+      "Stack": "Add",
+      "Expiry": "None",
+      "ClearBattle": false,
+      "ClearForm": false,
+      "ClearStart": false,
+      "Display": "Counter",
+      "Icon": 0,
+      "Color": "ffdf61",
+      "Rules": [
+        {
+          "Op": "Prevent actions"
+        }
+      ]
     },
     "Chilly": {
       "Cap": 6,
       "Recovery": "Roll",
-      "Purgeable": true
+      "Purgeable": true,
+      "Index": 1,
+      "Stack": "Add",
+      "Expiry": "None",
+      "ClearBattle": false,
+      "ClearForm": false,
+      "ClearStart": false,
+      "Display": "Counter",
+      "Icon": 1,
+      "Color": "77eeff",
+      "Rules": [
+        {
+          "Op": "Lower highest",
+          "Value": 1,
+          "PerStack": true
+        }
+      ]
     },
     "Poison": {
       "Cap": 0,
       "Recovery": "Decay",
       "Purgeable": true,
-      "Decay": 1
+      "Decay": 1,
+      "Index": 2,
+      "Stack": "Add",
+      "Expiry": "None",
+      "ClearBattle": false,
+      "ClearForm": false,
+      "ClearStart": false,
+      "Display": "Counter",
+      "Icon": 2,
+      "Color": "d785ff",
+      "Rules": [
+        {
+          "Op": "Turn end damage",
+          "Value": 1,
+          "PerStack": true
+        }
+      ],
+      "Links": [
+        "Apply poison",
+        "Transfer poison"
+      ]
     },
     "Bleed": {
       "Cap": 6,
       "Recovery": "Roll",
-      "Purgeable": true
+      "Purgeable": true,
+      "Index": 3,
+      "Stack": "Add",
+      "Expiry": "None",
+      "ClearBattle": false,
+      "ClearForm": false,
+      "ClearStart": false,
+      "Display": "Counter",
+      "Icon": 3,
+      "Color": "ff525c",
+      "Rules": [
+        {
+          "Op": "Movement damage",
+          "Value": 1,
+          "PerStack": true
+        }
+      ]
     },
     "Enfeeble": {
       "Cap": 6,
       "Recovery": "Roll",
-      "Purgeable": true
+      "Purgeable": true,
+      "Index": 4,
+      "Stack": "Add",
+      "Expiry": "None",
+      "ClearBattle": false,
+      "ClearForm": false,
+      "ClearStart": false,
+      "Display": "Counter",
+      "Icon": 4,
+      "Color": "a29bdb",
+      "Rules": [
+        {
+          "Op": "Divide dice",
+          "Value": 2
+        }
+      ]
     },
     "Empower": {
       "Cap": 6,
       "Recovery": "Keep",
-      "Purgeable": false
+      "Purgeable": false,
+      "Index": 5,
+      "Stack": "Add",
+      "Expiry": "None",
+      "ClearBattle": true,
+      "ClearForm": false,
+      "ClearStart": false,
+      "Display": "Counter",
+      "Icon": 5,
+      "Color": "ffda50",
+      "Rules": [
+        {
+          "Op": "Golden dice",
+          "Value": 1,
+          "PerStack": true
+        }
+      ]
     },
     "Wither": {
       "Cap": 6,
       "Recovery": "Roll",
-      "Purgeable": true
+      "Purgeable": true,
+      "Index": 6,
+      "Stack": "Add",
+      "Expiry": "None",
+      "ClearBattle": false,
+      "ClearForm": false,
+      "ClearStart": false,
+      "Display": "Counter",
+      "Icon": 6,
+      "Color": "c5c6cc",
+      "Rules": [
+        {
+          "Op": "Prevent healing"
+        }
+      ]
     },
     "Burn": {
       "Cap": 0,
       "Recovery": "Clear",
       "Purgeable": true,
-      "Cost": 2
+      "Index": 7,
+      "Stack": "Add",
+      "Expiry": "None",
+      "ClearBattle": false,
+      "ClearForm": false,
+      "ClearStart": false,
+      "Display": "Counter",
+      "Icon": 7,
+      "Color": "ff8928",
+      "Rules": [
+        {
+          "Op": "Die cost",
+          "Value": 2
+        }
+      ],
+      "Links": [
+        "Burn all"
+      ]
+    },
+    "Hide": {
+      "Cap": 1,
+      "Recovery": "Keep",
+      "Purgeable": false,
+      "Index": 8,
+      "Stack": "Replace",
+      "Expiry": "Turn start",
+      "ClearBattle": true,
+      "ClearForm": false,
+      "ClearStart": false,
+      "Display": "Hidden",
+      "Icon": 0,
+      "Color": "bdb0fc",
+      "Rules": [
+        {
+          "Op": "Untargetable"
+        }
+      ]
+    },
+    "Shame": {
+      "Cap": 1,
+      "Recovery": "Keep",
+      "Purgeable": false,
+      "Index": 9,
+      "Stack": "Replace",
+      "Expiry": "After roll",
+      "ClearBattle": true,
+      "ClearForm": false,
+      "ClearStart": false,
+      "Display": "Hidden",
+      "Icon": 0,
+      "Color": "ffaddf",
+      "Rules": [
+        {
+          "Op": "Set starting dice",
+          "Value": 1
+        }
+      ]
+    },
+    "Quills": {
+      "Cap": 0,
+      "Recovery": "Keep",
+      "Purgeable": false,
+      "Index": 10,
+      "Stack": "Add",
+      "Expiry": "Turn start",
+      "ClearBattle": true,
+      "ClearForm": true,
+      "ClearStart": true,
+      "Display": "Badge",
+      "Icon": 111,
+      "Color": "94df80",
+      "Rules": [
+        {
+          "Op": "Retaliate",
+          "Value": 1,
+          "PerStack": true
+        }
+      ],
+      "Links": [
+        "Quills"
+      ]
     }
   },
   "Glossary": {
-    "Stun": "No dice or techniques this turn.",
-    "Chilly": "Lower the highest rolled die by this amount. Minimum 1. Applies on rerolls too.",
-    "Poison": "Lose the stacked amount in HP at turn end. Bypasses armor and cover. Drops by {decay} each turn.",
-    "Burn": "Each point sets one die on fire. Lose {cost} HP per burning die spent on a technique. Ignores Armor, Ward and cover. Clears at turn end.",
-    "Bleed": "Lose this much HP when moved or swapped. Bypasses armor and cover.",
-    "Enfeeble": "Halve starting dice, rounded down. Apply Empower and locks afterward.",
-    "Empower": "Gain extra gold dice each turn until combat ends. Replaces previous Empower. Floating hearts mean an ally granted it.",
-    "Wither": "Blocks all healing, including items and camp rest.",
     "Damage": "Cover absorbs damage first. Armor reduces each remaining hit.",
     "Multi Hit": "Deal the listed damage on each hit. Cover and armor apply to each hit separately.",
     "Pierce": "Ignore armor. Summon cover still absorbs damage first.",
@@ -9100,9 +9289,9 @@
     "Sneak Attack": "Extra damage if already attacked this turn. Blocked hits count.",
     "Combo": "Use this skill's other technique first this turn. For gear, use any technique first.",
     "Lose Health": "Lose health directly, ignoring armor and cover.",
-    "Heal": "Restore the full amount up to maximum HP. Wither blocks healing.",
+    "Heal": "Restore health up to maximum HP unless a status prevents healing.",
     "Armor": "Reduce each incoming hit by this amount until broken or combat ends. Piercing damage bypasses armor.",
-    "Purge": "Reduce every affliction by X. Clear any that reach zero. Does not remove Empower, Shame or locks.",
+    "Purge": "Remove up to X stacks from each purgeable status. Locked dice stay locked.",
     "Decoy": "A copy of the protected ally takes damage first. Replaces existing cover. Never attacks. Fades at 0 HP or combat end.",
     "Summon": "Replaces existing cover. Takes hits before armor. Acts on the caster's turn. Leaves at 0 HP or combat end.",
     "Become": "Use the form's health, armor, dice and techniques. Wildshaping ends at the start of your next turn. Use Revert to leave a form early.",
@@ -9127,10 +9316,7 @@
     "Decrement Refund": "Return each unlocked die used with its value decreased by 1, down to 1.",
     "Flip Refund": "Turn the die to its opposite face and return it. A 1 becomes 6, a 2 becomes 5, and a 3 becomes 4.",
     "Mirror Refund": "Copy the spent value onto your lowest loose die if it improves it. Return the original die too.",
-    "Quills": "Retaliate against each hit, even if blocked. Bypasses Armor and Ward. Expires at the start of your next turn.",
     "Ward": "Reduces each hit alongside Armor. Each grant expires when its caster starts their next turn or falls. Break Armor strips Ward first. Piercing damage bypasses both.",
-    "Shame": "All dice start at 1 on the next turn. Clears after that roll. Rerolls work normally.",
-    "Hide": "Opponents cannot target or hit you until your next turn starts.",
     "Switch Ranks": "Swap the target with a random living teammate. Both can trigger Bleed.",
     "Revert": "Leave the form and restore your previous health, maximum health and armor.",
     "Gold": "Add coins to the user's backpack, up to 30 per stack."

@@ -63,7 +63,7 @@ bool Game::slotOK(int i, int k, int pos) const {
 
 bool Game::needsStew() const {
     for (int i : party)
-        if (u[i].hp < u[i].maximum && !u[i].status[6])
+        if (u[i].hp < u[i].maximum && !u[i].cannotHeal())
             return true;
     return false;
 }
@@ -190,7 +190,7 @@ bool Game::command(Cmd c) {
         if(effects.empty()) return false;
         for(auto &e:effects) if(operation(e)!="Heal") return false;
         auto &patient=u[c.j];
-        if(patient.hp>=patient.maximum || patient.status[6]) return false;
+        if(patient.hp>=patient.maximum || patient.cannotHeal()) return false;
         for(auto &e:effects) patient.heal(e.value("Amount",0));
         u[k].bag.erase(u[k].bag.begin()+u[k].item(i));
         drank(i);
@@ -272,7 +272,7 @@ bool Game::command(Cmd c) {
         nextTurn();
         return true;
     }
-    if (h.status[0])
+    if (h.stunned())
         return false;
     if (c.op == Reroll && rerolls > 0 && target < 0) {
         for (int d = 0; d < dice.size(); d++)
@@ -288,7 +288,7 @@ bool Game::command(Cmd c) {
         auto &es = gear(i)["Use"];
         if(es.size()==1 && operation(es[0])=="Midas" && none_of(dice.begin(),dice.end(),[](int d){return d>0;}))return false;
         if (es.size() == 1 && operation(es[0]) == "Heal" && es[0]["Target"] == "Self" &&
-            (h.hp == h.maximum || h.status[6]))
+            (h.hp == h.maximum || h.cannotHeal()))
             return false;
         h.bag.erase(h.bag.begin() + h.item(i));
         drank(i);
@@ -359,7 +359,7 @@ bool Game::command(Cmd c) {
             }
         }
         if(int burn=triggerBonus(actor,"Lock die","Burn all")){
-            for(int id:living(foes)) u[id].addStatus(7,burn);
+            for(int id:living(foes)) u[id].addStatus(linkedStatus("Burn all"),burn);
         }
     }
     traits.brokeLast=false;

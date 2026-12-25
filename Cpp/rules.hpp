@@ -102,14 +102,8 @@ void configureRules(){
     }
     for(auto &p:dataSet.at("Passives"))validatePassive(p);
     for(auto &g:dataSet.at("Gear"))if(g.contains("Passive"))validatePassive(g.at("Passive"));
-    for(auto &name:conditions){
-        auto &rule=dataSet.at("Statuses").at(name);
-        require(rule.at("Purgeable").is_boolean() && has(VS{"Keep","Clear","Decay","Roll"},txt(rule,"Recovery")),"Check recovery for "+name);
-        if(rule.at("Recovery")=="Decay")require(rule.at("Decay").is_number_integer() && rule.at("Decay")>0,"Invalid decay");
-        int cap=rule.at("Cap");
-        require(cap>=0 && cap<=6 && (cap || name=="Poison" || name=="Burn"),"Status cap for "+name);
-    }
-    require(burnDamage()>=0 && burnDamage()<=99,"Invalid burn cost");
+    configureStatuses();
+    for(auto &s:statusCatalog.entries)if(s.display=="Badge")require(valid(art::current.icons,s.icon),"Missing status badge");
     configureTechniques();
     VS weather;
     for(auto &[name,p]:dataSet.at("Presentation").at("Weather").items()){

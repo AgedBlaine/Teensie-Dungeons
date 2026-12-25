@@ -2,43 +2,234 @@
   "Stun": {
     "Cap": 6,
     "Recovery": "Roll",
-    "Purgeable": true
+    "Purgeable": true,
+    "Index": 0,
+    "Stack": "Add",
+    "Expiry": "None",
+    "ClearBattle": false,
+    "ClearForm": false,
+    "ClearStart": false,
+    "Display": "Counter",
+    "Icon": 0,
+    "Color": "ffdf61",
+    "Rules": [
+      {
+        "Op": "Prevent actions"
+      }
+    ]
   },
   "Chilly": {
     "Cap": 6,
     "Recovery": "Roll",
-    "Purgeable": true
+    "Purgeable": true,
+    "Index": 1,
+    "Stack": "Add",
+    "Expiry": "None",
+    "ClearBattle": false,
+    "ClearForm": false,
+    "ClearStart": false,
+    "Display": "Counter",
+    "Icon": 1,
+    "Color": "77eeff",
+    "Rules": [
+      {
+        "Op": "Lower highest",
+        "Value": 1,
+        "PerStack": true
+      }
+    ]
   },
   "Poison": {
     "Cap": 0,
     "Recovery": "Decay",
     "Purgeable": true,
-    "Decay": 1
+    "Decay": 1,
+    "Index": 2,
+    "Stack": "Add",
+    "Expiry": "None",
+    "ClearBattle": false,
+    "ClearForm": false,
+    "ClearStart": false,
+    "Display": "Counter",
+    "Icon": 2,
+    "Color": "d785ff",
+    "Rules": [
+      {
+        "Op": "Turn end damage",
+        "Value": 1,
+        "PerStack": true
+      }
+    ],
+    "Links": [
+      "Apply poison",
+      "Transfer poison"
+    ]
   },
   "Bleed": {
     "Cap": 6,
     "Recovery": "Roll",
-    "Purgeable": true
+    "Purgeable": true,
+    "Index": 3,
+    "Stack": "Add",
+    "Expiry": "None",
+    "ClearBattle": false,
+    "ClearForm": false,
+    "ClearStart": false,
+    "Display": "Counter",
+    "Icon": 3,
+    "Color": "ff525c",
+    "Rules": [
+      {
+        "Op": "Movement damage",
+        "Value": 1,
+        "PerStack": true
+      }
+    ]
   },
   "Enfeeble": {
     "Cap": 6,
     "Recovery": "Roll",
-    "Purgeable": true
+    "Purgeable": true,
+    "Index": 4,
+    "Stack": "Add",
+    "Expiry": "None",
+    "ClearBattle": false,
+    "ClearForm": false,
+    "ClearStart": false,
+    "Display": "Counter",
+    "Icon": 4,
+    "Color": "a29bdb",
+    "Rules": [
+      {
+        "Op": "Divide dice",
+        "Value": 2
+      }
+    ]
   },
   "Empower": {
     "Cap": 6,
     "Recovery": "Keep",
-    "Purgeable": false
+    "Purgeable": false,
+    "Index": 5,
+    "Stack": "Add",
+    "Expiry": "None",
+    "ClearBattle": true,
+    "ClearForm": false,
+    "ClearStart": false,
+    "Display": "Counter",
+    "Icon": 5,
+    "Color": "ffda50",
+    "Rules": [
+      {
+        "Op": "Golden dice",
+        "Value": 1,
+        "PerStack": true
+      }
+    ]
   },
   "Wither": {
     "Cap": 6,
     "Recovery": "Roll",
-    "Purgeable": true
+    "Purgeable": true,
+    "Index": 6,
+    "Stack": "Add",
+    "Expiry": "None",
+    "ClearBattle": false,
+    "ClearForm": false,
+    "ClearStart": false,
+    "Display": "Counter",
+    "Icon": 6,
+    "Color": "c5c6cc",
+    "Rules": [
+      {
+        "Op": "Prevent healing"
+      }
+    ]
   },
   "Burn": {
     "Cap": 0,
     "Recovery": "Clear",
     "Purgeable": true,
-    "Cost": 2
+    "Index": 7,
+    "Stack": "Add",
+    "Expiry": "None",
+    "ClearBattle": false,
+    "ClearForm": false,
+    "ClearStart": false,
+    "Display": "Counter",
+    "Icon": 7,
+    "Color": "ff8928",
+    "Rules": [
+      {
+        "Op": "Die cost",
+        "Value": 2
+      }
+    ],
+    "Links": [
+      "Burn all"
+    ]
+  },
+  "Hide": {
+    "Cap": 1,
+    "Recovery": "Keep",
+    "Purgeable": false,
+    "Index": 8,
+    "Stack": "Replace",
+    "Expiry": "Turn start",
+    "ClearBattle": true,
+    "ClearForm": false,
+    "ClearStart": false,
+    "Display": "Hidden",
+    "Icon": 0,
+    "Color": "bdb0fc",
+    "Rules": [
+      {
+        "Op": "Untargetable"
+      }
+    ]
+  },
+  "Shame": {
+    "Cap": 1,
+    "Recovery": "Keep",
+    "Purgeable": false,
+    "Index": 9,
+    "Stack": "Replace",
+    "Expiry": "After roll",
+    "ClearBattle": true,
+    "ClearForm": false,
+    "ClearStart": false,
+    "Display": "Hidden",
+    "Icon": 0,
+    "Color": "ffaddf",
+    "Rules": [
+      {
+        "Op": "Set starting dice",
+        "Value": 1
+      }
+    ]
+  },
+  "Quills": {
+    "Cap": 0,
+    "Recovery": "Keep",
+    "Purgeable": false,
+    "Index": 10,
+    "Stack": "Add",
+    "Expiry": "Turn start",
+    "ClearBattle": true,
+    "ClearForm": true,
+    "ClearStart": true,
+    "Display": "Badge",
+    "Icon": 111,
+    "Color": "94df80",
+    "Rules": [
+      {
+        "Op": "Retaliate",
+        "Value": 1,
+        "PerStack": true
+      }
+    ],
+    "Links": [
+      "Quills"
+    ]
   }
 }

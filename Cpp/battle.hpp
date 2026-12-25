@@ -63,7 +63,7 @@ void wardBadge(float x,float y,int amount){
     counter(str(amount),x,y,18,amount>99?24:20);
 }
 // The combat HUD and animated preview use the same atlas and motion.
-void statusDie(int i,int value,float x,float y,float side,float time){
+void statusArt(int i,int value,float x,float y,float side,float time){
     float a=affliction::angle(time);
     float pulse=sinf(3*a);
     float iconSize=side*(.92f+.035f*pulse), height=iconSize;
@@ -88,6 +88,9 @@ void statusDie(int i,int value,float x,float y,float side,float time){
     inactiveSprite=oldInactive;
     statusMotion(i,x,cy,iconSize,a);
     text(str(value),x,y+side*.022f,side*.51f,ink,side*.6f);
+}
+void statusDie(int id,int value,float x,float y,float side,float time){
+    statusArt(statusCatalog.entries.at(id).icon,value,x,y,side,time);
 }
 #include "battle_stage.hpp"
 bool localTurn() { return !game.awaitingRoll && game.phase == Battle && lobby->mine(game.actor); }
@@ -220,7 +223,7 @@ void techniqueRow(int k, float x, float y, bool item,bool tight=false) {
     }
     if (hot && best >= 0){
         values[best] = game.dice[held];
-        burnPreview=(game.burning(held)?burnDamage():0)+(found==game.slots.end()?0:game.burnCost(found->second));
+        burnPreview=(game.dieCost(held))+(found==game.slots.end()?0:game.burnCost(found->second));
     }
     if ((hot || game.target == k) && !spent)
         box(area, game.target == k || best >= 0 ? rgb(0xffe68a) : rgb(0xffdfad), rgb(0xd59e60));
@@ -397,7 +400,8 @@ void tray() {
         }
         if(over(rect) && !bagOpen && !guide && drag<0 && game.target<0 && !studio){
             VS keys;
-            if(game.burning(i))keys.push_back("Burn");
+            if(valid(game.burnRanks,i))for(auto &m:statusCatalog.forOp(StatusOp::DieCost))
+                if(game.markedDie(i,m.id))keys.push_back(conditions[m.id]);
             if(i==game.rageIndex)keys.push_back("Rage die");
             if(game.borrowed(i))keys.push_back("Borrowed die");
             keywordTip(keys);
@@ -513,10 +517,10 @@ void drawBoard(int preview) {
                   : itemAim>=0 ? game.itemSide(itemAim)==1 ? "Choose an ally" : "Choose an enemy"
                   : game.first >= 0  ? "Choose second ally"
                   : game.target >= 0 ? friendly(game.activeTech(game.target)) ? "Choose an ally" : "Choose an enemy"
-                  : h.status[0]      ? "Stunned • End turn to recover"
+                  : h.stunned()      ? "Unable to act • End turn to recover"
                                      : "";
     int held=drag>=0?drag:chosen;
-    burnPreview=game.burning(held)?burnDamage():0;
+    burnPreview=game.dieCost(held);
     if(game.target>=0 && game.slots.count(game.target))
         burnPreview=game.burnCost(game.slots.at(game.target));
     if(padUI::active && localTurn() && !studio && !guide && !bagOpen && !expanded){

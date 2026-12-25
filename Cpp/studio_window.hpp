@@ -1,7 +1,11 @@
 #pragma once
 namespace deskUI {
 void entryArt(const J &entry,int id,float x,float y,float size){
-    if(section=="Classes")portrait(id,x,y,size);
+    if(section=="Statuses"){
+        auto &s=statusCatalog.entries.at(id);
+        if(s.display=="Badge")icon(s.icon,x,y,size);
+        else sprite("status",s.icon,center(x,y,size,size),0,s.display=="Hidden"?rgb(0xafa5c8,100):0xffffffff);
+    }else if(section=="Classes")portrait(id,x,y,size);
     else if(entry.contains("Atlas"))creature(entry.at("Atlas"),x,y,size,0,0xffffffff,1);
     else if(section=="Monsters")icon(4+id,x,y,size,0,true);
     else if(entry.value("Decoy",false))portrait(entry.value("Sprite",23),x,y,size);
@@ -34,9 +38,9 @@ void library(bool ctrl){
     static char filter[96]{};
     if(!editingObject)filter[0]=0;
     for(int i=0;i<sections.size();++i){
-        const int art[]={1,6,8,10,57,11,999};
-        ui::SetCursorPos({212.f+166*i,16});ui::PushID(i);
-        if(nav(sections[i],section==sections[i],157,art[i]) && section!=sections[i]){
+        const int art[]={1,6,8,10,57,11,20,999};
+        ui::SetCursorPos({212.f+145*i,16});ui::PushID(i);
+        if(nav(sections[i],section==sections[i],138,art[i]) && section!=sections[i]){
             if(dirty())toast("Save or revert your changes before switching.");
             else {section=sections[i];record=0;editingObject=nullptr;filter[0]=0;}
         }
@@ -65,8 +69,9 @@ void library(bool ctrl){
         int found=0;
         for(int j=0;j<records.size();++j){
             if(section=="Gear" && j==retiredSword)continue;
-            auto &entry=records[j];
-            if(filter[0] && !matchesEntry(entry,filter))continue;
+            bool status=section=="Statuses";
+            auto &entry=status?records.at(conditions.at(j)):records.at(j);
+            if(filter[0] && !(status?match(conditions[j],filter):matchesEntry(entry,filter)))continue;
             ++found;
             ui::PushID(j);
             auto p=ui::GetCursorScreenPos();
@@ -78,7 +83,7 @@ void library(bool ctrl){
             if(ui::IsItemVisible()){
                 auto old=dl;dl=ui::GetWindowDrawList();
                 entryArt(entry,j,p.x+19,p.y+19,36);
-                string name=txt(entry,section=="Gear"?"name":"Name");
+                string name=status?conditions.at(j):txt(entry,section=="Gear"?"name":"Name");
                 float sz=19;
                 float len=title->CalcTextSizeA(sz,10000,0,name.c_str()).x;
                 if(len>width-48)sz*=(width-48)/len;
@@ -95,7 +100,7 @@ void library(bool ctrl){
     }
     ui::EndChild();
     if(!editingObject){
-        editingObject=section=="Labels"?&dataSet["Labels"]:&dataSet[section][record];
+        editingObject=section=="Labels"?&dataSet["Labels"]:section=="Statuses"?&dataSet.at(section).at(conditions.at(record)):&dataSet[section][record];
         draftObject=*editingObject;
         session={};
     }
@@ -107,6 +112,7 @@ void saveDraft(bool catalog){
         persist();
     }catch(exception &e){
         *editingObject=move(previous);
+        checkCatalog();
         session.error=e.what();
         session.discard=false;
         return;
@@ -141,7 +147,7 @@ void window(){
         else titleAt(199,36,"Teensie Dungeons    /    Workshop",20,soft);
     }
     bool labels=catalog && section=="Labels";
-    string name=labels?"Labels":draftObject.value("Name",draftObject.value("name",section));
+    string name=labels?"Labels":catalog && section=="Statuses"?conditions.at(record):draftObject.value("Name",draftObject.value("name",section));
     bool direct=!catalog && !draftObject.contains("Skill");
     VS tabs=direct?VS{"Technique"}:pages(draftObject);
     session.tab=clamp(session.tab,0,int(tabs.size())-1);
@@ -214,12 +220,35 @@ void window(){
         }
         if(catalog && !labels){
             ui::SetCursorPos({365,741});
-            if(valid(defaults[section],record) && action(Restore,"Defaults",146,42)){
-                session.undo.push_back(draftObject);session.redo.clear();draftObject=defaults[section][record];
+            bool status=section=="Statuses";
+            if((status?defaults.at(section).contains(conditions.at(record)):valid(defaults[section],record)) && action(Restore,"Defaults",146,42)){
+                session.undo.push_back(draftObject);session.redo.clear();
+                draftObject=status?defaults.at(section).at(conditions.at(record)):defaults.at(section).at(record);
             }
             if(!linked() && section!="Dungeon" && section!="Monsters" && !changed){
                 ui::SetCursorPos({530,741});
-                if(action(Copy,"Duplicate",150,42)){
+                if(status){
+                    static char key[72]{};
+                    if(action(Copy,"Duplicate",150,42)){key[0]=0;ui::OpenPopup("New status");}
+                    if(ui::BeginPopup("New status")){
+                        ui::InputTextWithHint("##name","New status name",key,sizeof key);
+                        string id=key;
+                        bool taken=dataSet.at("EffectRules").contains(id) || dataSet.at("Statuses").contains(id) || dataSet.at("Glossary").contains(id);
+                        if(taken)hint("That name is already used.");
+                        ui::BeginDisabled(taken || blankCardText(id));
+                        if(ui::Button("Create status")){
+                            auto before=dataSet;
+                            try{
+                                duplicateStatus(conditions.at(record),id);persist();
+                                record=statusId(id);editingObject=nullptr;toast("Status created");
+                            }catch(exception &e){
+                                dataSet=move(before);checkCatalog();editingObject=&dataSet.at(section).at(conditions.at(record));session.error=e.what();
+                            }
+                            ui::CloseCurrentPopup();
+                        }
+                        ui::EndDisabled();ui::EndPopup();
+                    }
+                }else if(action(Copy,"Duplicate",150,42)){
                     auto copy=draftObject;
                     string key=section=="Gear"?"name":"Name";
                     copy[key]=txt(copy,key)+" II";

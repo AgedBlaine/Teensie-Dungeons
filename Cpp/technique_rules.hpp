@@ -21,8 +21,8 @@ inline bool allowedEffect(const J &spec,const string &context){
 }
 inline bool conditionalOp(const string &op){
     return op=="Strike" || op=="Heal" || op=="Status" || op=="Armor" || op=="Ward" ||
-           op=="Quills" || op=="Break Defense" || op=="Purge" || op=="Move" ||
-           op=="Give Reroll" || op=="Hide" || op=="Shame" || op=="Unlock" || op=="Summon";
+           op=="Break Defense" || op=="Purge" || op=="Move" ||
+           op=="Give Reroll" || op=="Unlock" || op=="Summon";
 }
 inline bool comboBonus(const J &spec){
     static const VS excluded={"Combo","Lend","Refund","Share Skill","Golden Six","Midas"};

@@ -10,8 +10,8 @@ void Game::roll(bool again) {
                           : monster(h.kind).value("Dice", 2);
         // Each combatant rolls once per round. Keep the opening die out of
         // the Empower status so it never consumes a stack or a gift marker.
-        int golden=h.status[5]+triggerBonus(actor,"Roll","Golden die");
-        n = n / (h.status[4] ? 2 : 1) + golden;
+        int golden=h.power(StatusOp::GoldenDice)+triggerBonus(actor,"Roll","Golden die");
+        n = n / max(1,h.power(StatusOp::DivideDice)) + golden;
         face=triggerBonus(actor,"Roll","Fixed die");
         if(face) ++n;
         for (auto &[_, row] : h.locks)
@@ -19,15 +19,15 @@ void Game::roll(bool again) {
                 n -= v > 0;
         for(auto &unit:u) for(auto &loan:unit.incoming) if(loan.lender==actor) --n;
         if(h.relics.rage) ++n;
-        dice.assign(h.status[0] ? 0 : max(0, n), 1);
+        dice.assign(h.stunned() ? 0 : max(0, n), 1);
         rageIndex=h.relics.rage && !dice.empty()?0:-1;
         empoweredCount=min(int(dice.size())-(rageIndex>=0),golden);
-        giftedRoll=min({empoweredCount,h.status[5],h.giftedEmpower});
+        giftedRoll=min(empoweredCount,h.power(StatusOp::GoldenDice,true));
         nativeDice=int(dice.size());
         if(face && nativeDice>0) fixed=int(rageIndex==0 && nativeDice>1);
         loans.clear();
         loans.swap(h.incoming);
-        if(!h.status[0]) for(auto &loan:loans) dice.push_back(loan.value);
+        if(!h.stunned()) for(auto &loan:loans) dice.push_back(loan.value);
         frozen.assign(dice.size(),0);
         burnRanks.resize(dice.size());
         iota(burnRanks.begin(),burnRanks.end(),0);
@@ -45,7 +45,8 @@ void Game::roll(bool again) {
             active.push_back(i);
         }
     replay=rigid::simulate(seeds,false,active);
-    if(!again && !h.shame && !active.empty())if(auto p=ruleFor(actor,"Starting dice","Reroll dice")){
+    int forced=again?0:h.power(StatusOp::StartingFace);
+    if(!again && !forced && !active.empty())if(auto p=ruleFor(actor,"Starting dice","Reroll dice")){
         int parity=p->at("Condition")=="All odd";
         if(all_of(active.begin(),active.end(),[&](int i){return (i==fixed?face:replay[i].face)%2==parity;}) &&
            all_of(loans.begin(),loans.end(),[&](auto &loan){return loan.value%2==parity;})){
@@ -59,13 +60,13 @@ void Game::roll(bool again) {
             if (best < 0 || dice[i] > dice[best])
                 best = i;
         }
-    if(h.shame && !again){
-        for(int i:active) dice[i]=1;
-        h.shame=false;
+    if(forced)for(int i:active)dice[i]=forced;
+    int reduction=h.power(StatusOp::LowerHighest);
+    if(best>=0 && reduction){
+        frozen[best]=1;
+        dice[best]=max(1,dice[best]-reduction);
     }
-    if(best>=0 && h.status[1]) frozen[best]=1;
-    if (best >= 0)
-        dice[best] = max(1, dice[best] - h.status[1]);
+    if(!again)h.expireStatuses("After roll");
 }
 
 void Game::nextTurn() {
@@ -107,7 +108,7 @@ void Game::nextTurn() {
     if(actor<4)grantPassives(actor,"Turn start");
     rerolls = h.extra + h.sum("Rerolls");
     h.extra = 0;
-    h.hidden=false;h.quills=0;
+    h.expireStatuses("Turn start");
     dice.clear();
     replay.clear();
     awaitingRoll=true;
@@ -153,13 +154,4 @@ bool Game::summonAction(int i,bool resolve) {
             }
         }
         return false;
-}
-
-void Unit::finishStatuses(mt19937 &rng){
-    for(int i=0;i<status.size();++i)if(status[i]){
-        auto &rule=statusRule(i);
-        auto &recovery=rule.at("Recovery");
-        if(recovery=="Clear" || (recovery=="Roll" && Toss(rng()).face>=status[i]))status[i]=0;
-        if(recovery=="Decay" && hp)status[i]=max(0,status[i]-rule.at("Decay").get<int>());
-    }
 }

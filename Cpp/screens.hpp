@@ -277,7 +277,7 @@ void techniqueText(J &t,float x,float y,float width,bool parchment,VI values={},
     }
     if(over(center(x,y+size*.5f,width,2*size+3)) && !guide && !studio && drag<0 && !(parchment && bagOpen)){
         VS keys;
-        auto add=[&](string k){if(!has(keys,k) && dataSet.at("Glossary").count(k)) keys.push_back(k);};
+        auto add=[&](string k){if(!has(keys,k) && !keywordHelp(k).empty()) keys.push_back(k);};
         for(auto &e:t["Effects"]){
             string k=txt(e,"Kind");
             if(definition(e).contains("Splash") && txt(e,"Target")=="Others") k="Splash";

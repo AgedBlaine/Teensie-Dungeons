@@ -117,6 +117,43 @@ void migrateGearArmor(J &g) {
        s=="+1 armor each turn." || ((initial || recurring) && s==oldBonuses))
         g["desc"]="";
 }
+void duplicateStatus(const string &source,const string &id){
+    auto &statuses=dataSet.at("Statuses");
+    auto &defs=dataSet.at("EffectRules");
+    require(id.find_first_not_of(" \t\r\n")!=string::npos && id.find_first_of("{}#")==string::npos &&
+            !statuses.contains(id) && !defs.contains(id) && !dataSet.at("Glossary").contains(id),"Choose a unique status name");
+    auto copy=statuses.at(source);copy["Index"]=statuses.size();copy.erase("Links");
+    statuses[id]=move(copy);
+    defs[id]={{"Op","Status"},{"Status",id},{"Text",id+" {value}"},{"Friendly",defs.contains(source) && defs.at(source).value("Friendly",false)}};
+    for(auto &group:dataSet.at("Effects"))if(group.at(0)=="Conditions"){group.at(1).push_back(id);return;}
+    dataSet.at("Effects").push_back(J::array({"Conditions",J::array({id})}));
+}
+void migrateStatuses(J &catalog){
+    auto &statuses=catalog.at("Statuses");
+    bool legacy=!catalog.contains("StatusRevision");
+    for(auto &[key,base]:defaults.at("Statuses").items()){
+        if(!statuses.contains(key)){
+            auto added=base;
+            // A personal prototype may already occupy the next shipped slot.
+            if(!legacy)added["Index"]=statuses.size();
+            statuses[key]=move(added);continue;
+        }
+        if(!legacy)continue;
+        auto &d=statuses.at(key);
+        for(auto &[field,value]:base.items())if(!d.contains(field))d[field]=value;
+        if(d.contains("Cost")){d["Rules"][0]["Value"]=d.at("Cost");d.erase("Cost");}
+    }
+    if(legacy){
+        for(string key:{"Hide","Shame","Quills"})catalog["EffectRules"][key]=defaults.at("EffectRules").at(key);
+        for(auto key:{"Heal","Purge"})if(catalog.at("Glossary").contains(key)){
+            auto &line=catalog.at("Glossary").at(key);
+            if(line=="Restore the full amount up to maximum HP. Wither blocks healing." ||
+               line=="Reduce every affliction by X. Clear any that reach zero. Does not remove Empower, Shame or locks.")
+                line=defaults.at("Glossary").at(key);
+        }
+        catalog["StatusRevision"]=1;
+    }
+}
 void migrateTechniqueRules(J &catalog){
     // Old snapshots tracked these behaviors by card index and slot. Convert once,
     // retaining renamed techniques, swapped slots and custom upgrades.
@@ -364,6 +401,7 @@ J readFile(fs::path p) {
         migrateFloors(catalog);
         for(string key:{"Presentation","Passives","Effects","Statuses","Glossary"})if(!catalog.contains(key))catalog[key]=defaults.at(key);
         migrateTechniqueRules(catalog);
+        migrateStatuses(catalog);
         for(auto &[id,p]:defaults.at("Passives").items())if(!catalog.at("Passives").contains(id))catalog["Passives"][id]=p;
         auto &d=catalog.at("Dungeon").at(0);
         for(auto &v:settings)if(!d.contains(v.key))d[v.key]=defaults.at("Dungeon").at(0).at(v.key);

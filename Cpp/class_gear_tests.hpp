@@ -63,14 +63,14 @@ void testClassGear(function<void(bool,string)> check,Game base){
         g.queue={3};g.nextTurn();
         check(g.hero().armor==7,"Stoneskin grants five Armor that persists across turns");
         g=item(68);g.hero().status={0,4,9,6,1,2,3,7};
-        check(use(g,68) && g.hero().status==array<int,8>{0,0,3,0,0,2,0,1},"Elixer purges six from self");
+        check(use(g,68) && g.hero().status==VI{0,0,3,0,0,2,0,1,0,0,0},"Elixer purges six from self");
     }
     {
         auto duel=item(6);
         auto &enemy=duel.u[4];
         enemy.armor=9;
         enemy.grantWard(4,3);
-        enemy.quills=1;
+        enemy.addStatus(statusId("Quills"),1);
         require(duel.frontmost(duel.actor) && duel.front(itemBase+6)==0,"Sword replaces old frontline bonus");
         auto slash=[&]{
             auto &t=gear(6)["Skill"];
@@ -87,15 +87,15 @@ void testClassGear(function<void(bool,string)> check,Game base){
         check(enemy.hp==36,"Knight's Sword follows the living front rank once per target per technique");
     }
     auto g=item(24);
-    g.hero().status={};
+    g.hero().status.assign(conditions.size(),0);
     g.hero().locks.clear();
     g.roll();
     check(g.dice.size()==cls(g.hero().kit.animal).value("Dice",4)+1 && g.dice.front()==1 && !g.hero().sum("Armor"),"Pearl adds one die showing 1 without armor");
     g=item(10);
-    g.hero().status={};
+    g.hero().status.assign(conditions.size(),0);
     g.hero().locks.clear();
     g.hero().incoming.clear();
-    g.hero().giftedEmpower=0;
+    g.hero().gifted.clear();
     int normalDice=cls(g.hero().kit.animal).value("Dice",4);
     g.round=1;
     g.roll();
@@ -108,7 +108,7 @@ void testClassGear(function<void(bool,string)> check,Game base){
     check(g.nativeDice==normalDice && !g.empoweredCount,"Potential expires after the first turn");
     g.round=1;
     g.hero().status[5]=2;
-    g.hero().giftedEmpower=1;
+    g.hero().gifted.resize(conditions.size());g.hero().gifted[5]=1;
     g.roll();
     check(g.nativeDice==normalDice+3 && g.empoweredCount==3 && g.giftedRoll==1,
           "Potential returns next battle and stacks with Empower");
@@ -192,7 +192,7 @@ void testClassGear(function<void(bool,string)> check,Game base){
     g=item(42);g.hero().kit.skills={24,11};g.u[4].armor=20;
     cast(g,48,4,{0});cast(g,23,4,{2});cast(g,2*11,4,{1});
     check(!g.hero().charges("Health cost") && g.u[4].hp==37,"Chalice converts two costs into piercing damage");
-    g=item(42);g.u[4].armor=20;g.u[4].quills=1;
+    g=item(42);g.u[4].armor=20;g.u[4].addStatus(statusId("Quills"),1);
     for(int i=0;i<4;i++)g.gainCharge(3,"Health cost");
     g.apply(J::array({J{{"Kind","Multi Hit"},{"Target","Target"},{"Amount",1},{"Hits",3}}}),4);
     check(g.u[4].hp==34 && g.hero().hp==35 && !g.hero().charges("Health cost"),
@@ -242,7 +242,7 @@ void testClassGear(function<void(bool,string)> check,Game base){
         }else if(i==2){
             cast(77,1,1);
             g.apply(skill(38)["Second"]["Effects"],2);
-            require(h.quills==2 && g.u[1].quills==2 && !g.u[2].quills,"briar once");
+            require(h.power(StatusOp::Retaliate)==2 && g.u[1].power(StatusOp::Retaliate)==2 && !g.u[2].power(StatusOp::Retaliate),"briar once");
         }else if(i==3){
             h.kit.skills[1]=8;g.dice={5,5,1};
             g.u[1].hp=1;g.u[1].cover=2;g.u[2].hp=2;

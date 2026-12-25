@@ -105,7 +105,7 @@ void Game::battle(bool major,VI formation) {
     for (int i : party) {
         auto &h = u[i];
         h.relics={};
-        h.clearWard();h.quills=0;
+        h.clearWard();h.expireStatuses("Battle start");
         h.armor = h.sum("Armor");
         h.cover = 0;
         grantPassives(i,"Battle start");
@@ -118,13 +118,14 @@ void Game::battle(bool major,VI formation) {
 
 bool Game::result() {
     // Resolve after the whole action so area hits cannot pass spores to another casualty.
-    for(int id:foes) if(!u[id].hp && u[id].status[2]>0){
-        int poison=exchange(u[id].status[2],0);
+    int transfer=linkedStatus("Transfer poison");
+    for(int id:foes) if(!u[id].hp && u[id].level(transfer)>0){
+        int poison=u[id].level(transfer);u[id].setStatus(transfer,0);
         auto survivors=living(foes);
         if(!survivors.empty()) for(int i:party)
             if(int limit=poison && u[i].hp?triggerBonus(i,"Poisoned foe falls","Transfer poison"):0){
                 int moved=min(poison,limit);
-                u[pick(survivors)].addStatus(2,moved);
+                u[pick(survivors)].addStatus(transfer,moved);
                 poison-=moved;
             }
     }
@@ -164,7 +165,7 @@ bool Game::result() {
     }
     for (auto &h : u) {
         h.relics={};
-        h.incoming.clear(); h.revert();h.giftedEmpower=0;h.hidden=h.shame=false;h.clearWard();h.quills=0;h.status[5] = h.cover = h.armor = 0;
+        h.incoming.clear(); h.revert();h.clearWard();h.expireStatuses("Battle end");h.cover=h.armor=0;
     }
     target = -1;
     return true;
