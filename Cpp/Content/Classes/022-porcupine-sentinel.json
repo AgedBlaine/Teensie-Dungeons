@@ -1,0 +1,21 @@
+{
+  "Name": "Porcupine Sentinel",
+  "Health": 24,
+  "Title": "Keeper of the Briar Gate",
+  "Innates": [
+    38,
+    1,
+    0,
+    5
+  ],
+  "Gear": [
+    7,
+    14,
+    8,
+    22,
+    17,
+    50
+  ],
+  "Dice": 2,
+  "Sprite": 22
+}

@@ -59,7 +59,7 @@ struct Solid {
         return idx + 1;
     }
 };
-const Solid cube(false), ico(true);
+inline const Solid cube(false), ico(true);
 struct Toss {
     array<Q,145> frames{};
     array<V,145> centers{};
@@ -71,8 +71,8 @@ struct Toss {
 inline float trayScale(int n) { return n>16 ? 210.f/ceil(sqrtf(float(n))) : n <= 4 ? 100 : n <= 6 ? 85 : n <= 9 ? 75 : 60; }
 
 namespace rigid {
-float dot(V a,V b) { return Vector3DotProduct(a,b); }
-V cross(V a,V b) { return Vector3CrossProduct(a,b); }
+inline float dot(V a,V b) { return Vector3DotProduct(a,b); }
+inline V cross(V a,V b) { return Vector3CrossProduct(a,b); }
 // Both solids have isotropic inertia and central symmetry.
 struct Body {
     V p{}, v{}, w{};
@@ -103,7 +103,7 @@ struct Body {
     void kick(V arm,V j) { v=v+j; w=w+cross(arm,j)*invI; }
 };
 // Contact normal points toward A. Static planes have infinite mass.
-float resolve(Body &a, Body *b, V n, V ra, V rb, float restitution) {
+inline float resolve(Body &a, Body *b, V n, V ra, V rb, float restitution) {
     auto speed = [&] { return a.velocity(ra)-(b ? b->velocity(rb) : V{}); };
     auto mass = [&](V dir){ return a.massTerm(ra,dir)+(b ? b->massTerm(rb,dir) : 0.f); };
     auto apply = [&](V j){ a.kick(ra,j); if(b) b->kick(rb,j*(-1.f)); };
@@ -119,7 +119,7 @@ float resolve(Body &a, Body *b, V n, V ra, V rb, float restitution) {
     }
     return impulse;
 }
-float collide(const Solid &s, Body &a, Body &b) {
+inline float collide(const Solid &s, Body &a, Body &b) {
     V delta=a.p-b.p;
     if(Vector3LengthSqr(delta)>4*Vector3LengthSqr(s.vertices[0])) return 0;
     float depth=10;
@@ -149,7 +149,7 @@ float collide(const Solid &s, Body &a, Body &b) {
     V contact=(a.p+a.support(s,normal*(-1.f))+b.p+b.support(s,normal))*.5f;
     return resolve(a,&b,normal,contact-a.p,contact-b.p,.57f);
 }
-vector<Toss> simulate(const vector<unsigned> &seeds, bool path, const vector<int> &ids,bool wide=false) {
+inline vector<Toss> simulate(const vector<unsigned> &seeds, bool path, const vector<int> &ids,bool wide=false) {
     const Solid &s=path ? ico : cube;
     bool row=wide || path;
     vector<Toss> out(seeds.size());

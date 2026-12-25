@@ -1,0 +1,21 @@
+{
+  "Name": "Mole Artificer",
+  "Health": 20,
+  "Title": "Master of Clockwork",
+  "Innates": [
+    36,
+    29,
+    1,
+    35
+  ],
+  "Gear": [
+    39,
+    22,
+    9,
+    7,
+    3,
+    48
+  ],
+  "Dice": 2,
+  "Sprite": 20
+}

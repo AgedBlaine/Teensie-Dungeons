@@ -1,0 +1,28 @@
+{
+  "name": "Timewalk Scroll",
+  "w": 1,
+  "h": 1,
+  "art": 136,
+  "desc": "Give any ally 1 reroll.",
+  "Skill": null,
+  "Health": 0,
+  "Dice": 0,
+  "Armor": 0,
+  "Use": [
+    {
+      "Kind": "Give Reroll",
+      "Target": "Target",
+      "Amount": 1,
+      "Dice": false,
+      "Hits": 2,
+      "BonusKind": "Damage",
+      "Creature": 0
+    }
+  ],
+  "Rerolls": 0,
+  "PathDice": 0,
+  "Price": 4,
+  "LargerPack": false,
+  "Bank": false,
+  "Potion": false
+}

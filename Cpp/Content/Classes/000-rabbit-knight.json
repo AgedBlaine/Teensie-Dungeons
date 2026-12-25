@@ -1,0 +1,22 @@
+{
+  "Name": "Rabbit Knight",
+  "Health": 22,
+  "Title": "Noble & Cotton-Tailed",
+  "Innates": [
+    0,
+    1,
+    2,
+    5,
+    46
+  ],
+  "Gear": [
+    6,
+    7,
+    8,
+    9,
+    21,
+    27
+  ],
+  "Dice": 2,
+  "Sprite": -1
+}

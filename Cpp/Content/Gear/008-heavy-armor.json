@@ -1,0 +1,17 @@
+{
+  "name": "Heavy Armor",
+  "w": 2,
+  "h": 2,
+  "art": 16,
+  "desc": "+20 HP, -1 die.",
+  "Skill": null,
+  "Health": 20,
+  "Dice": -1,
+  "Armor": 0,
+  "Use": [],
+  "Rerolls": 0,
+  "PathDice": 0,
+  "Price": 14,
+  "LargerPack": false,
+  "Bank": false
+}

@@ -1,0 +1,59 @@
+{
+  "Name": "Imp",
+  "Health": 12,
+  "Armor": 0,
+  "Dice": 2,
+  "Atlas": 24,
+  "Techniques": [
+    {
+      "Name": "Charm",
+      "Rule": "Any",
+      "Effect": "hit",
+      "Bonus": 0,
+      "LockMask": 0,
+      "Effects": [
+        {
+          "Kind": "Pull",
+          "Target": "Target",
+          "Amount": 3,
+          "Dice": false,
+          "Hits": 2,
+          "BonusKind": "Damage",
+          "Creature": 0
+        }
+      ],
+      "Friendly": false,
+      "Front": 0,
+      "Caption": "",
+      "Melee": true,
+      "LongRange": false,
+      "Uses": 1
+    },
+    {
+      "Name": "Knife Throw",
+      "Rule": "Any",
+      "Effect": "hit",
+      "Bonus": 0,
+      "LockMask": 0,
+      "Effects": [
+        {
+          "Kind": "Damage",
+          "Target": "Target",
+          "Amount": 0,
+          "Dice": true,
+          "Hits": 2,
+          "BonusKind": "Damage",
+          "Creature": 0
+        }
+      ],
+      "Friendly": false,
+      "Front": 0,
+      "Caption": "",
+      "Melee": false,
+      "LongRange": false,
+      "Uses": 1
+    }
+  ],
+  "Effects": [],
+  "Sprite": 0
+}

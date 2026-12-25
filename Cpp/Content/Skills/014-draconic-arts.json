@@ -1,0 +1,55 @@
+{
+  "Name": "Draconic Arts",
+  "Art": 39,
+  "First": {
+    "Name": "Fetid Breath",
+    "Rule": "Any",
+    "Effect": "poison",
+    "Bonus": 0,
+    "LockMask": 0,
+    "Effects": [
+      {
+        "Kind": "Damage",
+        "Target": "Target",
+        "Amount": 0,
+        "Dice": true,
+        "Hits": 2,
+        "BonusKind": "Damage",
+        "Creature": 0
+      },
+      {
+        "Kind": "Poison",
+        "Target": "Target",
+        "Amount": 2,
+        "Dice": false,
+        "Hits": 2,
+        "BonusKind": "Damage",
+        "Creature": 0
+      }
+    ],
+    "Friendly": false,
+    "Front": 0,
+    "Caption": ""
+  },
+  "Second": {
+    "Name": "Scales",
+    "Rule": "Even",
+    "Effect": "armor",
+    "Bonus": 3,
+    "LockMask": 0,
+    "Effects": [
+      {
+        "Kind": "Armor",
+        "Target": "Self",
+        "Amount": 2,
+        "Dice": false,
+        "Hits": 2,
+        "BonusKind": "Damage",
+        "Creature": 0
+      }
+    ],
+    "Friendly": true,
+    "Front": 0,
+    "Caption": ""
+  }
+}

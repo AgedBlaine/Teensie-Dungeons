@@ -1,0 +1,17 @@
+{
+  "name": "Piggy Bank",
+  "w": 2,
+  "h": 2,
+  "art": 68,
+  "desc": "Saves 2 gold per fight.",
+  "Skill": null,
+  "Health": 0,
+  "Dice": 0,
+  "Armor": 0,
+  "Use": [],
+  "Rerolls": 0,
+  "PathDice": 0,
+  "Price": 6,
+  "LargerPack": false,
+  "Bank": true
+}

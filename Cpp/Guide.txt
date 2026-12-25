@@ -102,6 +102,10 @@ heals 30% of maximum HP and releases all locked dice. During combat,
 Unlock techniques and Salvation Scrolls can release dice. Mystery spaces are
 placeholders for future events.
 
+After the Crying Crypt, enter the Rimevault on Floor 4. Rime Slugs,
+Lantern Wights, Shardwings and the Frozen Death Knight inflict Chilly.
+Deeper floors repeat the Rimevault with tougher enemies.
+
 Each combatant rolls initiative at the start of every round. Heroes
 win ties. Click an enemy to inspect its techniques.
 Click again or elsewhere to return. Targeting takes priority.

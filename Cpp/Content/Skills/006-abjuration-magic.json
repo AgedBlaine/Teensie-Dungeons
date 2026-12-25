@@ -1,0 +1,47 @@
+{
+  "Name": "Abjuration Magic",
+  "Art": 33,
+  "First": {
+    "Name": "Barrier",
+    "Rule": "Any",
+    "Effect": "armor",
+    "Bonus": 2,
+    "LockMask": 0,
+    "Effects": [
+      {
+        "Kind": "Ward",
+        "Target": "Target",
+        "Amount": 2,
+        "Dice": true,
+        "Hits": 2,
+        "BonusKind": "Damage",
+        "Creature": 0
+      }
+    ],
+    "Friendly": true,
+    "Front": 0,
+    "Caption": ""
+  },
+  "Second": {
+    "Name": "Project Shell",
+    "Rule": "Even",
+    "Effect": "guard",
+    "Bonus": 1,
+    "LockMask": 0,
+    "Effects": [
+      {
+        "Kind": "Armor",
+        "Target": "Allies",
+        "Amount": 1,
+        "Dice": false,
+        "Hits": 2,
+        "BonusKind": "Damage",
+        "Creature": 0
+      }
+    ],
+    "Friendly": true,
+    "Front": 0,
+    "Caption": ""
+  },
+  "Spell": true
+}

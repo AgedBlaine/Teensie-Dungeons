@@ -1,0 +1,21 @@
+{
+  "Name": "Pig Merchant",
+  "Health": 20,
+  "Title": "Porcine Procurer",
+  "Innates": [
+    31,
+    0,
+    10,
+    32
+  ],
+  "Gear": [
+    15,
+    9,
+    2,
+    25,
+    26,
+    46
+  ],
+  "Dice": 1,
+  "Sprite": -1
+}

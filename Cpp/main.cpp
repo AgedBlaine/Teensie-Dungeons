@@ -84,7 +84,7 @@ void event() {
     if (button(center(720, 583, 288, 55),
                loss              ? "Return to menu"
                : !lobby->owner() ? "Waiting for host"
-               : game.leg == 4   ? "Make camp"
+               : game.leg+1 == bossLeg()   ? "Make camp"
                                  : "Roll paths",
                true, loss || lobby->owner())) {
         if (loss)
@@ -163,11 +163,13 @@ void endTurnHold(){
     box({1247,540,157*fraction,6},cream,0,3);
     if(fraction>=1){send({End});armed=false;}
 }
+#include "dev_tools.hpp"
 void frame() {
 
     padUI::capture=drag>=0 || moving>=0 || pile>=0 || supplies::source>=0;
     padUI::combatLock=view==Play && game.phase==Battle && game.actor<4 && !guide;
     beginUI();
+    if(lab::panel())return;
     inspectHint=false; pointers::poll();
     // Defer encounter timers, auto-actions and impact audio until the walk finishes.
     if (journey::draw(lastPhase)) {
@@ -311,8 +313,16 @@ void frame() {
         chosen = drag = -1;
     }
 }
+// Keep the verification harness inexpensive to compile even in optimized builds.
+#ifdef _MSC_VER
+#pragma optimize("",off)
+#endif
 #include "tests.hpp"
+#include "visual_tests.hpp"
 #include "steam_test.hpp"
+#ifdef _MSC_VER
+#pragma optimize("",on)
+#endif
 int main(int argc, char **argv) {
     ChangeDirectory(GetApplicationDirectory());
     if (argc > 1 && string(argv[1]) == "--verify-studio") {
@@ -326,11 +336,15 @@ int main(int argc, char **argv) {
         return launchStudio(fx::studioHome.wstring(), true) ? 0 : 1;
     }
     string modeArg=argc>1?argv[1]:"";
-    testing = modeArg=="--verify" || modeArg=="--verify-steam" || modeArg=="--export-rules";
+    previewCatalog=modeArg=="--catalog";
+    bool visual=modeArg=="--preview" || modeArg=="--verify-lab" || modeArg=="--verify-studio-ui" || modeArg=="--verify-render";
+    bool quick=modeArg=="--verify-inventory" || modeArg=="--verify-passives" || modeArg=="--verify-replay" || modeArg=="--verify-catalog" || modeArg=="--verify-floors" || modeArg=="--verify-combat";
+    testing = quick || visual || modeArg=="--verify" || modeArg=="--verify-steam" || modeArg=="--export-rules";
     try {
         SetTraceLogLevel(LOG_WARNING);
         loadData();
         checkCatalog();
+        if(quick){quickTests(modeArg);return 0;}
         if(modeArg=="--verify-steam") return verifySteam();
         if(modeArg=="--export-rules"){
             dataSet=readFile(savePath);
@@ -352,7 +366,20 @@ int main(int argc, char **argv) {
         for(int j=0;j<=GLFW_JOYSTICK_LAST;++j)
             if(glfwJoystickPresent(j)){localPad=true;break;}
         if(!localPad || modeArg=="+connect_lobby" || modeArg=="--steam")enableOnlinePlay();
-        if (testing)
+        if(modeArg=="--preview"){
+            require(argc==4,"Expected --preview hero|enemy|floor ID");
+            captureOne(argv[2],stoi(argv[3]));
+        }else if(visual && modeArg!="--verify-lab")visualTests(modeArg);
+        else if(modeArg=="--verify-lab"){
+            ofstream log("../quick.log");
+            lab::reload(true);lab::opened=true;frame();saveTestFrame("sandbox.png");
+            lab::kind=3;lab::depth=floorCount();lab::extras[0]=59;lab::start();
+            require(game.foes.size()==2 && game.u[4].kind==0 && game.u[0].item(59)>=0,"Sandbox setup");
+            auto retained=textures.at("hall").id;
+            sheets::stamps.erase(fs::path("data/Art")/"frost.png");
+            lab::reload(false);require(textures.at("hall").id==retained,"Reuse unchanged textures");frame();saveTestFrame("sandbox-battle.png");
+            log<<"PASS sandbox and live reload\nOK"<<endl;
+        }else if (testing)
             tests();
         else {
             if (argc >= 3 && string(argv[1]) == "+connect_lobby")

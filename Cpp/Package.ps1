@@ -1,6 +1,7 @@
 # Publish only the game, player data, required redistributable and licenses.
 $ErrorActionPreference = 'Stop'
-& "$PSScriptRoot/ArtTools/Check-Assets.ps1"
+& "$PSScriptRoot/Build.cmd" release
+if($LASTEXITCODE){throw "Release build failed"}
 Add-Type -AssemblyName System.IO.Compression.FileSystem
 $dist = Join-Path $PSScriptRoot 'dist'
 $files = @('Teensie Dungeons.exe','steam_appid.txt','steam_api64.dll','Guide.txt',

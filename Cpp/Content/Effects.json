@@ -1,0 +1,86 @@
+[
+  [
+    "Offensive",
+    [
+      "Damage",
+      "Multi Hit",
+      "Pierce",
+      "Break Defense",
+      "Sneak Attack",
+      "Combo"
+    ]
+  ],
+  [
+    "Defensive",
+    [
+      "Armor",
+      "Ward",
+      "Quills",
+      "Hide"
+    ]
+  ],
+  [
+    "Support",
+    [
+      "Heal",
+      "Purge",
+      "Share Skill"
+    ]
+  ],
+  [
+    "Movement",
+    [
+      "Advance",
+      "Retreat",
+      "Swap",
+      "Swap Allies",
+      "Push",
+      "Pull",
+      "Switch Ranks"
+    ]
+  ],
+  [
+    "Dice",
+    [
+      "Unlock",
+      "Golden Six",
+      "Give Reroll",
+      "Give",
+      "Reroll and Give",
+      "Refund and Reroll",
+      "Flip Refund",
+      "Mirror Refund",
+      "Increment Refund",
+      "Decrement Refund"
+    ]
+  ],
+  [
+    "Conditions",
+    [
+      "Stun",
+      "Chilly",
+      "Shame",
+      "Enfeeble",
+      "Empower",
+      "Wither",
+      "Poison",
+      "Bleed",
+      "Burn"
+    ]
+  ],
+  [
+    "Resources",
+    [
+      "Lose Health",
+      "Gold",
+      "Midas"
+    ]
+  ],
+  [
+    "Summons and forms",
+    [
+      "Summon",
+      "Revert"
+    ]
+  ]
+]

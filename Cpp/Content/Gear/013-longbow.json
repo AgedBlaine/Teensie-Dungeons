@@ -1,0 +1,37 @@
+{
+  "name": "Longbow",
+  "w": 1,
+  "h": 2,
+  "art": 13,
+  "desc": "Pierces armor.",
+  "Skill": {
+    "Name": "Steady Shot",
+    "Rule": "Any",
+    "Effect": "pierce",
+    "Bonus": 2,
+    "LockMask": 0,
+    "Effects": [
+      {
+        "Kind": "Pierce",
+        "Target": "Target",
+        "Amount": 2,
+        "Dice": true,
+        "Hits": 2,
+        "BonusKind": "Damage",
+        "Creature": 0
+      }
+    ],
+    "Friendly": false,
+    "Front": 0,
+    "Caption": ""
+  },
+  "Health": 0,
+  "Dice": 0,
+  "Armor": 0,
+  "Use": [],
+  "Rerolls": 0,
+  "PathDice": 0,
+  "Price": 8,
+  "LargerPack": false,
+  "Bank": false
+}

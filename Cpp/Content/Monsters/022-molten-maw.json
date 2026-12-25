@@ -1,0 +1,85 @@
+{
+  "Name": "Molten Maw",
+  "Health": 24,
+  "Armor": 2,
+  "Dice": 3,
+  "Atlas": 18,
+  "Techniques": [
+    {
+      "Name": "Chomp!",
+      "Rule": "Double&Double",
+      "Effect": "hit",
+      "Bonus": 0,
+      "LockMask": 0,
+      "Effects": [
+        {
+          "Kind": "Damage",
+          "Target": "Target",
+          "Amount": 6,
+          "Dice": false,
+          "Hits": 2,
+          "BonusKind": "Damage",
+          "Creature": 0
+        },
+        {
+          "Kind": "Burn",
+          "Target": "Target",
+          "Amount": 3,
+          "Dice": false,
+          "Hits": 2,
+          "BonusKind": "Damage",
+          "Creature": 0
+        },
+        {
+          "Kind": "Enfeeble",
+          "Target": "Target",
+          "Amount": 1,
+          "Dice": false,
+          "Hits": 2,
+          "BonusKind": "Damage",
+          "Creature": 0
+        }
+      ],
+      "Friendly": false,
+      "Front": 0,
+      "Caption": "",
+      "Melee": true,
+      "LongRange": false,
+      "Uses": 1
+    },
+    {
+      "Name": "Rollout",
+      "Rule": "Any",
+      "Effect": "hit",
+      "Bonus": 0,
+      "LockMask": 0,
+      "Effects": [
+        {
+          "Kind": "Damage",
+          "Target": "Target",
+          "Amount": 2,
+          "Dice": false,
+          "Hits": 2,
+          "BonusKind": "Damage",
+          "Creature": 0
+        },
+        {
+          "Kind": "Burn",
+          "Target": "Target",
+          "Amount": 1,
+          "Dice": false,
+          "Hits": 2,
+          "BonusKind": "Damage",
+          "Creature": 0
+        }
+      ],
+      "Friendly": false,
+      "Front": 0,
+      "Caption": "",
+      "Melee": false,
+      "LongRange": false,
+      "Uses": 1
+    }
+  ],
+  "Effects": []
+}

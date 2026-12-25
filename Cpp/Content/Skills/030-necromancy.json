@@ -1,0 +1,56 @@
+{
+  "Name": "Necromancy",
+  "Art": 10,
+  "First": {
+    "Name": "Soul Siphon",
+    "Rule": "Any",
+    "Effect": "drain",
+    "Bonus": 0,
+    "LockMask": 0,
+    "Effects": [
+      {
+        "Kind": "Damage",
+        "Target": "Target",
+        "Amount": 0,
+        "Dice": true,
+        "Hits": 2,
+        "BonusKind": "Damage",
+        "Creature": 0
+      },
+      {
+        "Kind": "Ward",
+        "Target": "Self",
+        "Amount": 2,
+        "Dice": false,
+        "Hits": 2,
+        "BonusKind": "Damage",
+        "Creature": 0
+      }
+    ],
+    "Friendly": false,
+    "Front": 0,
+    "Caption": ""
+  },
+  "Second": {
+    "Name": "Bone Wall",
+    "Rule": "Even",
+    "Effect": "armor",
+    "Bonus": 4,
+    "LockMask": 0,
+    "Effects": [
+      {
+        "Kind": "Summon",
+        "Target": "Target",
+        "Amount": 0,
+        "Dice": false,
+        "Hits": 2,
+        "BonusKind": "Damage",
+        "Creature": 0
+      }
+    ],
+    "Friendly": true,
+    "Front": 0,
+    "Caption": ""
+  },
+  "Spell": true
+}

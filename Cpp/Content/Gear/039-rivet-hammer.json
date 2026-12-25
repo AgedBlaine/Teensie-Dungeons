@@ -1,0 +1,18 @@
+{
+  "name": "Rivet Hammer",
+  "w": 1,
+  "h": 3,
+  "art": 84,
+  "desc": "Break the last Armor to refund your lowest spent die as a 2. Once per turn.",
+  "Skill": null,
+  "Health": 0,
+  "Dice": 0,
+  "Armor": 0,
+  "Use": [],
+  "Rerolls": 0,
+  "PathDice": 0,
+  "Price": 9,
+  "LargerPack": false,
+  "Bank": false,
+  "Trait": "Rivet"
+}

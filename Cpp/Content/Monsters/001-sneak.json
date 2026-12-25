@@ -1,0 +1,51 @@
+{
+  "Name": "Sneak",
+  "Health": 20,
+  "Armor": 1,
+  "Effects": [],
+  "Dice": 2,
+  "Techniques": [
+    {
+      "Name": "Backstab",
+      "Rule": "Odd",
+      "Effect": "pierce",
+      "Bonus": 0,
+      "LockMask": 0,
+      "Effects": [
+        {
+          "Kind": "Pierce",
+          "Target": "Target",
+          "Amount": 0,
+          "Dice": true,
+          "Hits": 2,
+          "BonusKind": "Damage",
+          "Creature": 0
+        }
+      ],
+      "Friendly": false,
+      "Front": 0,
+      "Caption": ""
+    },
+    {
+      "Name": "Quick Cut",
+      "Rule": "Any",
+      "Effect": "hit",
+      "Bonus": 0,
+      "LockMask": 0,
+      "Effects": [
+        {
+          "Kind": "Damage",
+          "Target": "Target",
+          "Amount": 0,
+          "Dice": true,
+          "Hits": 2,
+          "BonusKind": "Damage",
+          "Creature": 0
+        }
+      ],
+      "Friendly": false,
+      "Front": 0,
+      "Caption": ""
+    }
+  ]
+}

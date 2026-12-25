@@ -19,3 +19,9 @@ Compare the revised cell with its neighbors on a dark dungeon background at 179 
 # Audio
 
 Read [the shared Sound Studio instructions](<E:/Tools/Sound Studio/AGENTS.md>) before audio work. Maintain the editor and sound authoring tools in that external project. Keep only game playback, game assets, packaging and the F1 integration here.
+
+# Windows development
+
+Use Cpp/Build.cmd for incremental development builds. The root launcher prefers Cpp/build/dev/bin. For data or art changes, use Cpp/Verify.ps1 catalog -AssetsOnly, or the floors or combat suite as appropriate. Omit -AssetsOnly after code changes. Use the full suite for rendering and integration checks. Cpp/Package.ps1 builds and verifies the optimized release when packaging is requested. See Cpp/README.md for the floor schema, build commands and preview options.
+
+Edit shared game data in Cpp/Content. Build-Content.cjs assembles Cpp/data/catalog.json on every sync. Keep numeric prefixes stable and append new IDs. Use Cpp/Build.cmd pack after updating supported art masters. Use Cpp/Preview.ps1 hero, enemy or floor followed by its ID for a single capture. Focused Verify.ps1 suites include lab, studio, inventory, passives, replay and render.

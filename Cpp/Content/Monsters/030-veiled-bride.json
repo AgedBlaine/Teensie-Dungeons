@@ -1,0 +1,67 @@
+{
+  "Name": "Veiled Bride",
+  "Health": 18,
+  "Armor": 0,
+  "Dice": 2,
+  "Atlas": 32,
+  "Techniques": [
+    {
+      "Name": "Cold Feet",
+      "Rule": "Odd",
+      "Effect": "hit",
+      "Bonus": 0,
+      "LockMask": 0,
+      "Effects": [
+        {
+          "Kind": "Chilly",
+          "Target": "Target",
+          "Amount": 2,
+          "Dice": false,
+          "Hits": 2,
+          "BonusKind": "Damage",
+          "Creature": 0
+        }
+      ],
+      "Friendly": false,
+      "Front": 0,
+      "Caption": "",
+      "Melee": false,
+      "LongRange": false,
+      "Uses": 1
+    },
+    {
+      "Name": "Last Dance",
+      "Rule": "Any",
+      "Effect": "hit",
+      "Bonus": 0,
+      "LockMask": 0,
+      "Effects": [
+        {
+          "Kind": "Pull",
+          "Target": "Target",
+          "Amount": 2,
+          "Dice": false,
+          "Hits": 2,
+          "BonusKind": "Damage",
+          "Creature": 0
+        },
+        {
+          "Kind": "Pierce",
+          "Target": "Target",
+          "Amount": 2,
+          "Dice": false,
+          "Hits": 2,
+          "BonusKind": "Damage",
+          "Creature": 0
+        }
+      ],
+      "Friendly": false,
+      "Front": 0,
+      "Caption": "",
+      "Melee": false,
+      "LongRange": false,
+      "Uses": 1
+    }
+  ],
+  "Effects": []
+}

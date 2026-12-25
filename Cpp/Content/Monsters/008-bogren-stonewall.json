@@ -1,0 +1,58 @@
+{
+  "Name": "Bogren Stonewall",
+  "Health": 15,
+  "Armor": 20,
+  "Dice": 1,
+  "Atlas": 4,
+  "Techniques": [
+    {
+      "Name": "Shield Heavy!",
+      "Rule": "1",
+      "Effect": "hit",
+      "Bonus": 0,
+      "LockMask": 0,
+      "Effects": [
+        {
+          "Kind": "Break Defense",
+          "Target": "Self",
+          "Amount": 20,
+          "Dice": false,
+          "Hits": 2,
+          "BonusKind": "Damage",
+          "Creature": 0
+        }
+      ],
+      "Friendly": true,
+      "Front": 0,
+      "Caption": "",
+      "Melee": false,
+      "LongRange": false,
+      "Uses": 1
+    },
+    {
+      "Name": "Slam",
+      "Rule": "Any",
+      "Effect": "hit",
+      "Bonus": 0,
+      "LockMask": 0,
+      "Effects": [
+        {
+          "Kind": "Damage",
+          "Target": "Target",
+          "Amount": 0,
+          "Dice": true,
+          "Hits": 2,
+          "BonusKind": "Damage",
+          "Creature": 0
+        }
+      ],
+      "Friendly": false,
+      "Front": 0,
+      "Caption": "",
+      "Melee": true,
+      "LongRange": false,
+      "Uses": 1
+    }
+  ],
+  "Effects": []
+}

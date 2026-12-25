@@ -1,0 +1,58 @@
+{
+  "Name": "Wildshaping",
+  "Art": 70,
+  "First": {
+    "Name": "Wolf Fang",
+    "Rule": "Odd",
+    "Effect": "drain",
+    "Bonus": 3,
+    "LockMask": 0,
+    "Effects": [
+      {
+        "Kind": "Damage",
+        "Target": "Target",
+        "Amount": 2,
+        "Dice": true,
+        "Hits": 2,
+        "BonusKind": "Damage",
+        "Creature": 0
+      },
+      {
+        "Kind": "Bleed",
+        "Target": "Target",
+        "Amount": 2,
+        "Dice": false,
+        "Hits": 2,
+        "BonusKind": "Damage",
+        "Creature": 0
+      }
+    ],
+    "Friendly": false,
+    "Front": 0,
+    "Caption": ""
+  },
+  "Second": {
+    "Name": "Bear Form",
+    "Rule": "Any",
+    "Effect": "hit",
+    "Bonus": 0,
+    "LockMask": 0,
+    "Effects": [
+      {
+        "Kind": "Summon",
+        "Target": "Self",
+        "Amount": 5,
+        "Dice": false,
+        "Hits": 2,
+        "BonusKind": "Damage",
+        "Creature": 5
+      }
+    ],
+    "Friendly": true,
+    "Front": 0,
+    "Caption": "",
+    "Melee": false,
+    "LongRange": false,
+    "Uses": 1
+  }
+}

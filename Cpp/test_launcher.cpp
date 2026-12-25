@@ -7,7 +7,9 @@ int WINAPI wWinMain(HINSTANCE, HINSTANCE, PWSTR args, int) {
     if (!length || length >= 32768) return 1;
     std::wstring dir(path, length);
     dir.resize(dir.find_last_of(L'\\') + 1);
-    dir += L"Cpp\\dist";
+    auto dev = dir + L"Cpp\\build\\dev\\bin";
+    dir = GetFileAttributesW((dev + L"\\Teensie Dungeons.exe").c_str()) != INVALID_FILE_ATTRIBUTES
+        ? dev : dir + L"Cpp\\dist";
     auto exe = dir + L"\\Teensie Dungeons.exe";
     auto command = L"\"" + exe + L"\" " + args;
     STARTUPINFOW startup{sizeof(STARTUPINFOW)};

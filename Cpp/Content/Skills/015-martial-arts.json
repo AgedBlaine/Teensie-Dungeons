@@ -1,0 +1,55 @@
+{
+  "Name": "Martial Arts",
+  "Art": 40,
+  "First": {
+    "Name": "Flurry of Blows",
+    "Rule": "Even",
+    "Effect": "sweep",
+    "Bonus": 2,
+    "LockMask": 0,
+    "Effects": [
+      {
+        "Kind": "Multi Hit",
+        "Target": "Target",
+        "Amount": 0,
+        "Dice": true,
+        "Hits": 2,
+        "BonusKind": "Damage",
+        "Creature": 0
+      }
+    ],
+    "Friendly": false,
+    "Front": 0,
+    "Caption": ""
+  },
+  "Second": {
+    "Name": "Stunning Strike",
+    "Rule": "Any",
+    "Effect": "Stun",
+    "Bonus": 0,
+    "LockMask": 0,
+    "Effects": [
+      {
+        "Kind": "Damage",
+        "Target": "Target",
+        "Amount": 0,
+        "Dice": true,
+        "Hits": 2,
+        "BonusKind": "Damage",
+        "Creature": 0
+      },
+      {
+        "Kind": "Stun",
+        "Target": "Target",
+        "Amount": 2,
+        "Dice": false,
+        "Hits": 2,
+        "BonusKind": "Damage",
+        "Creature": 0
+      }
+    ],
+    "Friendly": false,
+    "Front": 0,
+    "Caption": ""
+  }
+}

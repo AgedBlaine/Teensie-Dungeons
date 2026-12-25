@@ -1,0 +1,101 @@
+{
+  "Name": "Mossroot Keep",
+  "StewCost": 15,
+  "StewHeal": 8,
+  "CampHeal": 30,
+  "FloorHeal": 12,
+  "FloorHealth": 4,
+  "ScalingStarts": 4,
+  "Floors": [
+    {
+      "Name": "Mossroot Keep",
+      "Background": "hall",
+      "Weather": "Embers",
+      "Boss": 3,
+      "BossSize": 204,
+      "Hover": false,
+      "Roster": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ]
+    },
+    {
+      "Name": "The Elemental Garden",
+      "Background": "garden",
+      "Weather": "Fireflies",
+      "Boss": 23,
+      "BossSize": 179,
+      "Hover": false,
+      "Roster": [
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23
+      ]
+    },
+    {
+      "Name": "The Crying Crypt",
+      "Background": "crypt",
+      "Weather": "Rain",
+      "Boss": 33,
+      "BossSize": 218,
+      "Hover": true,
+      "Roster": [
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32
+      ]
+    },
+    {
+      "Name": "The Rimevault",
+      "Background": "frost",
+      "Weather": "Snow",
+      "Boss": 39,
+      "BossSize": 218,
+      "Hover": false,
+      "Roster": [
+        34,
+        35,
+        36,
+        37,
+        38
+      ]
+    }
+  ],
+  "Paths": 5,
+  "CampPath": 3,
+  "PathDice": 3,
+  "MajorHealth": 8,
+  "MajorArmor": 1,
+  "MajorEnemies": 3,
+  "MinorMax": 4,
+  "EquipmentStock": 4,
+  "ConsumableStock": 2,
+  "MinorGold": 1,
+  "MinorGrowth": 1,
+  "MinorVariance": 1,
+  "MajorGold": 5,
+  "MajorGrowth": 3,
+  "Loot": 2,
+  "BossLoot": 3
+}

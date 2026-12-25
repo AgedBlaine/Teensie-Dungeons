@@ -1,0 +1,20 @@
+{
+  "Name": "Monkey Monk",
+  "Health": 20,
+  "Title": "Agile brawler",
+  "Innates": [
+    15,
+    16,
+    9,
+    5
+  ],
+  "Gear": [
+    14,
+    6,
+    17,
+    58,
+    33
+  ],
+  "Dice": 3,
+  "Sprite": -1
+}

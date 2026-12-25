@@ -1,0 +1,18 @@
+{
+  "name": "Bell of Release",
+  "w": 1,
+  "h": 1,
+  "art": 81,
+  "desc": "Unlock an ally's die to also Purge 6 on that ally.",
+  "Skill": null,
+  "Health": 0,
+  "Dice": 0,
+  "Armor": 0,
+  "Use": [],
+  "Rerolls": 0,
+  "PathDice": 0,
+  "Price": 9,
+  "LargerPack": false,
+  "Bank": false,
+  "Trait": "Release"
+}

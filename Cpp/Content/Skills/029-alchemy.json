@@ -1,0 +1,64 @@
+{
+  "Name": "Alchemy",
+  "Art": 48,
+  "First": {
+    "Name": "Acid Flask",
+    "Rule": "Odd",
+    "Effect": "poison",
+    "Bonus": 2,
+    "LockMask": 0,
+    "Effects": [
+      {
+        "Kind": "Break Defense",
+        "Target": "Target",
+        "Amount": 2,
+        "Dice": false,
+        "Hits": 2,
+        "BonusKind": "Damage",
+        "Creature": 0
+      },
+      {
+        "Kind": "Poison",
+        "Target": "Target",
+        "Amount": 2,
+        "Dice": false,
+        "Hits": 2,
+        "BonusKind": "Damage",
+        "Creature": 0
+      }
+    ],
+    "Friendly": false,
+    "Front": 0,
+    "Caption": ""
+  },
+  "Second": {
+    "Name": "Distill",
+    "Rule": "Any",
+    "Effect": "mend",
+    "Bonus": 1,
+    "LockMask": 0,
+    "Effects": [
+      {
+        "Kind": "Purge",
+        "Target": "Target",
+        "Amount": 2,
+        "Dice": false,
+        "Hits": 2,
+        "BonusKind": "Damage",
+        "Creature": 0
+      },
+      {
+        "Kind": "Give Reroll",
+        "Target": "Target",
+        "Amount": 1,
+        "Dice": false,
+        "Hits": 2,
+        "BonusKind": "Damage",
+        "Creature": 0
+      }
+    ],
+    "Friendly": true,
+    "Front": 0,
+    "Caption": ""
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "name": "Mirage Gauntlet",
+  "w": 1,
+  "h": 1,
+  "art": 130,
+  "desc": "When you use Flurry of Blows, gain 1 Ward.",
+  "Skill": null,
+  "Health": 0,
+  "Dice": 0,
+  "Armor": 0,
+  "Use": [],
+  "Rerolls": 0,
+  "PathDice": 0,
+  "Price": 8,
+  "LargerPack": false,
+  "Bank": false,
+  "Trait": "Mirage"
+}

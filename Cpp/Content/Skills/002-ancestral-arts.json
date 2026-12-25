@@ -1,0 +1,64 @@
+{
+  "Name": "Ancestral Arts",
+  "Art": 53,
+  "First": {
+    "Name": "Thunder Shout",
+    "Rule": "4+",
+    "Effect": "sweep",
+    "Bonus": 2,
+    "LockMask": 0,
+    "Effects": [
+      {
+        "Kind": "Damage",
+        "Target": "Target",
+        "Amount": 2,
+        "Dice": true,
+        "Hits": 2,
+        "BonusKind": "Damage",
+        "Creature": 0
+      },
+      {
+        "Kind": "Damage",
+        "Target": "Others",
+        "Amount": 2,
+        "Dice": false,
+        "Hits": 2,
+        "BonusKind": "Damage",
+        "Creature": 0
+      }
+    ],
+    "Friendly": false,
+    "Front": 0,
+    "Caption": ""
+  },
+  "Second": {
+    "Name": "Guardian Spirit",
+    "Rule": "Any",
+    "Effect": "armor",
+    "Bonus": 1,
+    "LockMask": 0,
+    "Effects": [
+      {
+        "Kind": "Ward",
+        "Target": "Target",
+        "Amount": 2,
+        "Dice": false,
+        "Hits": 2,
+        "BonusKind": "Damage",
+        "Creature": 0
+      },
+      {
+        "Kind": "Unlock",
+        "Target": "Target",
+        "Amount": 1,
+        "Dice": false,
+        "Hits": 2,
+        "BonusKind": "Damage",
+        "Creature": 0
+      }
+    ],
+    "Friendly": true,
+    "Front": 0,
+    "Caption": ""
+  }
+}

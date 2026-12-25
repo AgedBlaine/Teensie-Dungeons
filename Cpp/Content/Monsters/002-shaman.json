@@ -1,0 +1,60 @@
+{
+  "Name": "Shaman",
+  "Health": 16,
+  "Armor": 0,
+  "Effects": [],
+  "Dice": 2,
+  "Techniques": [
+    {
+      "Name": "Cinder Hex",
+      "Rule": "4+",
+      "Effect": "fire",
+      "Bonus": 0,
+      "LockMask": 0,
+      "Effects": [
+        {
+          "Kind": "Damage",
+          "Target": "Target",
+          "Amount": 0,
+          "Dice": true,
+          "Hits": 2,
+          "BonusKind": "Damage",
+          "Creature": 0
+        },
+        {
+          "Kind": "Burn",
+          "Target": "Target",
+          "Amount": 1,
+          "Dice": false,
+          "Hits": 2,
+          "BonusKind": "Damage",
+          "Creature": 0
+        }
+      ],
+      "Friendly": false,
+      "Front": 0,
+      "Caption": ""
+    },
+    {
+      "Name": "Spark",
+      "Rule": "Any",
+      "Effect": "hit",
+      "Bonus": 0,
+      "LockMask": 0,
+      "Effects": [
+        {
+          "Kind": "Damage",
+          "Target": "Target",
+          "Amount": 0,
+          "Dice": true,
+          "Hits": 2,
+          "BonusKind": "Damage",
+          "Creature": 0
+        }
+      ],
+      "Friendly": false,
+      "Front": 0,
+      "Caption": ""
+    }
+  ]
+}

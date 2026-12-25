@@ -1,0 +1,56 @@
+{
+  "Name": "Bardic Magic",
+  "Art": 45,
+  "First": {
+    "Name": "Serenade",
+    "Rule": "Any",
+    "Effect": "heal",
+    "Bonus": 1,
+    "LockMask": 0,
+    "Effects": [
+      {
+        "Kind": "Give",
+        "Target": "Target",
+        "Amount": 1,
+        "Dice": false,
+        "Hits": 2,
+        "BonusKind": "Damage",
+        "Creature": 0
+      },
+      {
+        "Kind": "Share Skill",
+        "Target": "Self",
+        "Amount": 1,
+        "Dice": false,
+        "Hits": 2,
+        "BonusKind": "Damage",
+        "Creature": 0
+      }
+    ],
+    "Friendly": true,
+    "Front": 0,
+    "Caption": ""
+  },
+  "Second": {
+    "Name": "Crescendo",
+    "Rule": "Even",
+    "Effect": "sweep",
+    "Bonus": 2,
+    "LockMask": 0,
+    "Effects": [
+      {
+        "Kind": "Ward",
+        "Target": "Allies",
+        "Amount": 1,
+        "Dice": false,
+        "Hits": 2,
+        "BonusKind": "Damage",
+        "Creature": 0
+      }
+    ],
+    "Friendly": true,
+    "Front": 0,
+    "Caption": ""
+  },
+  "Spell": true
+}

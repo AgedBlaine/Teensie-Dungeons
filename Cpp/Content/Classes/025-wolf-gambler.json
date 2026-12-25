@@ -1,0 +1,19 @@
+{
+  "Name": "Wolf Gambler",
+  "Health": 18,
+  "Title": "The Last Bet",
+  "Innates": [
+    41,
+    10,
+    31,
+    9
+  ],
+  "Gear": [
+    53,
+    15,
+    9,
+    26
+  ],
+  "Dice": 3,
+  "Sprite": 25
+}

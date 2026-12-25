@@ -1,0 +1,21 @@
+{
+  "Name": "Lizard Dragoon",
+  "Health": 22,
+  "Title": "Scaled vanguard",
+  "Innates": [
+    14,
+    4,
+    1,
+    9
+  ],
+  "Gear": [
+    14,
+    8,
+    21,
+    18,
+    17,
+    32
+  ],
+  "Dice": 2,
+  "Sprite": -1
+}

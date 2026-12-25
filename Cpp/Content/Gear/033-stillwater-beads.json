@@ -1,0 +1,18 @@
+{
+  "name": "Stillwater Beads",
+  "w": 1,
+  "h": 1,
+  "art": 78,
+  "desc": "If all starting dice are odd, automatically reroll once.",
+  "Skill": null,
+  "Health": 0,
+  "Dice": 0,
+  "Armor": 0,
+  "Use": [],
+  "Rerolls": 0,
+  "PathDice": 0,
+  "Price": 8,
+  "LargerPack": false,
+  "Bank": false,
+  "Trait": "Stillwater"
+}

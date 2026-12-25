@@ -1,0 +1,18 @@
+{
+  "name": "Silvered Inkpot",
+  "w": 1,
+  "h": 1,
+  "art": 118,
+  "desc": "Spend doubles to give the lowest HP uncovered ally a 4 HP Decoy. Once per round.",
+  "Skill": null,
+  "Health": 0,
+  "Dice": 0,
+  "Armor": 0,
+  "Use": [],
+  "Rerolls": 0,
+  "PathDice": 0,
+  "Price": 9,
+  "LargerPack": false,
+  "Bank": false,
+  "Trait": "Inkpot"
+}

@@ -1,0 +1,20 @@
+{
+  "Name": "Fish Pirate",
+  "Health": 20,
+  "Title": "Scourge of the Shallows",
+  "Innates": [
+    40,
+    10,
+    12,
+    31
+  ],
+  "Gear": [
+    15,
+    46,
+    9,
+    26,
+    52
+  ],
+  "Dice": 2,
+  "Sprite": 24
+}

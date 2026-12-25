@@ -1,0 +1,18 @@
+{
+  "name": "Crosswind Fan",
+  "w": 2,
+  "h": 1,
+  "art": 88,
+  "desc": "Break 1 Armor when you Push or Pull an enemy.",
+  "Skill": null,
+  "Health": 0,
+  "Dice": 0,
+  "Armor": 0,
+  "Use": [],
+  "Rerolls": 0,
+  "PathDice": 0,
+  "Price": 8,
+  "LargerPack": false,
+  "Bank": false,
+  "Trait": "Crosswind"
+}

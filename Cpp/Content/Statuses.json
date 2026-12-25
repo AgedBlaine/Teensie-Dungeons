@@ -1,0 +1,44 @@
+{
+  "Stun": {
+    "Cap": 6,
+    "Recovery": "Roll",
+    "Purgeable": true
+  },
+  "Chilly": {
+    "Cap": 6,
+    "Recovery": "Roll",
+    "Purgeable": true
+  },
+  "Poison": {
+    "Cap": 0,
+    "Recovery": "Decay",
+    "Purgeable": true,
+    "Decay": 1
+  },
+  "Bleed": {
+    "Cap": 6,
+    "Recovery": "Roll",
+    "Purgeable": true
+  },
+  "Enfeeble": {
+    "Cap": 6,
+    "Recovery": "Roll",
+    "Purgeable": true
+  },
+  "Empower": {
+    "Cap": 6,
+    "Recovery": "Keep",
+    "Purgeable": false
+  },
+  "Wither": {
+    "Cap": 6,
+    "Recovery": "Roll",
+    "Purgeable": true
+  },
+  "Burn": {
+    "Cap": 0,
+    "Recovery": "Clear",
+    "Purgeable": true,
+    "Cost": 2
+  }
+}

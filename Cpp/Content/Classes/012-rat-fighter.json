@@ -1,0 +1,20 @@
+{
+  "Name": "Rat Fighter",
+  "Health": 20,
+  "Title": "Weapon master",
+  "Innates": [
+    5,
+    9,
+    1,
+    32
+  ],
+  "Gear": [
+    6,
+    15,
+    21,
+    12,
+    9
+  ],
+  "Dice": 2,
+  "Sprite": -1
+}

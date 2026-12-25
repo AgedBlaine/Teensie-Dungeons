@@ -1,0 +1,34 @@
+{
+  "Name": "Effigy",
+  "Health": 12,
+  "Armor": 0,
+  "Dice": 1,
+  "Atlas": 20,
+  "Techniques": [
+    {
+      "Name": "Ward",
+      "Rule": "Any",
+      "Effect": "hit",
+      "Bonus": 0,
+      "LockMask": 0,
+      "Effects": [
+        {
+          "Kind": "Ward",
+          "Target": "Target",
+          "Amount": 4,
+          "Dice": false,
+          "Hits": 2,
+          "BonusKind": "Damage",
+          "Creature": 0
+        }
+      ],
+      "Friendly": true,
+      "Front": 0,
+      "Caption": "",
+      "Melee": false,
+      "LongRange": false,
+      "Uses": 1
+    }
+  ],
+  "Effects": []
+}

@@ -1,0 +1,133 @@
+{
+  "Name": "Frozen Death Knight",
+  "Health": 62,
+  "Armor": 2,
+  "Dice": 4,
+  "Atlas": 41,
+  "Techniques": [
+    {
+      "Name": "Whiteout",
+      "Rule": "Double&Double",
+      "Effect": "hit",
+      "Bonus": 0,
+      "LockMask": 0,
+      "Effects": [
+        {
+          "Kind": "Damage",
+          "Target": "Enemies",
+          "Amount": 2,
+          "Dice": false,
+          "Hits": 2,
+          "BonusKind": "Damage",
+          "Creature": 0
+        },
+        {
+          "Kind": "Chilly",
+          "Target": "Enemies",
+          "Amount": 1,
+          "Dice": false,
+          "Hits": 2,
+          "BonusKind": "Damage",
+          "Creature": 0
+        }
+      ],
+      "Friendly": false,
+      "Front": 0,
+      "Caption": "",
+      "Melee": false,
+      "LongRange": false,
+      "Uses": 1
+    },
+    {
+      "Name": "Rune Cleave",
+      "Rule": "Even",
+      "Effect": "hit",
+      "Bonus": 0,
+      "LockMask": 0,
+      "Effects": [
+        {
+          "Kind": "Damage",
+          "Target": "Target",
+          "Amount": 1,
+          "Dice": true,
+          "Hits": 2,
+          "BonusKind": "Damage",
+          "Creature": 0
+        },
+        {
+          "Kind": "Chilly",
+          "Target": "Target",
+          "Amount": 3,
+          "Dice": false,
+          "Hits": 2,
+          "BonusKind": "Damage",
+          "Creature": 0
+        }
+      ],
+      "Friendly": false,
+      "Front": 0,
+      "Caption": "",
+      "Melee": true,
+      "LongRange": false,
+      "Uses": 1
+    },
+    {
+      "Name": "Armor Breaker",
+      "Rule": "Odd",
+      "Effect": "hit",
+      "Bonus": 0,
+      "LockMask": 0,
+      "Effects": [
+        {
+          "Kind": "Break Defense",
+          "Target": "Target",
+          "Amount": 2,
+          "Dice": false,
+          "Hits": 2,
+          "BonusKind": "Damage",
+          "Creature": 0
+        },
+        {
+          "Kind": "Damage",
+          "Target": "Target",
+          "Amount": 3,
+          "Dice": false,
+          "Hits": 2,
+          "BonusKind": "Damage",
+          "Creature": 0
+        }
+      ],
+      "Friendly": false,
+      "Front": 0,
+      "Caption": "",
+      "Melee": true,
+      "LongRange": false,
+      "Uses": 1
+    },
+    {
+      "Name": "Frostbrand",
+      "Rule": "Any",
+      "Effect": "hit",
+      "Bonus": 0,
+      "LockMask": 0,
+      "Effects": [
+        {
+          "Kind": "Pierce",
+          "Target": "Target",
+          "Amount": 0,
+          "Dice": true,
+          "Hits": 2,
+          "BonusKind": "Damage",
+          "Creature": 0
+        }
+      ],
+      "Friendly": false,
+      "Front": 0,
+      "Caption": "",
+      "Melee": false,
+      "LongRange": false,
+      "Uses": 1
+    }
+  ],
+  "Effects": []
+}

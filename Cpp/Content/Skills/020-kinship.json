@@ -1,0 +1,55 @@
+{
+  "Name": "Kinship",
+  "Art": 54,
+  "First": {
+    "Name": "Warmth",
+    "Rule": "Any",
+    "Effect": "heal",
+    "Bonus": 2,
+    "LockMask": 0,
+    "Effects": [
+      {
+        "Kind": "Purge",
+        "Target": "Target",
+        "Amount": 3,
+        "Dice": false,
+        "Hits": 2,
+        "BonusKind": "Damage",
+        "Creature": 0
+      },
+      {
+        "Kind": "Ward",
+        "Target": "Target",
+        "Amount": 1,
+        "Dice": false,
+        "Hits": 2,
+        "BonusKind": "Damage",
+        "Creature": 0
+      }
+    ],
+    "Friendly": true,
+    "Front": 0,
+    "Caption": ""
+  },
+  "Second": {
+    "Name": "Share the Hunt",
+    "Rule": "Any&Any",
+    "Effect": "sweep",
+    "Bonus": 4,
+    "LockMask": 0,
+    "Effects": [
+      {
+        "Kind": "Give",
+        "Target": "Target",
+        "Amount": 1,
+        "Dice": false,
+        "Hits": 2,
+        "BonusKind": "Damage",
+        "Creature": 0
+      }
+    ],
+    "Friendly": true,
+    "Front": 0,
+    "Caption": ""
+  }
+}

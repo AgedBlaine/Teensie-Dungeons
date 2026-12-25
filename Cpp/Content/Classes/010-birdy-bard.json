@@ -1,0 +1,20 @@
+{
+  "Name": "Birdy Bard",
+  "Health": 18,
+  "Title": "Song of courage",
+  "Innates": [
+    23,
+    0,
+    20,
+    9
+  ],
+  "Gear": [
+    19,
+    9,
+    15,
+    2,
+    37
+  ],
+  "Dice": 2,
+  "Sprite": -1
+}

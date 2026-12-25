@@ -1,0 +1,56 @@
+{
+  "Name": "Illusion Magic",
+  "Art": 42,
+  "First": {
+    "Name": "Mirror Image",
+    "Rule": "Odd",
+    "Effect": "guard",
+    "Bonus": 3,
+    "LockMask": 0,
+    "Effects": [
+      {
+        "Kind": "Swap Allies",
+        "Target": "Target",
+        "Amount": 1,
+        "Dice": false,
+        "Hits": 2,
+        "BonusKind": "Damage",
+        "Creature": 0
+      }
+    ],
+    "Friendly": true,
+    "Front": 0,
+    "Caption": ""
+  },
+  "Second": {
+    "Name": "False Light",
+    "Rule": "Any",
+    "Effect": "weaken",
+    "Bonus": 0,
+    "LockMask": 0,
+    "Effects": [
+      {
+        "Kind": "Enfeeble",
+        "Target": "Target",
+        "Amount": 3,
+        "Dice": false,
+        "Hits": 2,
+        "BonusKind": "Damage",
+        "Creature": 0
+      },
+      {
+        "Kind": "Push",
+        "Target": "Target",
+        "Amount": 1,
+        "Dice": false,
+        "Hits": 2,
+        "BonusKind": "Damage",
+        "Creature": 0
+      }
+    ],
+    "Friendly": false,
+    "Front": 0,
+    "Caption": ""
+  },
+  "Spell": true
+}

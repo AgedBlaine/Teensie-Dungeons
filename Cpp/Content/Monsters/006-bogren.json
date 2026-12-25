@@ -1,0 +1,34 @@
+{
+  "Name": "Bogren",
+  "Health": 12,
+  "Armor": 0,
+  "Dice": 1,
+  "Atlas": 2,
+  "Techniques": [
+    {
+      "Name": "Peck",
+      "Rule": "Any",
+      "Effect": "hit",
+      "Bonus": 0,
+      "LockMask": 0,
+      "Effects": [
+        {
+          "Kind": "Damage",
+          "Target": "Target",
+          "Amount": -2,
+          "Dice": true,
+          "Hits": 2,
+          "BonusKind": "Damage",
+          "Creature": 0
+        }
+      ],
+      "Friendly": false,
+      "Front": 0,
+      "Caption": "",
+      "Melee": true,
+      "LongRange": false,
+      "Uses": 1
+    }
+  ],
+  "Effects": []
+}

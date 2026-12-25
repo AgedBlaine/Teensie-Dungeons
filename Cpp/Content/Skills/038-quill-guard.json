@@ -1,0 +1,71 @@
+{
+  "Name": "Quill Guard",
+  "Art": 111,
+  "First": {
+    "Name": "Bristle",
+    "Rule": "Any",
+    "Effect": "guard",
+    "Bonus": 0,
+    "LockMask": 0,
+    "Effects": [
+      {
+        "Kind": "Ward",
+        "Target": "Self",
+        "Amount": 2,
+        "Dice": false,
+        "Hits": 2,
+        "BonusKind": "Damage",
+        "Creature": 0
+      },
+      {
+        "Kind": "Quills",
+        "Target": "Self",
+        "Amount": 2,
+        "Dice": false,
+        "Hits": 2,
+        "BonusKind": "Damage",
+        "Creature": 0
+      }
+    ],
+    "Friendly": true,
+    "Front": 0,
+    "Caption": "",
+    "Melee": false,
+    "LongRange": false,
+    "Uses": 1
+  },
+  "Second": {
+    "Name": "Intercept",
+    "Rule": "Even",
+    "Effect": "guard",
+    "Bonus": 0,
+    "LockMask": 0,
+    "Effects": [
+      {
+        "Kind": "Swap",
+        "Target": "Target",
+        "Amount": 1,
+        "Dice": false,
+        "Hits": 2,
+        "BonusKind": "Damage",
+        "Creature": 0
+      },
+      {
+        "Kind": "Ward",
+        "Target": "Target",
+        "Amount": 2,
+        "Dice": false,
+        "Hits": 2,
+        "BonusKind": "Damage",
+        "Creature": 0
+      }
+    ],
+    "Friendly": true,
+    "Front": 0,
+    "Caption": "",
+    "Melee": false,
+    "LongRange": false,
+    "Uses": 1
+  },
+  "Spell": false
+}

@@ -1,0 +1,18 @@
+{
+  "name": "Rage Belt",
+  "w": 2,
+  "h": 1,
+  "art": 73,
+  "desc": "When a hit drops you below half HP, gain 1 Rage die for this battle.",
+  "Skill": null,
+  "Health": 0,
+  "Dice": 0,
+  "Armor": 0,
+  "Use": [],
+  "Rerolls": 0,
+  "PathDice": 0,
+  "Price": 9,
+  "LargerPack": false,
+  "Bank": false,
+  "Trait": "Rage"
+}

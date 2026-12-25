@@ -1,0 +1,28 @@
+{
+  "name": "Quickening Potion",
+  "w": 1,
+  "h": 1,
+  "art": 138,
+  "desc": "Gain a golden 6 for this turn.",
+  "Skill": null,
+  "Health": 0,
+  "Dice": 0,
+  "Armor": 0,
+  "Use": [
+    {
+      "Kind": "Golden Six",
+      "Target": "Self",
+      "Amount": 1,
+      "Dice": false,
+      "Hits": 2,
+      "BonusKind": "Damage",
+      "Creature": 0
+    }
+  ],
+  "Rerolls": 0,
+  "PathDice": 0,
+  "Price": 6,
+  "LargerPack": false,
+  "Bank": false,
+  "Potion": true
+}

@@ -1,0 +1,56 @@
+#pragma once
+void visualTests(const string &modeArg){
+    ofstream log("../quick.log");
+    if(modeArg=="--verify-studio-ui"){
+        view=Home;studio=true;mode=Catalog;
+        for(string group:{"Gear","Dungeon"}){
+            section=group;record=group=="Gear"?6:0;editingObject=nullptr;
+            frame();
+            auto tabs=deskUI::pages(draftObject);
+            for(int i=0;i<tabs.size();i++){
+                deskUI::session.tab=i;
+                frame();frame();
+                saveTestFrame(("studio-"+group+"-"+str(i)+".png").c_str());
+                if(group=="Gear" && tabs[i]=="Passives"){
+                    auto prior=draftObject;
+                    for(bool down:{false,true,false}){beginUI({374,295},down);studioUI();endUI();}
+                    require(draftObject.contains("Passive"),"Enable custom passive");
+                    frame();saveTestFrame("passive-builder.png");
+                    deskUI::session.restore(draftObject,false);
+                    require(draftObject==prior,"Undo custom passive");
+                }
+            }
+            require(!deskUI::dirty(),"Studio navigation changed "+group);
+            log<<"PASS "<<group<<" editor"<<endl;
+        }
+    }else{
+        for(int f=1;f<=floorCount();++f){
+            lab::depth=f;lab::kind=2;lab::start();
+            game.act({RollTurn});
+            beginUI();stage();desk();endUI();
+            saveTestFrame(("floor-"+str(f)+".png").c_str());
+            log<<"PASS floor "<<f<<endl;
+        }
+    }
+    log<<"OK"<<endl;
+}
+
+void captureOne(string kind,int id){
+    if(kind=="floor"){
+        require(id>=1 && id<=floorCount(),"Invalid floor");
+        lab::depth=id;lab::kind=2;lab::start();game.act({RollTurn});
+        beginUI();stage();desk();endUI();
+    }else{
+        bool hero=kind=="hero";
+        require((hero || kind=="enemy") && valid(dataSet.at(hero?"Classes":"Monsters"),id),"Invalid actor");
+        beginUI();box(viewportBounds(),rgb(0x171426));
+        text(txt(hero?cls(id):monster(id)),720,159,44,gold);
+        for(int i=0;i<3;++i){
+            float x=300+420*i;
+            if(hero){portrait(id,x,405,300,0,1,0xffffffff,false,HeroPose(i));portrait(id,x,632,50,0,1,0xffffffff,true,HeroPose(i));}
+            else {Unit h;h.kind=id;inactiveSprite=i==2;actorArt(h,x,405,i==0?300:i==1?179:50);inactiveSprite=false;}
+        }
+        endUI();
+    }
+    saveTestFrame(("preview-"+kind+"-"+str(id)+".png").c_str());
+}

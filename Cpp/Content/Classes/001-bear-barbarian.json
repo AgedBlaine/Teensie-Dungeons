@@ -1,0 +1,21 @@
+{
+  "Name": "Bear Barbarian",
+  "Health": 24,
+  "Title": "AKA Bearbarian",
+  "Innates": [
+    3,
+    4,
+    5,
+    32
+  ],
+  "Gear": [
+    12,
+    17,
+    8,
+    22,
+    9,
+    28
+  ],
+  "Dice": 2,
+  "Sprite": -1
+}

@@ -1,0 +1,46 @@
+{
+  "name": "Dragon Tooth",
+  "w": 1,
+  "h": 1,
+  "art": 21,
+  "desc": "Drain an enemy.",
+  "Skill": {
+    "Name": "Rend",
+    "Rule": "Odd",
+    "Effect": "drain",
+    "Bonus": 2,
+    "LockMask": 0,
+    "Effects": [
+      {
+        "Kind": "Damage",
+        "Target": "Target",
+        "Amount": 1,
+        "Dice": true,
+        "Hits": 2,
+        "BonusKind": "Damage",
+        "Creature": 0
+      },
+      {
+        "Kind": "Bleed",
+        "Target": "Target",
+        "Amount": 2,
+        "Dice": false,
+        "Hits": 2,
+        "BonusKind": "Damage",
+        "Creature": 0
+      }
+    ],
+    "Friendly": false,
+    "Front": 0,
+    "Caption": ""
+  },
+  "Health": 0,
+  "Dice": 0,
+  "Armor": 0,
+  "Use": [],
+  "Rerolls": 0,
+  "PathDice": 0,
+  "Price": 8,
+  "LargerPack": false,
+  "Bank": false
+}

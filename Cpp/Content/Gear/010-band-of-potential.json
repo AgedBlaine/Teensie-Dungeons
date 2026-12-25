@@ -1,0 +1,18 @@
+{
+  "name": "Band of Potential",
+  "w": 1,
+  "h": 1,
+  "art": 63,
+  "desc": "+1 golden die on your first turn each battle.",
+  "Trait": "Potential",
+  "Skill": null,
+  "Health": 0,
+  "Dice": 0,
+  "Armor": 0,
+  "Use": [],
+  "Rerolls": 0,
+  "PathDice": 0,
+  "Price": 14,
+  "LargerPack": false,
+  "Bank": false
+}

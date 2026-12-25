@@ -1,0 +1,64 @@
+{
+  "Name": "Dirty Fighting",
+  "Art": 36,
+  "First": {
+    "Name": "Sneak Attack",
+    "Rule": "Any",
+    "Effect": "pierce",
+    "Bonus": 1,
+    "LockMask": 0,
+    "Effects": [
+      {
+        "Kind": "Pierce",
+        "Target": "Target",
+        "Amount": 1,
+        "Dice": true,
+        "Hits": 2,
+        "BonusKind": "Damage",
+        "Creature": 0
+      },
+      {
+        "Kind": "Sneak Attack",
+        "Target": "Target",
+        "Amount": 3,
+        "Dice": false,
+        "Hits": 2,
+        "BonusKind": "Damage",
+        "Creature": 0
+      }
+    ],
+    "Friendly": false,
+    "Front": 0,
+    "Caption": ""
+  },
+  "Second": {
+    "Name": "Pickpocket",
+    "Rule": "Even",
+    "Effect": "coin",
+    "Bonus": 2,
+    "LockMask": 0,
+    "Effects": [
+      {
+        "Kind": "Gold",
+        "Target": "Self",
+        "Amount": 1,
+        "Dice": false,
+        "Hits": 2,
+        "BonusKind": "Damage",
+        "Creature": 0
+      },
+      {
+        "Kind": "Decrement Refund",
+        "Target": "Self",
+        "Amount": 1,
+        "Dice": false,
+        "Hits": 2,
+        "BonusKind": "Damage",
+        "Creature": 0
+      }
+    ],
+    "Friendly": false,
+    "Front": 0,
+    "Caption": ""
+  }
+}

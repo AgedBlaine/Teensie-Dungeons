@@ -1,0 +1,21 @@
+{
+  "Name": "Crow Rogue",
+  "Health": 16,
+  "Title": "Elusive cutpurse",
+  "Innates": [
+    10,
+    9,
+    11,
+    32
+  ],
+  "Gear": [
+    15,
+    9,
+    13,
+    23,
+    3,
+    30
+  ],
+  "Dice": 2,
+  "Sprite": -1
+}

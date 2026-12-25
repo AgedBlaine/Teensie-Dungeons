@@ -1,0 +1,18 @@
+{
+  "name": "Paired Star Charts",
+  "w": 2,
+  "h": 1,
+  "art": 79,
+  "desc": "Spend doubles to return one die as a 1. Once per turn.",
+  "Skill": null,
+  "Health": 0,
+  "Dice": 0,
+  "Armor": 0,
+  "Use": [],
+  "Rerolls": 0,
+  "PathDice": 0,
+  "Price": 9,
+  "LargerPack": false,
+  "Bank": false,
+  "Trait": "Star Charts"
+}

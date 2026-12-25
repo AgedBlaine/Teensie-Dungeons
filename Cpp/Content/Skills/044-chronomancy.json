@@ -1,0 +1,62 @@
+{
+  "Name": "Chronomancy",
+  "Art": 123,
+  "First": {
+    "Name": "Rewind",
+    "Rule": "3-",
+    "Effect": "guard",
+    "Bonus": 0,
+    "LockMask": 0,
+    "Effects": [
+      {
+        "Kind": "Flip Refund",
+        "Target": "Self",
+        "Amount": 1,
+        "Dice": false,
+        "Hits": 2,
+        "BonusKind": "Damage",
+        "Creature": 0
+      }
+    ],
+    "Friendly": true,
+    "Front": 0,
+    "Caption": "",
+    "Melee": false,
+    "LongRange": false,
+    "Uses": 1
+  },
+  "Second": {
+    "Name": "Time Slip",
+    "Rule": "4+",
+    "Effect": "hit",
+    "Bonus": 0,
+    "LockMask": 0,
+    "Effects": [
+      {
+        "Kind": "Chilly",
+        "Target": "Target",
+        "Amount": 2,
+        "Dice": false,
+        "Hits": 2,
+        "BonusKind": "Damage",
+        "Creature": 0
+      },
+      {
+        "Kind": "Damage",
+        "Target": "Target",
+        "Amount": 3,
+        "Dice": false,
+        "Hits": 2,
+        "BonusKind": "Damage",
+        "Creature": 0
+      }
+    ],
+    "Friendly": false,
+    "Front": 0,
+    "Caption": "",
+    "Melee": false,
+    "LongRange": false,
+    "Uses": 1
+  },
+  "Spell": true
+}

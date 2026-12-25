@@ -3,7 +3,7 @@
 // even when a large portrait is reduced to a tiny turn-order thumbnail.
 namespace sheets {
 struct Layout { int cols, rows; bool grayscale=false; };
-const map<string,Layout> layouts={
+const map<string,Layout> builtins={
     {"abilities",{8,6}},{"accessories",{7,3}},{"actors",{4,2,true}},
     {"beasts1",{5,2,true}},{"beasts2",{5,2,true}},{"beasts3",{5,2,true}},
     {"enemytech",{4,4}},{"classgear",{7,3}},{"cryptfolk",{3,3,true}},{"gear",{4,4}},{"icons",{4,3}},
@@ -13,6 +13,22 @@ const map<string,Layout> layouts={
     {"partyDamaged0",{5,2,true}},{"partyDamaged1",{5,2,true}},{"partyDamaged2",{5,2,true}},
     {"status",{4,2,true}},{"tideicons",{5,2}},{"consumables",{5,2}}
 };
+auto layouts=builtins;
+map<int,pair<string,int>> enemies;
+void loadEnemySheets(){
+    auto manifest=J::parse(ifstream("data/enemy-sheets.json"));
+    for(auto &sheet:manifest){
+        string name=sheet.at("Name");
+        int cols=sheet.at("Columns"), rows=sheet.at("Rows"), first=sheet.at("First");
+        if(cols<1 || rows<1 || cols>64 || rows>64 || first<36 || first>100000 || layouts.count(name) ||
+           fs::path(name).filename()!=name || !fs::is_regular_file("data/Art/"+name+".png"))
+            throw runtime_error("Invalid enemy sheet: "+name);
+        layouts[name]={cols,rows,true};
+        for(int i=0;i<cols*rows;++i)if(!enemies.emplace(first+i,make_pair(name,i)).second)
+            throw runtime_error("Overlapping enemy atlas IDs: "+name);
+    }
+}
+#include "load_registry.hpp"
 int cut(const string &name,int row,int col,int width,int cols){
     static constexpr int heroes[][6]={{0,411,796,1197,1577,1975},
         {0,394,785,1181,1594,1974},{0,397,803,1166,1599,1974}};
@@ -42,7 +58,9 @@ void upload(const string &key,Image src,bool gray){
         textures[pass?key+"-inactive":key]=t;
     }
 }
+map<fs::path,fs::file_time_type> stamps;
 void load(const fs::path &path){
+    stamps[path]=fs::last_write_time(path);
     string name=path.stem().string();
     Image src=LoadImage(path.string().c_str());
     if(!src.data)throw runtime_error("Missing image: "+name);

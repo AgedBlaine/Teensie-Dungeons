@@ -1,0 +1,21 @@
+{
+  "Name": "Crab Wrestler",
+  "Health": 26,
+  "Title": "Champion of the Tide Pools",
+  "Innates": [
+    43,
+    5,
+    1,
+    3
+  ],
+  "Gear": [
+    55,
+    7,
+    9,
+    8,
+    22,
+    12
+  ],
+  "Dice": 2,
+  "Sprite": 27
+}

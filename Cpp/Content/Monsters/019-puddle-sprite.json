@@ -1,0 +1,34 @@
+{
+  "Name": "Puddle Sprite",
+  "Health": 13,
+  "Armor": 0,
+  "Dice": 1,
+  "Atlas": 15,
+  "Techniques": [
+    {
+      "Name": "Spray",
+      "Rule": "Any",
+      "Effect": "hit",
+      "Bonus": 0,
+      "LockMask": 0,
+      "Effects": [
+        {
+          "Kind": "Damage",
+          "Target": "Target",
+          "Amount": 0,
+          "Dice": true,
+          "Hits": 2,
+          "BonusKind": "Damage",
+          "Creature": 0
+        }
+      ],
+      "Friendly": false,
+      "Front": 0,
+      "Caption": "",
+      "Melee": false,
+      "LongRange": true,
+      "Uses": 1
+    }
+  ],
+  "Effects": []
+}

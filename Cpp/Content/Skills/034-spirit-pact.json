@@ -1,0 +1,53 @@
+{
+  "Name": "Spirit Pact",
+  "Art": 57,
+  "First": {
+    "Name": "Call Imp",
+    "Rule": "Any",
+    "Effect": "hit",
+    "Bonus": 0,
+    "LockMask": 0,
+    "Effects": [
+      {
+        "Kind": "Summon",
+        "Target": "Target",
+        "Amount": 3,
+        "Dice": false,
+        "Hits": 2,
+        "BonusKind": "Damage",
+        "Creature": 3
+      }
+    ],
+    "Friendly": true,
+    "Front": 0,
+    "Caption": "",
+    "Melee": false,
+    "LongRange": false,
+    "Uses": 1
+  },
+  "Second": {
+    "Name": "Call Ghost",
+    "Rule": "Any",
+    "Effect": "hit",
+    "Bonus": 0,
+    "LockMask": 0,
+    "Effects": [
+      {
+        "Kind": "Summon",
+        "Target": "Target",
+        "Amount": 4,
+        "Dice": false,
+        "Hits": 2,
+        "BonusKind": "Damage",
+        "Creature": 4
+      }
+    ],
+    "Friendly": true,
+    "Front": 0,
+    "Caption": "",
+    "Melee": false,
+    "LongRange": false,
+    "Uses": 1
+  },
+  "Spell": true
+}

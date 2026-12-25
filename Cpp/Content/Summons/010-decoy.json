@@ -1,0 +1,6 @@
+{
+  "Name": "Decoy",
+  "Health": 4,
+  "Sprite": 23,
+  "Decoy": true
+}

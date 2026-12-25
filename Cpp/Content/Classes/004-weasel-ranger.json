@@ -1,0 +1,21 @@
+{
+  "Name": "Weasel Ranger",
+  "Health": 18,
+  "Title": "Eagle-eyed hunter",
+  "Innates": [
+    12,
+    13,
+    9,
+    20
+  ],
+  "Gear": [
+    13,
+    9,
+    15,
+    23,
+    20,
+    31
+  ],
+  "Dice": 2,
+  "Sprite": -1
+}

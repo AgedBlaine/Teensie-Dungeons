@@ -1,0 +1,19 @@
+{
+  "Name": "Moth Oracle",
+  "Health": 16,
+  "Title": "Reader of Moonlight",
+  "Innates": [
+    37,
+    18,
+    6,
+    22
+  ],
+  "Gear": [
+    16,
+    2,
+    11,
+    49
+  ],
+  "Dice": 3,
+  "Sprite": 21
+}

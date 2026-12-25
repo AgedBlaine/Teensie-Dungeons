@@ -1,0 +1,27 @@
+{
+  "name": "Storm scroll",
+  "w": 2,
+  "h": 1,
+  "art": 52,
+  "desc": "Deal 3 damage to\nevery enemy.",
+  "Skill": null,
+  "Health": 0,
+  "Dice": 0,
+  "Armor": 0,
+  "Use": [
+    {
+      "Kind": "Damage",
+      "Target": "Enemies",
+      "Amount": 3,
+      "Dice": false,
+      "Hits": 2,
+      "BonusKind": "Damage",
+      "Creature": 0
+    }
+  ],
+  "Rerolls": 0,
+  "PathDice": 0,
+  "Price": 5,
+  "LargerPack": false,
+  "Bank": false
+}

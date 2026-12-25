@@ -1,0 +1,21 @@
+{
+  "Name": "Frog Poxmancer",
+  "Health": 18,
+  "Title": "Toxic spellcaster",
+  "Innates": [
+    26,
+    11,
+    17,
+    19
+  ],
+  "Gear": [
+    23,
+    11,
+    16,
+    9,
+    20,
+    40
+  ],
+  "Dice": 2,
+  "Sprite": -1
+}

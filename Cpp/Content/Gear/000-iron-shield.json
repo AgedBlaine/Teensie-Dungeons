@@ -1,0 +1,17 @@
+{
+  "name": "Iron shield",
+  "w": 2,
+  "h": 2,
+  "art": 51,
+  "desc": "",
+  "Skill": null,
+  "Health": 0,
+  "Dice": 0,
+  "Armor": 2,
+  "Use": [],
+  "Rerolls": 0,
+  "PathDice": 0,
+  "Price": 8,
+  "LargerPack": false,
+  "Bank": false
+}

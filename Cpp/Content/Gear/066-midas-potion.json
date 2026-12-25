@@ -1,0 +1,28 @@
+{
+  "name": "Midas Potion",
+  "w": 1,
+  "h": 1,
+  "art": 139,
+  "desc": "Spend all remaining dice for 3 gold each.",
+  "Skill": null,
+  "Health": 0,
+  "Dice": 0,
+  "Armor": 0,
+  "Use": [
+    {
+      "Kind": "Midas",
+      "Target": "Self",
+      "Amount": 3,
+      "Dice": false,
+      "Hits": 2,
+      "BonusKind": "Damage",
+      "Creature": 0
+    }
+  ],
+  "Rerolls": 0,
+  "PathDice": 0,
+  "Price": 6,
+  "LargerPack": false,
+  "Bank": false,
+  "Potion": true
+}

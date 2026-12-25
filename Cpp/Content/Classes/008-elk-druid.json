@@ -1,0 +1,22 @@
+{
+  "Name": "Elk Druid",
+  "Health": 18,
+  "Title": "Woodland guardian",
+  "Innates": [
+    18,
+    19,
+    20,
+    7,
+    33
+  ],
+  "Gear": [
+    16,
+    17,
+    13,
+    19,
+    20,
+    35
+  ],
+  "Dice": 2,
+  "Sprite": -1
+}

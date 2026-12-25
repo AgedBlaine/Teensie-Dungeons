@@ -1,0 +1,34 @@
+{
+  "Name": "Swarm of Duskbats",
+  "Health": 15,
+  "Armor": 0,
+  "Dice": 3,
+  "Atlas": 5,
+  "Techniques": [
+    {
+      "Name": "Nibble",
+      "Rule": "Any",
+      "Effect": "hit",
+      "Bonus": 0,
+      "LockMask": 0,
+      "Effects": [
+        {
+          "Kind": "Damage",
+          "Target": "Target",
+          "Amount": 1,
+          "Dice": false,
+          "Hits": 2,
+          "BonusKind": "Damage",
+          "Creature": 0
+        }
+      ],
+      "Friendly": false,
+      "Front": 0,
+      "Caption": "",
+      "Melee": false,
+      "LongRange": false,
+      "Uses": 0
+    }
+  ],
+  "Effects": []
+}

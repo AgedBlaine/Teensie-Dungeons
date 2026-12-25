@@ -1,0 +1,21 @@
+{
+  "Name": "Puppy Wizard",
+  "Health": 16,
+  "Title": "Arcane prodigy",
+  "Innates": [
+    6,
+    8,
+    17,
+    7,
+    35
+  ],
+  "Gear": [
+    11,
+    16,
+    3,
+    20,
+    34
+  ],
+  "Dice": 2,
+  "Sprite": -1
+}

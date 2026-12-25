@@ -1,0 +1,19 @@
+{
+  "Name": "Snake Chronomancer",
+  "Health": 16,
+  "Title": "Keeper of the Last Second",
+  "Innates": [
+    44,
+    8,
+    6,
+    17
+  ],
+  "Gear": [
+    56,
+    16,
+    11,
+    3
+  ],
+  "Dice": 3,
+  "Sprite": 28
+}

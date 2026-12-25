@@ -1,0 +1,28 @@
+{
+  "name": "Salvation Scroll",
+  "w": 1,
+  "h": 1,
+  "art": 133,
+  "desc": "Unlock one locked die for any ally.",
+  "Skill": null,
+  "Health": 0,
+  "Dice": 0,
+  "Armor": 0,
+  "Use": [
+    {
+      "Kind": "Unlock",
+      "Target": "Target",
+      "Amount": 1,
+      "Dice": false,
+      "Hits": 2,
+      "BonusKind": "Damage",
+      "Creature": 0
+    }
+  ],
+  "Rerolls": 0,
+  "PathDice": 0,
+  "Price": 5,
+  "LargerPack": false,
+  "Bank": false,
+  "Potion": false
+}

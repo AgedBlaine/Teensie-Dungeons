@@ -1,0 +1,56 @@
+{
+  "Name": "Chakra Magic",
+  "Art": 41,
+  "First": {
+    "Name": "Find Center",
+    "Rule": "Any",
+    "Effect": "mend",
+    "Bonus": 0,
+    "LockMask": 0,
+    "Effects": [
+      {
+        "Kind": "Refund and Reroll",
+        "Target": "Self",
+        "Amount": 1,
+        "Dice": false,
+        "Hits": 2,
+        "BonusKind": "Damage",
+        "Creature": 0
+      }
+    ],
+    "Friendly": true,
+    "Front": 0,
+    "Caption": ""
+  },
+  "Second": {
+    "Name": "Spirit Palm",
+    "Rule": "Odd",
+    "Effect": "pierce",
+    "Bonus": 3,
+    "LockMask": 0,
+    "Effects": [
+      {
+        "Kind": "Pierce",
+        "Target": "Target",
+        "Amount": 1,
+        "Dice": true,
+        "Hits": 2,
+        "BonusKind": "Damage",
+        "Creature": 0
+      },
+      {
+        "Kind": "Increment Refund",
+        "Target": "Self",
+        "Amount": 1,
+        "Dice": false,
+        "Hits": 2,
+        "BonusKind": "Damage",
+        "Creature": 0
+      }
+    ],
+    "Friendly": false,
+    "Front": 0,
+    "Caption": ""
+  },
+  "Spell": true
+}

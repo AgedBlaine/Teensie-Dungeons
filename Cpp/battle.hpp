@@ -9,6 +9,7 @@ int lastBurn=0;
 float burnAt=-10;
 int burnPreview=0;
 void creature(int n,float x,float y,float size,float angle=0,Ink tint=0xffffffff,float stretch=1){
+    if(auto it=sheets::enemies.find(n);it!=sheets::enemies.end()){sprite(it->second.first,it->second.second,center(x,y,size,size*stretch),angle,tint);return;}
     if(n>=30 && n<=35){cryptSprite(n-30,x,y,size,angle,tint,stretch);return;}
     sprite("beasts"+str(1+n/10),n%10,center(x,y,size,size*stretch),angle,tint,n==24);
 }
@@ -19,141 +20,7 @@ void actorArt(const Unit &h,float x,float y,float size,float angle=0,Ink tint=0x
     else if(monster(h.kind).contains("Atlas")) creature(monster(h.kind)["Atlas"],x,y,size,angle,tint,stretch);
     else icon(4+h.kind,x,y,size,angle,true,tint,stretch);
 }
-VI turnOrder(const Game &combat) {
-    VI order{combat.actor};
-    for (int id : combat.queue)
-        if (combat.u[id].hp && id != combat.actor)
-            order.push_back(id);
-    return order;
-}
-
-float combatX(bool foe,int rank){
-    float extra=min(margin,200.f);
-    if(!foe)return 608-rank*(164+extra*.31f);
-    return game.spawnedCount==4 ? 812+rank*(168+extra*.31f):897+rank*(201+extra*.45f);
-}
-namespace opening {
-array<Toss,8> rolls;
-constexpr float rolling=1.1f, linger=1.f;
-float started=0, reveal=0;
-constexpr float hold=.21f, travel=.78f, land=.23f;
-float entry(int index){
-    float at=rolling+linger+.07f;
-    for(int i=0;i<index;++i) at+=.35f*powf(.79f,float(i));
-    return at;
-}
-void start(){
-    started=now;
-    if(game.newRound)for(int id:turnOrder(game)) if(game.initiativeRolls[id]) rolls[id]=*game.initiativeRolls[id];
-    reveal=game.newRound ? entry(int(game.queue.size()))+.30f : 0;
-    previewUnit=hoveredUnit=-1;inspectOpen=false;
-    boardFlip=0;
-}
-float age(){return now-started;}
-bool ready(){return age()>=reveal+hold+travel+land;}
-float progress(){return game.awaitingRoll ? clamp((age()-reveal-hold)/travel,0.f,1.f) : 1.f;}
-float entrance(int index){
-    return game.awaitingRoll && game.newRound ? clamp((age()-entry(index))/.22f,0.f,1.f) : 1.f;
-}
-void arrow(){
-    float t=progress(),s=t*t*(3-2*t);
-    bool foe=game.actor>=4;
-    int rank=indexOf(foe?game.foes:game.party,game.actor);
-    float dest=combatX(foe,rank);
-    float x=720+(dest-720)*s;
-    float y=450-(game.hero().kind==3?297:284)*s-76*sinf(PI*s);
-    float arrival=age()-reveal-hold-travel;
-    if(arrival>=0) y+=7*sinf(24*arrival)*expf(-10*arrival)+3*sinf(5*arrival);
-    float size=15+7*(1-s);
-    auto pointer=[&](float r, float offset, Ink c){
-        dl->AddTriangleFilled({x-r,y-r*.52f+offset},{x+r,y-r*.52f+offset},{x,y+r*.69f+offset},c);
-    };
-    pointer(size+5,1,ink);
-    pointer(size+2,0,rgb(0xc47118));
-    pointer(size,-1,gold);
-    line(x-size*.72f,y-size*.38f-1,x+size*.72f,y-size*.38f-1,cream,2);
-}
-}
-// Align the visible glyph bounds, including the slash, to physical pixels.
-void counter(string value,float x,float y,float size,float limit){
-    auto font=numerals[clamp(int(roundf((size*scale-16)/8)),0,3)];
-    float width=font->CalcTextSizeA(size,1000,0,value.c_str()).x;
-    size=min(size,size*limit/width);
-    int first=dl->VtxBuffer.Size;
-    dl->AddText(font,size,{x-width*.5f,y-size*.5f},0xffffffff,value.c_str());
-    if(first==dl->VtxBuffer.Size) return;
-    P lo=dl->VtxBuffer[first].pos,hi=lo;
-    for(int j=first;j<dl->VtxBuffer.Size;++j){
-        auto p=dl->VtxBuffer[j].pos;
-        lo.x=min(lo.x,p.x);hi.x=max(hi.x,p.x);
-        lo.y=min(lo.y,p.y);hi.y=max(hi.y,p.y);
-    }
-    float left=(roundf(dx+scale*(x-(hi.x-lo.x)/2))-dx)/scale;
-    float top=(roundf(dy+scale*(y-(hi.y-lo.y)/2))-dy)/scale;
-    for(int j=first;j<dl->VtxBuffer.Size;++j){
-        auto &p=dl->VtxBuffer[j].pos;
-        p.x+=left-lo.x;p.y+=top-lo.y;
-    }
-}
-
-int turnCarousel() {
-    static VI previous;
-    static int round = -1;
-    static float changed = -1;
-    static array<float,8> from{};
-    auto position = [](int i,int n){ return 720.f+(i-(n-1)*.5f)*65; };
-    auto order = turnOrder(game);
-    if (order != previous || round != game.round) {
-        for (int i=0;i<order.size();++i) {
-            int old = indexOf(previous,order[i]);
-            from[order[i]] = old < 0 || round != game.round
-                ? position(i,order.size()) + 26 : position(old,previous.size());
-        }
-        previous = order;
-        round = game.round;
-        changed = now;
-    }
-    float t = clamp((now-changed)/.24f,0.f,1.f);
-    float ease = 1-powf(1-t,3);
-    float y = 118;
-    int hovered = -1;
-    float width = order.size()*65.f+14;
-    box(center(720,y+3,width,60),rgb(0x070516,170),0,30);
-    box(center(720,y,width,60),rgb(0x171326,236),rgb(0x65516a),30,2);
-    for (int i=0;i<order.size();++i) {
-        float pop=opening::entrance(i);
-        if(pop<=0) continue;
-        int firstVertex=dl->VtxBuffer.Size;
-        int id=order[i];
-        auto &unit=game.u[id];
-        float x=from[id]+(position(i,order.size())-from[id])*ease;
-        bool hot=!bagOpen && !guide && over(center(x,y,58,58));
-        if (hot) hovered=id;
-        float radius=i==0 ? 28+3*sinf(t*PI) : hot ? 25 : 22;
-        Ink rim=i==0 ? gold : id<4 ? rgb(0x78caff) : rgb(0xff8072);
-        if (i==0) circle(x,y,radius+3,rgb(0xffb234,90));
-        circle(x,y,radius+1,ink);
-        circle(x,y,radius,hot ? cream : rim);
-        circle(x,y,radius-2.5f,id<4 ? rgb(0x24415a) : rgb(0x612d3c));
-        actorArt(unit,x,y-1,radius*1.75f);
-        float badgeX=x+radius*.72f;
-        circle(badgeX,y+17,11,ink);
-        circle(badgeX,y+17,9,rim);
-        text(str(unit.init),badgeX,y+17,15,ink);
-        if(pop<1){
-            float z=1+2.4f*powf(pop-1,3)+1.4f*powf(pop-1,2);
-            for(int j=firstVertex;j<dl->VtxBuffer.Size;++j){
-                auto &p=dl->VtxBuffer[j].pos;
-                p={x+(p.x-x)*z,y+(p.y-y)*z-12*(1-pop)};
-            }
-        }
-        if (i+1<order.size() && pop>.7f) {
-            line(x+31,y-4,x+35,y,cream,2);
-            line(x+35,y,x+31,y+4,cream,2);
-        }
-    }
-    return hovered;
-}
+#include "initiative_ui.hpp"
 void armorBadge(float x,float y,int value){
     float width=value>99?17:15;
     // Domed steel rim, recessed enamel and a reflected edge.
@@ -222,206 +89,7 @@ void statusDie(int i,int value,float x,float y,float side,float time){
     statusMotion(i,x,cy,iconSize,a);
     text(str(value),x,y+side*.022f,side*.51f,ink,side*.6f);
 }
-void timeline(){
-    box({501, 26, 438, 53}, rgb(0x0c0d1e, 216), rgb(0x3b374c), 26);
-    for (int i = 0; i < 6; i++) {
-        float x = 540 + i * 72;
-        if (i)
-            for (int j = 0; j < 5; j++)
-                circle(x - 52 + j * 8, 53, 2, rgb(0xa29793));
-        bool on = game.leg == i;
-        circle(x, 53, on ? 24 : 19, on ? gold : rgb(0x71657e));
-        circle(x, 53, on ? 21 : 17, on ? rgb(0xad5a27) : i < game.leg ? rgb(0x418061) : rgb(0x302b42));
-        if (i == 5 || on)
-            icon(i == 5 ? 10 : 11, x, 53, on ? 46 : 35);
-        else
-            text(i < game.leg ? "•" : "?", x, 52, 24);
-    }
-}
-void settingsCog(){
-    R cog=center((1370+margin),53,52,49);
-    box(cog,over(cog)?rgb(0x62516a):rgb(0x30283e),rgb(0x85758b),12);
-    for(int j=0;j<8;++j) {
-        float a=j*PI/4;
-        line((1370+margin)+10*cosf(a),53+10*sinf(a),(1370+margin)+17*cosf(a),53+17*sinf(a),cream,6);
-    }
-    circle((1370+margin),53,13,cream); circle((1370+margin),53,6,ink);
-    if(click(cog)) guide=true;
-}
-#include "combat_fx.hpp"
-void stage() {
-    hoveredUnit = -1;
-    image(floorScene(), {-margin,-padY,1440+2*margin,476+padY});
-    dl->AddRectFilledMultiColor({0, 0}, {1440, 115}, rgb(0x070517, 155), rgb(0x070517, 155), 0, 0);
-    if(game.floor>=3){
-        for(int i=0;i<16;++i){
-            float t=fmodf(now*.51f+i*.391f,1.f);
-            float x=(i*373)%1420,y=65+322*t*t;
-            if(t<.97f)line(x,y,x,y+11*t,rgb(0x91dafa,132),1.6f);
-            else dl->AddEllipse({x,378},{6+320*(t-.97f),3},rgb(0xa6e8ff,int(3700*(1-t))));
-        }
-    }else for (int i = 0; i < 28; i++) {
-        float p = fmodf(i * .733f + now * .32f, 1.f);
-        circle((i % 2 == 0 ? 256 : 1172) + sinf(i * 37 + p * 4) * 61, 320 - i % 4 * 55 - 115 * p, 1 + i % 3,
-               rgb(game.floor==2?0xeaff85:0xffab44, int(188 * sinf(p * PI))));
-    }
-    float left=25-margin;
-    auto heading=[&](string label,float y,float size,Ink color){
-        auto &labels=dataSet["Labels"];
-        auto display=labels.contains(label)?labels.at(label).get<string>():label;
-        float width=min(340.f,title->CalcTextSizeA(size,10000,0,display.c_str()).x);
-        text(label,left+width/2,y,size,color,340,true);
-    };
-    heading("FLOOR "+str(game.floor),34,17,gold);
-    string floorKey=game.floor==1?"Name":game.floor==2?"GardenName":"CryptName";
-    heading(txt(dungeon(),floorKey),61,28,cream);
-    prop({left,46,300,31},dungeon(),floorKey);
-    bool showing=game.awaitingRoll && game.newRound && opening::age()<opening::reveal;
-    if(previewUnit>=4 && !has(game.foes,previewUnit)){boardFlip=0;previewUnit=-1;}
-    int inspected = showing && opening::age()<opening::entry(0)?-1:turnCarousel();
-    string tip = "";
-    float tx = 0;
-    for (int id = 0; id < 8; id++) {
-        if(id>=4 && !has(game.foes,id)) continue;
-        bool foe = id >= 4;
-        auto &h = game.u[id];
-        int rank = indexOf(foe ? game.foes : game.party, id);
-        float x = combatX(foe,rank);
-        bool active = id == game.actor && opening::progress()>=1;
-        bool targeting=game.phase==Battle && (game.target>=0||itemAim>=0);
-        bool validAim=targeting && (itemAim>=0?game.validItemTarget(itemAim,id):game.validTarget(id));
-        bool can=validAim && lobby->mine(game.actor);
-        R area = center(x, 279, 158, 251);
-        if(!targeting && id!=game.actor)padUI::focus(area);
-        if (can && click(area)){
-            if(itemAim>=0){send({Use,itemAim,game.actor,id});itemAim=-1;}
-            else send({Cast,id});
-        }
-        if (over(area) || inspected == id) {
-            if (id!=game.actor && h.hp) hoveredUnit = id;
-            tx = x;
-            tip = h.name() + "\nInitiative " + str(h.init);
-        }
-        if(h.hp && (targeting ? can && (over(area)||inspected==id) : hoveredUnit==id) && !bagOpen && !guide){
-            Ink border=targeting?(foe?rgb(0xff534e):rgb(0x58ee90)):gold;
-            R frame=center(x,269,foe && game.spawnedCount<4?194:161,224);
-            box(frame,(border & 0xffffffu) | (23u<<24),rgb(0x2d1b18,215),20,8);
-            box(frame,0,border,20,4);
-        }
-        dl->AddEllipseFilled({x, 362}, {80, 16}, rgb(0x060312, 175));
-        if (active || can || inspected == id) {
-            Ink glow = can ? foe ? peach : mint : gold;
-            dl->AddEllipse({x, 362}, {84 + 3 * sinf(5 * now), 17}, glow, 0, 48, 3);
-        }
-        float lunge=combatFx::acting(id)?sinf((now-hitAt)*7.48f):0;
-        auto cue=combatFx::impactCue(id);
-        float hit=combatFx::recoil(cue);
-        float size = (foe ? game.spawnedCount==4?158:monster(h.kind).value("CryptBoss",false)?218:h.kind == 3 ? 204 : 179 : 167) * (!h.hp ? .65f : can && over(area) ? 1.09f : 1.f);
-        float stretch = 1 + .025f * sinf(now * 3 + id * 2.3f) + .09f * lunge;
-        float ax = x + (foe ? -1 : 1) * lunge * 63 + hit * (foe?26:-26), ay = 369 - size * .5f * stretch - 35 * lunge - 15*fabsf(hit);
-        if(foe && monster(h.kind).value("CryptBoss",false))ay-=12+6*sinf(now*2.6f);
-        float angle = .015f * sinf(now * 3 + id) + hit * .23f + (foe ? -1 : 1) * .15f * lunge;
-        Ink tint = !h.hp ? rgb(0x9783a1, 130) : fabsf(hit)>.45f ? rgb(0xff947a) : 0xffffffff;
-        inactiveSprite=targeting && !validAim;
-        int view=boardFlip>=.5f?previewUnit:game.phase==Enemy?game.actor:-1;
-        if(view>=4 && !targeting){
-            auto &list=monster(game.u[view].kind)["Techniques"];
-            for(int k=0;k<list.size();++k) if(over(center(496.5f+261*k,728,242,296))){
-                auto &t=list[k];
-                bool self=all_of(t["Effects"].begin(),t["Effects"].end(),[](auto &e){return e["Target"]=="Self";});
-                inactiveSprite=self?id!=view:friendly(t)?!foe:foe||!inRange(t,indexOf(game.living(game.party),id));
-            }
-        }
-        if(inactiveSprite) tint=rgb(0xc4c4cf,184);
-        actorArt(h,ax,ay,size,angle,h.hidden?rgb(0xbdb0fc,55):tint,stretch,
-                 combatFx::pose(id,cue));
-        inactiveSprite=false;
-        if(h.quills && h.hp){
-            icon(111,x-55,336,41);
-            text(str(h.quills),x-41,350,18,cream,30,true);
-            if(!guide && !bagOpen && over(center(x-55,336,46,46))) keywordTip({"Quills"},h.quills);
-        }
-        if (h.cover && h.hp) {
-            if(petDef(h.pet).value("Decoy",false)){
-                float dy=4*sinf(now*3);
-                actorArt(h,x+51,323+dy,87,0,rgb(0xb998ff,195));
-                circle(x+26,302+dy,3,rgb(0xf8ddff));
-                circle(x+78,317-dy,2,rgb(0xd0bcff));
-            }
-            else if(petDef(h.pet).contains("Art")) icon(petDef(h.pet)["Art"],x+51,328,80);
-            else if(petDef(h.pet).contains("Atlas")) creature(petDef(h.pet)["Atlas"],x+51,328,87);
-            else portrait(petDef(h.pet)["Sprite"], x + 51, 328, 87);
-            box(center(x + 51, 365, 81, 25), rgb(0x113f49), mint);
-            text("HP " + str(h.cover), x + 51, 365, 16, mint);
-        }
-        box({x - 71, 385, 145, 31}, rgb(0x332338), ink, 11, 3);
-        if (h.hp) {
-            float w = 139.f * h.hp / h.maximum;
-            box({x - 68, 388, w, 25}, foe ? rgb(0xdb3745) : rgb(0x33ad50), 0, 8);
-            box({x - 68, 388, w, 12}, foe ? rgb(0xff7161) : rgb(0x78dc68), 0, 6);
-        }
-        // Ward faces the opposing party. Armor follows immediately behind it.
-        bool showWard=h.ward>0,showSteel=h.armor>0;
-        float facing=foe?-1.f:1.f;
-        float armorX=x+facing*(showWard?31.f:64.f);
-        bool both=showWard && showSteel;
-        float hpX=x-facing*(both?25.f:showWard||showSteel?6.f:0.f);
-        float badge=h.maximum>99 ? (both?78:90) : 72;
-        box(center(hpX,400.5f,badge,19),rgb(0x171626,225),0,6);
-        counter(str(h.hp)+" / "+str(h.maximum),hpX,400.5f,20,badge-6);
-        bool tips=!guide && !bagOpen && drag<0 && !targeting && !studio;
-        if(showSteel){
-            armorBadge(armorX,400,h.armor);
-            R steel=center(armorX,399,30,32);
-            if(tips && over(steel)) keywordTip({"Armor"},h.armor);
-            field(steel,str(h.armor),[id](string v){game.u[id].armor=clamp(stoi(v),0,999);});
-        }
-        if(showWard){
-            R rune=center(x+facing*64,400,34,38);
-            wardBadge(rune.cx(),rune.cy(),h.ward);
-            if(tips && over(rune)) keywordTip({"Ward"},h.ward);
-            field(rune,str(h.ward),[id](string v){int n=clamp(stoi(v),0,999);game.u[id].clearWard();game.u[id].grantWard(id,n);});
-        }
-        field(center(hpX,400,both?78:94,26), str(h.hp), [id](string v) {
-            auto &h = game.u[id];
-            h.hp = clamp(stoi(v), 1, h.maximum);
-        });
-        int count = 8 - std::count(h.status.begin(), h.status.end(), 0), j = 0;
-        float side = min(46.f, 156.f / max(count, 1));
-        for (int i = 0; i < 8; i++)
-            if (h.status[i] && h.hp) {
-                float pos = x + (j++ - (count - 1) * .5f) * side;
-                R r = center(pos, 445, side, side);
-                statusDie(i,h.status[i],pos,445,side,now+id*.31f+i*.47f);
-                if (over(r)) {
-                    if(!guide && !bagOpen && drag<0) keywordTip({conditions[i]},h.status[i]);
-                }
-            }
-        if(game.burnActor==id && now>=burnAt && now-burnAt<1.1f){
-            float top=334-60*(now-burnAt);
-            box(center(x,top,113,33),rgb(0x571528),rgb(0xff9637),10);
-            text("Burn  -"+str(game.burnPaid)+" HP",x,top,20,cream,104);
-        }
-    }
-    combatFx::draw();
-    if(showing){
-        float t=clamp(opening::age()/opening::rolling,0.f,1.f);
-        int index=0;
-        for(int id:turnOrder(game)){
-            if(opening::entrance(index++)>0)continue;
-            auto &h=game.u[id];auto &roll=opening::rolls[id];int f=int(t*144);
-            float x=combatX(id>=4,indexOf(id>=4?game.foes:game.party,id));
-            die(x,154-42*roll.lift[f],58,roll.face,roll.frames[f],false,id>=4?DieHue::Ivory:classHue(h.kit.animal,h.form));
-            if(t>=1 && h.init>roll.face)text("+"+str(h.init-roll.face),x+43,151,23,gold,39,true);
-        }
-    } else if(!game.awaitingRoll || opening::age()>=opening::reveal) opening::arrow();
-    if (!tip.empty()) {
-        tx = tx < 720 ? 1197.f : 243.f;
-        box(center(tx, 114, 305, 54), ink, rgb(0x876977));
-        text(tip.substr(0,tip.find('\n')),tx,103,20,gold,286);
-        text(tip.substr(tip.find('\n')+1),tx,125,17,cream,286);
-    }
-}
+#include "battle_stage.hpp"
 bool localTurn() { return !game.awaitingRoll && game.phase == Battle && lobby->mine(game.actor); }
 struct DragDie {
     P pos{}, vel{};
@@ -552,7 +220,7 @@ void techniqueRow(int k, float x, float y, bool item,bool tight=false) {
     }
     if (hot && best >= 0){
         values[best] = game.dice[held];
-        burnPreview=(game.burning(held)?2:0)+(found==game.slots.end()?0:game.burnCost(found->second));
+        burnPreview=(game.burning(held)?burnDamage():0)+(found==game.slots.end()?0:game.burnCost(found->second));
     }
     if ((hot || game.target == k) && !spent)
         box(area, game.target == k || best >= 0 ? rgb(0xffe68a) : rgb(0xffdfad), rgb(0xd59e60));
@@ -857,7 +525,7 @@ void drawBoard(int preview) {
                   : h.status[0]      ? "Stunned • End turn to recover"
                                      : "";
     int held=drag>=0?drag:chosen;
-    burnPreview=game.burning(held)?2:0;
+    burnPreview=game.burning(held)?burnDamage():0;
     if(game.target>=0 && game.slots.count(game.target))
         burnPreview=game.burnCost(game.slots.at(game.target));
     if(padUI::active && localTurn() && !studio && !guide && !bagOpen && !expanded){

@@ -1,0 +1,45 @@
+{
+  "Combat": {
+    "Lunge": 63,
+    "AttackSeconds": 0.42,
+    "Recoil": 26,
+    "DamageSeconds": 0.36,
+    "ImpactDelay": 0.075,
+    "HitSpacing": 0.095,
+    "Decay": 6
+  },
+  "Weather": {
+    "None": {
+      "Type": "None",
+      "Count": 0
+    },
+    "Embers": {
+      "Type": "Embers",
+      "Count": 28,
+      "Color": 16755524,
+      "Speed": 0.32
+    },
+    "Fireflies": {
+      "Type": "Embers",
+      "Count": 28,
+      "Color": 15400837,
+      "Speed": 0.32
+    },
+    "Rain": {
+      "Type": "Rain",
+      "Count": 16,
+      "Color": 9558778,
+      "Speed": 0.51
+    },
+    "Snow": {
+      "Type": "Snow",
+      "Count": 54,
+      "Color": 14940927,
+      "Speed": 0.09,
+      "Braziers": [
+        0.306,
+        0.694
+      ]
+    }
+  }
+}

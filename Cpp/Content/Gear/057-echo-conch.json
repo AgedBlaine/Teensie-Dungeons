@@ -1,0 +1,18 @@
+{
+  "name": "Echo Conch",
+  "w": 1,
+  "h": 1,
+  "art": 129,
+  "desc": "Your Purge also grants 1 Ward to each recipient.",
+  "Skill": null,
+  "Health": 0,
+  "Dice": 0,
+  "Armor": 0,
+  "Use": [],
+  "Rerolls": 0,
+  "PathDice": 0,
+  "Price": 7,
+  "LargerPack": false,
+  "Bank": false,
+  "Trait": "Echo Conch"
+}

@@ -14,12 +14,12 @@ using J = nlohmann::json;
 using VI = vector<int>;
 using VS = vector<string>;
 namespace fs = std::filesystem;
-J dataSet, defaults, releaseCatalog;
-J &cls(int i) { return dataSet.at("Classes").at(i); }
+inline J dataSet, defaults, releaseCatalog;
+inline J &cls(int i) { return dataSet.at("Classes").at(i); }
 // Rear to front, using class IDs rather than positions in the editable roster.
 using PartyLineup = array<int,4>;
 constexpr PartyLineup originalParty{7,9,4,0};
-PartyLineup startingParty(){
+inline PartyLineup startingParty(){
     auto it=dataSet.find("StartingParty");
     if(it==dataSet.end() || !it->is_array() || it->size()!=originalParty.size())return originalParty;
     PartyLineup lineup{};
@@ -30,33 +30,38 @@ PartyLineup startingParty(){
     }
     return lineup;
 }
-constexpr int heroSpriteCount=30;
+inline int heroSpriteCount=0;
 constexpr int coinBase=100000;
 constexpr int goldStackLimit=30;
-bool coin(int id) { return id>=coinBase && id<coinBase+25; }
+inline bool coin(int id) { return id>=coinBase && id<coinBase+25; }
 constexpr int chestBase=200000;
-int gearId(int id){return id>=chestBase ? (id-chestBase)%coinBase : id;}
+inline int gearId(int id){return id>=chestBase ? (id-chestBase)%coinBase : id;}
 // Reserve the old ID so saved Studio references never shift.
 constexpr int retiredSword=5;
-J &gear(int i) {
+inline J &gear(int i) {
     i=gearId(i);
     static J money={{"name","Gold"},{"art",9},{"Skill",nullptr},{"Use",J::array()},
         {"w",1},{"h",1},{"Bank",false},{"Price",0},{"desc","Stacks up to "+to_string(goldStackLimit)+"."}};
     return coin(i) ? money : dataSet.at("Gear").at(i);
 }
-J &skill(int i) { return dataSet.at("Skills").at(i); }
-J &monster(int i) { return dataSet.at("Monsters").at(i); }
-J &dungeon() { return dataSet.at("Dungeon").at(0); }
-string str(int n) { return to_string(n); }
-string txt(const J &obj, string k = "Name") { return obj.at(k).get<string>(); }
+inline J &skill(int i) { return dataSet.at("Skills").at(i); }
+inline J &monster(int i) { return dataSet.at("Monsters").at(i); }
+inline J &dungeon() { return dataSet.at("Dungeon").at(0); }
+inline int floorCount(){return int(dungeon().at("Floors").size());}
+inline J &floorDef(int depth){return dungeon().at("Floors").at(clamp(depth,1,floorCount())-1);}
+inline VS weatherTypes;
+inline int bossLeg(){return dungeon().at("Paths");}
+inline const J &animation(){return dataSet.at("Presentation").at("Combat");}
+inline string str(int n) { return to_string(n); }
+inline string txt(const J &obj, string k = "Name") { return obj.at(k).get<string>(); }
 template <class T> bool valid(const T &list, int i) { return i >= 0 && i < (int)list.size(); }
 template <class T, class A> int indexOf(const T &l, A v) {
     auto it = find(l.begin(), l.end(), v);
     return it == l.end() ? -1 : int(distance(l.begin(), it));
 }
 template <class T, class A> bool has(const T &l, A v) { return indexOf(l, v) >= 0; }
-const VS combatPools = {"Slash", "Pierce", "Bludgeon", "Armor block", "Armor break", "Heal"};
-string attackSound(const J &tech) {
+inline const VS combatPools = {"Slash", "Pierce", "Bludgeon", "Armor block", "Armor break", "Heal"};
+inline string attackSound(const J &tech) {
     static const VS cuts = {"Slash",    "Helm Splitter", "Rend",         "Cleave",
                             "Axe Chop", "Quick Cut",     "Cull the Weak"};
     static const VS points = {"Steady Shot", "Thrust",        "Stab",       "Backstab",
@@ -78,20 +83,22 @@ string attackSound(const J &tech) {
             return "Pierce";
     return "Hit";
 }
-VS split(string s, char sep) {
+inline VS split(string s, char sep) {
     VS r;
     istringstream in(s);
     while (getline(in, s, sep))
         r.push_back(s);
     return r;
 }
-bool matches(int v, string rule) {
+inline bool matches(int v, string rule) {
     return v > 0 && ((rule=="3-" && v<=3) || rule == "Any" || rule == "Double" || rule == str(v) || (rule == "4+" && v >= 4) ||
                      (rule == "Odd" && v % 2) || (rule == "Even" && !(v % 2)));
 }
-const VS conditions = {"Stun", "Chilly", "Poison", "Bleed", "Enfeeble", "Empower", "Wither", "Burn"};
+inline const VS conditions = {"Stun", "Chilly", "Poison", "Bleed", "Enfeeble", "Empower", "Wither", "Burn"};
+inline const J &statusRule(int i){return dataSet.at("Statuses").at(conditions.at(i));}
+inline int burnDamage(){return statusRule(7).at("Cost");}
 // Ordered groups drive both the Studio picker and the accepted effect names.
-const vector<pair<string,VS>> effectGroupsMenu={
+inline const vector<pair<string,VS>> supportedEffects={
     {"Offensive",{"Damage","Multi Hit","Pierce","Break Defense","Sneak Attack","Combo"}},
     {"Defensive",{"Armor","Ward","Quills","Hide"}},
     {"Support",{"Heal","Purge","Share Skill"}},
@@ -102,16 +109,17 @@ const vector<pair<string,VS>> effectGroupsMenu={
     {"Resources",{"Lose Health","Gold","Midas"}},
     {"Summons and forms",{"Summon","Revert"}}
 };
-const VS effects=[]{
+inline auto effectGroupsMenu=supportedEffects;
+inline const VS effects=[]{
     VS all;
     for(auto &[group,names]:effectGroupsMenu) all.insert(all.end(),names.begin(),names.end());
     return all;
 }();
-bool refundsDice(const string &name){return name=="Refund and Reroll" || name.ends_with(" Refund");}
-bool potionDiceEffect(const string &name){return name=="Golden Six" || name=="Midas";}
-const VS targets = {"Target", "Self", "Allies", "Enemies", "Others"},
+inline bool refundsDice(const string &name){return name=="Refund and Reroll" || name.ends_with(" Refund");}
+inline bool potionDiceEffect(const string &name){return name=="Golden Six" || name=="Midas";}
+inline const VS targets = {"Target", "Self", "Allies", "Enemies", "Others"},
          rules = {"Any", "Odd", "Even", "4+", "3-", "1", "2", "3", "4", "5", "6"};
-int consumableSide(const J &effects) {
+inline int consumableSide(const J &effects) {
     for(auto &e:effects) if(e["Target"]=="Target" || e["Target"]=="Others") {
         auto kind=txt(e,"Kind");
         return has(VS{"Heal","Armor","Ward","Unlock","Give Reroll","Purge","Empower","Summon","Quills"},kind)?1:2;
@@ -184,7 +192,7 @@ struct Unit {
     }
     void purge(int strength) {
         for(int i=0;i<status.size();++i)
-            if(i!=5) status[i]=max(0,status[i]-max(0,strength));
+            if(statusRule(i).at("Purgeable")) status[i]=max(0,status[i]-max(0,strength));
     }
     void revert(){
         if(form<0) return;
@@ -231,75 +239,12 @@ struct Unit {
             n += gear(p.id).value(key, 0);
         return n;
     }
-    bool fits(Piece p, int n = 0) const {
-        if (p.worn())
-            return p.x == -1 && p.y == -1;
-        if (!n)
-            n = size();
-        if (p.r < 0 || p.r > 3 || p.x < 0 || p.y < 0 || p.x > n - p.w() || p.y > n - p.h())
-            return false;
-        for (auto a : bag)
-            if (!a.worn() && p.id != a.id && p.x < a.x + a.w() && p.y < a.y + a.h() && a.x < p.x + p.w() &&
-                a.y < p.y + p.h())
-                return false;
-        return true;
-    }
-    optional<Piece> fit(int id) const {
-        if (item(id) >= 0)
-            return {};
-        if (gear(id).value("LargerPack", false))
-            return Piece{id, -1, -1};
-        int n = size(), r = gear(id)["w"] > gear(id)["h"];
-        for (int rot : {r, 1 - r})
-            for (int j = 0; j < n * n; j++) {
-                Piece p{id, j % n, j / n, rot};
-                if (fits(p))
-                    return p;
-            }
-        return {};
-    }
-    void packFlasks(){
-        if(!pendingFlasks) return;
-        for(int id=0;id<dataSet["Gear"].size();id++){
-            if(!gear(id).value("EmptyFlask",false)) continue;
-            if(item(id)<0){
-                auto slot=fit(id);
-                if(!slot) return; // Hold the empties until a square opens.
-                bag.push_back(*slot);
-            }
-            bag[item(id)].stored+=exchange(pendingFlasks,0);
-            return;
-        }
-    }
-    int funds() const {
-        int n=0;
-        for(auto p:bag) if(coin(p.id)) n+=p.stored;
-        return n;
-    }
-    int newPile() const {
-        for(int id=coinBase;coin(id);++id) if(item(id)<0) return id;
-        return -1;
-    }
-    bool money(int delta) {
-        if(delta < -funds()) return false;
-        auto before=bag;
-        for(auto &p:bag) if(coin(p.id)) {
-            int amount=clamp(delta,-p.stored,goldStackLimit-p.stored);
-            p.stored+=amount;
-            delta-=amount;
-        }
-        erase_if(bag,[](Piece p){return coin(p.id)&&!p.stored;});
-        while(delta>0) {
-            int id=newPile();
-            if(id<0) {bag=before;return false;}
-            auto p=fit(id);
-            if(!p) {bag=before;return false;}
-            p->stored=min(goldStackLimit,delta);
-            delta-=p->stored;
-            bag.push_back(*p);
-        }
-        return true;
-    }
+    bool fits(Piece p, int n = 0) const;
+    optional<Piece> fit(int id) const;
+    void packFlasks();
+    int funds() const;
+    int newPile() const;
+    bool money(int delta);
     void refresh() {
         if(form>=0) return;
         int m = max(1, cls(kit.animal).value("Health", 1) + sum("Health"));
@@ -333,37 +278,38 @@ struct Unit {
         if(hp && before*2>=maximum && hp*2<maximum && hasTrait("Rage")) relics.rage=true;
         if(!pierce && n>blocked+ward && hp==before && hasTrait("Prism")) relics.prism=true;
     }
+    void finishStatuses(mt19937 &rng);
+    void addStatus(int i,int amount){
+        int cap=statusRule(i).at("Cap");
+        status.at(i)=cap?clamp(status.at(i)+amount,1,cap):status.at(i)+amount;
+    }
     void finish(mt19937 &rng) {
         hp = max(0, hp - status[2]);
-        if(hp) status[2] = max(0, status[2] - 1);
-        status[7] = 0;
-        for (int i : {0, 1, 3, 4, 6})
-            if (status[i] && Toss(rng()).face >= status[i])
-                status[i] = 0;
+        finishStatuses(rng);
     }
 };
 constexpr int itemBase = 2000, formBase=1800, thirdBase=30000;
 constexpr int wildshapingSkill=19;
 // Keep existing technique keys stable for locks, animations and network placements.
-bool triple(const J &s){return s.value("ThreeTechniques",false) && s.contains("Third");}
-int cardKey(int k){return k>=thirdBase ? (k-thirdBase)*2 : k>=itemBase?k:k/2*2;}
-J &petDef(int i){return dataSet.at("Summons").at(i);}
-bool inRange(const J &t,int rank){
+inline bool triple(const J &s){return s.value("ThreeTechniques",false) && s.contains("Third");}
+inline int cardKey(int k){return k>=thirdBase ? (k-thirdBase)*2 : k>=itemBase?k:k/2*2;}
+inline J &petDef(int i){return dataSet.at("Summons").at(i);}
+inline bool inRange(const J &t,int rank){
     return rank>=0 && (!t.value("Melee",false)||rank<2) && (!t.value("LongRange",false)||rank>=2);
 }
-J &technique(int k) {
+inline J &technique(int k) {
     if(k>=thirdBase)return skill(k-thirdBase).at("Third");
     if(k>=formBase && k<itemBase) return petDef((k-formBase)/2).at("Techniques").at(k%2);
     return k >= itemBase ? gear(k - itemBase).at("Skill") : skill(k / 2).at(k % 2 ? "Second" : "First");
 }
-bool hasEffect(const J &t, string name) {
+inline bool hasEffect(const J &t, string name) {
     for (auto &e : t.at("Effects"))
         if (e.at("Kind") == name)
             return true;
     return false;
 }
-bool givesDie(const J &t){return hasEffect(t,"Give") || hasEffect(t,"Reroll and Give");}
-bool friendly(const J &t) {
+inline bool givesDie(const J &t){return hasEffect(t,"Give") || hasEffect(t,"Reroll and Give");}
+inline bool friendly(const J &t) {
     if(givesDie(t)) return true;
     if(!t.at("Effects").empty() && all_of(t.at("Effects").begin(),t.at("Effects").end(),
         [](auto &e){return e.at("Target")=="Self";})) return true;
@@ -394,7 +340,7 @@ struct PathBonuses {
         forge=pair && odd>=3;
     }
 };
-J runeVersion(const J &base){
+inline J runeVersion(const J &base){
     if(base.contains("Runeforge"))return base.at("Runeforge");
     J t=base;
     int uses=t.value("Uses",1);
@@ -426,7 +372,11 @@ enum Op {
 struct Cmd {
     int op = -1, i = -1, k = -1, j = -1, x = 0, y = 0, r = 0, amount = 0;
 };
+const J *passive(const J &g);
+string passiveDescription(const J &p);
 struct Game {
+    int bonusFor(int id,const string &trigger,const string &effect,bool firstHit=true)const;
+    void grantPassives(int id,const string &trigger);
     Unit chest;
     array<bool,4> resting{};
     VS combatAudio;
@@ -475,9 +425,9 @@ struct Game {
         VI spentValues;
     } traits;
     int shopCost(int base) const {
-        if(firstPurchase) for(int i:party)
-            if(u[i].hasTrait("Velvet")) return max(1,base-3);
-        return base;
+        int discount=0;
+        for(int i:party)discount=max(discount,bonusFor(i,"Shopping","Discount"));
+        return discount?max(1,base-discount):base;
     }
     void drank(int id){
         if(!gear(id).value("Potion",false)) return;
@@ -498,7 +448,7 @@ struct Game {
     }
     int burnCost(const VI &row) const {
         int cost=0;
-        for(int i:row) if(burning(i)) cost+=2;
+        for(int i:row) if(burning(i)) cost+=burnDamage();
         return cost;
     }
     void payBurn(const VI &row){
@@ -521,7 +471,7 @@ struct Game {
     bool pathChoice(int i) const {
         if(valid(paths,i))return true;
         PathBonuses b(paths);
-        return (i==merchantRoute && b.merchant)||(i==forgeRoute && b.forge)||(i==campRoute && leg==2);
+        return (i==merchantRoute && b.merchant)||(i==forgeRoute && b.forge)||(i==campRoute && leg+1==dungeon().at("CampPath"));
     }
     VI innates(int seat)const{
         VI keys;
@@ -613,330 +563,30 @@ struct Game {
     int front(int k) const { return indexOf(living(party), actor) < 2 ? activeTech(k).value("Front", 0) : 0; }
     bool combo(int k) const { if(k>=itemBase && k<thirdBase)return !used.empty();
         return any_of(used.begin(),used.end(),[&](int a){return a!=k && cardKey(a)==cardKey(k);}); }
-    void route() {
-        phase = Path;
-        actor = 3;
-        foes.clear();
-        slots.clear();
-        target = first = -1;
-        dice.clear();
-        votes.fill(-1);
-        paths.clear();
-        pathSeeds.clear();
-        int count = 3;
-        for (int i : party)
-            count += u[i].sum("PathDice");
-        for (int i = 0; i < clamp(count, 1, 6); i++) {
-            pathSeeds.push_back(rng());
-        }
-        VI ids(pathSeeds.size());
-        iota(ids.begin(),ids.end(),0);
-        replay=rigid::simulate(pathSeeds,false,ids,true);
-        // Keep each choice near its landing point as the dice fan out.
-        stable_sort(replay.begin(), replay.end(), [](const Toss &a,const Toss &b) {
-            return a.centers.back().x < b.centers.back().x;
-        });
-        for(const auto &t:replay) paths.push_back(t.face);
-    }
-    void begin(unsigned seed) {
-        rng.seed(seed);
-        runes={};forged={};
-
-        for (int i : party) {
-            auto &h = u[i];
-            for (int id : h.kit.items)
-                h.bag.push_back(h.fit(id).value());
-            h.refresh();
-            h.hp = h.maximum;
-        }
-        route();
-    }
-    void advance() {
-        if (++leg == 6) {
-            leg = 0;
-            floor++;
-            for (int i : party)
-                u[i].heal(dungeon()["FloorHeal"]);
-        }
-        if (leg == 5){resting.fill(false);phase=Camp;}
-        else
-            route();
-    }
-    void shop() {
-        phase = Shop;
-        firstPurchase=true;
-        stock.clear();
-        VI equipment, food;
-        for (int i = 1; i < dataSet["Gear"].size(); ++i)
-            if (i != 4 && i != retiredSword && !gear(i).value("LargerPack", false) && !gear(i).value("EmptyFlask",false))
-                (gear(i)["Use"].empty() ? equipment : food).push_back(i);
-        shuffle(equipment.begin(), equipment.end(), rng);
-        shuffle(food.begin(), food.end(), rng);
-        for (int i = 0; i < 4 && i < equipment.size(); i++)
-            stock.push_back(equipment[i]);
-        for (int i = 0; i < 2 && i < food.size(); i++)
-            stock.push_back(food[i]);
-    }
-    void battle(bool major) {
-        feedback.clear();
-        foes.clear();
-        queue.clear();
-        round = 0;
-        unbaggedGold=0;
-        majorFight=major || leg==5;
-        int count=majorFight?3:1+rng()%4;
-        VI formation;
-        if(leg!=5 && dungeon().contains("Encounters")){
-            vector<VI> options;
-            for(auto &e:dungeon()["Encounters"])
-                if(e["Floor"]==floor && e["Major"]==major && !e["Units"].empty()) options.push_back(e["Units"].get<VI>());
-            if(!options.empty()){formation=options[rng()%options.size()];count=int(formation.size());}
-        }
-        VI pool;
-        int boss=floor==1?3:floor==2?23:25;
-        for(int k=0;k<dataSet["Monsters"].size();++k){
-            if(monster(k).value("CryptBoss",false)){
-                if(floor>=3)boss=k;
-                continue;
-            }
-            if(monster(k).value("Floor",0)==min(floor,3)) pool.push_back(k);
-        }
-        if(leg==5)erase(pool,boss);
-        if(pool.empty()) pool={0,1,2};
-        spawnedCount=count;
-        shuffle(pool.begin(),pool.end(),rng);
-        for (int j = 0; j < count; j++) {
-            int i = 4 + j;
-            foes.push_back(i);
-            auto &f = u[i];
-            f = Unit{};
-            f.kind=formation.empty()?pool[j%pool.size()]:formation[j];
-            if(leg==5 && j==1) f.kind=boss;
-            auto &m = monster(f.kind);
-            f.hp = f.maximum =
-                m.value("Health", 1) + max(0,floor - 3) * dungeon().value("FloorHealth", 4) + 8 * major;
-            f.armor = m.value("Armor", 0) + major;
-        }
-        for (int i : party) {
-            auto &h = u[i];
-            h.relics={};
-            h.clearWard();h.quills=0;
-            h.armor = h.sum("Armor");
-            h.cover = 0;
-            for (auto &p : h.bag)
-                if (gear(p.id).value("Bank", false))
-                    p.stored += 2;
-        }
-        nextTurn();
-    }
-    bool result() {
-        // Resolve after the whole action so area hits cannot pass spores to another casualty.
-        for(int id:foes) if(!u[id].hp && u[id].status[2]>0){
-            int poison=exchange(u[id].status[2],0);
-            auto survivors=living(foes);
-            if(!survivors.empty()) for(int i:party)
-                if(poison && u[i].hp && u[i].hasTrait("Spores")){
-                    int moved=min(poison,2);
-                    u[pick(survivors)].status[2]+=moved;
-                    poison-=moved;
-                }
-        }
-        for(int i:party) if(!u[i].hp){
-            u[i].revert();
-            if(!u[i].hp) u[i].incoming.clear();
-        }
-        // A fallen caster will not receive another turn.
-        for(int id=0;id<u.size();++id)if(!u[id].hp && (has(party,id)||has(foes,id)))
-            for(auto &unit:u)unit.expireWard(id);
-        foes=living(foes);
-        bool lost = living(party).empty();
-        if (!lost && !living(foes).empty())
-            return false;
-        awaitingRoll=false;
-        loans.clear();
-        phase = lost ? Lost : Won;
-        if (!lost) {
-            reward=0;
-            for(int n=0;n<spawnedCount;++n) reward+=majorFight?5+3*(floor-1):floor+int(rng()%2);
-            chest=Unit{}; chest.stash=true;
-            chest.money(clamp(reward,0,200)+unbaggedGold);
-            VI loot;
-            for(int i=1;i<dataSet["Gear"].size();++i)
-                if(i!=retiredSword && !gear(i).value("LargerPack",false) && !gear(i).value("EmptyFlask",false)) loot.push_back(i);
-            shuffle(loot.begin(),loot.end(),rng);
-            int remaining=leg==5 ? 3 : 2;
-            for(int id:loot) if(auto p=chest.fit(id)) {
-                chest.bag.push_back(*p);
-                if(!--remaining) break;
-            }
-        }
-        for (auto &h : u) {
-            h.relics={};
-            h.incoming.clear(); h.revert();h.giftedEmpower=0;h.hidden=h.shame=false;h.clearWard();h.quills=0;h.status[5] = h.cover = h.armor = 0;
-        }
-        target = -1;
-        return true;
-    }
-    void roll(bool again = false) {
-        auto &h = hero();
-        int best = -1;
-        rollId++;
-        int pearl=-1;
-        if (!again) {
-            int n = h.form>=0 ? petDef(h.form).value("Dice",1) : actor < 4 ? clamp(cls(h.kit.animal).value("Dice", 4) + h.sum("Dice"), 1, 10)
-                              : monster(h.kind).value("Dice", 2);
-            // Each combatant rolls once per round. Keep the opening die out of
-            // the Empower status so it never consumes a stack or a gift marker.
-            int golden=h.status[5]+(actor<4 && round==1 && h.hasTrait("Potential"));
-            n = n / (h.status[4] ? 2 : 1) + golden;
-            bool extraOne=actor<4 && h.hasTrait("Pearl");
-            if(extraOne) ++n;
-            for (auto &[_, row] : h.locks)
-                for (int v : row)
-                    n -= v > 0;
-            for(auto &unit:u) for(auto &loan:unit.incoming) if(loan.lender==actor) --n;
-            if(h.relics.rage) ++n;
-            dice.assign(h.status[0] ? 0 : max(0, n), 1);
-            rageIndex=h.relics.rage && !dice.empty()?0:-1;
-            empoweredCount=min(int(dice.size())-(rageIndex>=0),golden);
-            giftedRoll=min({empoweredCount,h.status[5],h.giftedEmpower});
-            nativeDice=int(dice.size());
-            if(extraOne && nativeDice>0) pearl=int(rageIndex==0 && nativeDice>1);
-            loans.clear();
-            loans.swap(h.incoming);
-            if(!h.status[0]) for(auto &loan:loans) dice.push_back(loan.value);
-            frozen.assign(dice.size(),0);
-            burnRanks.resize(dice.size());
-            iota(burnRanks.begin(),burnRanks.end(),0);
-            auto burnRng=rng;
-            burnRng.discard(32);
-            shuffle(burnRanks.begin(),burnRanks.end(),burnRng);
-        }
-        frozen.resize(dice.size());
-        seeds.resize(dice.size());
-        VI active;
-        for (int i=0; i<dice.size(); ++i)
-            if (loose(i) && (again || !borrowed(i))) {
-                frozen[i]=0;
-                seeds[i]=rng();
-                active.push_back(i);
-            }
-        replay=rigid::simulate(seeds,false,active);
-        if(!again && !h.shame && !active.empty() && h.hasTrait("Stillwater") &&
-           all_of(active.begin(),active.end(),[&](int i){return i==pearl || replay[i].face%2==1;}) &&
-           all_of(loans.begin(),loans.end(),[](auto &loan){return loan.value%2==1;})){
-            for(int i:active) seeds[i]=rng();
-            replay=rigid::simulate(seeds,false,active);
-        }
-        for (int i : active) {
-                dice[i] = i==pearl ? 1 : replay[i].face;
-                if (best < 0 || dice[i] > dice[best])
-                    best = i;
-            }
-        if(h.shame && !again){
-            for(int i:active) dice[i]=1;
-            h.shame=false;
-        }
-        if(best>=0 && h.status[1]) frozen[best]=1;
-        if (best >= 0)
-            dice[best] = max(1, dice[best] - h.status[1]);
-    }
-    void nextTurn() {
-        if (result())
-            return;
-        erase_if(queue, [&](int i) { return !u[i].hp; });
-        newRound=queue.empty();
-        if (newRound) {
-            round++;
-            queue = living(party);
-            for (int i : living(foes))
-                queue.push_back(i);
-            for (int i : queue){
-                initiativeRolls[i]=make_shared<const Toss>(rng());
-                u[i].init = initiativeRolls[i]->face + (u[i].hasTrait("Quickness")?3:0);
-            }
-            stable_sort(queue.begin(), queue.end(), [&](int a, int b) { return u[a].init > u[b].init; });
-        }
-        actor = queue.front();
-        // Expire on the wearer's turn, even if initiative changed or the roll is stunned.
-        if(hero().revertNextTurn)hero().revert();
-        for(auto &unit:u)unit.expireWard(actor);
-        queue.erase(queue.begin());
-        turn++;
-        traits={};
-        rageIndex=-1;
-        phase = actor < 4 ? Battle : Enemy;
-        target = first = enemyCard = -1;
-        slots.clear();
-        used.clear();
-        loans.clear();
-        burnRanks.clear();
-        for (auto &a : u){
-            a.attacked = false;
-
-        }
-        auto &h = hero();
-        rerolls = h.extra + h.sum("Rerolls");
-        h.extra = 0;
-        h.hidden=false;h.quills=0;
-        dice.clear();
-        replay.clear();
-        awaitingRoll=true;
-    }
-    void rollTurn(){
-        awaitingRoll=false;
-        roll();
-        auto team=actor<4?party:foes;
-        for(int i:team) if(summonAction(i,true))return;
-    }
-    bool summonAction(int i,bool resolve){
-            auto &guard=u[i];
-            if(!guard.hp || !guard.cover || guard.owner!=actor) return false;
-            auto &pet=petDef(guard.pet);
-            if(pet.value("Decoy",false))return false;
-            if(!pet.contains("Techniques")){
-                int victim=pick(eligible(J{{"Effects",J::array({J{{"Target","Target"}}})}}));
-                if(victim<0) return false;
-                int before=u[victim].hp;
-                hitUnit(u[victim],pet.value("Power",1));
-                combatAudio.push_back("Hit");
-                feedback.push_back({victim,indexOf(foes,victim),u[victim].hp-before,1});
-                flash(i,victim,before);
-                return resolve && result();
-            }
-            VI rolls(clamp(pet.value("Dice",1),1,10));
-            for(auto &v:rolls) v=Toss(rng()).face;
-            for(auto &t:pet["Techniques"]){
-                auto options=eligible(t);
-                if(options.empty()) continue;
-                auto ruleset=split(txt(t,"Rule"),'&');
-                int left=t.value("Uses",1);
-                for(int count=0; !left || count<left; ++count){
-                    auto picks=payment(rolls,ruleset,false);
-                    if(picks.empty() || options.empty()) break;
-                    int total=0;
-                    for(int j:picks) total+=exchange(rolls[j],0);
-                    apply(t["Effects"],pick(options),total,0,-1,-1,&t);
-                    if(resolve && result()) return true;
-                    options=eligible(t);
-                }
-            }
-            return false;
-    }
+    void route();
+    void begin(unsigned seed);
+    void advance();
+    void shop();
+    void battle(bool major,VI formation={});
+    bool result();
+    void roll(bool again = false);
+    void nextTurn();
+    void rollTurn();
+    bool summonAction(int i,bool resolve);
     VI payment(const VI &values,const VS &ruleset,bool checkSlots) const {
         // Search whole payments, including pairs. Summons roll a separate pool.
         VI best;
         int limit=checkSlots?u[actor].hp:1;
         for(int i=0;i<values.size();++i){
             if((checkSlots && !loose(i)) || !matches(values[i],ruleset[0])) continue;
-            int firstCost=checkSlots && burning(i)?2:0;
+            int firstCost=checkSlots && burning(i)?burnDamage():0;
             if(firstCost>=limit) continue;
             if(ruleset.size()==1){
                 best={i};limit=firstCost;
             }else for(int j=0;j<values.size();++j){
                 if(j==i || (checkSlots && !loose(j)) || !matches(values[j],ruleset[1]) ||
                    (ruleset[0]=="Double" && values[i]!=values[j])) continue;
-                int cost=firstCost+(checkSlots && burning(j)?2:0);
+                int cost=firstCost+(checkSlots && burning(j)?burnDamage():0);
                 if(cost<limit){best={i,j};limit=cost;}
                 if(!limit) return best;
             }
@@ -973,262 +623,9 @@ struct Game {
         }
     }
     // Gear that triggers on a hit observes the same cover and defense as the attack.
-    void hitUnit(Unit &target,int amount,bool piercing=false,int bonusPierce=0){
-        int cover=target.cover;
-        target.damage(amount,piercing);
-        // The piercing portion belongs to this hit, so Quills retaliates only once.
-        if(bonusPierce && target.hp>0)target.damage(bonusPierce,true);
-        // Only direct hits retaliate. Never recurse from a reflected hit.
-        if(amount>0 && target.quills>0 && (target.kind<0)!=(actor<4) && hero().hp)
-            hero().damage(target.quills,true);
-        if(cover && !target.cover && valid(party,target.owner) && u[target.owner].hasTrait("Grave Lantern"))
-            target.grantWard(target.owner,petDef(target.pet).value("Dice",1));
-    }
+    void hitUnit(Unit &target,int amount,bool piercing=false,int bonusPierce=0);
     void apply(const J &effectsList, int victim, int sum = 0, int bonus = 0, int key = -1, int other = -1,
-               const J *tech = nullptr, bool consumable=false) {
-        bool attacked = false, blocked = false, broken = false, healed = false, pierced = false;
-        auto &caster=hero();
-        auto &relics=caster.relics;
-        bool personal=actor<4 && (key>=0 || !tech); // summoned attacks use their own rules
-        bool opening=personal && !relics.fired && caster.hasTrait("Opening Pierce");
-        bool sword=actor<4 && key>=0 && frontmost(actor) && caster.hasTrait("Front Pierce");
-        bool spell=key>=0 && (key>=thirdBase ? skill(key-thirdBase).value("Spell",false) : key>=itemBase ? gear(key-itemBase).value("Spell",false)
-                                            : key<formBase && skill(key/2).value("Spell",false));
-        bool charge=spell && relics.prism;
-        auto strip=[&](Unit &unit,int n,bool wardFirst){
-            int old=unit.armor;
-            broken |= (wardFirst?unit.defense():old)>0 && n>0;
-            if(wardFirst) unit.breakDefense(n);
-            else unit.armor=max(0,old-n);
-            if(personal && unit.kind>=0 && old && !unit.armor && caster.hasTrait("Rivet"))
-                traits.brokeLast=true;
-        };
-        array<int,8> blows{};
-        array<bool,8> accents{};
-        auto strike = [&](Unit &target, int amount, bool pierce = false) {
-            auto &hits=blows[&target-u.data()];
-            bool blade=sword && target.kind>=0 && !hits && amount>0;
-            if(amount>0) ++hits;
-            bool extra=false;
-            if(personal && target.kind>=0){
-                relics.fired=true;
-                pierce|=opening;
-                if(charge){amount+=2; charge=relics.prism=false;}
-                if(traits.vaulted){strip(target,2,false);traits.vaulted=false;}
-                if(relics.drops>=2){relics.drops-=2;extra=true;}
-            }
-            if (amount > 0) {
-                int exposed = amount - target.cover;
-                blocked |= !pierce && exposed > 0 && target.defense() > 0;
-                attacked |= blade || pierce || exposed <= 0 || exposed > target.defense();
-                pierced |= blade || pierce;
-            }
-            hitUnit(target,amount,pierce,blade?2:0);
-            if(extra && target.hp){hitUnit(target,3,true);pierced=true;}
-        };
-        auto allies = actor < 4 ? party : foes, enemies = actor < 4 ? foes : party;
-        VI meleeRange=living(enemies);
-        if(meleeRange.size()>2) meleeRange.resize(2);
-        int quickwind=-1;
-        int rankBefore=indexOf(party,actor);
-        auto prior = u;
-        int before = u[victim].hp;
-        for (auto &e : effectsList) {
-            string kind = txt(e, "Kind"), dest = txt(e, "Target");
-            int n = e.value("Amount", 0) + bonus + (e.value("Dice", false) ? sum : 0);
-            bonus = 0;
-            if (kind == "Combo") {
-                if (key < 0 || !combo(key))
-                    continue;
-                kind = e.value("BonusKind", "Damage");
-            }
-            if(kind=="Give" || kind=="Reroll and Give") accents[victim]=true;
-            if(kind=="Gold" || kind.find("Refund")!=string::npos) accents[actor]=true;
-            if(consumable && kind=="Golden Six"){
-                int count=clamp(n,1,6);
-                dice.insert(dice.end(),count,6);
-                traits.goldenSixes+=count;
-                frozen.resize(dice.size());
-                accents[actor]=true;
-                continue;
-            }
-            if(consumable && kind=="Midas"){
-                int gold=0;
-                for(int &v:dice)if(v>0){gold+=clamp(n,1,99);v=0;}
-                slots.clear();
-                if(!hero().money(gold))unbaggedGold+=gold;
-                accents[actor]=true;
-                continue;
-            }
-            if (kind == "Gold") {
-                if(actor<4) hero().money(n);
-                continue;
-            }
-            if (kind == "Swap" || kind == "Swap Allies") {
-                int a = kind == "Swap" ? actor : other;
-                if (a >= 0 && a!=victim && has(allies, victim) && has(allies, a)){
-                    accents[a]=accents[victim]=true;
-                    shift(a, indexOf(allies, victim) - indexOf(allies, a), true);
-                    if(personal && relics.briarRound!=round && caster.hasTrait("Briar")){
-                        relics.briarRound=round;
-                        u[a].quills+=2;u[victim].quills+=2;
-                    }
-                    if(personal && !traits.reprise && caster.hasTrait("Reprise")){
-                        traits.reprise=true;
-                        u[a].grantWard(actor,1);u[victim].grantWard(actor,1);
-                    }
-                }
-                continue;
-            }
-            VI group = dest == "Self"                          ? VI{actor}
-                       : dest == "Allies"                      ? allies
-                       : dest == "Enemies" || dest == "Others" ? enemies
-                                                               : VI{victim};
-            for (int id : group) {
-                if(tech && tech->value("Melee",false) && has(enemies,id) &&
-                   !has(meleeRange,id)) continue;
-                auto &h = u[id];
-                if (!h.hp || (h.hidden && has(enemies,id)) || (dest == "Others" && id == victim))
-                    continue;
-                if(kind=="Pull" || kind=="Push" || kind=="Give Reroll" || kind=="Unlock" ||
-                   kind=="Retreat" || kind=="Advance" || kind=="Switch Ranks") accents[id]=true;
-                int status = indexOf(conditions, kind);
-                if (status >= 0) {
-                    if(personal && status==2 && id>=4 && n>0 && caster.hasTrait("Atomizer")) ++h.status[2];
-                    if(status==5 && id!=actor) h.giftedEmpower+=clamp(n,0,6-h.status[5]);
-                    if (status == 2 || status == 7)
-                        h.status[status] += n;
-                    else
-                        h.status[status] = clamp(h.status[status]+n, 1, 6);
-                } else if (kind == "Damage" || kind == "Pierce" ||
-                           (kind == "Sneak Attack" && prior[id].attacked))
-                    strike(h, max(0,n), kind == "Pierce");
-                else if (kind == "Multi Hit") {
-                    for (int j = 0; j < e.value("Hits", 2) && h.hp; j++)
-                        strike(h, n);
-                } else if (kind == "Heal") {
-                    int oldHp = h.hp;
-                    h.heal(max(0,n));
-                    healed |= h.hp > oldHp;
-                } else if (kind == "Armor"){
-                    h.armor += n;
-                    if(consumable && h.form>=0)h.baseArmor+=n;
-                } else if (kind == "Break Defense") {
-                    strip(h,n,true);
-                } else if (kind == "Lose Health")
-                    h.hp = max(0, h.hp - n);
-                else if (kind == "Purge") {
-                    h.purge(n);
-                    if(personal && id<4 && caster.hasTrait("Echo Conch")) h.grantWard(actor,1);
-                } else if (kind == "Give Reroll") {
-                    if (id == actor)
-                        rerolls++;
-                    else
-                        h.extra++;
-                } else if (kind == "Unlock" && (tech || consumable) && !h.locks.empty()) {
-                    combatAudio.push_back("Unlock");
-                    auto &row = h.locks.begin()->second;
-                    for (auto &v : row)
-                        if (v) {
-                            v = 0;
-                            if(caster.hasTrait("Release")) h.purge(6);
-                            break;
-                        }
-                    if (accumulate(row.begin(), row.end(), 0) == 0)
-                        h.locks.erase(h.locks.begin());
-                } else if(kind=="Ward"){h.grantWard(actor,n);}
-                else if(kind=="Quills") h.quills+=max(0,n);
-                else if(kind=="Hide") h.hidden=true;
-                else if(kind=="Shame") h.shame=true;
-                else if(kind=="Switch Ranks"){
-                    auto candidates=living(enemies);erase(candidates,id);
-                    if(!candidates.empty()){
-                        auto &side=id<4?party:foes;
-                        shift(id,indexOf(side,pick(candidates))-indexOf(side,id),true);
-                    }
-                } else if(kind=="Revert") h.revert();
-                else if (kind == "Summon") {
-                    int pet=e.value("Creature",0);
-                    auto &spec=petDef(pet);
-                    if(spec.value("Form",false)){
-                        if(id>=4 || h.form>=0) continue;
-                        h.baseHp=h.hp;h.baseMax=h.maximum;h.baseArmor=h.armor;
-                        h.revertNextTurn=cardKey(key)==2*wildshapingSkill;
-                        h.form=pet;h.hp=h.maximum=spec["Health"];h.armor=spec.value("Armor",0);h.clearWard();h.quills=0;
-                        if(!h.relics.transformed && h.hasTrait("Wildflower")){
-                            h.relics.transformed=true;
-                            if(pet==5) h.grantWard(actor,2);
-                            if(pet==6) ++h.armor;
-                            if(pet==7){if(id==actor) ++rerolls; else ++h.extra;}
-                        }
-                        continue;
-                    }
-                    if(personal && !spec.value("Decoy",false) && relics.windRound!=round && caster.hasTrait("Quickwind")){
-                        relics.windRound=round;
-                        quickwind=id;
-                    }
-                    h.owner = actor;
-                    h.pet = e.value("Creature", 0);
-                    h.cover = dataSet["Summons"][h.pet]["Health"];
-                } else if (kind == "Advance" || kind == "Retreat")
-                    shift(id, kind == "Advance" ? -n : n, true);
-                else if (kind == "Push" || kind == "Pull"){
-                    bool loot=personal && kind=="Pull" && id>=4 && indexOf(foes,id)>0 &&
-                              !relics.buckled && caster.hasTrait("Barnacle");
-                    int previousRank=indexOf(foes,id);
-                    shift(id, kind == "Push" ? n : -n);
-                    if(personal && kind=="Pull" && id>=4 && indexOf(foes,id)<previousRank && caster.hasTrait("Champion"))
-                        caster.grantWard(actor,2);
-                    if(loot && foes.front()==id){
-                        relics.buckled=true;
-                        if(!caster.money(2)) unbaggedGold+=2;
-                    }
-                    if(personal && id>=4 && n>0 && caster.hasTrait("Crosswind")) strip(h,1,false);
-                }
-            }
-        }
-        if(quickwind>=0) summonAction(quickwind,false);
-        if(personal && caster.hasTrait("Vault") && indexOf(party,actor)<rankBefore)
-            traits.vaulted=true;
-        // One cue per outcome per cast, including area attacks and repeated hits.
-        string choice = tech ? tech->value("Sound", "") : "";
-        if (choice != "Silent") {
-            VS cues;
-            if (!choice.empty())
-                cues.push_back(choice);
-            else {
-                if (attacked)
-                    cues.push_back(tech ? attackSound(*tech) : pierced ? "Pierce" : "Hit");
-                if (broken)
-                    cues.push_back("Armor break");
-                if (blocked)
-                    cues.push_back("Armor block");
-                if (healed)
-                    cues.push_back("Heal");
-            }
-            combatAudio.insert(combatAudio.end(), cues.begin(), cues.end());
-        }
-        if(personal && (key==30 || key==31) && (key==31)==skill(15).value("FlurrySecond",false)
-           && caster.hasTrait("Mirage")) caster.grantWard(actor,1);
-        for(int id=0;id<8;++id){
-            auto &a=prior[id], &b=u[id];
-            int rank=indexOf(id<4?party:foes,id);
-            if(rank<0)continue;
-            bool changedForm=a.form!=b.form;
-            Feedback f{id,rank,changedForm?0:b.hp-a.hp,blows[id],changedForm?0:b.armor-a.armor,
-                       b.ward-a.ward,b.cover-a.cover};
-            f.special=accents[id] || changedForm || b.extra>a.extra || b.quills>a.quills || b.hidden!=a.hidden || b.shame!=a.shame;
-            for(int j=0;j<8;++j)f.status[j]=b.status[j]-a.status[j];
-            if(f.hp || f.blows || f.armor || f.ward || f.cover || f.special || a.status!=b.status)
-                feedback.push_back(f);
-        }
-        if(prior[victim].form!=u[victim].form) {
-            ++impact;
-            source=victim;
-            hit=-1;
-            delta=0;
-        } else flash(actor, victim, before);
-    }
+               const J *tech = nullptr, bool consumable=false);
     int itemSide(int id) const {
         return consumableSide(gear(id)["Use"]);
     }
@@ -1272,418 +669,13 @@ struct Game {
     int enemyFront(int id, const J &t) const {
         return indexOf(foes,id) < 2 ? t.value("Front",0) : 0;
     }
-    void enemyTurn() {
-        auto &h = hero();
-        auto &m = monster(h.kind);
-        auto &list = m["Techniques"];
-        if (valid(list, enemyCard)) {
-            int limit = list[enemyCard].value("Uses", 1);
-            if (!limit || casts(enemyCard) < limit)
-                --enemyCard;
-        }
-        while (h.hp && ++enemyCard < list.size()) {
-            auto &t = list[enemyCard];
-            auto options=eligible(t);
-            if(options.empty()) continue;
-            auto ruleset = split(txt(t, "Rule"), '&');
-            auto picks=payment(dice,ruleset,true);
-            if (picks.empty())
-                continue;
-            for (int i : slots[enemyCard])
-                dice[i] = 0;
-            slots[enemyCard] = picks;
-            used.push_back(enemyCard);
-            if (int mask = t.value("LockMask", 0)) {
-                VI held(picks.size());
-                for (int j = 0; j < picks.size(); ++j)
-                    if (mask & (1 << j)) held[j] = dice[picks[j]];
-                bindDice(enemyCard, held);
-            }
-            int total = 0;
-            for (int i : picks)
-                total += dice[i];
-            int id=pick(options);
-            payBurn(picks);
-            int bonus = enemyFront(actor,t);
-            apply(t["Effects"], id, total, bonus, -1, -1, &t);
-            if (h.hp && !friendly(t) && !m["Effects"].empty())
-                apply(m["Effects"], id);
-            result();
-            return;
-        }
-        h.finish(rng);
-        nextTurn();
-    }
-    bool slotOK(int i, int k, int pos) const {
-        if (phase != Battle || target != -1 || !loose(i) || !canUse(k))
-            return false;
-        if((borrowed(i) || temporaryDie(i)) && (givesDie(activeTech(k)) || (pos>=0 && pos<2 && (activeTech(k).value("LockMask",0)&(1<<pos))))) return false;
-        auto r = split(txt(activeTech(k), "Rule"), '&');
-        if (!valid(r, pos) || !matches(dice[i], r[pos]))
-            return false;
-        if (slots.count(k)) {
-            auto &row = slots.at(k);
-            if (!valid(row, pos) || row[pos] >= 0)
-                return false;
-            for (int n : row)
-                if (r[pos] == "Double" && n >= 0 && dice[n] != dice[i])
-                    return false;
-        }
-        return true;
-    }
-    bool needsStew() const {
-        for (int i : party)
-            if (u[i].hp < u[i].maximum && !u[i].status[6])
-                return true;
-        return false;
-    }
-    bool transfer(Cmd c) {
-        if((!valid(party,c.j) && !(phase==Won && c.j==4)) || !(valid(party,c.k) || (phase==Won && c.k==4))) return false;
-        if(phase==Draft || phase==Path)return false;
-        auto &src=c.k==4 ? chest : u[c.k];
-        auto &dst=c.j==4 ? chest : u[c.j];
-        int idx=src.item(c.i);
-        if(idx<0 || c.r<0 || c.r>3) return false;
-        Piece p=src.bag[idx];
-        if(p.worn()) return false;
-        auto backup=src.bag;
-        int amount=coin(p.id) ? c.amount : 0;
-        if(coin(p.id) && (amount<1 || amount>p.stored)) return false;
-        if(coin(p.id) && amount<p.stored) src.bag[idx].stored-=amount;
-        else src.bag.erase(src.bag.begin()+idx);
-        p.r=c.r;
-        if(coin(p.id)) {
-            for(auto &q:dst.bag) if(coin(q.id)&&q.x==c.x&&q.y==c.y) {
-                if(q.stored+amount>goldStackLimit) {src.bag=backup;return false;}
-                q.stored+=amount;
-                return true;
-            }
-            p.id=dst.newPile();
-            p.stored=amount;
-        }
-        if(!coin(p.id)){
-            p.id=gearId(p.id);
-            if(gear(p.id).value("EmptyFlask",false) && dst.item(p.id)>=0){
-                auto &stack=dst.bag[dst.item(p.id)];
-                if(stack.x!=c.x || stack.y!=c.y){src.bag=backup;return false;}
-                stack.stored+=p.stored;
-                return true;
-            }
-            if(c.j==4 && dst.item(p.id)>=0){
-                p.id+=chestBase;
-                while(dst.item(p.id)>=0) p.id+=coinBase;
-            }
-        }
-        if(p.id<0 || dst.item(p.id)>=0) {src.bag=backup; return false;}
-        p.x=c.x;p.y=c.y;
-        if(!dst.fits(p)) {src.bag=backup;return false;}
-        dst.bag.push_back(p);
-        if(c.k!=4) src.refresh();
-        if(c.j!=4) dst.refresh();
-        return true;
-    }
+    void enemyTurn();
+    bool slotOK(int i, int k, int pos) const;
+    bool needsStew() const;
+    bool transfer(Cmd c);
     // Locked, gifted and already refunded dice never enter the spent pool.
-    void refund(int d,int value){
-        dice[d]=value;
-        traits.spentValues[d]=0;
-        if(valid(frozen,d)) frozen[d]=0;
-    }
-    void refundRivet(){
-        if(!exchange(traits.brokeLast,false) || traits.rivet) return;
-        int lowest=-1;
-        for(int d=0;d<dice.size();++d)
-            if(!dice[d] && valid(traits.spentValues,d) && traits.spentValues[d] &&
-               (lowest<0 || traits.spentValues[d]<traits.spentValues[lowest])) lowest=d;
-        if(lowest>=0){refund(lowest,2);traits.rivet=true;}
-    }
-    bool act(Cmd c) {
-        if(!command(c)) return false;
-        for(int i:party) u[i].packFlasks();
-        return true;
-    }
-    bool command(Cmd c) {
-        if(phase==Path && c.op!=PickPath && c.op!=Vote) return false;
-        if(awaitingRoll){
-            if(c.op!=RollTurn || (phase!=Enemy && phase!=Battle)) return false;
-            rollTurn();
-            return true;
-        }
-        if(c.op==RollTurn) return false;
-        int i = c.i, k = c.k, j = c.j;
-        if(c.op==Engrave && phase==Forge){
-            if(!valid(forged,k) || forged[k])return false;
-            if(i==-1){forged[k]=true;return true;}
-            if(!valid(party,c.j) || !has(innates(c.j),i) || runes[c.j].count(i))return false;
-            runes[c.j][i]=runeVersion(technique(i));forged[k]=true;
-            return true;
-        }
-        if (c.op == PickPath && phase == Path && pathChoice(i)) {
-            resting.fill(false);
-            if(i==merchantRoute)shop();
-            else if(i==forgeRoute){phase=Forge;forged.fill(false);}
-            else if(i==campRoute)phase=Camp;
-            else if(paths[i]==6)phase=Mystery;
-            else battle(paths[i]==5);
-            return true;
-        }
-        if (c.op == Vote && phase == Path && valid(votes, k) && pathChoice(i)) {
-            votes[k] = votes[k] == i ? -1 : i;
-            return true;
-        }
-        if (c.op == Next && (phase == Won || phase == Camp || phase == Shop || phase == Mystery || phase==Forge)) {
-            if (phase == Camp)
-                for (int id : party) {
-                    u[id].locks.clear();
-                    u[id].heal((u[id].maximum * dungeon().value("CampHeal", 30) + 99) / 100);
-                }
-            if(phase==Camp && leg==5)battle(false);else advance();
-            return true;
-        }
-        if(c.op==RestVote && phase==Camp && valid(party,k)) {
-            resting[k]=!resting[k]; return true;
-        }
-        if(c.op==CampUse && phase==Camp && valid(party,k) && valid(party,c.j) && u[k].item(i)>=0) {
-            auto &effects=gear(i)["Use"];
-            if(effects.empty()) return false;
-            for(auto &e:effects) if(txt(e,"Kind")!="Heal") return false;
-            auto &patient=u[c.j];
-            if(patient.hp>=patient.maximum || patient.status[6]) return false;
-            for(auto &e:effects) patient.heal(e.value("Amount",0));
-            u[k].bag.erase(u[k].bag.begin()+u[k].item(i));
-            drank(i);
-            return true;
-        }
-        if(c.op==Give) return transfer(c);
-        if (c.op == Stew && phase == Shop && valid(party,k) && needsStew() && pay(shopCost(dungeon().value("StewCost", 15)))) {
-            firstPurchase=false;
-            for (int id : party)
-                u[id].heal(dungeon()["StewHeal"]);
-            return true;
-        }
-        if (c.op == Buy || c.op == Sell || c.op == Move || c.op == BreakBank) {
-            if (phase == Draft || !valid(party, k) || (!valid(dataSet["Gear"], i) && !(c.op==Move && coin(i))))
-                return false;
-            auto &h = u[k];
-            int pos = h.item(i);
-            int price = gear(i)["Price"];
-            if (c.op == Buy) {
-                if(phase!=Shop || !has(stock,i)) return false;
-                auto prior=u;
-                if(!pay(shopCost(price))) return false;
-                auto p=h.fit(i);
-                if(c.j==1){
-                    Piece placed{i,c.x,c.y,c.r};
-                    if(h.item(i)>=0 || !h.fits(placed)){u=move(prior);return false;}
-                    p=placed;
-                }
-                if(!p){u=move(prior);return false;}
-                firstPurchase=false;
-                stock[indexOf(stock,i)]=-1;
-                h.bag.push_back(*p);
-            } else {
-                if (pos < 0)
-                    return false;
-                auto p = h.bag[pos];
-                if (c.op == Move) {
-                    p.x = c.x;
-                    p.y = c.y;
-                    p.r = c.r;
-                    if (p.worn() || !h.fits(p))
-                        return false;
-                    h.bag[pos] = p;
-                    return true;
-                }
-                if (c.op == Sell) {
-                    if (phase != Shop)
-                        return false;
-                    if (p.worn() &&
-                        count_if(h.bag.begin(), h.bag.end(), [](auto a) { return a.worn(); }) == 1)
-                        for (auto a : h.bag)
-                            if (!a.worn() && !h.fits(a, 3))
-                                return false;
-
-                } else {
-                    if (!gear(i).value("Bank", false))
-                        return false;
-
-                }
-                auto before=h.bag;
-                if(gear(i).value("EmptyFlask",false) && p.stored>1) h.bag[pos].stored--;
-                else h.bag.erase(h.bag.begin() + pos);
-                if(!h.money(c.op==Sell ? price/2 : p.stored)) {h.bag=before; return false;}
-            }
-            h.refresh();
-            return true;
-        }
-        if (phase == Enemy && c.op == EnemyTick) {
-            enemyTurn();
-            return true;
-        }
-        if (phase != Battle)
-            return false;
-        auto &h = hero();
-        if (c.op == End) {
-            int before=h.hp;
-            h.finish(rng);
-            if(h.hp<before) feedback.push_back({actor,indexOf(party,actor),h.hp-before,0});
-            nextTurn();
-            return true;
-        }
-        if (h.status[0])
-            return false;
-        if (c.op == Reroll && rerolls > 0 && target < 0) {
-            for (int d = 0; d < dice.size(); d++)
-                if (loose(d)) {
-                    --rerolls;
-                    roll(true);
-                    return true;
-                }
-        }
-        if (c.op == Use && target < 0 && h.item(i) >= 0 && !gear(i)["Use"].empty()) {
-            int victim=c.j<0 ? actor : c.j;
-            if(!validItemTarget(i,victim)) return false;
-            auto &es = gear(i)["Use"];
-            if(es.size()==1 && es[0]["Kind"]=="Midas" && none_of(dice.begin(),dice.end(),[](int d){return d>0;}))return false;
-            if (es.size() == 1 && es[0]["Kind"] == "Heal" && es[0]["Target"] == "Self" &&
-                (h.hp == h.maximum || h.status[6]))
-                return false;
-            h.bag.erase(h.bag.begin() + h.item(i));
-            drank(i);
-            apply(es,victim,0,0,-1,-1,nullptr,true);
-            refundRivet();
-            if (!result() && !h.hp)
-                nextTurn();
-            return true;
-        }
-        if (c.op == Undo && i >= 0 && assigned(i)) {
-            for (auto &[key, row] : slots)
-                for (int &d : row)
-                    if (d == i)
-                        d = -1;
-            first = target = -1;
-            return true;
-        }
-        if (c.op == Slot && slotOK(i, k, j)) {
-            auto &row = slots[k];
-            row.resize(split(txt(activeTech(k), "Rule"), '&').size(), -1);
-            row[j] = i;
-            if (!has(row, -1))
-                target = k;
-            return true;
-        }
-        if (c.op != Cast || target < 0 || !canUse(target))
-            return false;
-        k = target;
-        auto &t = activeTech(k);
-        if (!validTarget(i))
-            return false;
-        if (hasEffect(t, "Swap") && i == actor)
-            return false;
-        if (hasEffect(t, "Swap Allies")) {
-            if (first < 0) {
-                first = i;
-                return true;
-            }
-            if (i == first)
-                return false;
-            swap(i, first);
-        }
-        auto &row = slots.at(k);
-        int total = 0, mask = t.value("LockMask", 0);
-        VI held;
-        for (int d = 0; d < row.size(); d++) {
-            int v = dice.at(row[d]);
-            total += v;
-            held.push_back(mask & (1 << d) ? v : 0);
-        }
-        if(givesDie(t)){
-            if(mask || i==actor || i>=4) return false;
-            for(int d:row) if(borrowed(d)) return false;
-            for(int d:row) u[i].incoming.push_back({hasEffect(t,"Reroll and Give")?Toss(rng()).face:dice[d],actor,h.kit.animal,h.form});
-        }
-        payBurn(row);
-        for(int d:row) if(borrowed(d)){
-            auto &lender=u[loans[d-nativeDice].lender];
-            if(lender.relics.encoreRound!=round && lender.hasTrait("Encore")){
-                lender.relics.encoreRound=round;
-                h.grantWard(loans[d-nativeDice].lender,2);
-            }
-        }
-        if(mask){
-            bindDice(k,held);
-            if(!h.relics.eclipse && h.hasTrait("Eclipse")){
-                h.relics.eclipse=true;
-                for(int j=0;j<dice.size();++j) if(loose(j)){
-                    dice[j]=6;
-                    if(valid(frozen,j))frozen[j]=0;
-                }
-            }
-            if(!h.relics.sealed && h.hasTrait("Cinder")){
-                h.relics.sealed=true;
-                for(int id:living(foes)) u[id].status[7]+=2;
-            }
-        }
-        traits.brokeLast=false;
-        apply(t["Effects"], i, total, front(k), k, first, &t);
-        if(h.hasTrait("Chalice") && any_of(t["Effects"].begin(),t["Effects"].end(),[&](auto &e){
-            return e["Kind"]=="Lose Health" && (e["Target"]=="Self" || (e["Target"]=="Target" && i==actor))
-                   && (e.value("Amount",0)>0 || e.value("Dice",false));
-        })) ++h.relics.drops;
-        traits.spentValues.resize(dice.size());
-        bool doubles=row.size()==2 && dice[row[0]]==dice[row[1]];
-        for (int d = 0; d < row.size(); d++) {
-            auto &v = dice[row[d]];
-            int old = v;
-            if(old==6 && h.hasTrait("Clover")) h.grantWard(actor,2);
-            v = 0;
-            if (held[d] || givesDie(t))
-                continue;
-            for (auto &e : t["Effects"]) {
-                auto name = txt(e, "Kind");
-                if(name=="Flip Refund"){
-                    v=old=7-old;
-                    if(h.hasTrait("Violet Watch")) ++rerolls;
-                }
-                if(name=="Mirror Refund"){
-                    v=old;
-                    int lowest=-1;
-                    for(int j=0;j<dice.size();++j)
-                        if(loose(j) && dice[j]<old && (lowest<0 || dice[j]<dice[lowest])) lowest=j;
-                    if(lowest>=0) dice[lowest]=old;
-                }
-                if (name == "Increment Refund")
-                    v = old = min(6, old + 1);
-                if (name == "Decrement Refund")
-                    v = old = max(1, old - 1);
-                if (name == "Refund and Reroll"){
-                    if(valid(frozen,row[d])) frozen[row[d]]=0;
-                    v = old = Toss(rng()).face;
-                }
-            }
-            if(!v) traits.spentValues[row[d]]=old;
-        }
-        if(doubles && h.relics.inkRound!=round && h.hasTrait("Inkpot")){
-            int ally=-1;
-            for(int j:party) if(u[j].hp && !u[j].cover && (ally<0 || u[j].hp<u[ally].hp))ally=j;
-            if(ally>=0) for(int j=0;j<dataSet["Summons"].size();++j) if(petDef(j).value("Decoy",false)){
-                h.relics.inkRound=round;
-                u[ally].pet=j;u[ally].owner=actor;u[ally].cover=4;
-                break;
-            }
-        }
-        if(doubles && !traits.charts && h.hasTrait("Star Charts")){
-            for(int d:row) if(traits.spentValues[d]){
-                refund(d,1);
-                traits.charts=true;
-                break;
-            }
-        }
-        refundRivet();
-        used.push_back(k);
-        slots.erase(k);
-        first = target = -1;
-        if (!result() && !h.hp)
-            nextTurn();
-        return true;
-    }
+    void refund(int d,int value);
+    void refundRivet();
+    bool act(Cmd c);
+    bool command(Cmd c);
 };

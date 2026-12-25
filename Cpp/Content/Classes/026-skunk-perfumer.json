@@ -1,0 +1,21 @@
+{
+  "Name": "Skunk Perfumer",
+  "Health": 18,
+  "Title": "The Midnight Nose",
+  "Innates": [
+    42,
+    29,
+    26,
+    21
+  ],
+  "Gear": [
+    54,
+    23,
+    2,
+    9,
+    16,
+    20
+  ],
+  "Dice": 3,
+  "Sprite": 26
+}

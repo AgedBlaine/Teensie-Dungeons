@@ -5,7 +5,7 @@ vector<Cue> events;
 void collect(){
     erase_if(events,[](const Cue &c){return now-c.start>1.05f;});
     for(auto &f:game.feedback){
-        float start=now+.075f;
+        float start=now+animation().value("ImpactDelay",.075f);
         for(auto &c:events)if(c.result.id==f.id){
             start=max(start,c.start+.19f);
         }
@@ -15,14 +15,15 @@ void collect(){
 }
 float beat(const Cue &c){
     float age=now-c.start;
-    return age<0?age:age-.095f*min(int(age/.095f),clamp(c.result.blows-1,0,4));
+    float gap=animation().value("HitSpacing",.095f);
+    return age<0?age:age-gap*min(int(age/gap),clamp(c.result.blows-1,0,4));
 }
 // Keep the pose through recoil zero crossings and between consecutive blows.
 const Cue *impactCue(int id){
     for(auto it=events.rbegin();it!=events.rend();++it){
         auto &f=it->result;
         float t=beat(*it);
-        if(f.id==id && (f.hp<0 || f.blows) && t>=0 && t<.36f)
+        if(f.id==id && (f.hp<0 || f.blows) && t>=0 && t<animation().value("DamageSeconds",.36f))
             return &*it;
     }
     return nullptr;
@@ -30,14 +31,14 @@ const Cue *impactCue(int id){
 float recoil(const Cue *cue){
     if(!cue)return 0;
     float t=beat(*cue);
-    return (cue->result.hp<0?1.f:.45f)*sinf(26*t)*expf(-6*t)*1.55f;
+    return (cue->result.hp<0?1.f:.45f)*sinf(26*t)*expf(-animation().value("Decay",6.f)*t)*1.55f;
 }
 bool acting(int id){
     float age=now-hitAt;
-    return game.source==id && age>=0 && age<.42f;
+    return game.source==id && age>=0 && age<animation().value("AttackSeconds",.42f);
 }
 HeroPose pose(int id,const Cue *cue){
-    if(cue || (game.burnActor==id && now>=burnAt && now-burnAt<.36f))
+    if(cue || (game.burnActor==id && now>=burnAt && now-burnAt<animation().value("DamageSeconds",.36f)))
         return HeroPose::Damaged;
     return acting(id)?HeroPose::Attacking:HeroPose::Neutral;
 }

@@ -1,0 +1,21 @@
+{
+  "Name": "Mouse Warlock",
+  "Health": 18,
+  "Title": "Pact weaver",
+  "Innates": [
+    24,
+    25,
+    11,
+    17,
+    34
+  ],
+  "Gear": [
+    16,
+    15,
+    11,
+    17,
+    23
+  ],
+  "Dice": 3,
+  "Sprite": -1
+}

@@ -1,0 +1,22 @@
+{
+  "Name": "Beetle Battlemage",
+  "Health": 20,
+  "Title": "Armored caster",
+  "Innates": [
+    6,
+    7,
+    1,
+    8,
+    35
+  ],
+  "Gear": [
+    11,
+    8,
+    16,
+    22,
+    7,
+    29
+  ],
+  "Dice": 2,
+  "Sprite": -1
+}

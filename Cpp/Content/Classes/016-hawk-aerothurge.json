@@ -1,0 +1,20 @@
+{
+  "Name": "Hawk Aerothurge",
+  "Health": 16,
+  "Title": "Master of storms",
+  "Innates": [
+    28,
+    9,
+    7,
+    12
+  ],
+  "Gear": [
+    16,
+    13,
+    11,
+    3,
+    43
+  ],
+  "Dice": 2,
+  "Sprite": -1
+}

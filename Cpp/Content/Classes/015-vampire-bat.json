@@ -1,0 +1,21 @@
+{
+  "Name": "Vampire Bat",
+  "Health": 22,
+  "Title": "Midnight hunter",
+  "Innates": [
+    27,
+    24,
+    32,
+    17
+  ],
+  "Gear": [
+    18,
+    17,
+    15,
+    9,
+    23,
+    42
+  ],
+  "Dice": 2,
+  "Sprite": -1
+}

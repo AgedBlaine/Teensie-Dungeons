@@ -1,0 +1,35 @@
+{
+  "Name": "Tickshot",
+  "Health": 5,
+  "Armor": 0,
+  "Dice": 1,
+  "Art": 114,
+  "Sprite": 20,
+  "Techniques": [
+    {
+      "Name": "Spring Bolt",
+      "Rule": "Any",
+      "Effect": "hit",
+      "Bonus": 0,
+      "LockMask": 0,
+      "Effects": [
+        {
+          "Kind": "Damage",
+          "Target": "Target",
+          "Amount": 2,
+          "Dice": false,
+          "Hits": 2,
+          "BonusKind": "Damage",
+          "Creature": 0
+        }
+      ],
+      "Friendly": false,
+      "Front": 0,
+      "Caption": "",
+      "Melee": false,
+      "LongRange": false,
+      "Uses": 1
+    }
+  ],
+  "Effects": []
+}

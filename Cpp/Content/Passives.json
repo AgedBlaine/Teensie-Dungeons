@@ -1,0 +1,128 @@
+{
+  "Front Pierce": {
+    "Trigger": "Attack",
+    "Condition": "Front rank",
+    "Effect": "Pierce",
+    "Amount": 2,
+    "Frequency": "Per target"
+  },
+  "Potential": {
+    "Trigger": "Roll",
+    "Condition": "Opening round",
+    "Effect": "Golden die",
+    "Amount": 1,
+    "Frequency": "Per roll"
+  },
+  "Quickness": {
+    "Trigger": "Initiative",
+    "Condition": "Always",
+    "Effect": "Initiative",
+    "Amount": 3,
+    "Frequency": "Per roll"
+  },
+  "Velvet": {
+    "Trigger": "Shopping",
+    "Condition": "First purchase",
+    "Effect": "Discount",
+    "Amount": 3,
+    "Frequency": "Per purchase"
+  },
+  "Clover": {
+    "Trigger": "Spend a six",
+    "Condition": "Always",
+    "Effect": "Ward",
+    "Amount": 2,
+    "Frequency": "Per event"
+  },
+  "Violet Watch": {
+    "Trigger": "Flip refund",
+    "Condition": "Always",
+    "Effect": "Reroll",
+    "Amount": 1,
+    "Frequency": "Per event"
+  },
+  "Atomizer": {
+    "Trigger": "Apply poison",
+    "Condition": "Always",
+    "Effect": "Poison",
+    "Amount": 1,
+    "Frequency": "Per event"
+  },
+  "Echo Conch": {
+    "Trigger": "Purge ally",
+    "Condition": "Always",
+    "Effect": "Ward",
+    "Amount": 1,
+    "Frequency": "Per event"
+  },
+  "Release": {
+    "Trigger": "Unlock die",
+    "Condition": "Always",
+    "Effect": "Purge",
+    "Amount": 6,
+    "Frequency": "Per event"
+  },
+  "Champion": {
+    "Trigger": "Pull closer",
+    "Condition": "Always",
+    "Effect": "Ward",
+    "Amount": 2,
+    "Frequency": "Per event"
+  },
+  "Crosswind": {
+    "Trigger": "Push or pull",
+    "Condition": "Always",
+    "Effect": "Break armor",
+    "Amount": 1,
+    "Frequency": "Per event"
+  },
+  "Mirage": {
+    "Trigger": "Flurry",
+    "Condition": "Always",
+    "Effect": "Ward",
+    "Amount": 1,
+    "Frequency": "Per event"
+  },
+  "Cinder": {
+    "Trigger": "Lock die",
+    "Condition": "Always",
+    "Effect": "Burn all",
+    "Amount": 2,
+    "Frequency": "Per battle"
+  },
+  "Encore": {
+    "Trigger": "Ally spends loan",
+    "Condition": "Always",
+    "Effect": "Ward",
+    "Amount": 2,
+    "Frequency": "Per round"
+  },
+  "Reprise": {
+    "Trigger": "Swap allies",
+    "Condition": "Always",
+    "Effect": "Ward",
+    "Amount": 1,
+    "Frequency": "Per turn"
+  },
+  "Briar": {
+    "Trigger": "Swap allies",
+    "Condition": "Always",
+    "Effect": "Quills",
+    "Amount": 2,
+    "Frequency": "Per round"
+  },
+  "Spores": {
+    "Trigger": "Poisoned foe falls",
+    "Condition": "Always",
+    "Effect": "Transfer poison",
+    "Amount": 2,
+    "Frequency": "Per event"
+  },
+  "Barnacle": {
+    "Trigger": "Pull to front",
+    "Condition": "Always",
+    "Effect": "Gold",
+    "Amount": 2,
+    "Frequency": "Per battle"
+  }
+}

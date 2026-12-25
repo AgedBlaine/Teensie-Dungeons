@@ -1,0 +1,71 @@
+{
+  "Name": "Privateering",
+  "Art": 113,
+  "First": {
+    "Name": "Boarding Hook",
+    "Rule": "Any",
+    "Effect": "hit",
+    "Bonus": 0,
+    "LockMask": 0,
+    "Effects": [
+      {
+        "Kind": "Pull",
+        "Target": "Target",
+        "Amount": 2,
+        "Dice": false,
+        "Hits": 2,
+        "BonusKind": "Damage",
+        "Creature": 0
+      },
+      {
+        "Kind": "Damage",
+        "Target": "Target",
+        "Amount": 2,
+        "Dice": false,
+        "Hits": 2,
+        "BonusKind": "Damage",
+        "Creature": 0
+      }
+    ],
+    "Friendly": false,
+    "Front": 0,
+    "Caption": "",
+    "Melee": false,
+    "LongRange": false,
+    "Uses": 1
+  },
+  "Second": {
+    "Name": "Grapeshot",
+    "Rule": "Even",
+    "Effect": "hit",
+    "Bonus": 0,
+    "LockMask": 0,
+    "Effects": [
+      {
+        "Kind": "Damage",
+        "Target": "Target",
+        "Amount": 0,
+        "Dice": true,
+        "Hits": 2,
+        "BonusKind": "Damage",
+        "Creature": 0
+      },
+      {
+        "Kind": "Damage",
+        "Target": "Others",
+        "Amount": 1,
+        "Dice": false,
+        "Hits": 2,
+        "BonusKind": "Damage",
+        "Creature": 0
+      }
+    ],
+    "Friendly": false,
+    "Front": 0,
+    "Caption": "",
+    "Melee": false,
+    "LongRange": false,
+    "Uses": 1
+  },
+  "Spell": false
+}

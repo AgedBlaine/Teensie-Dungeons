@@ -1,0 +1,17 @@
+{
+  "name": "Bigger Backpack",
+  "w": 1,
+  "h": 1,
+  "art": 66,
+  "desc": "Expands this pack to 4×4.",
+  "Skill": null,
+  "Health": 0,
+  "Dice": 0,
+  "Armor": 0,
+  "Use": [],
+  "Rerolls": 0,
+  "PathDice": 0,
+  "Price": 10,
+  "LargerPack": true,
+  "Bank": false
+}

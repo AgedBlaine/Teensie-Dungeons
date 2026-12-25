@@ -157,10 +157,12 @@ void endUI() {
         }
     rlSetTexture(0);
     rlEnableBackfaceCulling();
-    if(testing){
+    bool capture=!testing && IsKeyPressed(KEY_F8);
+    if(testing || capture){
         if(verificationFrame.data)UnloadImage(verificationFrame);
         int w=GetScreenWidth(),h=GetScreenHeight();
         verificationFrame={rlReadScreenPixels(w,h),w,h,1,PIXELFORMAT_UNCOMPRESSED_R8G8B8A8};
     }
     EndDrawing();
+    if(capture)toast(ExportImage(verificationFrame,"preview.png")?"Saved preview.png":"Capture failed");
 }

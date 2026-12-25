@@ -1,0 +1,22 @@
+{
+  "Name": "Gecko Necromancer",
+  "Health": 16,
+  "Title": "Keeper of souls",
+  "Innates": [
+    30,
+    11,
+    25,
+    24,
+    34
+  ],
+  "Gear": [
+    16,
+    18,
+    11,
+    17,
+    3,
+    45
+  ],
+  "Dice": 2,
+  "Sprite": -1
+}

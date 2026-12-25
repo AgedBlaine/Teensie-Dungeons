@@ -1,0 +1,19 @@
+{
+  "Name": "Whale Singer",
+  "Health": 22,
+  "Title": "Voice of the Deep",
+  "Innates": [
+    45,
+    23,
+    20,
+    28
+  ],
+  "Gear": [
+    57,
+    19,
+    20,
+    9
+  ],
+  "Dice": 2,
+  "Sprite": 29
+}

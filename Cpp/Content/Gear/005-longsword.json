@@ -1,0 +1,17 @@
+{
+  "name": "Longsword",
+  "w": 1,
+  "h": 3,
+  "art": 61,
+  "desc": "Sword Slash deals\n1 extra damage.",
+  "Skill": null,
+  "Health": 0,
+  "Dice": 0,
+  "Armor": 0,
+  "Use": [],
+  "Rerolls": 0,
+  "PathDice": 0,
+  "Price": 8,
+  "LargerPack": false,
+  "Bank": false
+}

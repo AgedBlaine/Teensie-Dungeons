@@ -1,10 +1,11 @@
 # Pack transparent masters for the additional heroes and their innate icons.
-param([switch]$HeroesOnly)
+param([switch]$HeroesOnly,[string]$Only)
 $ErrorActionPreference='Stop'
 Add-Type -AssemblyName System.Drawing
 . "$PSScriptRoot/SpriteBounds.ps1"
 . "$PSScriptRoot/Pack-HeroRevision.ps1"
 function New-RecruitAtlas($master,$output,$cols,$rows,$cell,$cuts,$inputName='recruits'){
+    if($Only -and $Only -ne $output){return}
     if($HeroesOnly -and $master -ne 'Heroes'){return}
     $src=[Drawing.Bitmap]::FromFile("$PSScriptRoot/$master/$inputName.png")
     $pixels=Read-Rgba $src

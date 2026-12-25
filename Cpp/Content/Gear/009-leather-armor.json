@@ -1,0 +1,17 @@
+{
+  "name": "Leather Armor",
+  "w": 2,
+  "h": 2,
+  "art": 17,
+  "desc": "",
+  "Skill": null,
+  "Health": 0,
+  "Dice": 0,
+  "Armor": 1,
+  "Use": [],
+  "Rerolls": 0,
+  "PathDice": 0,
+  "Price": 8,
+  "LargerPack": false,
+  "Bank": false
+}

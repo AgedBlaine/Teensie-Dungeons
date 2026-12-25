@@ -1,0 +1,1211 @@
+{
+  "Sheets": [],
+  "Heroes": [
+    {
+      "Name": "Rabbit",
+      "Neutral": [
+        "party0",
+        0
+      ],
+      "Attacking": [
+        "partyAttacking0",
+        0,
+        114
+      ],
+      "Damaged": [
+        "partyDamaged0",
+        0,
+        94
+      ],
+      "Hue": "Red"
+    },
+    {
+      "Name": "Bear",
+      "Neutral": [
+        "party0",
+        1
+      ],
+      "Attacking": [
+        "partyAttacking0",
+        1,
+        112
+      ],
+      "Damaged": [
+        "partyDamaged0",
+        1,
+        107
+      ],
+      "Hue": "Red"
+    },
+    {
+      "Name": "Beetle",
+      "Neutral": [
+        "party0",
+        2
+      ],
+      "Attacking": [
+        "partyAttacking0",
+        2,
+        103
+      ],
+      "Damaged": [
+        "partyDamaged0",
+        2,
+        106
+      ],
+      "Hue": "Blue"
+    },
+    {
+      "Name": "Crow",
+      "Neutral": [
+        "party0",
+        3
+      ],
+      "Attacking": [
+        "partyAttacking0",
+        3,
+        136
+      ],
+      "Damaged": [
+        "partyDamaged0",
+        3,
+        96
+      ],
+      "Hue": "Green"
+    },
+    {
+      "Name": "Weasel",
+      "Neutral": [
+        "party0",
+        4
+      ],
+      "Attacking": [
+        "partyAttacking0",
+        4,
+        102
+      ],
+      "Damaged": [
+        "partyDamaged0",
+        4,
+        100
+      ],
+      "Hue": "Green"
+    },
+    {
+      "Name": "Lizard",
+      "Neutral": [
+        "party0",
+        5
+      ],
+      "Attacking": [
+        "partyAttacking0",
+        5,
+        102
+      ],
+      "Damaged": [
+        "partyDamaged0",
+        5,
+        105
+      ],
+      "Hue": "Red"
+    },
+    {
+      "Name": "Monkey",
+      "Neutral": [
+        "party0",
+        6
+      ],
+      "Attacking": [
+        "partyAttacking0",
+        6,
+        98
+      ],
+      "Damaged": [
+        "partyDamaged0",
+        6,
+        93
+      ],
+      "Hue": "Green"
+    },
+    {
+      "Name": "Puppy",
+      "Neutral": [
+        "party0",
+        7
+      ],
+      "Attacking": [
+        "partyAttacking0",
+        7,
+        115
+      ],
+      "Damaged": [
+        "partyDamaged0",
+        7,
+        95
+      ],
+      "Hue": "Blue"
+    },
+    {
+      "Name": "Elk",
+      "Neutral": [
+        "party0",
+        8
+      ],
+      "Attacking": [
+        "partyAttacking0",
+        8,
+        117
+      ],
+      "Damaged": [
+        "partyDamaged0",
+        8,
+        102
+      ],
+      "Hue": "Blue"
+    },
+    {
+      "Name": "Turtle",
+      "Neutral": [
+        "party0",
+        9
+      ],
+      "Attacking": [
+        "partyAttacking0",
+        9,
+        98
+      ],
+      "Damaged": [
+        "partyDamaged0",
+        9,
+        100
+      ],
+      "Hue": "Gold"
+    },
+    {
+      "Name": "Birdy",
+      "Neutral": [
+        "party1",
+        0
+      ],
+      "Attacking": [
+        "partyAttacking1",
+        0,
+        99
+      ],
+      "Damaged": [
+        "partyDamaged1",
+        0,
+        102
+      ],
+      "Hue": "Pink"
+    },
+    {
+      "Name": "Mouse",
+      "Neutral": [
+        "party1",
+        1
+      ],
+      "Attacking": [
+        "partyAttacking1",
+        1,
+        123
+      ],
+      "Damaged": [
+        "partyDamaged1",
+        1,
+        97
+      ],
+      "Hue": "Gray"
+    },
+    {
+      "Name": "Rat",
+      "Neutral": [
+        "party1",
+        2
+      ],
+      "Attacking": [
+        "partyAttacking1",
+        2,
+        101
+      ],
+      "Damaged": [
+        "partyDamaged1",
+        2,
+        104
+      ],
+      "Hue": "Red"
+    },
+    {
+      "Name": "Frog",
+      "Neutral": [
+        "party1",
+        3
+      ],
+      "Attacking": [
+        "partyAttacking1",
+        3,
+        104
+      ],
+      "Damaged": [
+        "partyDamaged1",
+        3,
+        101
+      ],
+      "Hue": "Gray"
+    },
+    {
+      "Name": "Kitty",
+      "Neutral": [
+        "party1",
+        4
+      ],
+      "Attacking": [
+        "partyAttacking1",
+        4,
+        106
+      ],
+      "Damaged": [
+        "partyDamaged1",
+        4,
+        100
+      ],
+      "Hue": "Pink"
+    },
+    {
+      "Name": "Bat",
+      "Neutral": [
+        "party1",
+        5
+      ],
+      "Attacking": [
+        "partyAttacking1",
+        5,
+        110
+      ],
+      "Damaged": [
+        "partyDamaged1",
+        5,
+        97
+      ],
+      "Hue": "Gray"
+    },
+    {
+      "Name": "Hawk",
+      "Neutral": [
+        "party1",
+        6
+      ],
+      "Attacking": [
+        "partyAttacking1",
+        6,
+        118
+      ],
+      "Damaged": [
+        "partyDamaged1",
+        6,
+        100
+      ],
+      "Hue": "Blue"
+    },
+    {
+      "Name": "Cow",
+      "Neutral": [
+        "party1",
+        7
+      ],
+      "Attacking": [
+        "partyAttacking1",
+        7,
+        116
+      ],
+      "Damaged": [
+        "partyDamaged1",
+        7,
+        104
+      ],
+      "Hue": "Gold"
+    },
+    {
+      "Name": "Gecko",
+      "Neutral": [
+        "party1",
+        8
+      ],
+      "Attacking": [
+        "partyAttacking1",
+        8,
+        117
+      ],
+      "Damaged": [
+        "partyDamaged1",
+        8,
+        89
+      ],
+      "Hue": "Gray"
+    },
+    {
+      "Name": "Pig",
+      "Neutral": [
+        "party1",
+        9
+      ],
+      "Attacking": [
+        "partyAttacking1",
+        9,
+        115
+      ],
+      "Damaged": [
+        "partyDamaged1",
+        9,
+        103
+      ],
+      "Hue": "Pink"
+    },
+    {
+      "Name": "Mole",
+      "Neutral": [
+        "party2",
+        0
+      ],
+      "Attacking": [
+        "partyAttacking2",
+        0,
+        113
+      ],
+      "Damaged": [
+        "partyDamaged2",
+        0,
+        113
+      ],
+      "Hue": "Gold"
+    },
+    {
+      "Name": "Moth",
+      "Neutral": [
+        "party2",
+        1
+      ],
+      "Attacking": [
+        "partyAttacking2",
+        1,
+        118
+      ],
+      "Damaged": [
+        "partyDamaged2",
+        1,
+        96
+      ],
+      "Hue": "Blue"
+    },
+    {
+      "Name": "Porcupine",
+      "Neutral": [
+        "party2",
+        2
+      ],
+      "Attacking": [
+        "partyAttacking2",
+        2,
+        109
+      ],
+      "Damaged": [
+        "partyDamaged2",
+        2,
+        103
+      ],
+      "Hue": "Red"
+    },
+    {
+      "Name": "Octopus",
+      "Neutral": [
+        "party2",
+        3
+      ],
+      "Attacking": [
+        "partyAttacking2",
+        3,
+        114
+      ],
+      "Damaged": [
+        "partyDamaged2",
+        3,
+        99
+      ],
+      "Hue": "Blue"
+    },
+    {
+      "Name": "Fish",
+      "Neutral": [
+        "party2",
+        4
+      ],
+      "Attacking": [
+        "partyAttacking2",
+        4,
+        105
+      ],
+      "Damaged": [
+        "partyDamaged2",
+        4,
+        95
+      ],
+      "Hue": "Green"
+    },
+    {
+      "Name": "Wolf",
+      "Neutral": [
+        "party3",
+        0
+      ],
+      "Attacking": [
+        "partyAttacking2",
+        5,
+        106
+      ],
+      "Damaged": [
+        "partyDamaged2",
+        5,
+        96
+      ],
+      "Hue": "Pink"
+    },
+    {
+      "Name": "Skunk",
+      "Neutral": [
+        "party3",
+        1
+      ],
+      "Attacking": [
+        "partyAttacking2",
+        6,
+        121
+      ],
+      "Damaged": [
+        "partyDamaged2",
+        6,
+        96
+      ],
+      "Hue": "Gold"
+    },
+    {
+      "Name": "Crab",
+      "Neutral": [
+        "party3",
+        2
+      ],
+      "Attacking": [
+        "partyAttacking2",
+        7,
+        123
+      ],
+      "Damaged": [
+        "partyDamaged2",
+        7,
+        94
+      ],
+      "Hue": "Red"
+    },
+    {
+      "Name": "Snake",
+      "Neutral": [
+        "party3",
+        3
+      ],
+      "Attacking": [
+        "partyAttacking2",
+        8,
+        95
+      ],
+      "Damaged": [
+        "partyDamaged2",
+        8,
+        94
+      ],
+      "Hue": "Blue"
+    },
+    {
+      "Name": "Whale",
+      "Neutral": [
+        "party3",
+        4
+      ],
+      "Attacking": [
+        "partyAttacking2",
+        9,
+        110
+      ],
+      "Damaged": [
+        "partyDamaged2",
+        9,
+        106
+      ],
+      "Hue": "Pink"
+    }
+  ],
+  "Icons": [
+    [
+      "icons",
+      0
+    ],
+    [
+      "icons",
+      1
+    ],
+    [
+      "icons",
+      2
+    ],
+    [
+      "icons",
+      3
+    ],
+    [
+      "icons",
+      4
+    ],
+    [
+      "icons",
+      5
+    ],
+    [
+      "icons",
+      6
+    ],
+    [
+      "icons",
+      7
+    ],
+    [
+      "icons",
+      8
+    ],
+    [
+      "icons",
+      9
+    ],
+    [
+      "icons",
+      10
+    ],
+    [
+      "icons",
+      11
+    ],
+    [
+      "gear",
+      0
+    ],
+    [
+      "gear",
+      1
+    ],
+    [
+      "gear",
+      2
+    ],
+    [
+      "gear",
+      3
+    ],
+    [
+      "gear",
+      4
+    ],
+    [
+      "gear",
+      5
+    ],
+    [
+      "gear",
+      6
+    ],
+    [
+      "gear",
+      7
+    ],
+    [
+      "gear",
+      8
+    ],
+    [
+      "gear",
+      9
+    ],
+    [
+      "gear",
+      10
+    ],
+    [
+      "accessories",
+      4
+    ],
+    [
+      "gear",
+      12
+    ],
+    [
+      "gear",
+      13
+    ],
+    [
+      "gear",
+      14
+    ],
+    [
+      "gear",
+      15
+    ],
+    null,
+    [
+      "abilities",
+      0
+    ],
+    [
+      "abilities",
+      1
+    ],
+    [
+      "abilities",
+      2
+    ],
+    [
+      "accessories",
+      0
+    ],
+    [
+      "abilities",
+      4
+    ],
+    [
+      "abilities",
+      5
+    ],
+    [
+      "abilities",
+      6
+    ],
+    [
+      "abilities",
+      7
+    ],
+    [
+      "abilities",
+      8
+    ],
+    [
+      "abilities",
+      9
+    ],
+    [
+      "abilities",
+      10
+    ],
+    [
+      "abilities",
+      11
+    ],
+    [
+      "abilities",
+      12
+    ],
+    [
+      "abilities",
+      13
+    ],
+    [
+      "accessories",
+      1
+    ],
+    [
+      "abilities",
+      15
+    ],
+    [
+      "abilities",
+      16
+    ],
+    [
+      "abilities",
+      17
+    ],
+    [
+      "abilities",
+      18
+    ],
+    [
+      "accessories",
+      2
+    ],
+    [
+      "abilities",
+      20
+    ],
+    [
+      "abilities",
+      21
+    ],
+    [
+      "abilities",
+      22
+    ],
+    [
+      "abilities",
+      23
+    ],
+    [
+      "abilities",
+      24
+    ],
+    [
+      "abilities",
+      25
+    ],
+    [
+      "abilities",
+      26
+    ],
+    [
+      "abilities",
+      27
+    ],
+    [
+      "abilities",
+      28
+    ],
+    [
+      "abilities",
+      29
+    ],
+    [
+      "abilities",
+      30
+    ],
+    [
+      "abilities",
+      31
+    ],
+    [
+      "abilities",
+      32
+    ],
+    [
+      "abilities",
+      33
+    ],
+    [
+      "abilities",
+      34
+    ],
+    [
+      "abilities",
+      35
+    ],
+    [
+      "abilities",
+      36
+    ],
+    [
+      "abilities",
+      37
+    ],
+    [
+      "abilities",
+      38
+    ],
+    [
+      "abilities",
+      39
+    ],
+    [
+      "abilities",
+      40
+    ],
+    [
+      "abilities",
+      41
+    ],
+    [
+      "abilities",
+      42
+    ],
+    [
+      "classgear",
+      0
+    ],
+    [
+      "classgear",
+      1
+    ],
+    [
+      "classgear",
+      2
+    ],
+    [
+      "classgear",
+      3
+    ],
+    [
+      "classgear",
+      4
+    ],
+    [
+      "classgear",
+      5
+    ],
+    [
+      "classgear",
+      6
+    ],
+    [
+      "classgear",
+      7
+    ],
+    [
+      "classgear",
+      8
+    ],
+    [
+      "classgear",
+      9
+    ],
+    [
+      "classgear",
+      10
+    ],
+    [
+      "classgear",
+      11
+    ],
+    [
+      "classgear",
+      12
+    ],
+    [
+      "accessories",
+      3
+    ],
+    [
+      "classgear",
+      14
+    ],
+    [
+      "classgear",
+      15
+    ],
+    [
+      "classgear",
+      16
+    ],
+    [
+      "classgear",
+      17
+    ],
+    [
+      "classgear",
+      18
+    ],
+    [
+      "classgear",
+      19
+    ],
+    [
+      "classgear",
+      20
+    ],
+    [
+      "accessories",
+      5
+    ],
+    [
+      "accessories",
+      6
+    ],
+    [
+      "accessories",
+      7
+    ],
+    [
+      "accessories",
+      8
+    ],
+    [
+      "accessories",
+      9
+    ],
+    [
+      "accessories",
+      10
+    ],
+    [
+      "accessories",
+      11
+    ],
+    [
+      "accessories",
+      12
+    ],
+    [
+      "accessories",
+      13
+    ],
+    [
+      "accessories",
+      14
+    ],
+    [
+      "accessories",
+      15
+    ],
+    [
+      "accessories",
+      16
+    ],
+    [
+      "accessories",
+      17
+    ],
+    [
+      "accessories",
+      18
+    ],
+    [
+      "accessories",
+      19
+    ],
+    [
+      "accessories",
+      20
+    ],
+    [
+      "recruiticons",
+      0
+    ],
+    [
+      "recruiticons",
+      1
+    ],
+    [
+      "recruiticons",
+      2
+    ],
+    [
+      "recruiticons",
+      3
+    ],
+    [
+      "recruiticons",
+      4
+    ],
+    [
+      "recruiticons",
+      5
+    ],
+    [
+      "recruitgear",
+      0
+    ],
+    [
+      "recruitgear",
+      1
+    ],
+    [
+      "recruitgear",
+      2
+    ],
+    [
+      "recruitgear",
+      3
+    ],
+    [
+      "recruitgear",
+      4
+    ],
+    [
+      "tideicons",
+      0
+    ],
+    [
+      "tideicons",
+      1
+    ],
+    [
+      "tideicons",
+      2
+    ],
+    [
+      "tideicons",
+      3
+    ],
+    [
+      "tideicons",
+      4
+    ],
+    [
+      "tideicons",
+      5
+    ],
+    [
+      "tideicons",
+      6
+    ],
+    [
+      "tideicons",
+      7
+    ],
+    [
+      "tideicons",
+      8
+    ],
+    [
+      "tideicons",
+      9
+    ],
+    [
+      "abilities",
+      43
+    ],
+    [
+      "abilities",
+      44
+    ],
+    [
+      "consumables",
+      0
+    ],
+    [
+      "consumables",
+      1
+    ],
+    [
+      "consumables",
+      2
+    ],
+    [
+      "consumables",
+      3
+    ],
+    [
+      "consumables",
+      4
+    ],
+    [
+      "consumables",
+      5
+    ],
+    [
+      "consumables",
+      6
+    ],
+    [
+      "consumables",
+      7
+    ],
+    [
+      "consumables",
+      8
+    ],
+    [
+      "consumables",
+      9
+    ]
+  ],
+  "Techniques": {
+    "Axe Chop": 12,
+    "Shield Jab": 1,
+    "Backstab": 36,
+    "Quick Cut": 18,
+    "Cinder Hex": 83,
+    "Spark": -12,
+    "Royal Smash": 3,
+    "Crown Strike": -13,
+    "Bash": 40,
+    "Dissolve": 48,
+    "Undermine": -6,
+    "Peck": -2,
+    "Envenom": 26,
+    "Shield Heavy!": 51,
+    "Slam": 40,
+    "Nibble": 47,
+    "Bola": -1,
+    "Shortsword": 61,
+    "Glare": 55,
+    "Bite": 21,
+    "Tail Swipe": 39,
+    "Crush!": 3,
+    "Smash!": 84,
+    "Shatter!!": 31,
+    "Inferno": -4,
+    "Trick": 42,
+    "Sling Fire": 14,
+    "Whelm": -10,
+    "Drown": -3,
+    "Burdening Curse": 10,
+    "Photosynthesize": 80,
+    "Poisonous Barb": 23,
+    "Whorl": 25,
+    "Breeze": 88,
+    "Spray": -3,
+    "Rampant Growth": 80,
+    "Lash": -15,
+    "Siphon Near": 47,
+    "Siphon Far": 24,
+    "Chomp!": 21,
+    "Rollout": -4,
+    "Waterfall": -10,
+    "Lightning": -5,
+    "Flaming Fist": -11,
+    "Earthen Summons": 58,
+    "Ward": 33,
+    "Haunt": 57,
+    "Lick": -14,
+    "Shame": 55,
+    "Hide": 43,
+    "Fear": 50,
+    "Claw": 27,
+    "Death Knell": 81,
+    "Bell Bash": 81,
+    "Candlelight": 90,
+    "Evil Eye": 55,
+    "Cold Feet": -9,
+    "Last Dance": 35,
+    "Shovel Swing": -6,
+    "Rotting Bite": 23,
+    "Red Thread": -16,
+    "Unravel": 76,
+    "Chorus of Agony": 45,
+    "Bloodcurdle": 46,
+    "Discord": -8,
+    "Final Note": -7,
+    "Cold Snap": -9,
+    "Slush Spit": -3,
+    "Pale Flame": -4,
+    "Last Light": 33,
+    "Tusk Toss": 21,
+    "Rake": 27,
+    "Hoarfrost": -9,
+    "Ice Needle": 15,
+    "Brace": 51,
+    "Stone Fist": 40,
+    "Whiteout": -9,
+    "Rune Cleave": 67,
+    "Armor Breaker": 31,
+    "Frostbrand": 62
+  },
+  "EffectIcons": {
+    "Heal": 2,
+    "Ward": 33,
+    "Armor": 51,
+    "Poison": 26,
+    "Burn": -4,
+    "Bleed": 46,
+    "Stun": -12,
+    "Chilly": -9,
+    "Enfeeble": 10,
+    "Push": 25,
+    "Pull": -1,
+    "Pierce": 15,
+    "Summon": 57,
+    "Empower": 41,
+    "Damage": 0
+  }
+}

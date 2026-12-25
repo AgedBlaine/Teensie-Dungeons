@@ -1,4 +1,5 @@
 # Rebuild from the original sheets and full-resolution approved revisions.
+param([string]$Only)
 $ErrorActionPreference='Stop'
 Add-Type -AssemblyName System.Drawing
 . "$PSScriptRoot/SpriteBounds.ps1"
@@ -30,6 +31,7 @@ function Set-HeroCell($name,$left,$right,$top,$height){
     $g.ResetClip()
 }
 foreach($i in 0,1){
+    if($Only -and $Only -ne "party$i"){continue}
     $sheet=[Drawing.Bitmap]::FromFile("$masters/party$i.png")
     $g=[Drawing.Graphics]::FromImage($sheet)
     $g.InterpolationMode='HighQualityBicubic'
@@ -52,16 +54,13 @@ foreach($i in 0,1){
     }finally{$g.Dispose();$sheet.Dispose()}
 }
 
-& "$PSScriptRoot/Pack-Recruits.ps1" -HeroesOnly
+if(!$Only){& "$PSScriptRoot/Pack-Recruits.ps1" -HeroesOnly}
 
 # Combat sheets use ten square cells in sprite ID order, including the recruits.
-$heroes=@(
-    'Rabbit','Bear','Beetle','Crow','Weasel','Lizard','Monkey','Puppy','Elk','Turtle',
-    'Birdy','Mouse','Rat','Frog','Kitty','Bat','Hawk','Cow','Gecko','Pig',
-    'Mole','Moth','Porcupine','Octopus','Fish','Wolf','Skunk','Crab','Snake','Whale'
-)
+$heroes=(Get-Content "$PSScriptRoot/../data/art-registry.json" -Raw -Encoding UTF8 | ConvertFrom-Json).Heroes.Name
 foreach($pose in 'Attacking','Damaged'){
     foreach($page in 0..2){
+        if($Only -and $Only -ne "party$pose$page"){continue}
         $sheet=[Drawing.Bitmap]::new(1990,796)
         $g=[Drawing.Graphics]::FromImage($sheet)
         try{

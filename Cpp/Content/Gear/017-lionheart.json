@@ -1,0 +1,17 @@
+{
+  "name": "Lionheart",
+  "w": 1,
+  "h": 1,
+  "art": 20,
+  "desc": "+8 maximum HP.",
+  "Skill": null,
+  "Health": 8,
+  "Dice": 0,
+  "Armor": 0,
+  "Use": [],
+  "Rerolls": 0,
+  "PathDice": 0,
+  "Price": 8,
+  "LargerPack": false,
+  "Bank": false
+}

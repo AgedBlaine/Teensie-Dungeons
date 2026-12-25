@@ -1,0 +1,19 @@
+{
+  "Name": "Turtle Cleric",
+  "Health": 20,
+  "Title": "Shellbound medic",
+  "Innates": [
+    21,
+    22,
+    6,
+    13
+  ],
+  "Gear": [
+    22,
+    7,
+    20,
+    25
+  ],
+  "Dice": 2,
+  "Sprite": -1
+}

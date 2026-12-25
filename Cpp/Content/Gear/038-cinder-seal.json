@@ -1,0 +1,18 @@
+{
+  "name": "Cinder Seal",
+  "w": 1,
+  "h": 1,
+  "art": 83,
+  "desc": "Your first die lock each battle inflicts Burn 2 on ALL enemies.",
+  "Skill": null,
+  "Health": 0,
+  "Dice": 0,
+  "Armor": 0,
+  "Use": [],
+  "Rerolls": 0,
+  "PathDice": 0,
+  "Price": 7,
+  "LargerPack": false,
+  "Bank": false,
+  "Trait": "Cinder"
+}

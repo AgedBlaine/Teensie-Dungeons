@@ -5,13 +5,20 @@ $art=Join-Path $root 'data/Art'
 # New paintings are checked by default. Only sprite assets may use other dimensions.
 $sprites='abilities','accessories','actors','beasts1','beasts2','beasts3','enemytech','classgear','cryptfolk','fire','gear','icons','party0','party1','party2','party3','recruitgear','recruiticons','status','tideicons'
 $sprites+='consumables'
+foreach($sheet in (Get-Content "$root/data/enemy-sheets.json" -Raw | ConvertFrom-Json)){
+    $sprites+=$sheet.Name
+    if(!(Test-Path -LiteralPath "$art/$($sheet.Name).png")){throw "Missing enemy sheet $($sheet.Name)"}
+}
+$registry=Get-Content "$root/data/art-registry.json" -Raw -Encoding UTF8 | ConvertFrom-Json
+foreach($sheet in $registry.Sheets){$sprites+=$sheet.Name}
 foreach($pose in 'Attacking','Damaged'){
     foreach($page in 0..2){
         $sprites+="party$pose$page"
         if(!(Test-Path "$art/party$pose$page.png")){throw "Missing $pose sheet $page"}
     }
 }
-foreach($name in 'hall','garden','crypt','market','menu'){
+$catalog=Get-Content "$root/data/catalog.json" -Raw -Encoding UTF8 | ConvertFrom-Json
+foreach($name in @('hall','market','menu') + @($catalog.Dungeon[0].Floors.Background)){
     if(!(Test-Path -LiteralPath "$art/$name.png")){throw "Missing background $name.png"}
 }
 foreach($file in Get-ChildItem -LiteralPath $art -File){

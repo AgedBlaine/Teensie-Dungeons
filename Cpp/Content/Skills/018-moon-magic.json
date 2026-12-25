@@ -1,0 +1,47 @@
+{
+  "Name": "Moon Magic",
+  "Art": 43,
+  "First": {
+    "Name": "Moonbeam",
+    "Rule": "Any",
+    "Effect": "pierce",
+    "Bonus": 1,
+    "LockMask": 0,
+    "Effects": [
+      {
+        "Kind": "Pierce",
+        "Target": "Target",
+        "Amount": 1,
+        "Dice": true,
+        "Hits": 2,
+        "BonusKind": "Damage",
+        "Creature": 0
+      }
+    ],
+    "Friendly": false,
+    "Front": 0,
+    "Caption": ""
+  },
+  "Second": {
+    "Name": "Moonwell",
+    "Rule": "Even",
+    "Effect": "mend",
+    "Bonus": 2,
+    "LockMask": 0,
+    "Effects": [
+      {
+        "Kind": "Reroll and Give",
+        "Target": "Target",
+        "Amount": 1,
+        "Dice": false,
+        "Hits": 2,
+        "BonusKind": "Damage",
+        "Creature": 0
+      }
+    ],
+    "Friendly": true,
+    "Front": 0,
+    "Caption": ""
+  },
+  "Spell": true
+}

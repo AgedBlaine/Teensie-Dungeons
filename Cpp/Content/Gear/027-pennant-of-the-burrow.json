@@ -1,0 +1,38 @@
+{
+  "name": "Pennant of the Burrow",
+  "w": 1,
+  "h": 2,
+  "art": 72,
+  "desc": "Give every ally 1 Ward.",
+  "Skill": {
+    "Name": "Raise the Pennant",
+    "Rule": "Any",
+    "Effect": "guard",
+    "Bonus": 1,
+    "LockMask": 0,
+    "Effects": [
+      {
+        "Kind": "Ward",
+        "Target": "Allies",
+        "Amount": 1,
+        "Dice": false,
+        "Hits": 2,
+        "BonusKind": "Damage",
+        "Creature": 0
+      }
+    ],
+    "Friendly": true,
+    "Front": 0,
+    "Caption": "",
+    "Uses": 1
+  },
+  "Health": 0,
+  "Dice": 0,
+  "Armor": 0,
+  "Use": [],
+  "Rerolls": 0,
+  "PathDice": 0,
+  "Price": 8,
+  "LargerPack": false,
+  "Bank": false
+}

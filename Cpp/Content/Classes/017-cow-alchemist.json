@@ -1,0 +1,20 @@
+{
+  "Name": "Cow Alchemist",
+  "Health": 20,
+  "Title": "Moortar and Pestle",
+  "Innates": [
+    29,
+    21,
+    26,
+    13
+  ],
+  "Gear": [
+    23,
+    20,
+    11,
+    3,
+    44
+  ],
+  "Dice": 2,
+  "Sprite": -1
+}
