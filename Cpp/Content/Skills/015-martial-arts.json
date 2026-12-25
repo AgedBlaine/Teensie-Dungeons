@@ -20,7 +20,8 @@
     ],
     "Friendly": false,
     "Front": 0,
-    "Caption": ""
+    "Caption": "",
+    "PassiveEvent": "Flurry"
   },
   "Second": {
     "Name": "Stunning Strike",

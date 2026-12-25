@@ -1558,7 +1558,8 @@
         ],
         "Friendly": false,
         "Front": 0,
-        "Caption": ""
+        "Caption": "",
+        "PassiveEvent": "Flurry"
       },
       "Second": {
         "Name": "Stunning Strike",
@@ -1806,7 +1807,8 @@
         "Melee": false,
         "LongRange": false,
         "Uses": 1
-      }
+      },
+      "FormDuration": "Next turn"
     },
     {
       "Name": "Kinship",
@@ -8225,6 +8227,7 @@
   "MirageGauntlet": 1,
   "PearlRevision": 1,
   "InnateGearAudit": 1,
+  "TechniqueRevision": 1,
   "Passives": {
     "Front Pierce": {
       "Trigger": "Attack",
@@ -8605,6 +8608,392 @@
       ]
     ]
   ],
+  "EffectRules": {
+    "Damage": {
+      "Op": "Strike",
+      "Text": "{value} {self}Damage",
+      "Splash": "+{value} Splash"
+    },
+    "Multi Hit": {
+      "Op": "Strike",
+      "Text": "{value} Damage {hits} Times",
+      "Hits": 2
+    },
+    "Pierce": {
+      "Op": "Strike",
+      "Text": "{value} Piercing Damage",
+      "Pierce": true
+    },
+    "Break Defense": {
+      "Op": "Break Defense",
+      "Text": "Break {value} {self}Armor"
+    },
+    "Sneak Attack": {
+      "Op": "Strike",
+      "Text": "+{value} Sneak Attack",
+      "When": "Previously attacked"
+    },
+    "Combo": {
+      "Op": "Combo",
+      "Text": "+{value} Combo {bonus}",
+      "Context": "Hero"
+    },
+    "Armor": {
+      "Op": "Armor",
+      "Text": "{value} {self}Armor",
+      "Friendly": true
+    },
+    "Ward": {
+      "Op": "Ward",
+      "Text": "{value} {self}Ward",
+      "Friendly": true
+    },
+    "Quills": {
+      "Op": "Quills",
+      "Text": "{value} {self}Quills",
+      "Friendly": true
+    },
+    "Hide": {
+      "Op": "Hide",
+      "Text": "Vanish Until Next Turn",
+      "UsesAmount": false
+    },
+    "Heal": {
+      "Op": "Heal",
+      "Text": "{value} {self}Healing",
+      "Friendly": true
+    },
+    "Purge": {
+      "Op": "Purge",
+      "Text": "Purge {value}",
+      "Friendly": true
+    },
+    "Share Skill": {
+      "Op": "Share Skill",
+      "Text": "Share Skill",
+      "Context": "Hero",
+      "UsesAmount": false
+    },
+    "Advance": {
+      "Op": "Move",
+      "Text": "Advance {value}",
+      "Direction": -1,
+      "Hostile": false
+    },
+    "Retreat": {
+      "Op": "Move",
+      "Text": "Retreat {value}",
+      "Direction": 1,
+      "Hostile": false
+    },
+    "Swap": {
+      "Op": "Swap",
+      "Text": "Swap",
+      "UsesAmount": false
+    },
+    "Swap Allies": {
+      "Op": "Swap Allies",
+      "Text": "Swap Allies",
+      "Context": "Hero",
+      "UsesAmount": false
+    },
+    "Push": {
+      "Op": "Move",
+      "Text": "Push {value}",
+      "Direction": 1,
+      "Hostile": true
+    },
+    "Pull": {
+      "Op": "Move",
+      "Text": "Pull {value}",
+      "Direction": -1,
+      "Hostile": true
+    },
+    "Switch Ranks": {
+      "Op": "Switch Ranks",
+      "Text": "Switch Positions",
+      "UsesAmount": false
+    },
+    "Unlock": {
+      "Op": "Unlock",
+      "Text": "Unlock Die",
+      "Friendly": true,
+      "UsesAmount": false
+    },
+    "Golden Six": {
+      "Op": "Golden Six",
+      "Text": "Gain {value} golden {six} this turn",
+      "Context": "Consumable"
+    },
+    "Give Reroll": {
+      "Op": "Give Reroll",
+      "Text": "Give Reroll",
+      "Friendly": true,
+      "UsesAmount": false
+    },
+    "Give": {
+      "Op": "Lend",
+      "Text": "Give",
+      "Context": "Hero",
+      "UsesAmount": false
+    },
+    "Reroll and Give": {
+      "Op": "Lend",
+      "Text": "Reroll and Give",
+      "Reroll": true,
+      "Context": "Hero",
+      "UsesAmount": false
+    },
+    "Refund and Reroll": {
+      "Op": "Refund",
+      "Text": "Refund and Reroll",
+      "Mode": "Reroll",
+      "Context": "Hero",
+      "UsesAmount": false
+    },
+    "Flip Refund": {
+      "Op": "Refund",
+      "Text": "Flip & Refund",
+      "Mode": "Flip",
+      "Context": "Hero",
+      "UsesAmount": false
+    },
+    "Mirror Refund": {
+      "Op": "Refund",
+      "Text": "Mirror & Refund",
+      "Mode": "Mirror",
+      "Context": "Hero",
+      "UsesAmount": false
+    },
+    "Increment Refund": {
+      "Op": "Refund",
+      "Text": "Increment & Refund",
+      "Mode": "Adjust",
+      "Step": 1,
+      "Context": "Hero",
+      "UsesAmount": false
+    },
+    "Decrement Refund": {
+      "Op": "Refund",
+      "Text": "Decrement & Refund",
+      "Mode": "Adjust",
+      "Step": -1,
+      "Context": "Hero",
+      "UsesAmount": false
+    },
+    "Stun": {
+      "Op": "Status",
+      "Text": "Stun {value}",
+      "Status": "Stun"
+    },
+    "Chilly": {
+      "Op": "Status",
+      "Text": "Chilly {value}",
+      "Status": "Chilly"
+    },
+    "Shame": {
+      "Op": "Shame",
+      "Text": "Roll Only 1s Next Turn",
+      "UsesAmount": false
+    },
+    "Enfeeble": {
+      "Op": "Status",
+      "Text": "Enfeeble {value}",
+      "Status": "Enfeeble"
+    },
+    "Empower": {
+      "Op": "Status",
+      "Text": "Empower {value}",
+      "Status": "Empower",
+      "Friendly": true
+    },
+    "Wither": {
+      "Op": "Status",
+      "Text": "Wither {value}",
+      "Status": "Wither"
+    },
+    "Poison": {
+      "Op": "Status",
+      "Text": "Poison {value}",
+      "Status": "Poison"
+    },
+    "Bleed": {
+      "Op": "Status",
+      "Text": "Bleed {value}",
+      "Status": "Bleed"
+    },
+    "Burn": {
+      "Op": "Status",
+      "Text": "Burn {value}",
+      "Status": "Burn"
+    },
+    "Lose Health": {
+      "Op": "Lose Health",
+      "Text": "Lose {value} Health"
+    },
+    "Gold": {
+      "Op": "Gold",
+      "Text": "+{value} Gold"
+    },
+    "Midas": {
+      "Op": "Midas",
+      "Text": "Spend all remaining dice for {value} gold each",
+      "Context": "Consumable"
+    },
+    "Summon": {
+      "Op": "Summon",
+      "Text": "Summon {creature}",
+      "FormText": "Become {creature}",
+      "Friendly": true,
+      "UsesAmount": false
+    },
+    "Revert": {
+      "Op": "Revert",
+      "Text": "Return to Normal",
+      "UsesAmount": false
+    }
+  },
+  "TechniqueRules": {
+    "Dice": [
+      [
+        "Any",
+        [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      ],
+      [
+        "Odd",
+        [
+          1,
+          3,
+          5
+        ]
+      ],
+      [
+        "Even",
+        [
+          2,
+          4,
+          6
+        ]
+      ],
+      [
+        "4+",
+        [
+          4,
+          5,
+          6
+        ]
+      ],
+      [
+        "3-",
+        [
+          1,
+          2,
+          3
+        ]
+      ],
+      [
+        "1",
+        [
+          1
+        ]
+      ],
+      [
+        "2",
+        [
+          2
+        ]
+      ],
+      [
+        "3",
+        [
+          3
+        ]
+      ],
+      [
+        "4",
+        [
+          4
+        ]
+      ],
+      [
+        "5",
+        [
+          5
+        ]
+      ],
+      [
+        "6",
+        [
+          6
+        ]
+      ]
+    ],
+    "FrontRanks": 2,
+    "Runeforge": {
+      "Priority": [
+        "Uses",
+        "Unlock",
+        "Any",
+        "Bonus"
+      ],
+      "Bonus": {
+        "Kind": "Ward",
+        "Target": "Self",
+        "Amount": 1,
+        "Dice": false
+      }
+    },
+    "NewTechnique": {
+      "Name": "New technique",
+      "Rule": "Any",
+      "LockMask": 0,
+      "Effects": [
+        {
+          "Kind": "Damage",
+          "Target": "Target",
+          "Amount": 2,
+          "Dice": false,
+          "Hits": 2,
+          "BonusKind": "Damage",
+          "Creature": 0
+        }
+      ],
+      "Friendly": false,
+      "Front": 0,
+      "Caption": ""
+    },
+    "NewAction": {
+      "Name": "New technique",
+      "Rule": "Any",
+      "LockMask": 0,
+      "Effects": [
+        {
+          "Kind": "Damage",
+          "Target": "Target",
+          "Amount": 0,
+          "Dice": true,
+          "Hits": 2,
+          "BonusKind": "Damage",
+          "Creature": 0
+        }
+      ],
+      "Friendly": false,
+      "Front": 0,
+      "Caption": ""
+    },
+    "PassiveEvents": {
+      "Flurry": [
+        "Ward"
+      ]
+    }
+  },
   "Presentation": {
     "Combat": {
       "Lunge": 63,

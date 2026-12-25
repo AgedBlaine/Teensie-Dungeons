@@ -3,6 +3,7 @@ void require(bool,string);
 void migrateGearArmor(J &);
 void removeLongsword(J &);
 void wardRevision(J &);
+void migrateTechniqueRules(J &);
 void migrateFloors(J &);
 bool needsRetirement(const J &,int,int);
 J readFile(fs::path);

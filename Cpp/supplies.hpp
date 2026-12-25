@@ -246,7 +246,7 @@ void draw() {
         if(!camp&&!loot&&button(center(422,846,225,47),string(g.value("EmptyFlask",false)?"Sell one  •  ":"Sell  •  ")+str(g.value("Price",0)/2)+" gold"))
             send({Sell,selected,selectedSeat});
         if(camp&&!g["Use"].empty()&&button(center(422,846,225,47),"Use item",false,
-           all_of(g["Use"].begin(),g["Use"].end(),[](const J &e){return e.at("Kind")=="Heal";})))
+           all_of(g["Use"].begin(),g["Use"].end(),[](const J &e){return operation(e)=="Heal";})))
             send({CampUse,selected,selectedSeat,selectedSeat});
         if(g.value("Bank",false)&&button(center(697,846,210,47),"Break bank")) send({BreakBank,selected,selectedSeat});
     }

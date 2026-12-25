@@ -188,7 +188,7 @@ bool Game::command(Cmd c) {
     if(c.op==CampUse && phase==Camp && valid(party,k) && valid(party,c.j) && u[k].item(i)>=0) {
         auto &effects=gear(i)["Use"];
         if(effects.empty()) return false;
-        for(auto &e:effects) if(txt(e,"Kind")!="Heal") return false;
+        for(auto &e:effects) if(operation(e)!="Heal") return false;
         auto &patient=u[c.j];
         if(patient.hp>=patient.maximum || patient.status[6]) return false;
         for(auto &e:effects) patient.heal(e.value("Amount",0));
@@ -286,8 +286,8 @@ bool Game::command(Cmd c) {
         int victim=c.j<0 ? actor : c.j;
         if(!validItemTarget(i,victim)) return false;
         auto &es = gear(i)["Use"];
-        if(es.size()==1 && es[0]["Kind"]=="Midas" && none_of(dice.begin(),dice.end(),[](int d){return d>0;}))return false;
-        if (es.size() == 1 && es[0]["Kind"] == "Heal" && es[0]["Target"] == "Self" &&
+        if(es.size()==1 && operation(es[0])=="Midas" && none_of(dice.begin(),dice.end(),[](int d){return d>0;}))return false;
+        if (es.size() == 1 && operation(es[0]) == "Heal" && es[0]["Target"] == "Self" &&
             (h.hp == h.maximum || h.status[6]))
             return false;
         h.bag.erase(h.bag.begin() + h.item(i));
@@ -320,9 +320,9 @@ bool Game::command(Cmd c) {
     auto &t = activeTech(k);
     if (!validTarget(i))
         return false;
-    if (hasEffect(t, "Swap") && i == actor)
+    if (hasOperation(t, "Swap") && i == actor)
         return false;
-    if (hasEffect(t, "Swap Allies")) {
+    if (hasOperation(t, "Swap Allies")) {
         if (first < 0) {
             first = i;
             return true;
@@ -342,7 +342,8 @@ bool Game::command(Cmd c) {
     if(givesDie(t)){
         if(mask || i==actor || i>=4) return false;
         for(int d:row) if(borrowed(d)) return false;
-        for(int d:row) u[i].incoming.push_back({hasEffect(t,"Reroll and Give")?Toss(rng()).face:dice[d],actor,h.kit.animal,h.form});
+        bool reroll=any_of(t.at("Effects").begin(),t.at("Effects").end(),[](auto &e){return operation(e)=="Lend" && definition(e).value("Reroll",false);});
+        for(int d:row) u[i].incoming.push_back({reroll?Toss(rng()).face:dice[d],actor,h.kit.animal,h.form});
     }
     payBurn(row);
     for(int d:row) if(borrowed(d)){
@@ -364,7 +365,7 @@ bool Game::command(Cmd c) {
     traits.brokeLast=false;
     apply(t["Effects"], i, total, front(k), k, first, &t);
     if(any_of(t["Effects"].begin(),t["Effects"].end(),[&](auto &e){
-        return e["Kind"]=="Lose Health" && (e["Target"]=="Self" || (e["Target"]=="Target" && i==actor))
+        return operation(e)=="Lose Health" && (e["Target"]=="Self" || (e["Target"]=="Target" && i==actor))
                && (e.value("Amount",0)>0 || e.value("Dice",false));
     })) gainCharge(actor,"Health cost");
     traits.spentValues.resize(dice.size());
@@ -377,23 +378,22 @@ bool Game::command(Cmd c) {
         if (held[d] || givesDie(t))
             continue;
         for (auto &e : t["Effects"]) {
-            auto name = txt(e, "Kind");
-            if(name=="Flip Refund"){
+            auto &spec=definition(e);
+            if(spec.at("Op")!="Refund")continue;
+            auto &mode=spec.at("Mode");
+            if(mode=="Flip"){
                 v=old=7-old;
                 rerolls+=triggerBonus(actor,"Flip refund","Reroll");
             }
-            if(name=="Mirror Refund"){
+            if(mode=="Mirror"){
                 v=old;
                 int lowest=-1;
                 for(int j=0;j<dice.size();++j)
                     if(loose(j) && dice[j]<old && (lowest<0 || dice[j]<dice[lowest])) lowest=j;
                 if(lowest>=0) dice[lowest]=old;
             }
-            if (name == "Increment Refund")
-                v = old = min(6, old + 1);
-            if (name == "Decrement Refund")
-                v = old = max(1, old - 1);
-            if (name == "Refund and Reroll"){
+            if(mode=="Adjust")v=old=clamp(old+e.value("Step",spec.value("Step",1)),1,6);
+            if(mode=="Reroll"){
                 if(valid(frozen,row[d])) frozen[row[d]]=0;
                 v = old = Toss(rng()).face;
             }

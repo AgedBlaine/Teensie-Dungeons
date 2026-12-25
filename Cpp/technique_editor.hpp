@@ -36,11 +36,15 @@ void ruleEditor(J &t) {
     t["Rule"] = slots[0] + (slots.size() == 2 ? "&" + slots[1] : "");
 }
 // Forms use the existing creature records so edits to stats and Revert stay live.
+void clearEffectOptions(J &e){
+    for(auto key:{"When","Duration","Step","Count"})e.erase(key);
+}
 int fxForm(const J &e){
     int id=e.value("Creature",0);
-    return e.at("Kind")=="Summon" && petDef(id).value("Form",false) ? id : -1;
+    return operation(e)=="Summon" && petDef(id).value("Form",false) ? id : -1;
 }
 void selectForm(J &e,int id){
+    clearEffectOptions(e);
     e["Kind"]="Summon";
     e["Creature"]=id;
     e["Target"]="Self";
@@ -52,6 +56,8 @@ void effectEditor(J &list, bool dice, bool consumable=false) {
         ui::PushID(j);
         auto &e = list[j];
         deskUI::heading("Effect "+str(j+1));
+        bool npc=mode==Catalog && (section=="Monsters" || (section=="Summons" && !draftObject.value("Form",false)));
+        string context=consumable?"Consumable":npc?"NPC":"Hero";
         int form=fxForm(e);
         string action=form>=0 ? txt(petDef(form))+" Form" : txt(e,"Kind");
         ui::SetNextItemWidth(235);
@@ -60,12 +66,11 @@ void effectEditor(J &list, bool dice, bool consumable=false) {
             if(ui::IsWindowAppearing()){query[0]=0;ui::SetKeyboardFocusHere();ui::SetScrollY(0);}
             ui::SetNextItemWidth(-1);
             ui::InputTextWithHint("##query","Find an effect",query,sizeof query);
-            bool npc=mode==Catalog && (section=="Monsters" || (section=="Summons" && !draftObject.value("Form",false)));
             for(auto &[group,names]:effectGroupsMenu){
                 bool heading=false;
                 for(auto &name:names){
-                    if(potionDiceEffect(name) && !consumable)continue;
-                    if((!dice || npc) && (name=="Give" || name=="Reroll and Give" || refundsDice(name)))continue;
+                    auto &spec=effectRule(name);
+                    if(!allowedEffect(spec,context))continue;
                     if(!deskUI::match(name,query))continue;
                     if(!heading){ui::SeparatorText(group.c_str());heading=true;}
                     if(ui::Selectable(name.c_str(),name==action)){
@@ -74,12 +79,16 @@ void effectEditor(J &list, bool dice, bool consumable=false) {
                             e["Target"]="Target";
                             e["Amount"]=1;
                         }
+                        if(form>=0 || name!=e.at("Kind")){
+                            clearEffectOptions(e);
+                            if(spec.contains("Hits"))e["Hits"]=spec.at("Hits");
+                        }
                         e["Kind"]=name;
                         if(potionDiceEffect(name)){
-                            e["Target"]="Self";e["Dice"]=false;e["Amount"]=name=="Midas"?3:1;
+                            e["Target"]="Self";e["Dice"]=false;e["Amount"]=spec.at("Op")=="Midas"?3:1;
                         }
-                        if(name=="Give"||name=="Reroll and Give") e["Target"]="Target";
-                        if(name=="Give" || name=="Reroll and Give" || refundsDice(name)){
+                        if(spec.at("Op")=="Lend") e["Target"]="Target";
+                        if(spec.at("Op")=="Lend" || refundsDice(name)){
                             e["Amount"]=1;e["Dice"]=false;
                         }
                         if(refundsDice(name)) e["Target"]="Self";
@@ -104,14 +113,16 @@ void effectEditor(J &list, bool dice, bool consumable=false) {
         ui::SameLine();
         form=fxForm(e);
         int to=indexOf(targets,txt(e,"Target"));
-        bool loan=e["Kind"]=="Give" || e["Kind"]=="Reroll and Give";
+        auto &spec=definition(e);
+        auto &op=operation(e);
+        bool loan=op=="Lend";
         bool refund=refundsDice(txt(e,"Kind"));
         if(form>=0){
             auto &spec=petDef(form);
             ui::TextColored(ui::ColorConvertU32ToFloat4(mint),"%s   /   %d HP   /   %d Armor   /   %d D6",
                 to==1?"Self":txt(e,"Target").c_str(),spec.value("Health",0),spec.value("Armor",0),spec.value("Dice",1));
         }else if(potionDiceEffect(txt(e,"Kind"))){
-            bool midas=e["Kind"]=="Midas";
+            bool midas=op=="Midas";
             ui::TextUnformatted(midas?"Self • Gold per die":"Self • Golden sixes");
             ui::SameLine();ui::SetNextItemWidth(120);
             int amount=e.value("Amount",1);
@@ -124,30 +135,52 @@ void effectEditor(J &list, bool dice, bool consumable=false) {
             static const VS opposed={"Selected target","Self","All enemies","All allies","Others"};
             if(comboBox("##applies",mode==Catalog && section=="Monsters"?opposed:normal,to))
                 e["Target"]=targets[to];
-            ui::SameLine();
-            ui::AlignTextToFramePadding();ui::TextUnformatted("Amount");ui::SameLine();
-            ui::SetNextItemWidth(141);
-            int value=e.value("Amount",0);
-            if(ui::InputInt("##amount",&value))e["Amount"]=clamp(value,e["Kind"]=="Damage" && dice?-6:0,99);
-            if(dice) {
-                bool add=e.value("Dice",false);
-                if(ui::Checkbox("Add slotted dice",&add)) e["Dice"]=add;
+            if(spec.value("UsesAmount",true)){
+                ui::SameLine();
+                ui::AlignTextToFramePadding();ui::TextUnformatted("Amount");ui::SameLine();
+                ui::SetNextItemWidth(141);
+                int value=e.value("Amount",0);
+                if(ui::InputInt("##amount",&value))e["Amount"]=clamp(value,op=="Strike" && dice?-6:0,99);
+                if(dice) {
+                    bool add=e.value("Dice",false);
+                    if(ui::Checkbox("Add slotted dice",&add)) e["Dice"]=add;
+                }
             }
         }
         if(ui::IsItemHovered()) ui::SetTooltip("%s",keywordHelp(form>=0?"Become":txt(e,"Kind")).c_str());
-        if (e["Kind"] == "Combo") {
-            static const VS bonuses=[]{
-                VS opts;
-                for(auto &v:effects) if(!potionDiceEffect(v) && !refundsDice(v) && v!="Combo" && v!="Give" && v!="Reroll and Give" && v!="Share Skill") opts.push_back(v);
-                return opts;
-            }();
-            int i=indexOf(bonuses,txt(e,"BonusKind"));
-            if (comboBox("Bonus", bonuses, i))
-                e["BonusKind"] = bonuses[i];
+        if(op=="Combo"){
+            VS bonuses;
+            for(auto &v:effects)if(comboBonus(effectRule(v)))bonuses.push_back(v);
+            int i=indexOf(bonuses,e.value("BonusKind","Damage"));
+            if(comboBox("Bonus",bonuses,i)){clearEffectOptions(e);e["BonusKind"]=bonuses[i];}
         }
-        if (e["Kind"] == "Multi Hit")
-            number(e, "Hits", 1, 20);
-        if (e["Kind"] == "Summon" && form<0) {
+        auto &applied=op=="Combo"?effectRule(e.value("BonusKind","Damage")):spec;
+        if(applied.contains("Hits")){
+            int hits=e.value("Hits",applied.value("Hits",2));
+            deskUI::label("Hits");ui::SetNextItemWidth(160);
+            if(ui::InputInt("##hits",&hits))e["Hits"]=clamp(hits,1,20);
+        }
+        if(applied.at("Op")=="Give Reroll"){
+            int count=e.value("Count",applied.value("Count",1));
+            deskUI::label("Rerolls");ui::SetNextItemWidth(160);
+            if(ui::InputInt("##count",&count))e["Count"]=clamp(count,1,99);
+        }
+        if(spec.value("Mode","")=="Adjust"){
+            int step=e.value("Step",spec.value("Step",1));
+            deskUI::label("Change die by");ui::SetNextItemWidth(160);
+            if(ui::InputInt("##step",&step)){
+                if(!step)step=e.value("Step",spec.value("Step",1))<0?1:-1;
+                e["Step"]=clamp(step,-5,5);
+            }
+        }
+        if(form>=0){
+            VS durations=formDurations;durations.insert(durations.begin(),"Card default");
+            int i=indexOf(durations,e.value("Duration","Card default"));
+            durations[0]="Card default ("+draftObject.value("FormDuration","Until reverted")+")";
+            deskUI::label("Form duration");
+            if(comboBox("##duration",durations,i)){if(!i)e.erase("Duration");else e["Duration"]=durations[i];}
+        }
+        if(applied.at("Op")=="Summon" && form<0){
             VS creatures;
             VI ids;
             for(int id=0;id<dataSet["Summons"].size();++id){
@@ -158,7 +191,15 @@ void effectEditor(J &list, bool dice, bool consumable=false) {
             int i=indexOf(ids,e.value("Creature",0));
             if(comboBox("Creature",creatures,i))e["Creature"]=ids[i];
         }
-        if(dice && form<0 && !loan && !refund && e["Kind"]!="Combo" && e["Kind"]!="Summon" && e["Kind"]!="Multi Hit")ui::SameLine(365);
+        if(conditionalOp(op) && !spec.contains("When") && dice){
+            VS choices=effectConditions;
+            if(npc)erase(choices,"Combo");
+            deskUI::label("Condition");
+            int i=indexOf(choices,e.value("When","Always"));
+            ui::SetNextItemWidth(200);
+            if(comboBox("##when",choices,i)){if(!i)e.erase("When");else e["When"]=choices[i];}
+            ui::SameLine();
+        }
         if (j > 0) {
             if (deskUI::action(deskUI::Up,"Move up"))swap(list[j],list[j-1]);
             ui::SameLine();
@@ -180,7 +221,7 @@ void effectEditor(J &list, bool dice, bool consumable=false) {
                          {"Creature", 0},
                          {"BonusKind", "Damage"}});
 }
-void techEditor(J &t,bool innate=false) {
+void techEditor(J &t,bool innate=false,string inheritedEvent="") {
     stringField(t,"Name");
     bool enemy=mode==Catalog && section=="Monsters";
     ui::PushFont(studioFont);
@@ -202,6 +243,15 @@ void techEditor(J &t,bool innate=false) {
             if(comboBox("##range",{"Any rank","Frontline (1-2)","Backline (3-4)"},range)){
                 t["Melee"]=range==1;t["LongRange"]=range==2;
             }
+        }
+        if(!enemy && !(section=="Summons" && !draftObject.value("Form",false))){
+            VS events={"None"};
+            for(auto &[name,allowed]:techRules().at("PassiveEvents").items())events.push_back(name);
+            auto current=t.value("PassiveEvent",inheritedEvent);
+            int idx=current.empty()?0:indexOf(events,current);
+            deskUI::label("Passive trigger");
+            ui::SetNextItemWidth(222);
+            if(comboBox("##event",events,idx))t["PassiveEvent"]=idx?events[idx]:"";
         }
         effectEditor(t["Effects"],true);
         if(givesDie(t) && t.value("LockMask",0))deskUI::hint("Clear the lock on the Dice tab to lend a die.");
@@ -254,7 +304,7 @@ void techEditor(J &t,bool innate=false) {
         }
         if(custom){
             ui::TextWrapped("This version replaces the basic technique for the rest of the run.");
-            techEditor(base["Runeforge"],false);
+            techEditor(base["Runeforge"],false,base.value("PassiveEvent",""));
         }else{
             auto t=runeVersion(base);
             ui::TextWrapped("Automatic    %s / %s / %s",txt(t).c_str(),txt(t,"Rule").c_str(),

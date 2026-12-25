@@ -35,6 +35,8 @@ void reload(bool catalog){
     auto oldTextures=textures;
     auto oldStamps=sheets::stamps;
     auto oldHeroCount=heroSpriteCount;
+    auto oldOptions=passiveOptions;
+    auto oldEffects=effects,oldRules=rules;auto oldMasks=dieMasks;
     auto oldWeather=weatherTypes;auto oldGroups=effectGroupsMenu;
     auto oldRegistry=art::current;
     auto oldLayouts=sheets::layouts;
@@ -56,6 +58,8 @@ void reload(bool catalog){
         for(auto &[key,t]:textures)SetTextureFilter(t,TEXTURE_FILTER_TRILINEAR);
     }catch(...){
         for(auto &[key,t]:textures)if(!oldTextures.count(key) || oldTextures.at(key).id!=t.id)UnloadTexture(t);
+        passiveOptions=move(oldOptions);
+        effects=move(oldEffects);rules=move(oldRules);dieMasks=move(oldMasks);
         weatherTypes=move(oldWeather);effectGroupsMenu=move(oldGroups);
         art::current=move(oldRegistry);heroSpriteCount=oldHeroCount;
         sheets::stamps=move(oldStamps);textures=move(oldTextures);sheets::layouts=move(oldLayouts);sheets::enemies=move(oldEnemies);

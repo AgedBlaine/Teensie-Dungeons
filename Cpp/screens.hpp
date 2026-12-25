@@ -21,7 +21,7 @@ int shapeArt(int pet){
 }
 int formIcon(const J &tech){
     for(auto &e:tech.at("Effects"))
-        if(e.at("Kind")=="Summon" && petDef(e.value("Creature",0)).value("Form",false))
+        if(operation(e)=="Summon" && petDef(e.value("Creature",0)).value("Form",false))
             return shapeArt(e.value("Creature",0));
     return -1;
 }
@@ -212,6 +212,7 @@ void editFormula(J &t, string s) {
                       : to == "all" || to == "all enemies" ? "Enemies"
                                                            : valid(prev,pos) ? txt(prev[pos],"Target") : "Target";
         J item = valid(prev, pos) ? prev[pos] : J{{"Hits", 2}, {"BonusKind", "Damage"}, {"Creature", 0}};
+        if(item.value("Kind","")!=*it)clearEffectOptions(item);
         item["Kind"] = *it;
         item["Target"] = dest;
         item["Amount"] = amount;
@@ -224,7 +225,7 @@ void editFormula(J &t, string s) {
     }
     string k = txt(list[0], "Kind");
     if (k != t["Effects"][0]["Kind"] && list[0]["Target"] == "Target")
-        t["Friendly"] = k == "Heal" || k == "Armor" || k == "Empower";
+        t["Friendly"] = effectRule(k).value("Friendly",false);
     t["Caption"] = "";
     t["Effects"] = list;
 }
@@ -260,7 +261,7 @@ Ink techniqueInk(const J &t,bool parchment){
     if(!effects.empty()){
         auto dest=txt(effects.front(),"Target");
         if(dest=="Self" || dest=="Allies") ownSide=true;
-        if(dest=="Enemies" || dest=="Others" || hasEffect(t,"Switch Ranks")) ownSide=false;
+        if(dest=="Enemies" || dest=="Others" || hasOperation(t,"Switch Ranks")) ownSide=false;
     }
     bool ally=ownSide;
     if(parchment) return ally?rgb(0x16643d):rgb(0xa32029);
@@ -279,14 +280,14 @@ void techniqueText(J &t,float x,float y,float width,bool parchment,VI values={},
         auto add=[&](string k){if(!has(keys,k) && dataSet.at("Glossary").count(k)) keys.push_back(k);};
         for(auto &e:t["Effects"]){
             string k=txt(e,"Kind");
-            if(k=="Damage" && txt(e,"Target")=="Others") k="Splash";
-            if(k=="Summon"){
+            if(definition(e).contains("Splash") && txt(e,"Target")=="Others") k="Splash";
+            if(operation(e)=="Summon"){
                 auto &pet=petDef(e.value("Creature",0));
                 if(pet.value("Form",false)) k="Become";
                 if(pet.value("Decoy",false)) k="Decoy";
             }
             add(k);
-            if(k=="Combo") add(e.value("BonusKind","Damage"));
+            if(operation(e)=="Combo") add(e.value("BonusKind","Damage"));
         }
         if(t.value("LockMask",0)) add("Lock");
         keywordTip(keys);

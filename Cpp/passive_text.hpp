@@ -62,7 +62,7 @@ string passiveDescription(const J &p){
     else if(t=="Unlock die" || t=="Purge ally")line=t+" to grant that ally "+n+" "+e;
     else if(t=="Push or pull")line="Push or pull an enemy to break "+n+" Armor";
     else if(t=="Apply poison")line="Inflict "+n+" extra Poison when applying Poison";
-    else if(t=="Flurry")line="Use Flurry of Blows to gain "+n+" Ward";
+    else if(techRules().at("PassiveEvents").contains(t))line="Use a "+t+" technique to gain "+n+" "+e;
     else if(t=="Spend a six")line="Spend a 6 to gain "+n+" Ward";
     else if(t=="Flip refund")line="Flip Refund grants "+n+" reroll"+(n=="1"?"":"s");
     else if(t=="Pull closer")line="Pull an enemy closer to gain "+n+" Ward";

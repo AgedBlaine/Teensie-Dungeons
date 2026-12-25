@@ -54,5 +54,6 @@
     "Melee": false,
     "LongRange": false,
     "Uses": 1
-  }
+  },
+  "FormDuration": "Next turn"
 }

@@ -1,12 +1,12 @@
 #pragma once
 #include "balance_settings.hpp"
 #include "passive_schema.hpp"
-const map<string,VS> passiveOptions={
+const map<string,VS> builtInPassives={
     {"Attack",{"Pierce","Damage"}},{"Battle start",{"Armor","Ward","Heal","Reroll"}},
     {"Turn start",{"Armor","Ward","Heal","Reroll"}},{"Roll",{"Golden die","Fixed die"}},
     {"Spend a six",{"Ward"}},{"Flip refund",{"Reroll"}},{"Apply poison",{"Poison"}},
     {"Purge ally",{"Ward"}},{"Unlock die",{"Purge"}},{"Pull closer",{"Ward"}},
-    {"Push or pull",{"Break armor"}},{"Flurry",{"Ward"}},{"Lock die",{"Burn all","Set dice"}},
+    {"Push or pull",{"Break armor"}},{"Lock die",{"Burn all","Set dice"}},
     {"Ally spends loan",{"Ward"}},{"Swap allies",{"Ward","Quills"}},
     {"Poisoned foe falls",{"Transfer poison"}},{"Pull to front",{"Gold"}},
     {"Health drops",{"Rage die"}},{"First attack",{"Bypass defense"}},{"Starting dice",{"Reroll dice"}},
@@ -15,6 +15,7 @@ const map<string,VS> passiveOptions={
     {"Transform",{"Ward","Armor","Reroll"}},{"Party drinks potion",{"Empty flask"}},
     {"Summon falls",{"Ward"}},{"Deploy summon",{"Act immediately"}},
     {"Shopping",{"Discount"}},{"Initiative",{"Initiative"}}};
+auto passiveOptions=builtInPassives;
 VS passiveConditions(string trigger){
     if(trigger=="Starting dice")return {"All odd","All even"};
     if(trigger=="Health drops" || trigger=="Armor block")return {"Always"};
@@ -80,6 +81,16 @@ void validatePassive(const J &p){
     }
 }
 void configureRules(){
+    auto options=builtInPassives;
+    for(auto &[event,bonuses]:techRules().at("PassiveEvents").items()){
+        require(!event.empty() && !options.contains(event) && bonuses.is_array() && !bonuses.empty(),"Invalid technique event "+event);
+        for(auto &effect:bonuses){
+            auto name=effect.get<string>();
+            require(has(VS{"Ward","Armor","Heal","Reroll"},name) && !has(options[event],name),"Invalid bonus for "+event);
+            options[event].push_back(name);
+        }
+    }
+    passiveOptions=move(options);
     auto &d=dungeon();
     for(auto &entry:settings)require(d.at(entry.key).is_number_integer() && d.at(entry.key)>=entry.lo && d.at(entry.key)<=entry.hi,"Check "+entry.label);
     require(d.at("CampPath")<=d.at("Paths"),"Camp must be on an available path");
@@ -99,10 +110,7 @@ void configureRules(){
         require(cap>=0 && cap<=6 && (cap || name=="Poison" || name=="Burn"),"Status cap for "+name);
     }
     require(burnDamage()>=0 && burnDamage()<=99,"Invalid burn cost");
-    auto groups=dataSet.at("Effects").get<vector<pair<string,VS>>>();
-    VS listed;
-    for(auto &[group,items]:groups)for(auto &id:items)listed.push_back(id);
-    require(is_permutation(listed.begin(),listed.end(),effects.begin(),effects.end()),"Unknown, duplicate or missing effect");
+    configureTechniques();
     VS weather;
     for(auto &[name,p]:dataSet.at("Presentation").at("Weather").items()){
         require(has(VS{"None","Embers","Rain","Snow"},txt(p,"Type")) && p.at("Count").is_number_integer() &&
@@ -111,5 +119,5 @@ void configureRules(){
         weather.push_back(name);
     }
     for(auto &[key,value]:animation().items())require(value.is_number() && value>=.001 && value<=500,"Check animation "+key);
-    effectGroupsMenu=move(groups);weatherTypes=move(weather);
+    weatherTypes=move(weather);
 }

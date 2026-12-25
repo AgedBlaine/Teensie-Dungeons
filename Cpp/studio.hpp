@@ -4,7 +4,8 @@ fs::path userDir, savePath;
 J saved;
 const VS sections = {"Classes", "Skills", "Gear", "Monsters", "Summons", "Dungeon", "Labels"};
 #include "catalog_api.hpp"
-void checkTech(const J &t) {
+#include "technique_validation.hpp"
+void checkTech(const J &t,string context="Hero") {
     auto r = split(txt(t, "Rule"), '&');
     require(!txt(t).empty() && r.size() >= 1 && r.size() <= 2 && t.value("LockMask", 0) >= 0 &&
                 t.value("LockMask", 0) < (1 << r.size()),
@@ -12,19 +13,25 @@ void checkTech(const J &t) {
     for (auto s : r)
         require(has(rules, s) || txt(t, "Rule") == "Double&Double", "Invalid die requirement");
     require(t.value("Uses", 1) >= 0 && t.value("Uses", 1) <= 2, "Invalid round limit");
+    int loans=0;
+    for(auto &e:t.at("Effects")){checkEffect(e,context);loans+=operation(e)=="Lend";}
+    auto event=t.value("PassiveEvent","");
+    require(event.empty() || (context=="Hero" && techRules().at("PassiveEvents").contains(event)),"Unknown equipment trigger "+event);
     if(givesDie(t)) require(!t.value("LockMask",0) &&
         none_of(t.at("Effects").begin(),t.at("Effects").end(),[](auto &e){return refundsDice(txt(e,"Kind"));}) &&
-        !(hasEffect(t,"Give")&&hasEffect(t,"Reroll and Give")),"Choose one way to give a die. Remove locks and refunds first.");
+        loans==1,"Choose one way to give a die. Remove locks and refunds first.");
     require(!t.at("Effects").empty(), "Add at least one effect");
     if(t.contains("Runeforge")){
         require(!t.at("Runeforge").contains("Runeforge"),"Only one upgrade per technique");
-        checkTech(t.at("Runeforge"));
+        checkTech(t.at("Runeforge"),context);
     }
 }
 #include "floors.hpp"
 #include "rules.hpp"
 void checkCatalog() {
     configureRules();
+    checkTech(techRules().at("NewTechnique"));
+    checkTech(techRules().at("NewAction"),"NPC");
     checkFloors();
     for(auto &g:dataSet.at("Gear"))require(valid(art::current.icons,g.at("art")),"Missing gear icon for "+txt(g,"name"));
     for(auto &s:dataSet.at("Skills"))if(s.contains("Art"))require(valid(art::current.icons,s.at("Art")),"Missing skill icon for "+txt(s));
@@ -49,6 +56,7 @@ void checkCatalog() {
     require(dataSet["Summons"].size()<=(itemBase-formBase)/2,"Too many summons");
     require(dataSet["Skills"].size() <= formBase / 2, "Too many skills");
     for (auto &s : dataSet["Skills"]) {
+        require(has(formDurations,s.value("FormDuration","Until reverted")),"Invalid skill form duration");
         checkTech(s.at("First"));
         checkTech(s.at("Second"));
         if(s.value("ThreeTechniques",false))checkTech(s.at("Third"));
@@ -58,12 +66,13 @@ void checkCatalog() {
                     m.at("Techniques").size() >= 1 && m.at("Techniques").size() <= 4,
                 "Enemies need 1 to 4 cards and 1 to 10 dice");
         for (auto &t : m["Techniques"])
-            checkTech(t);
+            checkTech(t,"NPC");
     }
     for (auto &g : dataSet["Gear"]) {
         require(g.at("w") >= 1 && g["w"] <= 2 && g.at("h") >= 1 && g["h"] <= 3 &&
                     g["w"].get<int>() * g["h"].get<int>() <= 4 && g.at("Price") > 0,
                 "Check item size or price");
+        for(auto &e:g.at("Use"))checkEffect(e,"Consumable");
         if (!g["Skill"].is_null())
             checkTech(g["Skill"]);
         if (g["Bank"] || g["LargerPack"])
@@ -77,7 +86,7 @@ void checkCatalog() {
     for (auto &p : dataSet["Summons"]) {
         if(p.value("Form",false)) require(p.at("Techniques").size()==2,"Forms need two techniques");
         if(p.contains("Techniques")) require(p.at("Dice")>=1 && p.at("Dice")<=10,"Check summon dice");
-        if(p.contains("Techniques")) for(auto &t:p.at("Techniques")) checkTech(t);
+        if(p.contains("Techniques")) for(auto &t:p.at("Techniques")) checkTech(t,p.value("Form",false)?"Hero":"NPC");
         require(p.at("Sprite") >= 0 && p["Sprite"] < heroSpriteCount && p.at("Health") > 0,
                 "Check creature sprite and HP");
     }
@@ -105,6 +114,7 @@ void loadData() {
     defaults = readFile("data/catalog.json");
     defaults["Dungeon"][0]["ShippedFloors"]=defaults.at("Dungeon").at(0).at("Floors").size();
     dataSet = defaults;
+    configureTechniques();
     // All online peers play the same validated release snapshot. The offline
     // test fixtures keep their original data and exercise the snapshot separately.
     if(fs::exists("data/release-rules.json")){
@@ -337,20 +347,9 @@ void boolField(J &o,string k) {
 #include "technique_editor.hpp"
 #include "card_text.hpp"
 #include "gear_editor.hpp"
-void swapTechniques(J &s,int skillId){
-    swap(s.at("First"),s.at("Second"));
-    // Mirage follows Flurry even when its name or Runeforge version changes.
-    if(skillId==15){
-        if(s.value("FlurrySecond",false))s.erase("FlurrySecond");
-        else s["FlurrySecond"]=true;
-    }
-}
+void swapTechniques(J &s,int){swap(s.at("First"),s.at("Second"));}
 void setTriple(J &s,bool on){
-    if(on && !s.contains("Third")){
-        s["Third"]=defaults["Skills"][7]["Third"];
-        auto &t=s["Third"];t["Name"]="New technique";t["Rule"]="Any";
-        t["Effects"][0]["Target"]="Target";
-    }
+    if(on && !s.contains("Third"))s["Third"]=techRules().at("NewTechnique");
     s["ThreeTechniques"]=on;
 }
 namespace deskUI {
@@ -423,7 +422,7 @@ void priorityEditor(J &obj){
         ui::EndDisabled();ui::SameLine();ui::BeginDisabled(v.size()<2);
         if(action(Remove,"Remove")){v.erase(i);i=max(0,i-1);}
         ui::EndDisabled();ui::SameLine();ui::BeginDisabled(v.size()>=4);
-        if(action(Add,"Add")){i=v.size();v.push_back(defaults["Monsters"][0]["Techniques"][1]);v[i]["Name"]="New technique";}
+        if(action(Add,"Add")){i=v.size();v.push_back(techRules().at("NewAction"));}
         ui::EndDisabled();
     }
     ui::Separator();ui::PushID(i);techEditor(v[i]);ui::PopID();
@@ -506,7 +505,7 @@ void objectEditor(J &obj,const string &page) {
         auto &v=obj["Skill"];
         if(v.is_null()){
             hint("Add a technique to give the wearer a playable card.");
-            if(action(Add,"Grant technique")){v=defaults["Monsters"][0]["Techniques"][1];v["Name"]="New technique";}
+            if(action(Add,"Grant technique")){v=techRules().at("NewAction");}
         }else{
             techEditor(v);
             if(action(Remove,"Remove technique"))v=nullptr;
@@ -526,6 +525,9 @@ void objectEditor(J &obj,const string &page) {
             heading("Card layout");
             if(action(Redo,"Swap techniques 1 and 2",278))swapTechniques(obj,record);
             if(ui::Checkbox("Include a third technique",&on))setTriple(obj,on);
+            int duration=indexOf(formDurations,obj.value("FormDuration","Until reverted"));
+            label("Form duration");
+            if(comboBox("##formDuration",formDurations,duration))obj["FormDuration"]=formDurations[duration];
             hint("Open a technique tab to edit its dice, effects and Runeforge upgrade.");
         }
         if(item){
@@ -586,8 +588,17 @@ void dieMenu() {
     bool pair = parts[0] == "Double", locked = mask & (1 << j);
     float x = clamp(focus.cx() - 124, 6.f, 1186.f);
     float y = focus.y + focus.h + 5;
-    if (y + 232 > 894) y = focus.y - 237;
-    box({x, y, 248, 232}, rgb(0x211d32), gold, 12, 2);
+    // Keep the six face buttons together below the named requirements.
+    VS labels,faces;
+    for(auto &rule:rules){
+        bool face=rule.size()==1 && rule[0]>='1' && rule[0]<='6';
+        (face?faces:labels).push_back(rule);
+    }
+    int labelRows=(int(labels.size())+4)/5;
+    int rows=labelRows+int(!faces.empty());
+    float height=156.f+38*rows;
+    if(y+height>894)y=max(6.f,focus.y-height-5);
+    box({x, y, 248, height}, rgb(0x211d32), gold, 12, 2);
     text("Die " + str(j + 1) + " requirement", x + 124, y + 19, 19, gold);
     auto pick = [&](R r, string label, bool selected) {
         box(r, selected ? gold : over(r) ? rgb(0x605277) : rgb(0x39354e), 0, 6);
@@ -595,22 +606,24 @@ void dieMenu() {
         return press && over(r);
     };
     bool apply = false;
-    for (auto &rule : rules) {
-        int i = indexOf(rules, rule);
-        bool face = i >= 5;
-        R r = {x + 10 + (face ? (i - 5) * 39.f : i * 46.f), y + (face ? 77 : 39),
-               face ? 34.f : 43.f, 32};
-        if (pick(r, rule, parts[j] == rule)) {
-            if (pair) parts = {"Any", "Any"};
-            parts[j] = rule;
-            apply = true;
+    auto pickRules=[&](const VS &list,int cols,int start){
+        for(int i=0;i<list.size();++i){
+            float width=232.f/cols;
+            R r={x+10+(i%cols)*width,y+39+38.f*(start+i/cols),width-4,32};
+            if(pick(r,list[i],parts[j]==list[i])){
+                if(pair)parts={"Any","Any"};
+                parts[j]=list[i];
+                apply=true;
+            }
         }
-    }
-    if (pick({x + 10, y + 115, 228, 32}, "Doubles", pair)) {
+    };
+    pickRules(labels,5,0);pickRules(faces,6,labelRows);
+    float controls=y+39+38.f*rows;
+    if (pick({x + 10, controls, 228, 32}, "Doubles", pair)) {
         parts = {"Double", "Double"};
         apply = true;
     }
-    if (pick({x + 10, y + 153, 228, 32}, parts.size() == 1 ? "+ Add second die" : "Remove this die", false)) {
+    if (pick({x + 10, controls+38, 228, 32}, parts.size() == 1 ? "+ Add second die" : "Remove this die", false)) {
         if (parts.size() == 1)
             parts.push_back(parts.front());
         else {
@@ -619,7 +632,7 @@ void dieMenu() {
         }
         apply = true;
     }
-    if (pick({x + 10, y + 191, 228, 32}, locked ? "Unlock this die" : "Lock until Unlock or camp", locked)) {
+    if (pick({x + 10, controls+76, 228, 32}, locked ? "Unlock this die" : "Lock until Unlock or camp", locked)) {
         mask ^= 1 << j;
         apply = true;
     }
@@ -629,7 +642,7 @@ void dieMenu() {
             tech["Rule"] = parts[0] + (parts.size() == 2 ? "&" + parts[1] : "");
         });
         cancel();
-    } else if (press && !over({x, y, 248, 232}))
+    } else if (press && !over({x, y, 248, height}))
         cancel();
     press = false;
 }

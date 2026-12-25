@@ -11,7 +11,7 @@ for(const section of ['Classes','Skills','Gear','Monsters','Summons','Dungeon'])
         return read(path.join(folder,file))
     })
 }
-for(const section of ['Passives','Effects','Presentation','Statuses','Glossary'])catalog[section]=read('Content/'+section+'.json')
+for(const section of ['Passives','Effects','EffectRules','TechniqueRules','Presentation','Statuses','Glossary'])catalog[section]=read('Content/'+section+'.json')
 if(!catalog.Classes.length || !catalog.Dungeon.length || !catalog.Monsters.length)throw Error('Empty catalog section')
 const out='data/catalog.json'
 const bytes=JSON.stringify(catalog,null,2)+'\n'

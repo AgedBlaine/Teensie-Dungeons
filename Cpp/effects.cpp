@@ -24,8 +24,8 @@ void Game::apply(const J &effectsList, int victim, int sum, int bonus, int key, 
     // All strikes and targets in one technique share its opening attack.
     bool opening=false,firstStrike=true;
 
-    bool spell=key>=0 && (key>=thirdBase ? skill(key-thirdBase).value("Spell",false) : key>=itemBase ? gear(key-itemBase).value("Spell",false)
-                                        : key<formBase && skill(key/2).value("Spell",false));
+    const auto *card=sourceCard(key);
+    bool spell=card && card->value("Spell",false);
     auto strip=[&](Unit &unit,int n,bool wardFirst){
         int old=unit.armor;
         broken |= (wardFirst?unit.defense():old)>0 && n>0;
@@ -63,6 +63,8 @@ void Game::apply(const J &effectsList, int victim, int sum, int bonus, int key, 
         if(extra && target.hp){hitUnit(target,extra,true);pierced=true;}
     };
     auto allies = actor < 4 ? party : foes, enemies = actor < 4 ? foes : party;
+    auto standing=living(allies);
+    bool frontRank=!standing.empty() && standing.front()==actor;
     VI meleeRange=living(enemies);
     if(meleeRange.size()>2) meleeRange.resize(2);
     int immediateSummon=-1;
@@ -70,16 +72,19 @@ void Game::apply(const J &effectsList, int victim, int sum, int bonus, int key, 
     auto prior = u;
     int before = u[victim].hp;
     for (auto &e : effectsList) {
-        string kind = txt(e, "Kind"), dest = txt(e, "Target");
+        const auto &base=definition(e);
+        bool comboEffect=base.at("Op")=="Combo";
+        const auto &spec=comboEffect?effectRule(e.value("BonusKind","Damage")):base;
+        string kind=txt(spec,"Op"),dest=txt(e,"Target");
+        string when=e.value("When",spec.value("When","Always"));
         int n = e.value("Amount", 0) + bonus + (e.value("Dice", false) ? sum : 0);
         bonus = 0;
-        if (kind == "Combo") {
-            if (key < 0 || !combo(key))
-                continue;
-            kind = e.value("BonusKind", "Damage");
+        if((comboEffect || when=="Combo") && (key<0 || !combo(key)))continue;
+        if(when=="Front rank" || when=="Rear rank"){
+            if((when=="Front rank")!=frontRank)continue;
         }
-        if(kind=="Give" || kind=="Reroll and Give") accents[victim]=true;
-        if(kind=="Gold" || kind.find("Refund")!=string::npos) accents[actor]=true;
+        if(kind=="Lend")accents[victim]=true;
+        if(kind=="Gold" || kind=="Refund")accents[actor]=true;
         if(consumable && kind=="Golden Six"){
             int count=clamp(n,1,6);
             dice.insert(dice.end(),count,6);
@@ -124,20 +129,21 @@ void Game::apply(const J &effectsList, int victim, int sum, int bonus, int key, 
             auto &h = u[id];
             if (!h.hp || (h.hidden && has(enemies,id)) || (dest == "Others" && id == victim))
                 continue;
-            if(kind=="Pull" || kind=="Push" || kind=="Give Reroll" || kind=="Unlock" ||
-               kind=="Retreat" || kind=="Advance" || kind=="Switch Ranks") accents[id]=true;
-            int status = indexOf(conditions, kind);
-            if (status >= 0) {
+            // Evaluate target conditions against the pre-cast snapshot. An earlier
+            // hit of this same technique must not enable its own sneak bonus.
+            if((when=="Previously attacked" && !prior[id].attacked) ||
+               (when=="Wounded" && prior[id].hp>=prior[id].maximum) ||
+               (when=="Has defense" && !prior[id].defense()))continue;
+            if(kind=="Move" || kind=="Give Reroll" || kind=="Unlock" || kind=="Switch Ranks")accents[id]=true;
+            if(kind=="Status"){
+                int status=indexOf(conditions,txt(spec,"Status"));
                 int bonusPoison=personal && status==2 && id>=4 && n>0?triggerBonus(actor,"Apply poison","Poison"):0;
                 int before=h.status[status];
                 h.addStatus(status,n+bonusPoison);
                 if(status==5 && id!=actor)h.giftedEmpower+=max(0,h.status[status]-before);
-            } else if (kind == "Damage" || kind == "Pierce" ||
-                       (kind == "Sneak Attack" && prior[id].attacked))
-                strike(h, max(0,n), kind == "Pierce");
-            else if (kind == "Multi Hit") {
-                for (int j = 0; j < e.value("Hits", 2) && h.hp; j++)
-                    strike(h, n);
+            } else if(kind=="Strike"){
+                int hits=spec.contains("Hits")?e.value("Hits",spec.value("Hits",2)):1;
+                for(int j=0;j<hits && h.hp;j++)strike(h,max(0,n),spec.value("Pierce",false));
             } else if (kind == "Heal") {
                 int oldHp = h.hp;
                 h.heal(max(0,n));
@@ -153,10 +159,7 @@ void Game::apply(const J &effectsList, int victim, int sum, int bonus, int key, 
                 h.purge(n);
                 if(personal && id<4)h.grantWard(actor,triggerBonus(actor,"Purge ally","Ward"));
             } else if (kind == "Give Reroll") {
-                if (id == actor)
-                    rerolls++;
-                else
-                    h.extra++;
+                (id==actor?rerolls:h.extra)+=e.value("Count",spec.value("Count",1));
             } else if (kind == "Unlock" && (tech || consumable) && !h.locks.empty()) {
                 combatAudio.push_back("Unlock");
                 auto &row = h.locks.begin()->second;
@@ -181,12 +184,13 @@ void Game::apply(const J &effectsList, int victim, int sum, int bonus, int key, 
             } else if(kind=="Revert") h.revert();
             else if (kind == "Summon") {
                 int pet=e.value("Creature",0);
-                auto &spec=petDef(pet);
-                if(spec.value("Form",false)){
+                auto &creature=petDef(pet);
+                if(creature.value("Form",false)){
                     if(id>=4 || h.form>=0) continue;
                     h.baseHp=h.hp;h.baseMax=h.maximum;h.baseArmor=h.armor;
-                    h.revertNextTurn=cardKey(key)==2*wildshapingSkill;
-                    h.form=pet;h.hp=h.maximum=spec["Health"];h.armor=spec.value("Armor",0);h.clearWard();h.quills=0;
+                    auto duration=card?card->value("FormDuration","Until reverted"):"Until reverted";
+                    h.revertNextTurn=e.value("Duration",duration)=="Next turn";
+                    h.form=pet;h.hp=h.maximum=creature["Health"];h.armor=creature.value("Armor",0);h.clearWard();h.quills=0;
                     if(auto p=ruleFor(id,"Transform","",pet)){
                         int value=activate(id,*p);
                         if(p->at("Effect")=="Ward")h.grantWard(actor,value);
@@ -196,18 +200,19 @@ void Game::apply(const J &effectsList, int victim, int sum, int bonus, int key, 
                     continue;
                 }
                 // Defer until the current effects finish. Summoned actions cannot trigger deployment again.
-                if(personal && !spec.value("Decoy",false) && triggerBonus(actor,"Deploy summon","Act immediately"))
+                if(personal && !creature.value("Decoy",false) && triggerBonus(actor,"Deploy summon","Act immediately"))
                     immediateSummon=id;
                 h.owner = actor;
                 h.pet = e.value("Creature", 0);
                 h.cover = dataSet["Summons"][h.pet]["Health"];
-            } else if (kind == "Advance" || kind == "Retreat")
-                shift(id, kind == "Advance" ? -n : n, true);
-            else if (kind == "Push" || kind == "Pull"){
-                auto reward=personal && kind=="Pull" && id>=4 && indexOf(foes,id)>0 ? ruleFor(actor,"Pull to front","Gold"):nullptr;
+            } else if(kind=="Move"){
+                int delta=spec.value("Direction",1)*n;
+                if(!spec.at("Hostile").get<bool>()){shift(id,delta,true);continue;}
+                bool pull=spec.at("Direction")==-1;
+                auto reward=personal && pull && id>=4 && indexOf(foes,id)>0 ? ruleFor(actor,"Pull to front","Gold"):nullptr;
                 int previousRank=indexOf(foes,id);
-                shift(id, kind == "Push" ? n : -n);
-                if(personal && kind=="Pull" && id>=4 && indexOf(foes,id)<previousRank)
+                shift(id,delta);
+                if(personal && pull && id>=4 && indexOf(foes,id)<previousRank)
                     caster.grantWard(actor,triggerBonus(actor,"Pull closer","Ward"));
                 if(reward && foes.front()==id){
                     int loot=activate(actor,*reward);
@@ -237,7 +242,12 @@ void Game::apply(const J &effectsList, int victim, int sum, int bonus, int key, 
         }
         combatAudio.insert(combatAudio.end(), cues.begin(), cues.end());
     }
-    if(personal && (key==30 || key==31) && (key==31)==skill(15).value("FlurrySecond",false)) caster.grantWard(actor,triggerBonus(actor,"Flurry","Ward"));
+    if(personal && key>=0){
+        // An explicit upgrade event replaces the parent. An absent one inherits it.
+        auto &eventSource=tech && tech->contains("PassiveEvent")?*tech:technique(key);
+        if(eventSource.contains("PassiveEvent") && eventSource.at("PassiveEvent")!="")
+            grantPassives(actor,txt(eventSource,"PassiveEvent"));
+    }
     for(int id=0;id<8;++id){
         auto &a=prior[id], &b=u[id];
         int rank=indexOf(id<4?party:foes,id);

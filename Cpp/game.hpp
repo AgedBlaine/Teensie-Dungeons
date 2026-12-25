@@ -90,42 +90,11 @@ inline VS split(string s, char sep) {
         r.push_back(s);
     return r;
 }
-inline bool matches(int v, string rule) {
-    return v > 0 && ((rule=="3-" && v<=3) || rule == "Any" || rule == "Double" || rule == str(v) || (rule == "4+" && v >= 4) ||
-                     (rule == "Odd" && v % 2) || (rule == "Even" && !(v % 2)));
-}
 inline const VS conditions = {"Stun", "Chilly", "Poison", "Bleed", "Enfeeble", "Empower", "Wither", "Burn"};
 inline const J &statusRule(int i){return dataSet.at("Statuses").at(conditions.at(i));}
 inline int burnDamage(){return statusRule(7).at("Cost");}
-// Ordered groups drive both the Studio picker and the accepted effect names.
-inline const vector<pair<string,VS>> supportedEffects={
-    {"Offensive",{"Damage","Multi Hit","Pierce","Break Defense","Sneak Attack","Combo"}},
-    {"Defensive",{"Armor","Ward","Quills","Hide"}},
-    {"Support",{"Heal","Purge","Share Skill"}},
-    {"Movement",{"Advance","Retreat","Swap","Swap Allies","Push","Pull","Switch Ranks"}},
-    {"Dice",{"Unlock","Golden Six","Give Reroll","Give","Reroll and Give","Refund and Reroll",
-             "Flip Refund","Mirror Refund","Increment Refund","Decrement Refund"}},
-    {"Conditions",{"Stun","Chilly","Shame","Enfeeble","Empower","Wither","Poison","Bleed","Burn"}},
-    {"Resources",{"Lose Health","Gold","Midas"}},
-    {"Summons and forms",{"Summon","Revert"}}
-};
-inline auto effectGroupsMenu=supportedEffects;
-inline const VS effects=[]{
-    VS all;
-    for(auto &[group,names]:effectGroupsMenu) all.insert(all.end(),names.begin(),names.end());
-    return all;
-}();
-inline bool refundsDice(const string &name){return name=="Refund and Reroll" || name.ends_with(" Refund");}
-inline bool potionDiceEffect(const string &name){return name=="Golden Six" || name=="Midas";}
-inline const VS targets = {"Target", "Self", "Allies", "Enemies", "Others"},
-         rules = {"Any", "Odd", "Even", "4+", "3-", "1", "2", "3", "4", "5", "6"};
-inline int consumableSide(const J &effects) {
-    for(auto &e:effects) if(e["Target"]=="Target" || e["Target"]=="Others") {
-        auto kind=txt(e,"Kind");
-        return has(VS{"Heal","Armor","Ward","Unlock","Give Reroll","Purge","Empower","Summon","Quills"},kind)?1:2;
-    }
-    return 0;
-}
+constexpr int itemBase = 2000, formBase=1800, thirdBase=30000;
+#include "technique_rules.hpp"
 const J *passive(const J &g);
 bool addsFixedDie(const J &g);
 struct Kit {
@@ -293,8 +262,6 @@ struct Unit {
         finishStatuses(rng);
     }
 };
-constexpr int itemBase = 2000, formBase=1800, thirdBase=30000;
-constexpr int wildshapingSkill=19;
 // Keep existing technique keys stable for locks, animations and network placements.
 inline bool triple(const J &s){return s.value("ThreeTechniques",false) && s.contains("Third");}
 inline int cardKey(int k){return k>=thirdBase ? (k-thirdBase)*2 : k>=itemBase?k:k/2*2;}
@@ -313,12 +280,12 @@ inline bool hasEffect(const J &t, string name) {
             return true;
     return false;
 }
-inline bool givesDie(const J &t){return hasEffect(t,"Give") || hasEffect(t,"Reroll and Give");}
+inline bool givesDie(const J &t){return hasOperation(t,"Lend");}
 inline bool friendly(const J &t) {
     if(givesDie(t)) return true;
     if(!t.at("Effects").empty() && all_of(t.at("Effects").begin(),t.at("Effects").end(),
         [](auto &e){return e.at("Target")=="Self";})) return true;
-    if (hasEffect(t, "Swap") || hasEffect(t, "Swap Allies"))
+    if (hasOperation(t, "Swap") || hasOperation(t, "Swap Allies"))
         return true;
     string group;
     for (auto &e : t.at("Effects")) {
@@ -345,16 +312,6 @@ struct PathBonuses {
         forge=pair && odd>=3;
     }
 };
-inline J runeVersion(const J &base){
-    if(base.contains("Runeforge"))return base.at("Runeforge");
-    J t=base;
-    int uses=t.value("Uses",1);
-    if(uses)t["Uses"]=uses==1?2:0;
-    else if(t.value("LockMask",0))t["LockMask"]=0;
-    else if(t["Rule"]!="Any")t["Rule"]=txt(t,"Rule").find('&')==string::npos?"Any":"Any&Any";
-    else {t["Effects"].push_back({{"Kind","Ward"},{"Target","Self"},{"Amount",1},{"Dice",false},{"Hits",2},{"BonusKind","Damage"},{"Creature",0}});t["Caption"]="";}
-    return t;
-}
 enum Op {
     Start,
     PickPath,
@@ -505,9 +462,9 @@ struct Game {
         return technique(k);
     }
     bool shares(int seat,int s)const{
-        return hasEffect(ownedTech(seat,s*2),"Share Skill") ||
-            hasEffect(ownedTech(seat,s*2+1),"Share Skill") ||
-            (triple(skill(s)) && hasEffect(ownedTech(seat,thirdBase+s),"Share Skill"));
+        return hasOperation(ownedTech(seat,s*2),"Share Skill") ||
+            hasOperation(ownedTech(seat,s*2+1),"Share Skill") ||
+            (triple(skill(s)) && hasOperation(ownedTech(seat,thirdBase+s),"Share Skill"));
     }
     int techniqueOwner(int k,int actor)const{
         if(actor>=4 || (k>=formBase && k<thirdBase))return actor;
@@ -554,7 +511,7 @@ struct Game {
                         r.push_back(s * 2);
                 for (auto p : u[i].bag)
                     if (!has(r, itemBase + p.id) && !gear(p.id)["Skill"].is_null() &&
-                        hasEffect(gear(p.id)["Skill"], "Share Skill"))
+                        hasOperation(gear(p.id)["Skill"], "Share Skill"))
                         if (!coin(p.id)) r.push_back(itemBase + p.id);
             }
         return r;
@@ -579,7 +536,7 @@ struct Game {
         return false;
     }
     bool loose(int i) const { return valid(dice, i) && dice[i] > 0 && !assigned(i); }
-    int front(int k) const { return indexOf(living(party), actor) < 2 ? activeTech(k).value("Front", 0) : 0; }
+    int front(int k) const { return indexOf(living(party), actor) < techRules().at("FrontRanks").get<int>() ? activeTech(k).value("Front", 0) : 0; }
     bool combo(int k) const { if(k>=itemBase && k<thirdBase)return !used.empty();
         return any_of(used.begin(),used.end(),[&](int a){return a!=k && cardKey(a)==cardKey(k);}); }
     void route();
@@ -653,8 +610,8 @@ struct Game {
         if(!side) return victim==actor;
         if(!valid(u,victim)||!u[victim].hp) return false;
         const auto &use=gear(id).at("Use");
-        if(use.size()==1 && use[0]["Kind"]=="Unlock" && u[victim].locks.empty())return false;
-        if(use.size()==1 && use[0]["Kind"]=="Heal" &&
+        if(use.size()==1 && operation(use[0])=="Unlock" && u[victim].locks.empty())return false;
+        if(use.size()==1 && operation(use[0])=="Heal" &&
            (u[victim].hp>=u[victim].maximum || u[victim].status[6]))return false;
         if(side==1) return victim<4;
         int rank=indexOf(living(foes),victim);
@@ -665,8 +622,8 @@ struct Game {
         auto &t=activeTech(target);
         if(givesDie(t)) return id<4 && id!=actor;
         if(all_of(t.at("Effects").begin(),t.at("Effects").end(),[](auto &e){return e.at("Target")=="Self";})) return id==actor;
-        if(hasEffect(t,"Revert")) return id==actor;
-        if(friendly(t)) return id<4 && !(hasEffect(t,"Swap") && id==actor);
+        if(hasOperation(t,"Revert")) return id==actor;
+        if(friendly(t)) return id<4 && !(hasOperation(t,"Swap") && id==actor);
         auto side=living(foes);
         int rank=indexOf(side,id);
         return !u[id].hidden && inRange(t,rank);
@@ -682,11 +639,11 @@ struct Game {
         VI options;
         for(int rank=0;rank<side.size();++rank)
             if(support || (!u[side[rank]].hidden && inRange(t,rank))) options.push_back(side[rank]);
-        if(hasEffect(t,"Switch Ranks") && side.size()<2) options.clear();
+        if(hasOperation(t,"Switch Ranks") && side.size()<2) options.clear();
         return options;
     }
     int enemyFront(int id, const J &t) const {
-        return indexOf(foes,id) < 2 ? t.value("Front",0) : 0;
+        return indexOf(foes,id) < techRules().at("FrontRanks").get<int>() ? t.value("Front",0) : 0;
     }
     void enemyTurn();
     bool slotOK(int i, int k, int pos) const;

@@ -117,6 +117,29 @@ void migrateGearArmor(J &g) {
        s=="+1 armor each turn." || ((initial || recurring) && s==oldBonuses))
         g["desc"]="";
 }
+void migrateTechniqueRules(J &catalog){
+    // Old snapshots tracked these behaviors by card index and slot. Convert once,
+    // retaining renamed techniques, swapped slots and custom upgrades.
+    if(!catalog.contains("TechniqueRevision")){
+        auto &martial=catalog.at("Skills").at(15);
+        martial.at(martial.value("FlurrySecond",false)?"Second":"First")["PassiveEvent"]="Flurry";
+        martial.erase("FlurrySecond");
+        catalog.at("Skills").at(19)["FormDuration"]="Next turn";
+        catalog["TechniqueRevision"]=1;
+    }
+    if(!catalog.contains("TechniqueRules"))catalog["TechniqueRules"]=defaults.at("TechniqueRules");
+    if(!catalog.contains("EffectRules"))catalog["EffectRules"]=J::object();
+    auto &menu=catalog.at("Effects");
+    for(auto &group:defaults.at("Effects"))for(auto &entry:group.at(1)){
+        auto name=entry.get<string>();
+        if(catalog.at("EffectRules").contains(name))continue;
+        catalog["EffectRules"][name]=defaults.at("EffectRules").at(name);
+        if(any_of(menu.begin(),menu.end(),[&](auto &g){return has(g.at(1),name);}))continue;
+        auto it=find_if(menu.begin(),menu.end(),[&](auto &g){return g.at(0)==group.at(0);});
+        if(it==menu.end())menu.push_back(J::array({group.at(0),J::array({name})}));
+        else it->at(1).push_back(name);
+    }
+}
 J readFile(fs::path p) {
     ifstream in(p);
     auto catalog = J::parse(in);
@@ -340,6 +363,7 @@ J readFile(fs::path p) {
     if(!defaults.empty()){
         migrateFloors(catalog);
         for(string key:{"Presentation","Passives","Effects","Statuses","Glossary"})if(!catalog.contains(key))catalog[key]=defaults.at(key);
+        migrateTechniqueRules(catalog);
         for(auto &[id,p]:defaults.at("Passives").items())if(!catalog.at("Passives").contains(id))catalog["Passives"][id]=p;
         auto &d=catalog.at("Dungeon").at(0);
         for(auto &v:settings)if(!d.contains(v.key))d[v.key]=defaults.at("Dungeon").at(0).at(v.key);

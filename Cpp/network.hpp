@@ -30,7 +30,7 @@ struct BuildIds {
 enum Msg { Hello, Seats, Ready, Launch, Request, Commit, CancelReady, Shutdown, PreviewKit, AssignHero };
 
 struct Packet {
-    uint64 magic = 0x54444E415449560BULL, version = 0;
+    uint64 magic = 0x54444E415449560CULL, version = 0;
     int type, revision = 0;
     unsigned seed = 0;
     Cmd cmd;
@@ -53,7 +53,7 @@ uint64 catalogVersion() {
                 self(self, v);
     };
     stripSound(stripSound, copy);
-    copy["CombatRules"]="catalog-passives-v3"; // Reject pre-change peers before turn simulation.
+    copy["CombatRules"]="catalog-techniques-v4"; // Reject pre-change peers before turn simulation.
     uint64 hash = 1469598103934665603ULL;
     for (unsigned char c : copy.dump())
         hash = (hash ^ c) * 1099511628211ULL;
@@ -263,7 +263,7 @@ struct Lobby {
                 if(c.op!=Slot || !g.command(c))return false;
             if(p.cmd.op==Cast && p.cmd.amount){
                 if(g.target<0 || p.cmd.amount<1 || p.cmd.amount>4 ||
-                   !hasEffect(g.activeTech(g.target),"Swap Allies") ||
+                   !hasOperation(g.activeTech(g.target),"Swap Allies") ||
                    !g.command({Cast,p.cmd.amount-1}))return false;
             }
         }
@@ -286,7 +286,7 @@ struct Lobby {
             if((id && !authorized(c,self)) || !game.command(c))return false;
             if(game.target<0)return true;
             const auto &t=game.activeTech(game.target);
-            if(givesDie(t)||hasEffect(t,"Swap")||hasEffect(t,"Swap Allies"))return true;
+            if(givesDie(t)||hasOperation(t,"Swap")||hasOperation(t,"Swap Allies"))return true;
             for(auto &e:t.at("Effects"))
                 if(e["Target"]=="Target" || e["Target"]=="Others")return true;
             // Area effects expand in apply(). Supply a legal anchor for normal cast validation.
@@ -304,7 +304,7 @@ struct Lobby {
         if(c.op==Undo)return game.command(c);
         if(c.op==Cast){
             if(game.target<0)return false;
-            if(game.first<0 && hasEffect(game.activeTech(game.target),"Swap Allies"))return game.command(c);
+            if(game.first<0 && hasOperation(game.activeTech(game.target),"Swap Allies"))return game.command(c);
             c.amount=game.first+1;
         }
         Packet p{.type=Request,.cmd=c};
@@ -469,12 +469,12 @@ void Lobby::entered(LobbyEnter_t *e) {
     if (creating && host == self) {
         connectingUntil = 0;
         members[3] = self;
-        if(!mm->SetLobbyData(id,"teensie_build","6")){
+        if(!mm->SetLobbyData(id,"teensie_build","7")){
             leave("Steam could not configure the lobby");
             return;
         }
         view = Choose;
-    } else if (host == self || string(mm->GetLobbyData(id, "teensie_build")) != "6")
+    } else if (host == self || string(mm->GetLobbyData(id, "teensie_build")) != "7")
         leave("Not a Teensie Dungeons lobby");
     else if (!send(Packet{.type = Hello}))
         leave("Steam connection failed");

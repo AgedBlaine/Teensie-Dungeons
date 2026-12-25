@@ -215,6 +215,7 @@ Game combatTests(function<void(bool,string)> check){
                   "Studio FX "+txt(petDef(id))+" Form selection and cast");
             shaped.apply(technique(formBase+id*2)["Effects"],3);
             check(shaped.hero().form<0 && shaped.hero().hp==hp,"Studio FX manual Revert");
+            constexpr int wildshapingSkill=19;
             // Exercise all three Wildshaping slots, including the Studio third slot.
             auto timed=fight;
             auto &druid=timed.hero();

@@ -25,9 +25,9 @@ string targetLine(const J &t,bool enemy){
     string foe=enemy?"Ally":"Enemy", ally=enemy?"Enemy":"Ally";
     string foes=enemy?"ALL allies":"ALL enemies", allies=enemy?"ALL enemies":"ALL allies";
     if(givesDie(t)) return "Any Ally";
-    if(hasEffect(t,"Swap Allies")) return "Two "+string(enemy?"Enemies":"Allies");
-    if(hasEffect(t,"Swap")) return "Another "+ally;
-    if(hasEffect(t,"Switch Ranks")) return enemy?"Two Allies":"Two Enemies";
+    if(hasOperation(t,"Swap Allies")) return "Two "+string(enemy?"Enemies":"Allies");
+    if(hasOperation(t,"Swap")) return "Another "+ally;
+    if(hasOperation(t,"Switch Ranks")) return enemy?"Two Allies":"Two Enemies";
     string label;
     if(single) label=friendly(t)?"Any "+ally:(range.empty()?"Any ":range)+foe;
     if(team) label+=(label.empty()?"":", ")+allies;
@@ -46,37 +46,38 @@ string info(J &t,int extra){
     bool mixed=false;
     for(auto &e:t["Effects"]) mixed|=e["Target"]!="Self";
     for(auto &e:t["Effects"]){
-        string k=txt(e,"Kind"),to=txt(e,"Target");
+        string to=txt(e,"Target");
         int n=e.value("Amount",0)+extra;
         extra=0;
         string amt=e.value("Dice",false)?string(txt(t,"Rule").find('&')==string::npos?"?":"?+?")+
             (n?(n>0?"+":"")+str(n):""):str(n);
         string who=mixed && to=="Self"?"Self ":"";
-        string term=amt+" "+who+(k=="Heal"?"Healing":k);
-        bool splash=k=="Damage" && to=="Others";
-        if(splash) term="+"+amt+" Splash";
-        else if(k=="Break Defense") term="Break "+amt+" "+who+"Armor";
-        else if(k=="Multi Hit") term=amt+" Damage "+str(e.value("Hits",2))+" Times";
-        else if(k=="Pierce") term=amt+" Piercing Damage";
-        else if(has(conditions,k)) term=k+" "+amt;
-        else if(k=="Lose Health") term="Lose "+amt+" Health";
-        else if(k=="Gold") term="+"+amt+" Gold";
-        else if(k=="Golden Six") term="Gain "+amt+" golden "+(n==1?"6":"sixes")+" this turn";
-        else if(k=="Midas") term="Spend all remaining dice for "+amt+" gold each";
-        else if(k=="Sneak Attack") term="+"+amt+" Sneak Attack";
-        else if(k=="Combo") term="+"+amt+" Combo "+e.value("BonusKind","Damage");
-        else if(k=="Summon"){
+        const auto &spec=definition(e);
+        bool splash=to=="Others" && spec.contains("Splash");
+        string term=txt(spec,splash?"Splash":"Text");
+        auto fill=[&](string token,string value){
+            size_t pos=0;
+            while((pos=term.find(token,pos))!=string::npos){term.replace(pos,token.size(),value);pos+=value.size();}
+        };
+        if(spec.at("Op")=="Summon"){
             auto &pet=petDef(e.value("Creature",0));
-            term=(pet.value("Form",false)?"Become ":"Summon ")+txt(pet);
+            if(pet.value("Form",false)){
+                term=txt(spec,"FormText");
+                if(e.value("Duration","")=="Next turn")term+=" until next turn";
+            }
+            fill("{creature}",txt(pet));
         }
-        else if(k=="Push" || k=="Pull" || k=="Purge" || k=="Advance" || k=="Retreat") term=k+" "+amt;
-        else if(k=="Shame") term="Roll Only 1s Next Turn";
-        else if(k=="Hide") term="Vanish Until Next Turn";
-        else if(k=="Switch Ranks") term="Switch Positions";
-        else if(k=="Revert") term="Return to Normal";
-        else if(k=="Unlock") term="Unlock Die";
-        else if(k=="Refund and Reroll" || k=="Give" || k=="Reroll and Give" || k=="Give Reroll" || k=="Share Skill" || k.starts_with("Swap")) term=k;
-        else if(k.ends_with(" Refund")) term=k.substr(0,k.size()-7)+" & Refund";
+        if(spec.at("Op")=="Give Reroll" && e.value("Count",spec.value("Count",1))!=1)
+            term="Give "+str(e.value("Count",spec.value("Count",1)))+" Rerolls";
+        if(spec.value("Mode","")=="Adjust"){
+            int step=e.value("Step",spec.value("Step",1));
+            if(e.contains("Step") || abs(step)!=1)term=string("Refund ")+(step>0?"+":"")+str(step);
+        }
+        fill("{value}",amt);fill("{self}",who);
+        if(spec.contains("Hits"))fill("{hits}",str(e.value("Hits",spec.value("Hits",2))));
+        if(spec.at("Op")=="Combo")fill("{bonus}",e.value("BonusKind","Damage"));
+        fill("{six}",n==1?"6":"sixes");
+        if(e.contains("When") && e.at("When")!="Always")term=txt(e,"When")+" - "+term;
         if(!result.empty())result+=splash?" ":", ";
         result+=term;
     }
@@ -91,7 +92,7 @@ vector<J> effectGroups(const J &t,bool enemy){
             J part=t;
             part["Effects"]=J::array({effect});
             string label=targetLine(part,enemy);
-            if(txt(effect,"Target")=="Others" && txt(effect,"Kind")=="Damage" && !groups.empty())
+            if(txt(effect,"Target")=="Others" && definition(effect).contains("Splash") && !groups.empty())
                 label=labels.front();
             int i=indexOf(labels,label);
             if(i<0){labels.push_back(label);groups.push_back(part);}
