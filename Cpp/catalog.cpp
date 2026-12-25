@@ -407,6 +407,11 @@ J readFile(fs::path p) {
         for(auto &v:settings)if(!d.contains(v.key))d[v.key]=defaults.at("Dungeon").at(0).at(v.key);
         if(!catalog.at("Gear").at(4).contains("InShop"))catalog["Gear"][4]["InShop"]=false;
         for(auto k:{"PreBossCamp","EndAfterFinal","Routes","MysteryText","Events"})if(!d.contains(k))d[k]=defaults.at("Dungeon").at(0).at(k);
+        // Seed the former empty placeholder once. Later deletions are intentional.
+        if(!d.contains("MysteryRevision")){
+            if(d.at("Events").empty())d["Events"]=defaults.at("Dungeon").at(0).at("Events");
+            d["MysteryRevision"]=1;
+        }
         for(auto k:{"CacheGold","BossGold","VictoryGold"})d.erase(k);
         catalog["FrostRoster"]=1;
     }

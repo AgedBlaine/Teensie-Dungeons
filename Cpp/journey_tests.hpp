@@ -2,6 +2,31 @@
 // Exercise gameplay with in-memory overrides, then restore the shipped catalog.
 void testJourneyRules(){
     auto original=dungeon();
+    for(auto &row:original.at("Events")){
+        dungeon()["Events"]=J::array({row});
+        Game base;base.floor=max(1,row.value("Floor",0));base.begin(47);
+        base.paths={6};
+        require(base.act({PickPath,0}) && base.mystery==row,"Discover "+txt(row));
+        int i=0;
+        for(auto &c:row.at("Choices")){
+            Game probe=base;
+            for(int id:probe.party)probe.u[id].bag.clear();
+            auto &front=probe.u[3];
+            if(int needs=c.value("Needs",-1);needs>=0){
+                require(!probe.resolveChoice(i,false),"Check item requirement");
+                front.bag.push_back(front.fit(needs).value());
+            }
+            require(front.money(12) && probe.resolveChoice(i,false) && probe.act({Next,i}),txt(c,"Label"));
+            require(probe.funds()==12-c.value("Cost",0)+c.value("Gold",0),"Event payout");
+            if(int item=c.value("Item",-1);item>=0)require(front.item(item)>=0,"Event item");
+            if(c.contains("Status"))for(int id:probe.party)
+                require(probe.u[id].level(statusId(txt(c,"Status")))==c.at("Stacks"),"Event status");
+            if(c.contains("Fight"))require(!probe.foes.empty() && probe.majorFight==(c.at("Fight")==2),"Event battle");
+            else require(probe.leg==1,"Event advances one path");
+            ++i;
+        }
+    }
+    dungeon()["Events"]=J::array();
     Game g;g.begin(173);
     g.paths={6};
     auto generator=g.rng;

@@ -99,9 +99,10 @@ forge visit. The upgrade lasts until the run ends. Edit upgrades in
 F1 > Catalog > Skills > technique > Runeforge.
 Camp is optional on Path 3 and guaranteed after Path 5 before the boss. Camp
 heals 30% of maximum HP and releases all locked dice. During combat,
-Unlock techniques and Salvation Scrolls can release dice. Mystery spaces show
-distant footsteps until you add events in Studio. The host can choose
-an available outcome or leave. Costs use shared party gold.
+Unlock techniques and Salvation Scrolls can release dice. Mystery spaces
+draw from six shared events and a special event on each of the first four
+floors. The host can choose an outcome or leave. Costs use shared gold.
+Required items stay in your pack. Check the consequences before choosing.
 
 After the Crying Crypt, enter the Rimevault on Floor 4. Rime Slugs,
 Lantern Wights, Shardwings and the Frozen Death Knight inflict Chilly.

@@ -128,5 +128,250 @@
     }
   },
   "MysteryText": "You hear distant footsteps. Nothing stirs.",
-  "Events": []
+  "Events": [
+    {
+      "Name": "The Copper Sow",
+      "Text": "A brass pig noses through the rubble. Four little coin slots run down her back. Something rattles when she sneezes.",
+      "Floor": 0,
+      "Weight": 1,
+      "Once": true,
+      "Choices": [
+        {
+          "Label": "Feed her a few coins",
+          "Cost": 3,
+          "Item": 26
+        },
+        {
+          "Label": "Shake out the loose change",
+          "Gold": 6,
+          "Fight": 1
+        },
+        {
+          "Label": "Introduce her to your Piggy Bank",
+          "Needs": 26,
+          "Gold": 8
+        }
+      ]
+    },
+    {
+      "Name": "The Bottle Orchard",
+      "Text": "Glass bottles dangle from a tree of bent spoons. A note reads, 'Leave an empty on the hook. Mind the thorns.'",
+      "Floor": 0,
+      "Weight": 1,
+      "Once": false,
+      "Choices": [
+        {
+          "Label": "Reach through the thorns",
+          "RequiredHP": 3,
+          "Health": -2,
+          "Item": 65
+        },
+        {
+          "Label": "Buy a sealed bottle",
+          "Cost": 4,
+          "Item": 67
+        },
+        {
+          "Label": "Catch the silver sap in an empty flask",
+          "Needs": 47,
+          "Item": 68
+        }
+      ]
+    },
+    {
+      "Name": "The Borrowed Hour",
+      "Text": "A clockmaker has trapped an hour under a teacup. The hands of every clock in the stall point at your purse.",
+      "Floor": 0,
+      "Weight": 1,
+      "Once": true,
+      "Choices": [
+        {
+          "Label": "Buy a minute for later",
+          "Cost": 2,
+          "Item": 63
+        },
+        {
+          "Label": "Borrow the whole hour on credit",
+          "Health": -3,
+          "RequiredHP": 4,
+          "Status": "Empower",
+          "Stacks": 1
+        },
+        {
+          "Label": "Set the clocks by your Violet Watch",
+          "Needs": 56,
+          "Item": 65
+        }
+      ]
+    },
+    {
+      "Name": "The Crooked Ring",
+      "Text": "A Bogren referee chalks a circle around your party. 'Purse up front. Double if you let the other side light the ropes.'",
+      "Floor": 0,
+      "Weight": 1,
+      "Once": false,
+      "Choices": [
+        {
+          "Label": "Take the purse and fight",
+          "Gold": 4,
+          "Fight": 2
+        },
+        {
+          "Label": "Let them light the ropes",
+          "Gold": 8,
+          "Status": "Burn",
+          "Stacks": 1,
+          "Fight": 2
+        }
+      ]
+    },
+    {
+      "Name": "Supper for Four",
+      "Text": "Four bowls of stew sit on a low table. The cook holds up a ladle. 'Pay what you can. Musicians eat free.'",
+      "Floor": 0,
+      "Weight": 1,
+      "Once": false,
+      "Choices": [
+        {
+          "Label": "Split a small pot",
+          "Cost": 3,
+          "Health": 3
+        },
+        {
+          "Label": "Order seconds for everyone",
+          "Cost": 7,
+          "Health": 7
+        },
+        {
+          "Label": "Play a supper tune",
+          "Needs": 19,
+          "Health": 5
+        }
+      ]
+    },
+    {
+      "Name": "The Locksmith's Last Job",
+      "Text": "A tiny skeleton grips a locked scroll case. A brass tag on its wrist reads, 'If found, please finish the job.'",
+      "Floor": 0,
+      "Weight": 1,
+      "Once": true,
+      "Choices": [
+        {
+          "Label": "Pry the case open",
+          "Health": -1,
+          "RequiredHP": 2,
+          "Item": 60
+        },
+        {
+          "Label": "Turn the Quickwind Key",
+          "Needs": 48,
+          "Item": 36
+        },
+        {
+          "Label": "Sell the case unopened",
+          "Gold": 3
+        }
+      ]
+    },
+    {
+      "Name": "The Root Cellar",
+      "Text": "A kitchen rat guards the last winter carrots beneath Mossroot Keep. Behind him, a sack twice his size wriggles wildly.",
+      "Floor": 1,
+      "Weight": 4,
+      "Once": true,
+      "Choices": [
+        {
+          "Label": "Buy a carrot",
+          "Cost": 1,
+          "Item": 1
+        },
+        {
+          "Label": "Free the sack from its occupants",
+          "Item": 25,
+          "Fight": 1
+        },
+        {
+          "Label": "Show the Pennant of the Burrow",
+          "Needs": 27,
+          "Item": 25
+        }
+      ]
+    },
+    {
+      "Name": "The Sneezing Lily",
+      "Text": "An enormous flower in the Elemental Garden takes a deep breath. Its spotted pollen is worth a fortune to the right apothecary.",
+      "Floor": 2,
+      "Weight": 4,
+      "Once": true,
+      "Choices": [
+        {
+          "Label": "Gather pollen in your sleeves",
+          "Status": "Poison",
+          "Stacks": 2,
+          "Gold": 10
+        },
+        {
+          "Label": "Seal a sample in the Spore Jar",
+          "Needs": 40,
+          "Item": 64
+        },
+        {
+          "Label": "Buy a cutting from the gardener",
+          "Cost": 4,
+          "Item": 23
+        }
+      ]
+    },
+    {
+      "Name": "The Hush Choir",
+      "Text": "In the Crying Crypt, a choir of ghosts mouths a silent hymn. One singer holds out a lantern. Another points to a bell rope.",
+      "Floor": 3,
+      "Weight": 4,
+      "Once": true,
+      "Choices": [
+        {
+          "Label": "Ring the bell and face the choir",
+          "Fight": 2,
+          "Item": 45
+        },
+        {
+          "Label": "Answer with the Echo Conch",
+          "Needs": 57,
+          "Item": 45
+        },
+        {
+          "Label": "Pay for a quiet passage",
+          "Cost": 3,
+          "Item": 61
+        }
+      ]
+    },
+    {
+      "Name": "The Last Blue Flame",
+      "Text": "A lone blue coal glows in a Rimevault brazier. Under the ice below it, a golden vial rolls slowly against the stone.",
+      "Floor": 4,
+      "Weight": 4,
+      "Once": true,
+      "Choices": [
+        {
+          "Label": "Break the ice for the vial",
+          "Status": "Chilly",
+          "Stacks": 2,
+          "Item": 66
+        },
+        {
+          "Label": "Wrap the coal in a scroll",
+          "Item": 59,
+          "Fight": 1
+        },
+        {
+          "Label": "Press the Cinder Seal into the coals",
+          "Needs": 38,
+          "Status": "Empower",
+          "Stacks": 1
+        }
+      ]
+    }
+  ],
+  "MysteryRevision": 1
 }
