@@ -38,13 +38,43 @@ foreach($i in 0,1){
         if($i -eq 0){
             Set-HeroCell bear 411 796 0 398
             Set-HeroCell beetle 796 1197 0 398
-            Set-HeroCell weasel 1577 1975 0 398
+            Set-RevisedHero $g Combat/Weasel-Neutral 1577 0 398 398 366
+            Set-RevisedHero $g Combat/Elk-Neutral 1197 398 380 398 366
+            Set-RevisedHero $g Combat/Turtle-Neutral 1577 398 398 398 366
         }else{
             Set-HeroCell frog 1181 1594 0 398
             Set-RevisedHero $g bat-gray 0 398 397 398 370
             Set-RevisedHero $g rat 785 0 396 398 370
+            Set-RevisedHero $g Combat/Kitty-Neutral 1594 0 380 398 366
         }
         $g.Flush()
         $sheet.Save("$art/party$i.png",[Drawing.Imaging.ImageFormat]::Png)
     }finally{$g.Dispose();$sheet.Dispose()}
+}
+
+& "$PSScriptRoot/Pack-Recruits.ps1" -HeroesOnly
+
+# Combat sheets use ten square cells in sprite ID order, including the recruits.
+$heroes=@(
+    'Rabbit','Bear','Beetle','Crow','Weasel','Lizard','Monkey','Puppy','Elk','Turtle',
+    'Birdy','Mouse','Rat','Frog','Kitty','Bat','Hawk','Cow','Gecko','Pig',
+    'Mole','Moth','Porcupine','Octopus','Fish','Wolf','Skunk','Crab','Snake','Whale'
+)
+foreach($pose in 'Attacking','Damaged'){
+    foreach($page in 0..2){
+        $sheet=[Drawing.Bitmap]::new(1990,796)
+        $g=[Drawing.Graphics]::FromImage($sheet)
+        try{
+            $g.InterpolationMode='HighQualityBicubic'
+            $g.PixelOffsetMode='Half'
+            foreach($cell in 0..9){
+                $hero=$heroes[$page*10+$cell]
+                $left=398*($cell%5)
+                $top=398*[Math]::Floor($cell/5)
+                Set-RevisedHero $g "Combat/$hero-$pose" $left $top 398 398 366
+            }
+            $g.Flush()
+            $sheet.Save("$art/party$pose$page.png",[Drawing.Imaging.ImageFormat]::Png)
+        }finally{$g.Dispose();$sheet.Dispose()}
+    }
 }

@@ -123,7 +123,8 @@ void icon(int id, float x, float y, float w, float angle = 0, bool actor = false
     int n=id==32?0:id==43?1:id==48?2:id==85?3:id==23?4:
           id>=93 && id<=108?id-93+5:-1;
     if(n>=0)return sprite("accessories",n,center(x,y,w,w),angle,color);
-    if(id==130)return sprite("abilities",43,bounds,angle,color);
+    if(id>=132 && id<=141)return sprite("consumables",id-132,bounds,angle,color);
+    if(id==130 || id==131)return sprite("abilities",43+id-130,bounds,angle,color);
     if(id>=120)return sprite("tideicons",id-120,bounds,angle,color);
     if(id>=115)return sprite("recruitgear",id-115,bounds,angle,color);
     if(id>=109)return sprite("recruiticons",id-109,bounds,angle,color);
@@ -156,11 +157,60 @@ void icon(int id, float x, float y, float w, float angle = 0, bool actor = false
     }
     sprite(id>=12?"gear":"icons",id>=12?id-12:id,bounds,angle,color);
 }
+enum class HeroPose { Neutral, Attacking, Damaged };
+R heroPoseBounds(int spriteId, HeroPose pose, float x, float y, float size, float stretch, float angle) {
+    // Percent of the packed cell needed to match the neutral head, in atlas order.
+    struct Scale { int attack, damage; };
+    static constexpr Scale scales[] = {
+        {114, 94}, // 0 Rabbit
+        {112, 107}, // 1 Bear
+        {103, 106}, // 2 Beetle
+        {136, 96}, // 3 Crow
+        {102, 100}, // 4 Weasel
+        {102, 105}, // 5 Lizard
+        {98, 93}, // 6 Monkey
+        {115, 95}, // 7 Puppy
+        {117, 102}, // 8 Elk
+        {98, 100}, // 9 Turtle
+        {99, 102}, // 10 Birdy
+        {123, 97}, // 11 Mouse
+        {101, 104}, // 12 Rat
+        {104, 101}, // 13 Frog
+        {106, 100}, // 14 Kitty
+        {110, 97}, // 15 Bat
+        {118, 100}, // 16 Hawk
+        {116, 104}, // 17 Cow
+        {117, 89}, // 18 Gecko
+        {115, 103}, // 19 Pig
+        {113, 113}, // 20 Mole
+        {118, 96}, // 21 Moth
+        {109, 103}, // 22 Porcupine
+        {114, 99}, // 23 Octopus
+        {105, 95}, // 24 Fish
+        {106, 96}, // 25 Wolf
+        {121, 96}, // 26 Skunk
+        {123, 94}, // 27 Crab
+        {95, 94}, // 28 Snake
+        {110, 106}, // 29 Whale
+    };
+    static_assert(std::size(scales)==heroSpriteCount);
+    const auto &s=scales[spriteId];
+    float width=size*(pose==HeroPose::Attacking?s.attack:pose==HeroPose::Damaged?s.damage:100)/100.f;
+    // Set-RevisedHero places the baseline 17 px above the bottom of a 398 px cell.
+    // Scale around that point in local coordinates, including during recoil.
+    float shift=(width-size)*stretch*(.5f-17.f/398.f);
+    return center(x+shift*sinf(angle),y-shift*cosf(angle),width,width*stretch);
+}
 void portrait(int id, float x, float y, float size, float angle = 0, float stretch = 1,
-              Ink color = 0xffffffff, bool reverse = false) {
+              Ink color = 0xffffffff, bool reverse = false, HeroPose pose = HeroPose::Neutral) {
     int overrideId = cls(id).value("Sprite", -1);
     if (overrideId >= 0)
         id = overrideId;
+    if(pose!=HeroPose::Neutral){
+        string atlas=pose==HeroPose::Attacking?"partyAttacking":"partyDamaged";
+        sprite(atlas+str(id/10),id%10,heroPoseBounds(id,pose,x,y,size,stretch,angle),angle,color,reverse);
+        return;
+    }
     int sheet=id<20?id/10:id<25?2:3;
     sprite("party"+str(sheet),id%(id<20?10:5),center(x,y,size,size*stretch),angle,color,reverse);
 }
@@ -545,7 +595,7 @@ void statusMotion(int kind,float x,float y,float size,float a){
     }
 }
 void combatDie(int i,float x,float y,float s,int v,Q q){
-    bool empowered=i<game.nativeDice && i>=game.nativeDice-game.empoweredCount;
+    bool empowered=game.goldenDie(i);
     bool cold=valid(game.frozen,i) && game.frozen[i];
     float time=now+i*1.37f;
     if(game.burning(i)) flameRing(x,y,s,time,game.assigned(i));
@@ -587,7 +637,7 @@ void combatDie(int i,float x,float y,float s,int v,Q q){
         float p=fmodf(time*.78f+j*.25f,1.f), pulse=sinf(PI*p);
         float a=x+s*((j%2?.64f:-.64f)+.12f*sinf(time*3+j)), b=y+s*(.38f-1.37f*p);
         float r=s*(.033f+.032f*pulse);
-        if(loan || i>=game.nativeDice-game.giftedRoll){
+        if(loan || (i<game.nativeDice && i>=game.nativeDice-game.giftedRoll)){
             for(int pass=0;pass<2;++pass){
                 Ink col=rgb(pass?0xff7395:0x922b55,int(255*pulse));
                 float w=r*(pass?1.f:1.27f);

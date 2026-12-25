@@ -12,9 +12,10 @@ void creature(int n,float x,float y,float size,float angle=0,Ink tint=0xffffffff
     if(n>=30 && n<=35){cryptSprite(n-30,x,y,size,angle,tint,stretch);return;}
     sprite("beasts"+str(1+n/10),n%10,center(x,y,size,size*stretch),angle,tint,n==24);
 }
-void actorArt(const Unit &h,float x,float y,float size,float angle=0,Ink tint=0xffffffff,float stretch=1){
+void actorArt(const Unit &h,float x,float y,float size,float angle=0,Ink tint=0xffffffff,float stretch=1,
+              HeroPose pose=HeroPose::Neutral){
     if(h.form>=0) creature(petDef(h.form)["Atlas"],x,y,size,angle,tint,stretch);
-    else if(h.kind<0) portrait(h.kit.animal,x,y,size,angle,stretch,tint);
+    else if(h.kind<0) portrait(h.kit.animal,x,y,size,angle,stretch,tint,false,pose);
     else if(monster(h.kind).contains("Atlas")) creature(monster(h.kind)["Atlas"],x,y,size,angle,tint,stretch);
     else icon(4+h.kind,x,y,size,angle,true,tint,stretch);
 }
@@ -312,8 +313,9 @@ void stage() {
             Ink glow = can ? foe ? peach : mint : gold;
             dl->AddEllipse({x, 362}, {84 + 3 * sinf(5 * now), 17}, glow, 0, 48, 3);
         }
-        float age = now - hitAt, lunge = age < .42f && game.source == id ? sinf(age * 7.48f) : 0;
-        float hit=combatFx::recoil(id);
+        float lunge=combatFx::acting(id)?sinf((now-hitAt)*7.48f):0;
+        auto cue=combatFx::impactCue(id);
+        float hit=combatFx::recoil(cue);
         float size = (foe ? game.spawnedCount==4?158:monster(h.kind).value("CryptBoss",false)?218:h.kind == 3 ? 204 : 179 : 167) * (!h.hp ? .65f : can && over(area) ? 1.09f : 1.f);
         float stretch = 1 + .025f * sinf(now * 3 + id * 2.3f) + .09f * lunge;
         float ax = x + (foe ? -1 : 1) * lunge * 63 + hit * (foe?26:-26), ay = 369 - size * .5f * stretch - 35 * lunge - 15*fabsf(hit);
@@ -331,7 +333,8 @@ void stage() {
             }
         }
         if(inactiveSprite) tint=rgb(0xc4c4cf,184);
-        actorArt(h,ax,ay,size,angle,h.hidden?rgb(0xbdb0fc,55):tint,stretch);
+        actorArt(h,ax,ay,size,angle,h.hidden?rgb(0xbdb0fc,55):tint,stretch,
+                 combatFx::pose(id,cue));
         inactiveSprite=false;
         if(h.quills && h.hp){
             icon(111,x-55,336,41);
@@ -656,7 +659,7 @@ void card(int col, int key) {
     gearButton(obj,x-83,658);
     footprint(obj,x+105,645);
     if (!obj["Skill"].is_null()) {
-        string passive=bonuses(obj);
+        string passive=skillPassive(obj);
         techniqueRow(key,x,passive.empty()?710:698,true);
         if(!passive.empty())text(passive,x,840,17,brown,211);
         return;
@@ -681,6 +684,7 @@ void card(int col, int key) {
         auto &state=h.relics;
         string tag="Always active";
         string trait=obj.value("Trait","");
+        if(trait=="Front Pierce") tag=game.frontmost(inspectedHero()<0?game.actor:inspectedHero())?"Front rank active":"Move to front rank";
         if(trait=="Rage") tag=state.rage?"Rage active":"Waiting for hit";
         if(trait=="Prism") tag=state.prism?"Charged":"No charge";
         if(trait=="Chalice") tag="Drops  "+str(state.drops);

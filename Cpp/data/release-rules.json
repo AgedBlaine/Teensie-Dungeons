@@ -196,11 +196,6 @@
   },
   {
     "op": "replace",
-    "path": "/Gear/0/desc",
-    "value": "+2 Starting armor"
-  },
-  {
-    "op": "replace",
     "path": "/Gear/1/Use/0/Amount",
     "value": 12
   },
@@ -231,7 +226,7 @@
   },
   {
     "op": "replace",
-    "path": "/Gear/8/BattleArmor",
+    "path": "/Gear/8/Armor",
     "value": 2
   },
   {
@@ -248,21 +243,6 @@
     "op": "replace",
     "path": "/Gear/8/desc",
     "value": ""
-  },
-  {
-    "op": "replace",
-    "path": "/Gear/9/Armor",
-    "value": 0
-  },
-  {
-    "op": "replace",
-    "path": "/Gear/9/BattleArmor",
-    "value": 1
-  },
-  {
-    "op": "replace",
-    "path": "/Gear/9/desc",
-    "value": "+1 Armor"
   },
   {
     "op": "replace",

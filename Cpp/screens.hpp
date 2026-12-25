@@ -26,7 +26,10 @@ int formIcon(const J &tech){
     return -1;
 }
 void startItem(int id){
-    if(game.itemSide(id)) itemAim=id;
+    if(game.itemSide(id)){
+        for(int i=0;i<game.u.size();++i)if(game.validItemTarget(id,i)){itemAim=id;return;}
+        toast("No valid target");
+    }
     else send({Use,id,game.actor});
 }
 void resetInput() {
@@ -74,6 +77,13 @@ void copyRoom() {
 }
 #include "local_play.hpp"
 string roomDigits;
+// Steam can take exclusive control of an XInput pad. For local sessions
+// with a controller, wait until the player requests online play.
+void enableOnlinePlay(){
+    if(testing || studio || lobby->steam || !SteamAPI_IsSteamRunning() || !SteamAPI_Init())return;
+    lobby->steam=true;
+    padUI::steamInput=SteamInput() && SteamInput()->Init(false);
+}
 void menu() {
     // Anchor the painted logo above the buttons and let the walls fill wide windows.
     float height=max(900+2*padY,(1440+2*margin)/3.f);
@@ -98,8 +108,8 @@ void menu() {
                     padUI::toggle(padUI::active);
                     view=LocalJoin;
                 }
-                if(i==2)lobby->open(true);
-                if(i==3){roomDigits.clear();view=Join;}
+                if(i==2){enableOnlinePlay();lobby->open(true);}
+                if(i==3){enableOnlinePlay();roomDigits.clear();view=Join;}
                 if(i==4)view=Settings;
                 if(i==5)exitGame=true;
             }
@@ -178,10 +188,11 @@ string targetLine(const J &t,bool enemy=false){
 }
 string info(J &t,int extra=0){
     string result=t.value("Caption","");
-    if(!result.empty()){
+    if(!blankCardText(result)){
         for(size_t p;(p=result.find("{die}"))!=string::npos;) result.replace(p,5,"?");
         return result;
     }
+    result.clear();
     bool mixed=false;
     for(auto &e:t["Effects"]) mixed|=e["Target"]!="Self";
     for(auto &e:t["Effects"]){
@@ -200,6 +211,8 @@ string info(J &t,int extra=0){
         else if(has(conditions,k)) term=k+" "+amt;
         else if(k=="Lose Health") term="Lose "+amt+" Health";
         else if(k=="Gold") term="+"+amt+" Gold";
+        else if(k=="Golden Six") term="Gain "+amt+" golden "+(n==1?"6":"sixes")+" this turn";
+        else if(k=="Midas") term="Spend all remaining dice for "+amt+" gold each";
         else if(k=="Sneak Attack") term="+"+amt+" Sneak Attack";
         else if(k=="Combo") term="+"+amt+" Combo "+e.value("BonusKind","Damage");
         else if(k=="Summon"){
@@ -321,9 +334,9 @@ Ink techniqueInk(const J &t,bool parchment){
     if(parchment) return ally?rgb(0x16643d):rgb(0xa32029);
     return ally?mint:rgb(0xff8585);
 }
-void techniqueText(J &t,float x,float y,float width,bool parchment,VI values={},float size=18,int extra=0,bool enemy=false){
+vector<J> effectGroups(const J &t,bool enemy){
     // Keep splash attached to the main hit. Each other destination gets a column.
-    if(t.value("Caption","").empty() && t["Effects"].size()>1){
+    if(blankCardText(t.value("Caption","")) && t.at("Effects").size()>1){
         VS labels;
         vector<J> groups;
         for(auto &effect:t["Effects"]){
@@ -336,12 +349,17 @@ void techniqueText(J &t,float x,float y,float width,bool parchment,VI values={},
             if(i<0){labels.push_back(label);groups.push_back(part);}
             else groups[i]["Effects"].push_back(effect);
         }
-        if(groups.size()>1){
+        return groups;
+    }
+    return {};
+}
+void techniqueText(J &t,float x,float y,float width,bool parchment,VI values={},float size=18,int extra=0,bool enemy=false){
+    auto groups=effectGroups(t,enemy);
+    if(groups.size()>1){
             float cell=width/groups.size();
             for(int i=0;i<int(groups.size());++i)
                 techniqueText(groups[i],x-width/2+cell*(i+.5f),y,cell-5,parchment,values,size,i?0:extra,enemy);
             return;
-        }
     }
     if(over(center(x,y+size*.5f,width,2*size+3)) && !guide && !studio && drag<0 && !(parchment && bagOpen)){
         VS keys;
@@ -365,8 +383,49 @@ void techniqueText(J &t,float x,float y,float width,bool parchment,VI values={},
     Ink subdued=(color&0x00ffffffu)|(((color>>24)*4/5)<<24);
     text(targetLine(t,enemy),x,y+size+1,size-1,subdued,width);
 }
-string desc(J &g) {
-    auto s = txt(g, "desc");
+string skillPassive(const J &g){
+    string s=bonuses(g);
+    if(g.value("Trait","")=="Front Pierce"){
+        if(!s.empty())s+=", ";
+        s+="+2 Piercing Damage in front rank";
+    }
+    return s;
+}
+// A blank override stays blank in the catalog so later edits update the card.
+string generatedDescription(const J &g) {
+    string out;
+    auto append=[&](string line){
+        if(blankCardText(line)) return;
+        if(!out.empty()) out+=" ";
+        out+=line;
+        if(out.back()!='.' && out.back()!='!' && out.back()!='?') out+=".";
+    };
+    auto describe=[&](J t){
+        if(t.at("Effects").empty()) return;
+        auto groups=effectGroups(t,false);
+        if(groups.empty()) groups.push_back(t);
+        for(auto &part:groups){
+            string effect=info(part);
+            for(size_t p;(p=effect.find('?'))!=string::npos;) effect.replace(p,1,"Die");
+            append(targetLine(part)+": "+effect);
+        }
+    };
+    if(!g.at("Use").empty())
+        describe(J{{"Effects",g.at("Use")},{"Friendly",consumableSide(g.at("Use"))==1},
+                   {"LongRange",g.value("LongRange",false)},{"Melee",g.value("Melee",false)}});
+    if(!g.at("Skill").is_null()) describe(g.at("Skill"));
+    string trait=g.value("Trait","");
+    if(!trait.empty()) for(auto &entry:defaults.at("Gear"))
+        if(entry.value("Trait","")==trait){append(txt(entry,"desc"));break;}
+    append(bonuses(g));
+    if(g.value("Bank",false)) append("Save 2 gold per battle");
+    if(g.value("LargerPack",false)) append("Expand your backpack to 4×4");
+    if(g.value("EmptyFlask",false)) append("Sell for "+str(g.value("Price",0)/2)+" gold each");
+    return out.empty()?"No effects.":out;
+}
+string desc(const J &g) {
+    auto s = g.value("desc","");
+    if(blankCardText(s)) s=generatedDescription(g);
     replace(s.begin(), s.end(), '\n', ' ');
     return s;
 }
@@ -509,7 +568,103 @@ void assignments(int hero,float x,float y){
         if(click(b))lobby->assign(hero,i);
     }
 }
+// Keep class IDs stable for kits, art, saves and network messages.
+VI rosterOrder(){
+    int count=int(dataSet.at("Classes").size());
+    VI order;
+    vector<bool> seen(count);
+    auto add=[&](int id){
+        if(valid(seen,id) && !seen[id]){
+            seen[id]=true;
+            order.push_back(id);
+        }
+    };
+    if(auto it=dataSet.find("RosterOrder");it!=dataSet.end() && it->is_array())
+        for(auto &id:*it)if(id.is_number_integer())add(id.get<int>());
+    for(int id=0;id<count;++id)add(id);
+    return order;
+}
+R rosterTile(int i){return {43.f+i%5*169,215.f+i/5*109,158,103};}
+struct RosterDrag {
+    int from=-1;
+    P start{};
+    bool moving=false;
+    int arrow=0;
+    float entered=0;
+} rosterDrag;
+int reorderRoster(VI &order){
+    auto &d=rosterDrag;
+    if(!studio || mode!=None || blockMark || guide || rightPress || (!testing && !IsWindowFocused())){
+        d={};
+        return -1;
+    }
+    int first=rosterPage*30, count=min(30,int(order.size())-first);
+    if(press && !release){
+        for(int i=0;i<count;++i)if(over(rosterTile(i))){
+            d={first+i,mouse};
+            press=false;
+            break;
+        }
+    }
+    if(!valid(order,d.from))return -1;
+    d.moving|=hypotf(mouse.x-d.start.x,mouse.y-d.start.y)>6;
+    if(!d.moving){
+        if(release){d={};press=true;}
+        return -1;
+    }
+    if(order.size()>30 && !release){
+        int arrow=0;
+        for(int sign:{-1,1})if(over(center(1154+sign*165,755,93,36)))arrow=sign;
+        if(arrow!=d.arrow){d.arrow=arrow;d.entered=now;}
+        if(arrow && now-d.entered>.5f){
+            int pages=(int(order.size())+29)/30;
+            rosterPage=(rosterPage+pages+arrow)%pages;
+            d.entered=now;
+            return d.from;
+        }
+    }
+    // Use the original tile midpoints so the live preview never moves the hit targets.
+    int dest=d.from;
+    if(over({35,210,850,float((count+4)/5*109)})){
+        int row=int(mouse.y-210)/109, col=0;
+        while(col<5 && mouse.x>=rosterTile(col).cx())++col;
+        int gap=first+min(count,row*5+col);
+        dest=gap-(gap>d.from);
+        int held=order[d.from];
+        order.erase(order.begin()+d.from);
+        order.insert(order.begin()+dest,held);
+    }
+    if(release){
+        if(dest!=d.from)change([&]{dataSet["RosterOrder"]=order;});
+        d={};
+        return -1;
+    }
+    return dest;
+}
+void startingPartyControls(){
+    PartyLineup selected{};
+    for(int i=0;i<selected.size();++i)selected[i]=game.u[i].kit.animal;
+    auto current=startingParty();
+    bool same=selected==current;
+    auto action=[](R r,string label,bool enabled,bool primary){
+        button(r,label,primary,enabled,21);
+        return enabled && !guide && rosterDrag.from<0 && mark(r);
+    };
+    if(action({916,793,281,62},same?"Current default party":"Save as default party",!same,!same)){
+        change([&]{dataSet["StartingParty"]=selected;});
+        if(startingParty()==selected)toast("Default party saved");
+    }
+    if(action({1209,793,184,62},"Restore original",current!=originalParty,false)){
+        change([]{dataSet.erase("StartingParty");});
+        if(startingParty()!=originalParty)return;
+        for(int i=0;i<originalParty.size();++i)
+            if(selected[i]!=originalParty[i])game.u[i].kit.choose(originalParty[i]);
+        innatePage=gearPage=0;
+        toast("Original starting party restored");
+    }
+}
 void choose() {
+    if(view!=Choose)rosterDrag={};
     backdrop();
     if (lobby->id) {
         text(to_string(lobby->id),175,23,18,peach,280);
@@ -540,7 +695,7 @@ void choose() {
         auto next = editing == i ? previewKit(k) : k;
         vector<pair<string,int>> bonuses;
         if (next.items != k.items) {
-            for (auto [key,label] : map<string,string>{{"BattleArmor","Armor"},{"Armor","Armor/turn"},
+            for (auto [key,label] : map<string,string>{{"Armor","Armor"},
                     {"Rerolls","Rerolls"},{"PathDice","Path dice"},{"LargerPack","Pack"}}) {
                 auto value = [&](const Kit &kit) {
                     if (key != "LargerPack") return kit.stat(key);
@@ -594,18 +749,29 @@ void choose() {
     auto &kit = game.u[editing].kit;
     static float selectedAt=-1;
     if (!build) {
-        int total = dataSet["Classes"].size();
+        VI order=rosterOrder();
+        int total = int(order.size());
+        rosterPage=clamp(rosterPage,0,(total-1)/30);
         pager(rosterPage, total, 30, 1154, 755, 165);
+        int heldSlot=reorderRoster(order);
         for (int i = 0; i < 30 && rosterPage * 30 + i < total; i++) {
-            int id = rosterPage * 30 + i;
-            R r = {43.f + i % 5 * 169, 215.f + i / 5 * 109, 158, 103};
+            int slot=rosterPage*30+i, id=order[slot];
+            R r=rosterTile(i);
+            if(slot==heldSlot){
+                box(r,rgb(0x203e40),mint,16,3);
+                portrait(id,r.cx(),r.cy()-11,80,0,1,rgb(0xffffff,88));
+                text("Drop here",r.cx(),r.cy()+37,17,mint);
+                continue;
+            }
+            bool hot=heldSlot<0 && over(r);
             box(r,
                 id == kit.animal ? rgb(0x775131)
-                : over(r)        ? rgb(0x403951)
+                : hot            ? rgb(0x403951)
                                  : rgb(0x282539),
                 id == kit.animal ? gold : rgb(0x64516a), 16, 3);
-            portrait(id, r.cx(), r.cy() - 11, over(r) ? 88 : 80);
+            portrait(id, r.cx(), r.cy() - 11, hot ? 88 : 80);
             text(txt(cls(id)), r.cx(), r.cy() + 37, 18, id == kit.animal ? gold : cream, 146);
+            if(heldSlot>=0)continue;
             prop(center(r.cx(), r.cy() + 37, 148, 21), cls(id), "Name");
             if (click(r) || mark(center(r.cx(), r.cy() - 11, 140, 80))) {
                 kit.choose(id);
@@ -629,8 +795,16 @@ void choose() {
         for (int i = 0; i < 2; i++)
             text(kit.skills[i] >= 0 ? txt(skill(kit.skills[i])) : "Choose skill", 1045 + i * 220, 720, 21,
                  cream, 211);
-        if (button({916, 793, 477, 62}, "Choose skills & gear  »", true, true, 27))
+        if(studio && !lobby->id)startingPartyControls();
+        else if (button({916, 793, 477, 62}, "Choose skills & gear  »", true, true, 27))
             view = Build;
+        if(heldSlot>=0){
+            int id=order[heldSlot];
+            float x=clamp(mouse.x+18,77.f,1363.f), y=clamp(mouse.y-50,56.f,844.f);
+            box(center(x,y,144,102),rgb(0x30283e,242),gold,15,3);
+            portrait(id,x,y-11,81);
+            text(txt(cls(id)),x,y+36,17,gold,134);
+        }
         return;
     }
     auto &c=cls(kit.animal);
@@ -780,8 +954,9 @@ void choose() {
                     useMarker(t, cx + 134, studio ? cy + 20 : cy - 7);
                     techniqueText(t,cx+(studio?-4:18), y, studio ? 158 : 224, false,{},compact?15:17);
                     editTech(t, center(cx + 18, cy - 7, 212, 22), center(cx - 4, y, 158, 22));
-                    if (!bonuses(g).empty())
-                        text(bonuses(g), cx + 18, y + (compact?32:36), compact?12:14, mint, 220);
+                    auto passive=skillPassive(g);
+                    if (!passive.empty())
+                        text(passive, cx + 18, y + (compact?32:36), compact?12:14, mint, 220);
                 }
             }
             if(studio){

@@ -15,7 +15,9 @@ void checkTech(const J &t) {
     for (auto s : r)
         require(has(rules, s) || txt(t, "Rule") == "Double&Double", "Invalid die requirement");
     require(t.value("Uses", 1) >= 0 && t.value("Uses", 1) <= 2, "Invalid round limit");
-    if(givesDie(t)) require(!t.value("LockMask",0) && !hasEffect(t,"Refund and Reroll") && !hasEffect(t,"Flip Refund") && !hasEffect(t,"Mirror Refund") && !hasEffect(t,"Increment Refund") && !hasEffect(t,"Decrement Refund") && !(hasEffect(t,"Give")&&hasEffect(t,"Reroll and Give")),"Choose one way to give a die. Remove locks and refunds first.");
+    if(givesDie(t)) require(!t.value("LockMask",0) &&
+        none_of(t.at("Effects").begin(),t.at("Effects").end(),[](auto &e){return refundsDice(txt(e,"Kind"));}) &&
+        !(hasEffect(t,"Give")&&hasEffect(t,"Reroll and Give")),"Choose one way to give a die. Remove locks and refunds first.");
     require(!t.at("Effects").empty(), "Add at least one effect");
     if(t.contains("Runeforge")){
         require(!t.at("Runeforge").contains("Runeforge"),"Only one upgrade per technique");
@@ -65,7 +67,7 @@ void checkCatalog() {
             require(g["Skill"].is_null() && g["Use"].empty(), "Pack upgrades and banks are passive");
         if (!g["Use"].empty())
             require(g["Skill"].is_null() && !g.value("Health", 0) && !g.value("Dice", 0) &&
-                        !g.value("Armor", 0) && !g.value("BattleArmor", 0) && !g.value("Rerolls", 0) &&
+                        !g.value("Armor", 0) && !g.value("Rerolls", 0) &&
                         !g.value("PathDice", 0),
                     "Remove bonuses before making a consumable");
     }
@@ -100,7 +102,7 @@ const vector<pair<int,int>> retiredStarts={{9,36},{11,38},{12,39},{21,34},
 bool needsRetirement(const J &catalog,int animal,int item){
     const auto &g=catalog.at("Gear").at(item);
     if(!g.at("Skill").is_null() || !g.at("Use").empty() || g.value("Health",0) ||
-       g.value("Dice",0) || g.value("Armor",0) || g.value("BattleArmor",0) ||
+       g.value("Dice",0) || g.value("Armor",0) ||
        g.value("Rerolls",0) || g.value("PathDice",0) ||
        g.value("Trait","")!=defaults.at("Gear").at(item).value("Trait","")) return false;
     // Legacy Longsword and Sapphire ring have descriptions but no mechanics.
@@ -153,9 +155,34 @@ void removeLongsword(J &catalog){
         c["Gear"]=ids;
     }
 }
+void migrateGearArmor(J &g) {
+    // Old saves stored the one-time and recurring bonuses separately.
+    if(!g.contains("BattleArmor")) return;
+    int initial=g.value("BattleArmor",0), recurring=g.value("Armor",0);
+    string s=g.value("desc","");
+    string oldBonuses;
+    for(auto [key,label]:{pair{"Health","Max HP"},{"Dice","Dice per turn"},{"BattleArmor","Starting armor"},
+                          {"Armor","Armor per turn"},{"Rerolls","Rerolls per turn"},{"PathDice","Path dice"}}){
+        int n=g.value(key,0);
+        if(n) oldBonuses+=string(oldBonuses.empty()?"":", ")+(n>0?"+":"")+str(n)+" "+label;
+    }
+    g["Armor"]=initial+recurring;
+    g.erase("BattleArmor");
+    if(s=="Gain 2 armor at the start\nof every fight." || s=="+2 armor at battle start." ||
+       s=="+1 armor each turn." || ((initial || recurring) && s==oldBonuses))
+        g["desc"]="";
+}
 J readFile(fs::path p) {
     ifstream in(p);
     auto catalog = J::parse(in);
+    for(auto &g:catalog.at("Gear")) migrateGearArmor(g);
+    // Replace the old stock bonus in personal catalogs without resetting custom gear.
+    if(!defaults.empty() && valid(catalog.at("Gear"),10)){
+        auto &band=catalog["Gear"][10];
+        if(band.value("Dice",0)==1 && !band.contains("Trait") &&
+           band.value("desc","")=="+1 die each turn." && band.value("art",-1)==63)
+            for(auto key:{"Dice","Trait","desc"}) band[key]=defaults.at("Gear").at(10).at(key);
+    }
     for (auto &enemy : catalog.at("Monsters")) enemy.erase("Power");
     for (auto &floor : catalog.at("Dungeon")) { floor.erase("FloorPower"); floor.erase("StartingGold"); }
     // Earlier migrations must stop at their own release boundaries.
@@ -173,7 +200,7 @@ J readFile(fs::path p) {
         for(int i=0;i<catalog["Classes"].size();++i){
             auto &ids=catalog["Classes"][i]["Innates"];
             for(auto &id:ids) if(id>=33) id=id.get<int>()+3;
-            if(i<20) for(auto id:defaults["Classes"][i]["Innates"]) if(id>=33) ids.push_back(id);
+            if(i<20) for(auto id:defaults["Classes"][i]["Innates"]) if(id>=33 && id<36) ids.push_back(id);
         }
         function<void(J&)> migrate=[&](J &o){
             if(o.is_object() && o.contains("Creature") && o["Creature"]>=3) o["Creature"]=o["Creature"].get<int>()+6;
@@ -341,6 +368,30 @@ J readFile(fs::path p) {
             }
         }
         catalog["InnateGearAudit"]=1;
+    }
+    if(!defaults.empty() && !catalog.contains("BladeworkRevision")){
+        // Append after any locally authored skills. Keep both starting picks intact.
+        auto &skills=catalog.at("Skills");
+        catalog.at("Classes").at(0).at("Innates").push_back(int(skills.size()));
+        skills.push_back(defaults.at("Skills").at(46));
+        catalog["BladeworkRevision"]=1;
+    }
+    if(!defaults.empty() && !catalog.contains("KnightSwordRevision")){
+        for(auto &s:catalog.at("Skills"))
+            if(s.value("Name","")=="Bladework" && s.value("Art",-1)==67)s["Art"]=131;
+        auto &sword=catalog.at("Gear").at(6);
+        if(!sword.contains("Trait") && sword.value("art",-1)==67){
+            sword["Trait"]="Front Pierce";
+            if(sword.value("desc","")=="Front ranks get +2 damage.")
+                sword["desc"]=defaults.at("Gear").at(6).at("desc");
+            auto &slash=sword.at("Skill");
+            if(slash.is_object() && slash.value("Front",0)==2)slash["Front"]=0;
+        }
+        catalog["KnightSwordRevision"]=1;
+    }
+    if(!defaults.empty() && !catalog.contains("ScrollsAndPotions")){
+        for(int id=59;id<69;++id)catalog["Gear"].push_back(defaults.at("Gear").at(id));
+        catalog["ScrollsAndPotions"]=1;
     }
     removeLongsword(catalog);
     if(!defaults.empty())wardRevision(catalog);
@@ -550,7 +601,7 @@ bool comboBox(string key, const VS &list, int &index,bool items=false) {
 string fieldName(const string &key){
     static const map<string,string> labels={
         {"Front","Front rank bonus"},{"w","Width"},{"h","Height"},{"Price","Buy price"},
-        {"BattleArmor","Starting armor"},{"CampHeal","Camp healing (%)"},{"Sprite","Portrait ID"},
+        {"CampHeal","Camp healing (%)"},{"Sprite","Portrait ID"},
         {"GardenName","Floor 2"},{"CryptName","Floor 3"},{"LargerPack","Bigger backpack"},
         {"CacheGold","Cache gold"},{"StewCost","Stew price"},{"StewHeal","Stew healing"},
         {"FloorHeal","Floor healing"},{"FloorHealth","HP per floor"},{"name","Name"},
@@ -625,14 +676,13 @@ void selectForm(J &e,int id){
     e["Dice"]=false;
     e["Amount"]=0;
 }
-void effectEditor(J &list, bool dice) {
+void effectEditor(J &list, bool dice, bool consumable=false) {
     for (int j = 0; j < list.size(); j++) {
         ui::PushID(j);
         auto &e = list[j];
         deskUI::heading("Effect "+str(j+1));
         int form=fxForm(e);
         string action=form>=0 ? txt(petDef(form))+" Form" : txt(e,"Kind");
-        int kind = indexOf(effects, action);
         ui::SetNextItemWidth(235);
         if(ui::BeginCombo("##action",action.c_str(),ImGuiComboFlags_HeightLarge)){
             static char query[72]{};
@@ -640,37 +690,43 @@ void effectEditor(J &list, bool dice) {
             ui::SetNextItemWidth(-1);
             ui::InputTextWithHint("##query","Find an effect",query,sizeof query);
             bool npc=mode==Catalog && (section=="Monsters" || (section=="Summons" && !draftObject.value("Form",false)));
+            for(auto &[group,names]:effectGroupsMenu){
+                bool heading=false;
+                for(auto &name:names){
+                    if(potionDiceEffect(name) && !consumable)continue;
+                    if((!dice || npc) && (name=="Give" || name=="Reroll and Give" || refundsDice(name)))continue;
+                    if(!deskUI::match(name,query))continue;
+                    if(!heading){ui::SeparatorText(group.c_str());heading=true;}
+                    if(ui::Selectable(name.c_str(),name==action)){
+                        if(form>=0){
+                            e["Creature"]=0;
+                            e["Target"]="Target";
+                            e["Amount"]=1;
+                        }
+                        e["Kind"]=name;
+                        if(potionDiceEffect(name)){
+                            e["Target"]="Self";e["Dice"]=false;e["Amount"]=name=="Midas"?3:1;
+                        }
+                        if(name=="Give"||name=="Reroll and Give") e["Target"]="Target";
+                        if(name=="Give" || name=="Reroll and Give" || refundsDice(name)){
+                            e["Amount"]=1;e["Dice"]=false;
+                        }
+                        if(refundsDice(name)) e["Target"]="Self";
+                    }
+                    if(ui::IsItemHovered()) ui::SetTooltip("%s",keywordHelp(name).c_str());
+                }
+            }
             if(!npc){
-                if(!query[0])ui::SeparatorText("Forms");
+                bool formHeading=false;
                 for(int id=0;id<dataSet["Summons"].size();++id){
                     auto &spec=petDef(id);
                     if(!spec.value("Form",false) || !deskUI::match(txt(spec)+" Form",query))continue;
+                    if(query[0] && !formHeading){ui::SeparatorText("Forms");formHeading=true;}
                     ui::PushID(id);
                     if(ui::Selectable((txt(spec)+" Form").c_str(),id==form))selectForm(e,id);
                     if(ui::IsItemHovered())ui::SetTooltip("%s",keywordHelp("Become").c_str());
                     ui::PopID();
                 }
-            }
-            for(int i=0;i<effects.size();i++){
-                auto &name=effects[i];
-                if((!dice || npc) && (name=="Give" || name=="Reroll and Give" || name=="Refund and Reroll" || name=="Flip Refund" || name=="Mirror Refund")) continue;
-                if(!deskUI::match(name,query))continue;
-                if(!query[0] && (i==0||name=="Lose Health"||name=="Push"||name=="Refund and Reroll"||name=="Stun"||name=="Ward"))
-                    ui::SeparatorText(i==0?"Offense":name=="Lose Health"?"Support":name=="Push"?"Movement":name=="Refund and Reroll"?"Dice":name=="Stun"?"Conditions":"Special");
-                if(ui::Selectable(name.c_str(),i==kind)){
-                    if(form>=0){
-                        e["Creature"]=0;
-                        e["Target"]="Target";
-                        e["Amount"]=1;
-                    }
-                    e["Kind"]=name;
-                    if(name=="Give"||name=="Reroll and Give") e["Target"]="Target";
-                    if(name=="Give" || name=="Reroll and Give" || name=="Refund and Reroll" || name=="Flip Refund" || name=="Mirror Refund"){
-                        e["Amount"]=1;e["Dice"]=false;
-                    }
-                    if(name=="Refund and Reroll" || name=="Flip Refund" || name=="Mirror Refund") e["Target"]="Self";
-                }
-                if(ui::IsItemHovered()) ui::SetTooltip("%s",keywordHelp(name).c_str());
             }
             ui::EndCombo();
         }
@@ -678,11 +734,17 @@ void effectEditor(J &list, bool dice) {
         form=fxForm(e);
         int to=indexOf(targets,txt(e,"Target"));
         bool loan=e["Kind"]=="Give" || e["Kind"]=="Reroll and Give";
-        bool refund=e["Kind"]=="Refund and Reroll" || e["Kind"]=="Flip Refund" || e["Kind"]=="Mirror Refund";
+        bool refund=refundsDice(txt(e,"Kind"));
         if(form>=0){
             auto &spec=petDef(form);
             ui::TextColored(ui::ColorConvertU32ToFloat4(mint),"%s   /   %d HP   /   %d Armor   /   %d D6",
                 to==1?"Self":txt(e,"Target").c_str(),spec.value("Health",0),spec.value("Armor",0),spec.value("Dice",1));
+        }else if(potionDiceEffect(txt(e,"Kind"))){
+            bool midas=e["Kind"]=="Midas";
+            ui::TextUnformatted(midas?"Self • Gold per die":"Self • Golden sixes");
+            ui::SameLine();ui::SetNextItemWidth(120);
+            int amount=e.value("Amount",1);
+            if(ui::InputInt("##amount",&amount))e["Amount"]=clamp(amount,1,midas?99:6);
         }else if(loan || refund){
             ui::TextColored(ui::ColorConvertU32ToFloat4(mint),"%s",loan?"Any Ally":"Self");
         }else{
@@ -703,13 +765,12 @@ void effectEditor(J &list, bool dice) {
         }
         if(ui::IsItemHovered()) ui::SetTooltip("%s",keywordHelp(form>=0?"Become":txt(e,"Kind")).c_str());
         if (e["Kind"] == "Combo") {
-            int i = indexOf(effects, txt(e, "BonusKind"));
             static const VS bonuses=[]{
                 VS opts;
-                for(auto &v:effects) if(!v.ends_with("Refund") && v!="Combo" && v!="Give" && v!="Refund and Reroll" && v!="Reroll and Give" && v!="Share Skill") opts.push_back(v);
+                for(auto &v:effects) if(!potionDiceEffect(v) && !refundsDice(v) && v!="Combo" && v!="Give" && v!="Reroll and Give" && v!="Share Skill") opts.push_back(v);
                 return opts;
             }();
-            i=indexOf(bonuses,txt(e,"BonusKind"));
+            int i=indexOf(bonuses,txt(e,"BonusKind"));
             if (comboBox("Bonus", bonuses, i))
                 e["BonusKind"] = bonuses[i];
         }
@@ -833,17 +894,22 @@ void techEditor(J &t,bool innate=false) {
     }
     ui::EndTabBar();
 }
-const VS bonusKeys = {"Health", "Dice", "BattleArmor", "Armor", "Rerolls", "PathDice"};
-const VS bonusNames = {"Max HP", "Dice per turn", "Starting armor", "Armor per turn", "Rerolls per turn", "Path dice"};
+const VS bonusKeys = {"Health", "Dice", "Armor", "Rerolls", "PathDice"};
+const VS bonusNames = {"Max HP", "Dice per turn", "Armor", "Rerolls per turn", "Path dice"};
 string bonuses(const J &g) {
     string out;
     for (int i = 0; i < bonusKeys.size(); ++i) {
         int n = g.value(bonusKeys[i], 0);
         if (n)
-            out += string(out.empty() ? "" : ", ") + (n > 0 ? "+" : "") + str(n) + " " + bonusNames[i];
+            out += string(out.empty() ? "" : ", ") + (n > 0 ? "+" : "") + str(n) + " " +
+                   (abs(n)!=1 ? bonusNames[i] : i==1 ? "Die per turn" : i==3 ? "Reroll per turn" : i==4 ? "Path die" : bonusNames[i]);
     }
     return out;
 }
+bool blankCardText(const string &s) {
+    return s.find_first_not_of(" \t\r\n\f\v")==string::npos;
+}
+string desc(const J &g);
 void gearEffects(J &g) {
     if (!g["Use"].empty()){
         deskUI::hint("This item is consumed on use. Edit its effects on the Consumable tab.");
@@ -857,19 +923,17 @@ void gearEffects(J &g) {
     if(ui::BeginCombo("##ability",chosen.c_str())){
         if(ui::Selectable("None",trait.empty())){
             g.erase("Trait");
-            if(!trait.empty()) g["desc"]=bonuses(g);
         }
         for(auto &entry:defaults["Gear"]) if(entry.contains("Trait")){
             if(gearRow(label(entry),entry,entry["Trait"]==trait)){
-                g["Trait"]=entry["Trait"];g["desc"]=entry["desc"];
+                g["Trait"]=entry["Trait"];
             }
             if(ui::IsItemHovered()) ui::SetTooltip("%s",txt(entry,"desc").c_str());
         }
         ui::EndCombo();
     }
-    if(g.contains("Trait")) ui::TextWrapped("%s",txt(g,"desc").c_str());
+    if(g.contains("Trait")) ui::TextWrapped("%s",desc(g).c_str());
     deskUI::heading("Attribute bonuses");
-    auto before = bonuses(g);
     for (int i = 0; i < bonusKeys.size(); ++i) {
         auto key = bonusKeys[i];
         int v = g.value(key, 0);
@@ -880,14 +944,14 @@ void gearEffects(J &g) {
             for (int j = 0; j < bonusKeys.size(); ++j)
                 if (!g.value(bonusKeys[j], 0) && ui::Selectable(bonusNames[j].c_str())) {
                     g[key] = 0;
-                    g[bonusKeys[j]] = clamp(v, j == 1 || j == 5 ? -5 : 1, j == 1 || j == 5 ? 10 : 999);
+                    g[bonusKeys[j]] = clamp(v, j == 1 || j == 4 ? -5 : 1, j == 1 || j == 4 ? 10 : 999);
                 }
             ui::EndCombo();
         }
         ui::SameLine();
         ui::SetNextItemWidth(125);
         if (ui::InputInt("##amount", &v))
-            g[key] = clamp(v, i == 1 || i == 5 ? -5 : 0, i == 1 || i == 5 ? 10 : 999);
+            g[key] = clamp(v, i == 1 || i == 4 ? -5 : 0, i == 1 || i == 4 ? 10 : 999);
         ui::SameLine();
         if (deskUI::action(deskUI::Remove,"Remove")) g[key] = 0;
         ui::PopID();
@@ -898,9 +962,6 @@ void gearEffects(J &g) {
                 g[bonusKeys[i]] = 1;
         ui::EndCombo();
     }
-    auto after = bonuses(g);
-    if (before != after && !g.contains("Trait") && g["Skill"].is_null() && !g.value("Bank", false) && !g.value("LargerPack", false))
-        g["desc"] = after.empty() ? "No passive effects" : after;
 
 }
 void gearButton(J &g, float x, float y) {
@@ -931,11 +992,19 @@ void iconPicker(J &value){
     ui::SameLine();
     ui::TextUnformatted("Choose icon");
     if(ui::BeginPopup("Choose icon")){
-        for(int id=0;id<=130;++id){
+        for(int id=0;id<=141;++id){
             if(id%11) ui::SameLine();
             if(tile(id)){value=id;ui::CloseCurrentPopup();}
         }
         ui::EndPopup();
+    }
+}
+void swapTechniques(J &s,int skillId){
+    swap(s.at("First"),s.at("Second"));
+    // Mirage follows Flurry even when its name or Runeforge version changes.
+    if(skillId==15){
+        if(s.value("FlurrySecond",false))s.erase("FlurrySecond");
+        else s["FlurrySecond"]=true;
     }
 }
 void setTriple(J &s,bool on){
@@ -1085,7 +1154,7 @@ void objectEditor(J &obj,const string &page) {
             hint("Adding an effect makes this item single use.");
             if(!obj["Use"].empty())boolField(obj,"Potion");
         }
-        effectEditor(obj[item?"Use":"Effects"],false);
+        effectEditor(obj[item?"Use":"Effects"],false,item);
     }else if(page=="Technique"){
         if(obj["Bank"] || obj["LargerPack"] || !obj["Use"].empty()){
             hint("A bank, backpack upgrade or consumable cannot grant a technique.");return;
@@ -1111,11 +1180,14 @@ void objectEditor(J &obj,const string &page) {
         if(obj.contains("First")){
             bool on=triple(obj);
             heading("Card layout");
+            if(action(Redo,"Swap techniques 1 and 2",278))swapTechniques(obj,record);
             if(ui::Checkbox("Include a third technique",&on))setTriple(obj,on);
             hint("Open a technique tab to edit its dice, effects and Runeforge upgrade.");
         }
         if(item){
             stringField(obj,"desc");
+            if(blankCardText(obj.value("desc",""))) ui::TextWrapped("Auto: %s",desc(obj).c_str());
+            else hint("Clear the description to generate it from the card's effects.");
             heading("Shop and backpack");
             number(obj,"Price",1,999);number(obj,"w",1,2);number(obj,"h",1,3);
             if(obj["w"].get<int>()*obj["h"].get<int>()>4)hint("Reduce the footprint to four squares or fewer.");
@@ -1330,7 +1402,7 @@ void studioPreview(float x,float y,J &obj,bool catalog){
     };
     if(isGear){
         panel(obj["Skill"]);
-        gearText(bonuses(obj).empty()?txt(obj,"desc"):bonuses(obj),x,top+22,17,mint,274);
+        gearText(desc(obj),x,top+22,17,mint,274,2);
         int cols=obj.value("w",1),rows=obj.value("h",1);
         for(int j=0;j<rows;j++)for(int i=0;i<cols;i++)
             box(center(x+(i-(cols-1)*.5f)*41,top+114+j*41,37,37),rgb(0x396048),mint,6);
@@ -1435,7 +1507,9 @@ void studioUI() {
     }
     if(mode==None){
     box({340, 1, 760, 38}, rgb(0x241f35), gold);
-    text(padUI::active?(padUI::dev[padUI::active].ps()?"STUDIO    •    Select a field    •    Create / Share to exit":"STUDIO    •    Select a field    •    View to exit"):"STUDIO    •    Click a field to edit    •    F1 to exit", 566, 20, 19, gold);
+    if(view==Choose && !padUI::active)
+        text("STUDIO   •   Drag heroes to reorder   •   F1 to exit",566,20,19,gold,438);
+    else text(padUI::active?(padUI::dev[padUI::active].ps()?"STUDIO    •    Select a field    •    Create / Share to exit":"STUDIO    •    Select a field    •    View to exit"):"STUDIO    •    Click a field to edit    •    F1 to exit", 566, 20, 19, gold);
         R audioButton = {801, 5, 139, 30};
         box(audioButton, rgb(0x265557), mint, 6);
         if(deskUI::symbols)deskUI::symbol(dl,deskUI::PlaySound,{822,20},mint);

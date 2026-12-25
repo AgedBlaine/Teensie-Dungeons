@@ -26,6 +26,7 @@ copy /y vendor\imgui\LICENSE.txt dist\licenses\imgui-license.txt >nul
 copy /y "%RAY_SRC%\..\LICENSE" dist\licenses\raylib-license.txt >nul
 copy /y licenses\*-license.txt dist\licenses\ >nul
 copy /y Guide.txt dist\ >nul
+cl /nologo /MT /O2 /EHsc /std:c++20 /Fo:build\test_launcher.obj /Fe:"..\Teensie Dungeons.exe" test_launcher.cpp user32.lib /link /SUBSYSTEM:WINDOWS || exit /b 1
 
 
 

@@ -230,6 +230,7 @@ void draw() {
             auto &g=gear(hover);
             text(txt(g,"name"),720,771,20,gold);
             string detail=g["Skill"].is_null()?desc(g):txt(g["Skill"])+"   "+info(g["Skill"]);
+            if(!g["Skill"].is_null() && !skillPassive(g).empty())detail+="   "+skillPassive(g);
             text(detail,720,794,18,cream,1090);
         }
     }else{

@@ -4,6 +4,13 @@ $root=Split-Path $PSScriptRoot
 $art=Join-Path $root 'data/Art'
 # New paintings are checked by default. Only sprite assets may use other dimensions.
 $sprites='abilities','accessories','actors','beasts1','beasts2','beasts3','enemytech','classgear','cryptfolk','fire','gear','icons','party0','party1','party2','party3','recruitgear','recruiticons','status','tideicons'
+$sprites+='consumables'
+foreach($pose in 'Attacking','Damaged'){
+    foreach($page in 0..2){
+        $sprites+="party$pose$page"
+        if(!(Test-Path "$art/party$pose$page.png")){throw "Missing $pose sheet $page"}
+    }
+}
 foreach($name in 'hall','garden','crypt','market','menu'){
     if(!(Test-Path -LiteralPath "$art/$name.png")){throw "Missing background $name.png"}
 }

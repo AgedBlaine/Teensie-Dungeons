@@ -1,9 +1,11 @@
-# Pack transparent masters for the five additional heroes and their innate icons.
+# Pack transparent masters for the additional heroes and their innate icons.
+param([switch]$HeroesOnly)
 $ErrorActionPreference='Stop'
 Add-Type -AssemblyName System.Drawing
 . "$PSScriptRoot/SpriteBounds.ps1"
 . "$PSScriptRoot/Pack-HeroRevision.ps1"
 function New-RecruitAtlas($master,$output,$cols,$rows,$cell,$cuts,$inputName='recruits'){
+    if($HeroesOnly -and $master -ne 'Heroes'){return}
     $src=[Drawing.Bitmap]::FromFile("$PSScriptRoot/$master/$inputName.png")
     $pixels=Read-Rgba $src
     $dest=[Drawing.Bitmap]::new(($cols*$cell),($rows*$cell))
@@ -21,7 +23,10 @@ function New-RecruitAtlas($master,$output,$cols,$rows,$cell,$cuts,$inputName='re
                 $g.DrawImage($src,$rect,[Drawing.RectangleF]::new($l,$t,$w,$h),[Drawing.GraphicsUnit]::Pixel)
             }
         }
-        if($output -eq 'party2'){ Set-RevisedHero $g fish 1592 0 398 398 366 }
+        if($output -eq 'party2'){
+            Set-RevisedHero $g Combat/Mole-Neutral 0 0 398 398 366
+            Set-RevisedHero $g fish 1592 0 398 398 366
+        }
         if($output -eq 'party3'){ Set-RevisedHero $g snake 1194 0 398 398 366 }
         $g.Flush()
         $dest.Save("$PSScriptRoot/../data/Art/$output.png",[Drawing.Imaging.ImageFormat]::Png)

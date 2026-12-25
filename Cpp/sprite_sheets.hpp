@@ -9,7 +9,9 @@ const map<string,Layout> layouts={
     {"enemytech",{4,4}},{"classgear",{7,3}},{"cryptfolk",{3,3,true}},{"gear",{4,4}},{"icons",{4,3}},
     {"party0",{5,2,true}},{"party1",{5,2,true}},{"party2",{5,1,true}},
     {"party3",{5,1,true}},{"recruitgear",{5,1}},{"recruiticons",{3,2}},
-    {"status",{4,2,true}},{"tideicons",{5,2}}
+    {"partyAttacking0",{5,2,true}},{"partyAttacking1",{5,2,true}},{"partyAttacking2",{5,2,true}},
+    {"partyDamaged0",{5,2,true}},{"partyDamaged1",{5,2,true}},{"partyDamaged2",{5,2,true}},
+    {"status",{4,2,true}},{"tideicons",{5,2}},{"consumables",{5,2}}
 };
 int cut(const string &name,int row,int col,int width,int cols){
     static constexpr int heroes[][6]={{0,411,796,1197,1577,1975},

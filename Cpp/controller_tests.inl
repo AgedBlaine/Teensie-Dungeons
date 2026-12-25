@@ -30,13 +30,13 @@
     for(int i=2;i<=4;i++)inputs[i].buttons[Accept]=1;
     tick();::menu();endUI();
     check(joined==VI{1,2,3,4},"four controllers join without duplicate seats");
-    TakeScreenshot("local-join.png");
+    saveTestFrame("local-join.png");
     lift();beginUI();tapPad(2,MenuKey);::menu();endUI();lift();
     check(lobby->couch==4 && lobby->assignment==array<int,4>{0,1,2,3} && seatFor(0)==3,"four local players and shared keyboard fallback");
-    beginUI();choose();endUI();TakeScreenshot("local-heroes.png");
-    beginUI();help();endUI();TakeScreenshot("pad-controls.png");
+    beginUI();choose();endUI();saveTestFrame("local-heroes.png");
+    beginUI();help();endUI();saveTestFrame("pad-controls.png");
     active=2;
-    beginUI();help();endUI();TakeScreenshot("ps-controls.png");
+    beginUI();help();endUI();saveTestFrame("ps-controls.png");
     dev[2].pos={889,145};beginUI();tapPad(2,Accept);choose();endUI();lift();
     check(editing==2 && lobby->mine(2) && !lobby->mine(3),"second controller selects its own hero");
     lobby->assign(1,2);lobby->assign(0,2);

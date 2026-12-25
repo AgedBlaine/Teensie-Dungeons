@@ -8,7 +8,7 @@ export const skills=[
   {name:'Smash',needs:['4+','Any'],side:'foe'}
 ]
 export const items=[
-  ['Iron shield',2,2,1,'Gain 2 armor at the start of each fight.'],
+  ['Iron shield',2,2,1,'+2 Armor.'],
   ['Carrot',1,2,5,'Eat to heal yourself for 4 HP.'],
   ['Ruby tonic',1,1,4,'Drink to heal yourself for 8 HP.'],
   ['Storm scroll',2,1,6,'Deal 3 damage to every enemy.'],

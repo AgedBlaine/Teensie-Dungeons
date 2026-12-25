@@ -125,6 +125,9 @@ void beginUI(P testMouse={-200,-200},bool testClick=false) {
     image(floorScene(),viewportBounds());
     box(viewportBounds(),rgb(0x100b22,176),0,0);
 }
+// Verification reads the rendered frame before swap. Reading afterwards can
+// return the previous back buffer, and raylib 5.5 scales it twice on Windows.
+Image verificationFrame{};
 void endUI() {
     dl->PopClipRect();
     ui::Render();
@@ -154,5 +157,10 @@ void endUI() {
         }
     rlSetTexture(0);
     rlEnableBackfaceCulling();
+    if(testing){
+        if(verificationFrame.data)UnloadImage(verificationFrame);
+        int w=GetScreenWidth(),h=GetScreenHeight();
+        verificationFrame={rlReadScreenPixels(w,h),w,h,1,PIXELFORMAT_UNCOMPRESSED_R8G8B8A8};
+    }
     EndDrawing();
 }

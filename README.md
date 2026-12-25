@@ -4,7 +4,7 @@ Download the Windows player ZIP from [GitHub Releases](https://github.com/AgedBl
 
 ## Local workspace
 
-Open **Teensie Dungeons** in this folder, or launch `Windows/Teensie Dungeons.exe` directly. Keep the Steam files beside it. The `Windows/licenses` folder contains third-party notices. Local ZIPs live in `Releases`.
+After running `Cpp/Build.cmd`, open **Teensie Dungeons.exe** in this folder to test the latest build in `Cpp/dist`. Keep the launcher in the project root. For a portable copy, use the ZIP created by `Cpp/Package.ps1`.
 
 - [C++ source and build](Cpp/README.md)
 - [Original browser prototype and Caddy scripts](Browser/README.md)

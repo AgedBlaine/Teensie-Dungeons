@@ -196,6 +196,7 @@ void frame() {
             else if(deskUI::requestClose()){
                 cancel();
                 studio = !studio;
+                rosterDrag={};
                 choiceDrag={};
                 drag = moving = chosen = -1;
             }
@@ -207,6 +208,7 @@ void frame() {
             else if (mode != None){
                 if(deskUI::requestClose())cancel();
             }
+            else if(rosterDrag.from>=0)rosterDrag={};
             else if(choiceDrag.from>=0)choiceDrag={};
             else if (studio)
                 studio = false;
@@ -337,7 +339,6 @@ int main(int argc, char **argv) {
             output<<J::diff(defaults,dataSet).dump(2)<<endl;
             return output.good()?0:1;
         }
-        bool steam = !testing && SteamAPI_IsSteamRunning() && SteamAPI_Init();
         SetConfigFlags(FLAG_WINDOW_RESIZABLE | FLAG_MSAA_4X_HINT | (testing ? FLAG_WINDOW_HIDDEN : 0));
         InitWindow(1152, 720, "Teensie Dungeons");
         if(!testing) HideCursor();
@@ -347,8 +348,10 @@ int main(int argc, char **argv) {
         loadUI();
         fx::init(userDir);
         lobby = make_unique<Lobby>();
-        lobby->steam = steam;
-        padUI::steamInput=steam && SteamInput() && SteamInput()->Init(false);
+        bool localPad=false;
+        for(int j=0;j<=GLFW_JOYSTICK_LAST;++j)
+            if(glfwJoystickPresent(j)){localPad=true;break;}
+        if(!localPad || modeArg=="+connect_lobby" || modeArg=="--steam")enableOnlinePlay();
         if (testing)
             tests();
         else {
@@ -360,7 +363,7 @@ int main(int argc, char **argv) {
             while (!WindowShouldClose() && !exitGame) {
                 fx::refresh();
                 fx::ambience(view==Play && game.phase==Camp);
-                if (steam)
+                if (lobby->steam)
                     SteamAPI_RunCallbacks();
                 if (lobby->connectingUntil && now > lobby->connectingUntil)
                     lobby->leave("Steam lobby timed out");
@@ -368,6 +371,7 @@ int main(int argc, char **argv) {
             }
         }
         lobby->leave();
+        bool steam=lobby->steam;
         lobby.reset();
         if(padUI::steamInput)SteamInput()->Shutdown();
         if (steam)
@@ -380,6 +384,7 @@ int main(int argc, char **argv) {
             {fx::ambience(false); fx::close();}
             CloseAudioDevice();
         }
+        if(verificationFrame.data)UnloadImage(verificationFrame);
         CloseWindow();
         return 0;
     } catch (exception &e) {
